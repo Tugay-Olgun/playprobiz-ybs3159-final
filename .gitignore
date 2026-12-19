@@ -1,0 +1,35 @@
+# --- Gizli bilgiler: ASLA GitHub'a yüklenmez ---
+.env
+.env.*
+!.env.example
+
+# --- Node.js / Vercel ---
+node_modules/
+.vercel/
+npm-debug.log*
+*.log
+
+# --- Python ---
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# --- Derleme çıktıları (masaüstü uygulaması paketleri vb.) ---
+dist/
+build/
+out/
+release/
+*.exe
+*.dmg
+
+# --- Yerel veritabanı dosyaları ---
+*.db
+*.sqlite
+
+# --- İşletim sistemi / editör dosyaları ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/

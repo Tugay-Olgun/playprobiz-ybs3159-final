@@ -1,0 +1,353 @@
+{
+  "logo": {
+    "key": "logo",
+    "file": "assets/logo.webp",
+    "sm_file": null,
+    "width": 360,
+    "height": 208,
+    "sm_dims": null,
+    "size_kb": 38.6
+  },
+  "hero": {
+    "key": "hero",
+    "file": "assets/hero.webp",
+    "sm_file": "assets/hero-sm.webp",
+    "width": 1200,
+    "height": 670,
+    "sm_dims": [
+      640,
+      357
+    ],
+    "size_kb": 204.4
+  },
+  "game_paramanya": {
+    "key": "game_paramanya",
+    "file": "assets/game_paramanya.webp",
+    "sm_file": "assets/game_paramanya-sm.webp",
+    "width": 1344,
+    "height": 756,
+    "sm_dims": [
+      640,
+      360
+    ],
+    "size_kb": 188.3
+  },
+  "game_monopoly": {
+    "key": "game_monopoly",
+    "file": "assets/game_monopoly.webp",
+    "sm_file": "assets/game_monopoly-sm.webp",
+    "width": 1344,
+    "height": 756,
+    "sm_dims": [
+      640,
+      360
+    ],
+    "size_kb": 128.0
+  },
+  "game_uno": {
+    "key": "game_uno",
+    "file": "assets/game_uno.webp",
+    "sm_file": "assets/game_uno-sm.webp",
+    "width": 1344,
+    "height": 756,
+    "sm_dims": [
+      640,
+      360
+    ],
+    "size_kb": 123.6
+  },
+  "game_catan": {
+    "key": "game_catan",
+    "file": "assets/game_catan.webp",
+    "sm_file": "assets/game_catan-sm.webp",
+    "width": 1344,
+    "height": 756,
+    "sm_dims": [
+      640,
+      360
+    ],
+    "size_kb": 205.2
+  },
+  "game_tabu": {
+    "key": "game_tabu",
+    "file": "assets/game_tabu.webp",
+    "sm_file": "assets/game_tabu-sm.webp",
+    "width": 1344,
+    "height": 756,
+    "sm_dims": [
+      640,
+      360
+    ],
+    "size_kb": 99.5
+  },
+  "game_jenga": {
+    "key": "game_jenga",
+    "file": "assets/game_jenga.webp",
+    "sm_file": "assets/game_jenga-sm.webp",
+    "width": 1344,
+    "height": 756,
+    "sm_dims": [
+      640,
+      360
+    ],
+    "size_kb": 85.8
+  },
+  "game_dixit": {
+    "key": "game_dixit",
+    "file": "assets/game_dixit.webp",
+    "sm_file": "assets/game_dixit-sm.webp",
+    "width": 1344,
+    "height": 756,
+    "sm_dims": [
+      640,
+      360
+    ],
+    "size_kb": 173.1
+  },
+  "game_codenames": {
+    "key": "game_codenames",
+    "file": "assets/game_codenames.webp",
+    "sm_file": "assets/game_codenames-sm.webp",
+    "width": 1344,
+    "height": 756,
+    "sm_dims": [
+      640,
+      360
+    ],
+    "size_kb": 131.7
+  },
+  "game_scrabble": {
+    "key": "game_scrabble",
+    "file": "assets/game_scrabble.webp",
+    "sm_file": "assets/game_scrabble-sm.webp",
+    "width": 1344,
+    "height": 756,
+    "sm_dims": [
+      640,
+      360
+    ],
+    "size_kb": 114.2
+  },
+  "c_chimney": {
+    "key": "c_chimney",
+    "file": "assets/c_chimney.webp",
+    "sm_file": null,
+    "width": 560,
+    "height": 418,
+    "sm_dims": null,
+    "size_kb": 39.0
+  },
+  "c_monopoly": {
+    "key": "c_monopoly",
+    "file": "assets/c_monopoly.webp",
+    "sm_file": "assets/c_monopoly-sm.webp",
+    "width": 640,
+    "height": 477,
+    "sm_dims": [
+      480,
+      358
+    ],
+    "size_kb": 44.8
+  },
+  "c_uno": {
+    "key": "c_uno",
+    "file": "assets/c_uno.webp",
+    "sm_file": "assets/c_uno-sm.webp",
+    "width": 640,
+    "height": 477,
+    "sm_dims": [
+      480,
+      358
+    ],
+    "size_kb": 41.1
+  },
+  "c_hogwarts": {
+    "key": "c_hogwarts",
+    "file": "assets/c_hogwarts.webp",
+    "sm_file": "assets/c_hogwarts-sm.webp",
+    "width": 640,
+    "height": 477,
+    "sm_dims": [
+      480,
+      358
+    ],
+    "size_kb": 49.8
+  },
+  "c_space": {
+    "key": "c_space",
+    "file": "assets/c_space.webp",
+    "sm_file": null,
+    "width": 540,
+    "height": 340,
+    "sm_dims": null,
+    "size_kb": 30.6
+  },
+  "c_chess": {
+    "key": "c_chess",
+    "file": "assets/c_chess.webp",
+    "sm_file": null,
+    "width": 540,
+    "height": 340,
+    "sm_dims": null,
+    "size_kb": 27.6
+  },
+  "c_amongus": {
+    "key": "c_amongus",
+    "file": "assets/c_amongus.webp",
+    "sm_file": null,
+    "width": 540,
+    "height": 340,
+    "sm_dims": null,
+    "size_kb": 19.9
+  },
+  "c_aglayan": {
+    "key": "c_aglayan",
+    "file": "assets/c_aglayan.webp",
+    "sm_file": null,
+    "width": 540,
+    "height": 340,
+    "sm_dims": null,
+    "size_kb": 27.2
+  },
+  "c_catan": {
+    "key": "c_catan",
+    "file": "assets/c_catan.webp",
+    "sm_file": "assets/c_catan-sm.webp",
+    "width": 1152,
+    "height": 864,
+    "sm_dims": [
+      540,
+      405
+    ],
+    "size_kb": 161.4
+  },
+  "c_jenga": {
+    "key": "c_jenga",
+    "file": "assets/c_jenga.webp",
+    "sm_file": "assets/c_jenga-sm.webp",
+    "width": 1152,
+    "height": 864,
+    "sm_dims": [
+      540,
+      405
+    ],
+    "size_kb": 102.7
+  },
+  "c_pacman": {
+    "key": "c_pacman",
+    "file": "assets/c_pacman.webp",
+    "sm_file": "assets/c_pacman-sm.webp",
+    "width": 1152,
+    "height": 864,
+    "sm_dims": [
+      540,
+      405
+    ],
+    "size_kb": 104.8
+  },
+  "c_dnd": {
+    "key": "c_dnd",
+    "file": "assets/c_dnd.webp",
+    "sm_file": "assets/c_dnd-sm.webp",
+    "width": 1152,
+    "height": 864,
+    "sm_dims": [
+      540,
+      405
+    ],
+    "size_kb": 116.3
+  },
+  "drinks_bar": {
+    "key": "drinks_bar",
+    "file": "assets/drinks_bar.webp",
+    "sm_file": "assets/drinks_bar-sm.webp",
+    "width": 640,
+    "height": 477,
+    "sm_dims": [
+      480,
+      358
+    ],
+    "size_kb": 65.5
+  },
+  "demo_friends": {
+    "key": "demo_friends",
+    "file": "assets/demo_friends.webp",
+    "sm_file": null,
+    "width": 600,
+    "height": 448,
+    "sm_dims": null,
+    "size_kb": 68.8
+  },
+  "demo_boardgame": {
+    "key": "demo_boardgame",
+    "file": "assets/demo_boardgame.webp",
+    "sm_file": null,
+    "width": 600,
+    "height": 448,
+    "sm_dims": null,
+    "size_kb": 62.8
+  },
+  "demo_cat": {
+    "key": "demo_cat",
+    "file": "assets/demo_cat.webp",
+    "sm_file": null,
+    "width": 600,
+    "height": 448,
+    "sm_dims": null,
+    "size_kb": 38.4
+  },
+  "store_tshirt": {
+    "key": "store_tshirt",
+    "file": "assets/store_tshirt.webp",
+    "sm_file": null,
+    "width": 560,
+    "height": 418,
+    "sm_dims": null,
+    "size_kb": 14.8
+  },
+  "store_cap": {
+    "key": "store_cap",
+    "file": "assets/store_cap.webp",
+    "sm_file": null,
+    "width": 560,
+    "height": 418,
+    "sm_dims": null,
+    "size_kb": 31.6
+  },
+  "store_notebook": {
+    "key": "store_notebook",
+    "file": "assets/store_notebook.webp",
+    "sm_file": null,
+    "width": 560,
+    "height": 418,
+    "sm_dims": null,
+    "size_kb": 27.7
+  },
+  "store_pens": {
+    "key": "store_pens",
+    "file": "assets/store_pens.webp",
+    "sm_file": null,
+    "width": 560,
+    "height": 418,
+    "sm_dims": null,
+    "size_kb": 48.5
+  },
+  "store_tote": {
+    "key": "store_tote",
+    "file": "assets/store_tote.webp",
+    "sm_file": null,
+    "width": 560,
+    "height": 418,
+    "sm_dims": null,
+    "size_kb": 26.1
+  },
+  "store_stickers": {
+    "key": "store_stickers",
+    "file": "assets/store_stickers.webp",
+    "sm_file": null,
+    "width": 560,
+    "height": 418,
+    "sm_dims": null,
+    "size_kb": 50.4
+  }
+}

@@ -1,2 +1,38 @@
-# playprobiz-ybs3159-final
-Play ProBiz – Board Game &amp; Dessert Café · YBS3159 Final Projesi
+# Play ProBiz — Board Game & Dessert Café
+
+**Bandırma'da üniversite öğrencilerine masa ücreti olmadan kutu oyunu, oyun temalı konsept tatlılar ve yapay zekâ destekli kafe deneyimi sunan kurgusal bir girişim.**
+
+YBS3159 Üretici Yapay Zekâ dersi final projesi · Team ProBiz
+
+> 🚧 **Proje geliştirme aşamasındadır.** Bu README, proje ilerledikçe güncellenecektir.
+
+---
+
+## Proje parçaları
+
+| Parça | Klasör | Durum |
+|---|---|---|
+| 1. Web sitesi (front-end) | `website/` | İlk sürüm (Antigravity ile üretildi), çok sayfalı yapıya dönüştürülecek |
+| 1. Web sitesi (back-end) | `backend/` | Eski Python sunucusu mevcut; Vercel + Supabase + Resend'e taşınacak |
+| 2. CRM paneli | `crm/` | Henüz başlanmadı |
+| 3. Yapay zekâ uygulaması | `ai-app/` | Kural Kurabiyesi masaüstü uygulamasına dönüştürülecek |
+| Mobil prototip | `mobil-prototip/` | Tek dosyalık mobil uygulama prototipi |
+| Belgeler | `docs/` | İstem kitapçığı ve istem arşivi |
+
+## Bağlantılar
+
+- Canlı site: _yayına alındığında eklenecek_
+- CRM paneli: _eklenecek_
+- Tanıtım videosu: _eklenecek_
+
+## Ekip
+
+| Üye | Rol |
+|---|---|
+| Ayça Bekçi | Kurucu Ortak · Menü, Etkinlik & Topluluk |
+| Tugay Olgun | Kurucu Ortak · Operasyon & Teknoloji |
+| Buse Naz Yürek | Kurucu Ortak · Marka & Deneyim Tasarımı |
+
+---
+
+_Not: Projedeki işletme, müşteri kayıtları ve görseller kurgusaldır. Yapay zekâ ile üretilen mekân ve ürün görselleri konsept görsellerdir._

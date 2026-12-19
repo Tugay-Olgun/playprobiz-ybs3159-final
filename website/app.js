@@ -1,0 +1,4003 @@
+/* ==========================================================================
+   Play ProBiz — Kapsamlı Revizyon İstemci Uygulaması
+   Sıfır e-ticaret, global şans çarkı, dinamik üst kutucuk, sticky AI bardak,
+   gerçek sunucu tabanlı Kural Kurabiyesi AI sohbeti & responsive WebP varlıklar
+   ========================================================================== */
+
+(() => {
+  "use strict";
+
+  const STORAGE_RESERVATIONS = "play_probiz_reservations_v2";
+  const STORAGE_USERS = "play_probiz_club_users_v1";
+  const STORAGE_ACTIVE_EMAIL = "play_probiz_club_active_email_v1";
+  const STORAGE_INBOX = "play_probiz_email_inbox_v1";
+  const STORAGE_WHEEL = "play_probiz_wheel_state_v1";
+
+  const PAGE_ORDER = [
+    "home",
+    "games",
+    "menu",
+    "mug-studio",
+    "kural-kurabiyesi",
+    "magaza",
+    "reservation",
+    "about",
+    "club"
+  ];
+
+  // Eski URL / hash yönlendirmeleri (#store -> #magaza, #rule-referee -> #kural-kurabiyesi)
+  const ROUTE_ALIASES = {
+    store: "magaza",
+    "rule-referee": "kural-kurabiyesi",
+    "kural-hocasi": "kural-kurabiyesi"
+  };
+
+  const PAGE_TITLES = {
+    home: "Play ProBiz — Oyun ve Eğlencenin Yeni Adresi!",
+    games: "Oyunlar — Play ProBiz Kutu Oyunu Kütüphanesi",
+    menu: "Menü — Play ProBiz Konsept Oyun Tatlıları & İçecekler",
+    "mug-studio": "AI Bardak Stüdyosu — Play ProBiz (Yalnızca Kafemize Özel)",
+    "kural-kurabiyesi": "Kural Kurabiyesi — Play ProBiz Yapay Zekâ Oyun Asistanı",
+    magaza: "Mağaza — Play ProBiz (Yalnızca Kafemize Özel)",
+    reservation: "Rezervasyon & Etkinlikler — Play ProBiz",
+    about: "Biz Kimiz & İletişim — Play ProBiz",
+    club: "Hesabım — Play ProBiz Club VIP"
+  };
+
+  // 3. Ana Sayfa Üst Bilgilendirme Kutucuğu — Merkezi Veri Yapısı
+  const HERO_TICKER_MESSAGES = [
+    "Zarlar hazır, sıra sende! 🎲",
+    "Bir kahve, bir oyun, bin anı.",
+    "Bugün hangi oyunun kahramanısın?",
+    "Kahveni kap, oyuna katıl!",
+    "Her masada yeni bir macera.",
+    "En güzel rekabet kahveyle başlar.",
+    "Oyun başlasın, kahveler gelsin!",
+    "Bir tur daha?"
+  ];
+
+  // 6. Kutu Oyunları Kataloğu (Özgün Sanat Yönetimli 1344x756 WebP Görseller)
+  const GAMES_DATA = [
+    {
+      id: "paramanya",
+      name: "Paramanya",
+      mood: "Küresel Rekabet",
+      players: ["2", "3-4"],
+      playerLabel: "2-4 Kişi",
+      categories: ["Aile", "Strateji"],
+      duration: "45-60 dk",
+      image: "assets/game_paramanya.webp",
+      imageSm: "assets/game_paramanya-sm.webp",
+      desc: "Dünyanın ikonik şehirlerini fethet, simge yapılar kur ve rakiplerini kira stratejisiyle şaşırt!"
+    },
+    {
+      id: "monopoly",
+      name: "Monopoly",
+      mood: "Zamansız Klasik",
+      players: ["2", "3-4", "5+"],
+      playerLabel: "2-6 Kişi",
+      categories: ["Strateji", "Aile"],
+      duration: "60-120 dk",
+      image: "assets/game_monopoly.webp",
+      imageSm: "assets/game_monopoly-sm.webp",
+      desc: "Klasik emlak ticaretinin kralı! Arsaları topla, otellerini dik ve masadaki en büyük yatırımcı ol."
+    },
+    {
+      id: "uno",
+      name: "UNO",
+      mood: "Yüksek Enerji",
+      players: ["2", "3-4", "5+"],
+      playerLabel: "2-10 Kişi",
+      categories: ["Parti", "Hızlı", "Aile"],
+      duration: "15-30 dk",
+      image: "assets/game_uno.webp",
+      imageSm: "assets/game_uno-sm.webp",
+      desc: "+4 kartlarıyla dostlukları test eden, yüksek tempolu ve kahkaha garantili klasik kart oyunu!"
+    },
+    {
+      id: "catan",
+      name: "Catan",
+      mood: "Derin Strateji",
+      players: ["3-4"],
+      playerLabel: "3-4 Kişi",
+      categories: ["Strateji"],
+      duration: "60-90 dk",
+      image: "assets/game_catan.webp",
+      imageSm: "assets/game_catan-sm.webp",
+      desc: "Kaynak topla, ticaret pazarlıkları yap, yollar ve şehirler kurarak Catan adasının lideri ol."
+    },
+    {
+      id: "tabu",
+      name: "Tabu",
+      mood: "Parti & Kahkaha",
+      players: ["5+"],
+      playerLabel: "4-10+ Kişi",
+      categories: ["Parti", "Hızlı"],
+      duration: "30-45 dk",
+      image: "assets/game_tabu.webp",
+      imageSm: "assets/game_tabu-sm.webp",
+      desc: "Yasaklı 5 kelimeyi ağzından kaçırmadan takımına en çok kelimeyi anlat; süre daralırken heyecan tavan!"
+    },
+    {
+      id: "jenga",
+      name: "Jenga",
+      mood: "Denge & Gerilim",
+      players: ["2", "3-4", "5+"],
+      playerLabel: "2-8 Kişi",
+      categories: ["Hızlı", "Parti", "Aile"],
+      duration: "10-20 dk",
+      image: "assets/game_jenga.webp",
+      imageSm: "assets/game_jenga-sm.webp",
+      desc: "Nefesini tut, tahta bloku tek elle çek ve kuleyi devirmeden en üste yerleştir. Gerilim dorukta!"
+    },
+    {
+      id: "dixit",
+      name: "Dixit",
+      mood: "Fantastik Masal",
+      players: ["3-4", "5+"],
+      playerLabel: "3-8 Kişi",
+      categories: ["Aile", "Parti"],
+      duration: "30-45 dk",
+      image: "assets/game_dixit.webp",
+      imageSm: "assets/game_dixit-sm.webp",
+      desc: "Masalsı illüstrasyonlarla hayal gücünü konuştur; ne çok kolay ne çok zor ipuçlarıyla puanları topla."
+    },
+    {
+      id: "codenames",
+      name: "Codenames",
+      mood: "Gizem & Zekâ",
+      players: ["5+"],
+      playerLabel: "4-8+ Kişi",
+      categories: ["Parti", "Strateji"],
+      duration: "15-30 dk",
+      image: "assets/game_codenames.webp",
+      imageSm: "assets/game_codenames-sm.webp",
+      desc: "Tek bir kelime ipucuyla masadaki kendi ajanlarını bul; siyah suikastçı kelimesinden uzak dur!"
+    },
+    {
+      id: "scrabble",
+      name: "Scrabble",
+      mood: "Klasik Kelime",
+      players: ["2", "3-4"],
+      playerLabel: "2-4 Kişi",
+      categories: ["Aile", "Strateji"],
+      duration: "45-60 dk",
+      image: "assets/game_scrabble.webp",
+      imageSm: "assets/game_scrabble-sm.webp",
+      desc: "Harf taşlarını tahtadaki katlama karelerine akıllıca yerleştirerek kelime hazineni yarıştır."
+    }
+  ];
+
+  // 8. Menü — Yalnızca Konsept Oyun Tatlıları (Klasik Tatlılar tamamen kaldırıldı)
+  const CONCEPT_DESSERTS = [
+    {
+      id: "c_chimney",
+      name: "Chimney Cake",
+      ribbon: "Dışı çıtır, içi yumuşak",
+      price: "155 ₺",
+      hot: true,
+      pairing: "Tabu veya Paramanya",
+      image: "assets/c_chimney.webp",
+      desc: "Sıcak, çıtır dışı ve yumuşacık içiyle klasikleşmiş bir lezzet; taze tarçın, vanilyalı krema ve akışkan çikolata sosla."
+    },
+    {
+      id: "c_monopoly",
+      name: "Monopoly Pastası",
+      ribbon: "Tüm mülkler senin olsun!",
+      price: "185 ₺",
+      hot: false,
+      pairing: "Monopoly",
+      image: "assets/c_monopoly.webp",
+      desc: "Yalnızca kazananlar için değil, her oyuncu için özel yoğun Belçika çikolatalı ve ganajlı kutlama pastası."
+    },
+    {
+      id: "c_uno",
+      name: "UNO Cheesecake",
+      ribbon: "Bir dilim daha!",
+      price: "175 ₺",
+      hot: false,
+      pairing: "UNO",
+      image: "assets/c_uno.webp",
+      desc: "Renkli makaronlar ve orman meyveli sosuyla kartlar kadar eğlenceli, kremsi ve hafif imza cheesecake."
+    },
+    {
+      id: "c_hogwarts",
+      name: "Hogwarts Brownie",
+      ribbon: "Hogwarts'tan daha tatlı bir yer yok!",
+      price: "165 ₺",
+      hot: true,
+      pairing: "Dixit",
+      image: "assets/c_hogwarts.webp",
+      desc: "Büyülü sıcak bitter çikolata, kat kat yoğun brownie dokusu, altın kanat süslemesi ve ılık özel sos."
+    },
+    {
+      id: "c_catan",
+      name: "Catan Cookie",
+      ribbon: "Hayat bir strateji oyunu!",
+      price: "135 ₺",
+      hot: true,
+      pairing: "Catan",
+      image: "assets/c_catan.webp",
+      imageSm: "assets/c_catan-sm.webp",
+      desc: "Kıtalar, kaynaklar ve bol çikolata bir arada; altıgen süslemeli fırından yeni çıkmış dev sıcak kurabiye."
+    },
+    {
+      id: "c_jenga",
+      name: "Jenga Cheesecake Bites",
+      ribbon: "Dikkat! Yıkılabilir lezzet!",
+      price: "170 ₺",
+      hot: false,
+      pairing: "Jenga",
+      image: "assets/c_jenga.webp",
+      imageSm: "assets/c_jenga-sm.webp",
+      desc: "Kat kat mutluluk, her lokmada denge senin elinde; karamel ve çikolata soslu paylaşmalık cheesecake kulesi."
+    },
+    {
+      id: "c_pacman",
+      name: "Pac-Man Donut",
+      ribbon: "Puanlar tatlıyla tamamlanır!",
+      price: "125 ₺",
+      hot: false,
+      pairing: "UNO veya Codenames",
+      image: "assets/c_pacman.webp",
+      imageSm: "assets/c_pacman-sm.webp",
+      desc: "Retro oyunun ruhunda, mango-vanilya glazürlü ve renkli süslemeli günlük taze donut."
+    },
+    {
+      id: "c_dnd",
+      name: "D&D Lava Cake",
+      ribbon: "Critical hit!",
+      price: "175 ₺",
+      hot: true,
+      pairing: "Paramanya veya Catan",
+      image: "assets/c_dnd.webp",
+      imageSm: "assets/c_dnd-sm.webp",
+      desc: "Zorlu bir macera, tatlı bir ödül; kaşığı daldırdığında akan sıcak akışkan bitter çikolata volkanı."
+    },
+    {
+      id: "c_space",
+      name: "Lost in Space Tart",
+      ribbon: "Uzayda da tatlılar var!",
+      price: "165 ₺",
+      hot: false,
+      pairing: "Dixit",
+      image: "assets/c_space.webp",
+      desc: "Galaksinin en tatlı yolculuğu; yaban mersini, böğürtlen ve parlak galaksi aynalı çıtır tart."
+    },
+    {
+      id: "c_chess",
+      name: "Chess Cake",
+      ribbon: "Her hamle lezzetli!",
+      price: "180 ₺",
+      hot: false,
+      pairing: "Scrabble veya Strateji Oyunları",
+      image: "assets/c_chess.webp",
+      desc: "Strateji, sabır ve çikolatanın mükemmel dengesi; dama desenli kakao-vanilya şöleni."
+    },
+    {
+      id: "c_amongus",
+      name: "Among Us Cake",
+      ribbon: "Tatlı impostor olma!",
+      price: "170 ₺",
+      hot: false,
+      pairing: "Codenames veya Tabu",
+      image: "assets/c_amongus.webp",
+      desc: "Kimin impostor olduğunu kimse bilemez... Kırmızı kadife dokulu ve beyaz çikolatalı sürpriz pasta."
+    },
+    {
+      id: "c_aglayan",
+      name: "Ağlayan Pasta",
+      ribbon: "Ağlamak yok, yeniden dene!",
+      price: "155 ₺",
+      hot: false,
+      pairing: "Rövanş Maçı Öncesi Her Oyun",
+      image: "assets/c_aglayan.webp",
+      desc: "Oyun kaybedenler için özel. Çünkü her kayıp, yeni bir oyuna ve yeni bir tatlıya başlamaktır."
+    }
+  ];
+
+  const HOT_DRINKS = [
+    { id: "hd_turk", name: "Türk Kahvesi", desc: "Orta kavrum geleneksel bakır cezvede, lokum eşliğinde", price: "75 ₺", pairing: "Scrabble veya Monopoly" },
+    { id: "hd_latte", name: "Latte / Cappuccino", desc: "3. nesil espresso ve kadifemsi taze süt köpüğü", price: "105 ₺", pairing: "Catan veya Dixit" },
+    { id: "hd_filtre", name: "Filtre Kahve", desc: "Günlük taze demlenen aromatik single-origin çekirdek", price: "90 ₺", pairing: "Strateji Oyunları" },
+    { id: "hd_sicakcik", name: "Sıcak Çikolata", desc: "Gerçek Belçika bitter çikolatası ve krem şanti", price: "115 ₺", pairing: "Hogwarts Brownie ile" },
+    { id: "hd_cay", name: "Demleme Rize Çayı", desc: "Taze dem, ince belli bardakta sınırsız sohbet eşlikçisi", price: "45 ₺", pairing: "Tüm Kutu Oyunları" }
+  ];
+
+  const COLD_DRINKS = [
+    { id: "cd_icelatte", name: "Buzlu Karamel Latte", desc: "Çift shot espresso, soğuk süt ve el yapımı karamel sos", price: "120 ₺", pairing: "Monopoly veya Paramanya" },
+    { id: "cd_berry", name: "Mor Neon Berry Milkshake", desc: "Yaban mersini, böğürtlen ve vanilyalı dondurma — kafe imzası!", price: "135 ₺", pairing: "UNO veya Tabu" },
+    { id: "cd_limonata", name: "Ev Yapımı Naneli Limonata", desc: "Taze sıkılmış limon, bahçe nanesi ve kırık buz", price: "95 ₺", pairing: "Jenga veya Codenames" },
+    { id: "cd_hibiscus", name: "Soğuk Hibiskus Çayı", desc: "Ferahlatıcı kırmızı meyve ve hibiskus demlemesi", price: "100 ₺", pairing: "Dixit" },
+    { id: "cd_mocha", name: "Iced White Mocha", desc: "Beyaz çikolata soslu ferahlatıcı soğuk espresso", price: "125 ₺", pairing: "Catan" }
+  ];
+
+  // 10. Mağaza Ürünleri (Yalnızca Kafeye Özel Fiziksel Vitrin — Online Satış Yok)
+  const MAGAZA_PRODUCTS = [
+    {
+      id: "pbz-tshirt",
+      name: "Play ProBiz Oversize Tişört",
+      category: "Giyim",
+      price: 549,
+      badge: "KAFE KOLEKSİYONU",
+      colors: ["Siyah", "Mor Neon"],
+      sizes: ["S", "M", "L", "XL"],
+      image: "assets/store_tshirt.webp",
+      desc: "%100 ağır gramaj pamuk, göğüste mor neon kurabiye & zar amblemli rahat oversize sokak stili kesim."
+    },
+    {
+      id: "pbz-cap",
+      name: "Play ProBiz Neon Şapka (Cap)",
+      category: "Aksesuar",
+      price: 329,
+      badge: "YENİ SEZON",
+      colors: ["Siyah Mat"],
+      sizes: ["Standart"],
+      image: "assets/store_cap.webp",
+      desc: "Ayarlanabilir metal tokalı, ön paneli yüksek yoğunluklu mor zar & kurabiye nakışlı şapka."
+    },
+    {
+      id: "pbz-notebook",
+      name: "Kutu Oyunu Skor & Not Defteri (Sert Kapak)",
+      category: "Kırtasiye",
+      price: 219,
+      badge: "STRATEJİST",
+      colors: ["Mor Neon"],
+      sizes: ["A5 Sert Kapak"],
+      image: "assets/store_notebook.webp",
+      desc: "120 sayfa noktalı & hazır skor tablolu, altın varaklı zar desenli lüks sert kapak oyun defteri."
+    },
+    {
+      id: "pbz-pens",
+      name: "Play ProBiz Özel Kalem Seti (3'lü)",
+      category: "Kırtasiye",
+      price: 179,
+      badge: "KOLEKSİYON",
+      colors: ["Siyah-Mor-Altın"],
+      sizes: ["3'lü Set"],
+      image: "assets/store_pens.webp",
+      desc: "Mat siyah, metalik mor ve fırçalanmış altın gövdeli, klipsinde mini D20 zar detaylı 0.5mm jel kalem seti."
+    },
+    {
+      id: "pbz-tote",
+      name: '"Masa Ücreti Yok" Bez Tote Çanta',
+      category: "Aksesuar",
+      price: 249,
+      badge: "KAFE İKONU",
+      colors: ["Antrasit Siyah"],
+      sizes: ["40x45 cm"],
+      image: "assets/store_tote.webp",
+      desc: "Kutu oyunlarını ve defterlerini rahatça taşıyan kalın kanvas kumaş, neon mor kurabiye-zar baskılı bez çanta."
+    },
+    {
+      id: "pbz-stickers",
+      name: "Play ProBiz Oyun Gecesi Sticker Paketi",
+      category: "Koleksiyon",
+      price: 119,
+      badge: "HOLOGRAFİK",
+      colors: ["Holografik"],
+      sizes: ["10'lu Paket"],
+      image: "assets/store_stickers.webp",
+      desc: "Laptop, telefon ve matara için suya dayanıklı holografik D20 zar, kurabiye, neon bardak ve meeple stickerları."
+    }
+  ];
+
+  // 4. Şans Çarkı (Mevcut 8 Oyun + Konsept Tatlı Kombini Korundu)
+  const WHEEL_COMBOS = [
+    { label: "Catan", sub: "Catan Cookie", game: "Catan", dessert: "Catan Cookie", color: "#5B21B6", desc: "Strateji masasında altıgen kurabiye ve kaynak pazarlığı!" },
+    { label: "Monopoly", sub: "Monopoly Pastası", game: "Monopoly", dessert: "Monopoly Pastası", color: "#7E22CE", desc: "Tüm mülkler senin olsun — zaferini çikolatalı pastayla kutla!" },
+    { label: "UNO", sub: "UNO Cheesecake", game: "UNO", dessert: "UNO Cheesecake", color: "#BE185D", desc: "+4 kartı çeksen bile bu renkli cheesecake yüzünü güldürecek!" },
+    { label: "Tabu", sub: "Chimney Cake", game: "Tabu", dessert: "Chimney Cake", color: "#6D28D9", desc: "Süre daralırken çıtır sıcak baca tatlısıyla enerji topla!" },
+    { label: "Jenga", sub: "Jenga Bites", game: "Jenga", dessert: "Jenga Cheesecake Bites", color: "#86198F", desc: "Dikkat! Hem kule hem tatlı lokmaları yıkılabilir!" },
+    { label: "Dixit", sub: "Hogwarts Brownie", game: "Dixit", dessert: "Hogwarts Brownie", color: "#4C1D95", desc: "Masalsı kartlar ve sıcak altın kanatlı çikolata büyüsü!" },
+    { label: "Paramanya", sub: "D&D Lava Cake", game: "Paramanya", dessert: "D&D Lava Cake", color: "#A21CAF", desc: "Dünyayı yönetirken sıcak akan lava cake ile Critical Hit!" },
+    { label: "Scrabble", sub: "Chess Cake", game: "Scrabble", dessert: "Chess Cake", color: "#3B0764", desc: "Zihin açıcı kelimeler ve dama desenli kusursuz çikolata!" }
+  ];
+
+  const WHEEL_DAILY_LIMIT = 5;
+
+  const KURAL_WELCOME_MESSAGE =
+    "Selam, ben Kural Kurabiyesi! 🍪 Oyun kuralları mı karıştı? Kimin haklı olduğunu mu merak ediyorsunuz? Bana sor, oyuna kaldığınız yerden devam edin!";
+
+  const LEGAL_CONTENT = {
+    kvkk: {
+      title: "KVKK Aydınlatma Metni (6698 Sayılı Kanun)",
+      html: `
+        <p><strong>Veri Sorumlusu:</strong> Play ProBiz Kutu Oyunu &amp; Konsept Tatlı Kafesi (Bandırma / Balıkesir).</p>
+        <p>6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) kapsamında; Play ProBiz Club üyeliği ve masa/etkinlik rezervasyonu sırasında paylaştığınız verileriniz aşağıdaki ilkelerle işlenmektedir:</p>
+        <ul>
+          <li><strong>İşlenen Veriler:</strong> Ad-soyad, e-posta, telefon (isteğe bağlı), PBKDF2-HMAC + tuz ile tek yönlü şifrelenmiş parola özeti ve rezervasyon detayları.</li>
+          <li><strong>İşleme Amacı:</strong> Üyelik puan takibi ve fiziksel kafe masa/etkinlik rezervasyon planlaması.</li>
+          <li><strong>Güvenlik:</strong> Tüm yapay zekâ entegrasyonları sunucu tarafında güvenli ortam değişkenleriyle yönetilir; istemci tarafında API anahtarı tutulmaz.</li>
+          <li><strong>Haklarınız:</strong> KVKK Madde 11 kapsamındaki talepleriniz için: <em>merhaba@playprobiz.com</em></li>
+        </ul>
+      `
+    },
+    privacy: {
+      title: "Gizlilik Politikası",
+      html: `
+        <p>Play ProBiz olarak misafirlerimizin gizliliğine en üst düzeyde özen gösteriyoruz:</p>
+        <ul>
+          <li><strong>Güvenli Mimari:</strong> Yapay zekâ API anahtarları hiçbir zaman tarayıcı koduna gömülmez veya istemci tarafında saklanmaz.</li>
+          <li><strong>Şifre Koruması:</strong> Üyelik parolaları rastgele 16-byte tuz (salt) ve 200.000 tekrarlı <code>PBKDF2-HMAC-SHA256</code> ile şifrelenir.</li>
+          <li><strong>Bardak Önizleme Gizliliği:</strong> AI Bardak Stüdyosu'na yüklediğiniz fotoğraflar önizleme için yalnızca tarayıcınızda işlenir.</li>
+        </ul>
+      `
+    },
+    cookies: {
+      title: "Çerez & Yerel Depolama Politikası",
+      html: `
+        <p>Play ProBiz reklam veya üçüncü taraf izleme çerezi kullanmaz.</p>
+        <ul>
+          <li><strong>Yerel Depolama:</strong> Yalnızca üyelik oturumu, rezervasyon özeti ve Şans Çarkı günlük kullanım takibi için tarayıcınızın <code>localStorage</code> alanı kullanılır.</li>
+        </ul>
+      `
+    }
+  };
+
+  const REWARD_CATALOG = [
+    {
+      id: "free_drink",
+      title: "Ücretsiz Türk Kahvesi veya Limonata",
+      icon: "☕",
+      cost_points: 100,
+      discount_type: "fixed",
+      discount_value: 90,
+      desc: "Kafemizde masanda keyifle yudumlayacağın 1 adet Türk Kahvesi veya Ev Yapımı Naneli Limonata bizden!"
+    },
+    {
+      id: "dessert_15",
+      title: "Konsept Tatlılarda %15 Kafe İndirimi",
+      icon: "🍰",
+      cost_points: 200,
+      discount_type: "percent",
+      discount_value: 15,
+      desc: "Konsept oyun tatlılarımızda Bandırma kafemizde geçerli %15 VIP kulüp indirimi!"
+    },
+    {
+      id: "bill_25",
+      title: "Kafe Hesabında %25 İndirim",
+      icon: "🎂",
+      cost_points: 350,
+      discount_type: "percent",
+      discount_value: 25,
+      desc: "Arkadaş grubunla kafemizde geçerli %25 VIP kulüp indirimi!"
+    },
+    {
+      id: "free_mug",
+      title: "Ücretsiz Fotoğraf Baskılı Hatıra Bardağı",
+      icon: "✨",
+      cost_points: 500,
+      discount_type: "gift",
+      discount_value: 0,
+      desc: "AI Bardak Stüdyosu'nda tasarladığın 1 adet kişiye özel fotoğraf baskılı bardak kafemizde hediye!"
+    }
+  ];
+
+  /* ------------------------------------------------------------------------
+     UYGULAMA DURUMU (STATE) — E-TİCARET & SEPET STATE'LERİ TAMAMEN TEMİZLENDİ
+     ------------------------------------------------------------------------ */
+  const state = {
+    currentPage: "home",
+    currentPageIndex: 0,
+    filterPlayer: "all",
+    filterCategory: "all",
+    filterQuery: "",
+    menuTab: "concept",
+    detailItem: null,
+    currentUser: null,
+    draftAvatar: "",
+    draftTheme: "purple",
+    inbox: [],
+    backend: {
+      available: false,
+      aiConfigured: false,
+      provider: null,
+      model: null
+    },
+    wheel: {
+      angle: 0,
+      spinning: false,
+      lastWinner: null,
+      ledTick: 0,
+      pointerBounce: 0
+    },
+    mug: {
+      photoImg: null,
+      photoDataUrl: "",
+      demoTag: "",
+      cupColor: "neon-purple",
+      lidColor: "black",
+      printStyle: "framed",
+      gameUniverse: "original",
+      aiTransformedImg: null,
+      aiTransformedUniverse: "",
+      imageSource: "original",
+      showBeforeOriginal: false,
+      rotationDeg: 0,
+      zoomPct: 100,
+      panX: 0,
+      panY: 0,
+      slogan: "",
+      showSlogan: true,
+      analyzing: false,
+      ambientTick: 0,
+      ambientRaf: null
+    },
+    kural: {
+      selectedGame: "Genel",
+      asking: false,
+      messages: []
+    },
+    magaza: {
+      category: "all"
+    }
+  };
+
+  function isPyWebView() {
+    return typeof window.pywebview !== "undefined" && window.pywebview && window.pywebview.api;
+  }
+
+  function prefersReducedMotion() {
+    return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 3800);
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  // Konfeti Motoru (prefers-reduced-motion uyumlu)
+  let confettiParticles = [];
+  let confettiRaf = null;
+  function launchNeonConfetti(count = 90) {
+    if (prefersReducedMotion()) return;
+    const canvas = document.getElementById("confettiCanvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const colors = ["#9D4EDD", "#E040FB", "#FBBF24", "#6EE7B7", "#C77DFF", "#F472B6"];
+
+    for (let i = 0; i < count; i++) {
+      const fromLeft = i % 2 === 0;
+      confettiParticles.push({
+        x: fromLeft ? canvas.width * 0.16 : canvas.width * 0.84,
+        y: canvas.height * 0.56,
+        vx: (fromLeft ? 1 : -1) * (3.5 + Math.random() * 8),
+        vy: -(8 + Math.random() * 10),
+        size: 5 + Math.random() * 6,
+        color: colors[i % colors.length],
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.28,
+        life: 110 + Math.random() * 50
+      });
+    }
+
+    if (!confettiRaf) {
+      const tick = () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        confettiParticles.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.28;
+          p.rot += p.vrot;
+          p.life -= 1;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.globalAlpha = Math.max(0, Math.min(1, p.life / 45));
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          ctx.restore();
+        });
+        confettiParticles = confettiParticles.filter((p) => p.life > 0 && p.y < canvas.height + 40);
+        if (confettiParticles.length > 0) {
+          confettiRaf = requestAnimationFrame(tick);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          confettiRaf = null;
+        }
+      };
+      confettiRaf = requestAnimationFrame(tick);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     3. ANA SAYFA DİNAMİK ÜST BİLGİLENDİRME KUTUCUĞU (4.5 SN FADE+SLIDE)
+     ------------------------------------------------------------------------ */
+  let heroTickerIdx = 0;
+  let heroTickerInterval = null;
+
+  function initHeroTicker() {
+    const textEl = document.getElementById("heroTickerText");
+    if (!textEl || HERO_TICKER_MESSAGES.length === 0) return;
+
+    textEl.textContent = HERO_TICKER_MESSAGES[0];
+    if (heroTickerInterval) clearInterval(heroTickerInterval);
+
+    heroTickerInterval = setInterval(() => {
+      heroTickerIdx = (heroTickerIdx + 1) % HERO_TICKER_MESSAGES.length;
+      const nextMsg = HERO_TICKER_MESSAGES[heroTickerIdx];
+
+      if (prefersReducedMotion()) {
+        textEl.textContent = nextMsg;
+        return;
+      }
+
+      textEl.classList.add("is-leaving");
+      setTimeout(() => {
+        textEl.classList.remove("is-leaving");
+        textEl.classList.add("is-entering");
+        textEl.textContent = nextMsg;
+        void textEl.offsetWidth;
+        textEl.classList.remove("is-entering");
+      }, 340);
+    }, 4500);
+  }
+
+  /* ------------------------------------------------------------------------
+     SAYFA YÖNLENDİRME (LEGACY HASH YÖNLENDİRMELİ + DİNAMİK SEO BAŞLIĞI)
+     ------------------------------------------------------------------------ */
+  function resolveRoute(rawId) {
+    const clean = String(rawId || "").replace(/^#/, "").trim().toLowerCase();
+    const mapped = ROUTE_ALIASES[clean] || clean;
+    return PAGE_ORDER.includes(mapped) ? mapped : "home";
+  }
+
+  function navigateTo(pageId, options = {}) {
+    pageId = resolveRoute(pageId);
+    const mobileNav = document.getElementById("navLinks");
+    const mobileBtn = document.getElementById("mobileMenuBtn");
+    if (mobileNav) mobileNav.classList.remove("open");
+    if (mobileBtn) mobileBtn.setAttribute("aria-expanded", "false");
+
+    if (pageId === "club" && !state.currentUser) {
+      openModal("authModal");
+      return;
+    }
+
+    if (pageId === state.currentPage && !options.force) {
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+      return;
+    }
+
+    const oldSection = document.getElementById(`page-${state.currentPage}`);
+    const newSection = document.getElementById(`page-${pageId}`);
+    if (!newSection) return;
+
+    const newIndex = PAGE_ORDER.indexOf(pageId);
+    const directionClass = newIndex >= state.currentPageIndex ? "page-enter-right" : "page-enter-left";
+
+    document.querySelectorAll(".nav-link").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.nav === pageId);
+    });
+
+    const activateNew = () => {
+      document.querySelectorAll(".page-section").forEach((sec) => {
+        sec.classList.remove("active", "page-leave", "page-enter-right", "page-enter-left");
+      });
+      newSection.classList.add("active");
+      if (!prefersReducedMotion()) newSection.classList.add(directionClass);
+      state.currentPage = pageId;
+      state.currentPageIndex = newIndex;
+      document.title = PAGE_TITLES[pageId] || PAGE_TITLES.home;
+
+      if (window.location.hash !== `#${pageId}`) {
+        try {
+          history.replaceState(null, "", `#${pageId}`);
+        } catch (_) {}
+      }
+      window.scrollTo(0, 0);
+
+      if (pageId === "mug-studio") {
+        drawMugCanvas();
+        startMugAmbientLoop();
+      } else {
+        stopMugAmbientLoop();
+      }
+      if (pageId === "club") renderClubProfile();
+
+      setTimeout(() => {
+        newSection.classList.remove("page-enter-right", "page-enter-left");
+      }, 420);
+    };
+
+    if (oldSection && oldSection !== newSection && !options.instant && !prefersReducedMotion()) {
+      oldSection.classList.add("page-leave");
+      setTimeout(activateNew, 150);
+    } else {
+      activateNew();
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     4. GLOBAL ŞANS ÇARKI (SAĞ ALT SABİT İKON + MERKEZİ MODAL + LİMİT KORUMA)
+     ------------------------------------------------------------------------ */
+  function getTodayKey() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  function loadWheelUsage() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(STORAGE_WHEEL) || "{}");
+      if (parsed.date === getTodayKey()) {
+        return {
+          date: parsed.date,
+          count: Number(parsed.count || 0),
+          lastWinner: parsed.lastWinner || null
+        };
+      }
+    } catch (_) {}
+    return { date: getTodayKey(), count: 0, lastWinner: null };
+  }
+
+  function saveWheelUsage(usage) {
+    try {
+      localStorage.setItem(STORAGE_WHEEL, JSON.stringify(usage));
+    } catch (_) {}
+  }
+
+  function updateWheelLimitUI(remainingOverride = null) {
+    const metaEl = document.getElementById("wheelLimitMeta");
+    const spinBtn = document.getElementById("spinWheelBtn");
+    const usage = loadWheelUsage();
+    const remaining = remainingOverride !== null ? remainingOverride : Math.max(0, WHEEL_DAILY_LIMIT - usage.count);
+
+    if (metaEl) {
+      metaEl.textContent =
+        remaining > 0
+          ? `🎟️ Bugün kalan çevirme hakkın: ${remaining} / ${WHEEL_DAILY_LIMIT}`
+          : `⏳ Bugünkü ${WHEEL_DAILY_LIMIT} çevirme hakkını tamamladın. Yarın tekrar çevirebilirsin!`;
+    }
+    if (spinBtn && !state.wheel.spinning) {
+      spinBtn.disabled = remaining <= 0;
+      spinBtn.textContent = remaining <= 0 ? "⏳ Günlük Hak Doldu" : usage.lastWinner ? "🎡 Tekrar Çevir!" : "🎡 Çarkı Çevir!";
+    }
+  }
+
+  function drawLuckyWheel() {
+    const canvas = document.getElementById("luckyWheelCanvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    const W = canvas.width;
+    const H = canvas.height;
+    const cx = W / 2;
+    const cy = H / 2;
+    const radius = 312;
+    const sliceAngle = (Math.PI * 2) / WHEEL_COMBOS.length;
+
+    ctx.clearRect(0, 0, W, H);
+
+    // Metalik altın & mor dış çerçeve + derin gölge
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius + 34, 0, Math.PI * 2);
+    const outerGrad = ctx.createLinearGradient(0, 0, W, H);
+    outerGrad.addColorStop(0, "#FDE68A");
+    outerGrad.addColorStop(0.32, "#B45309");
+    outerGrad.addColorStop(0.65, "#9D4EDD");
+    outerGrad.addColorStop(1, "#FBBF24");
+    ctx.fillStyle = "#160830";
+    ctx.fill();
+    ctx.lineWidth = 12;
+    ctx.strokeStyle = outerGrad;
+    ctx.stroke();
+
+    // İç metalik ince hat
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius + 10, 0, Math.PI * 2);
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = "rgba(253, 230, 138, 0.45)";
+    ctx.stroke();
+
+    // Parlayan çember ışıkları (16 adet)
+    for (let i = 0; i < 16; i++) {
+      const a = (i / 16) * Math.PI * 2;
+      const lx = cx + Math.cos(a) * (radius + 21);
+      const ly = cy + Math.sin(a) * (radius + 21);
+      const lit = (i + state.wheel.ledTick) % 2 === 0;
+      ctx.beginPath();
+      ctx.arc(lx, ly, lit ? 7.5 : 5.5, 0, Math.PI * 2);
+      ctx.fillStyle = lit ? "#FEF08A" : "#C084FC";
+      ctx.shadowColor = lit ? "#FBBF24" : "#A855F7";
+      ctx.shadowBlur = lit ? 16 : 6;
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // Dilimler
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(state.wheel.angle);
+
+    WHEEL_COMBOS.forEach((item, idx) => {
+      const start = idx * sliceAngle;
+      const end = start + sliceAngle;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.arc(0, 0, radius, start, end);
+      ctx.closePath();
+
+      const sliceGrad = ctx.createRadialGradient(0, 0, 48, 0, 0, radius);
+      sliceGrad.addColorStop(0, "#1E0C42");
+      sliceGrad.addColorStop(0.42, item.color);
+      sliceGrad.addColorStop(1, item.color);
+      ctx.fillStyle = sliceGrad;
+      ctx.fill();
+
+      ctx.strokeStyle = "rgba(253, 230, 138, 0.34)";
+      ctx.lineWidth = 2.6;
+      ctx.stroke();
+
+      // Net okunabilir dilim yazıları
+      ctx.save();
+      ctx.rotate(start + sliceAngle / 2);
+      ctx.textAlign = "right";
+      ctx.shadowColor = "rgba(0,0,0,0.65)";
+      ctx.shadowBlur = 6;
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "900 26px 'Plus Jakarta Sans', 'Segoe UI', sans-serif";
+      ctx.fillText(item.label, radius - 28, -4);
+      ctx.fillStyle = "#FDE68A";
+      ctx.font = "700 18px 'Plus Jakarta Sans', 'Segoe UI', sans-serif";
+      ctx.fillText(item.sub, radius - 28, 22);
+      ctx.restore();
+    });
+    ctx.restore();
+
+    // Merkez metalik zar/marka göbeği
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, 66, 0, Math.PI * 2);
+    const hubGrad = ctx.createRadialGradient(cx - 14, cy - 14, 8, cx, cy, 66);
+    hubGrad.addColorStop(0, "#FEF08A");
+    hubGrad.addColorStop(0.26, "#9D4EDD");
+    hubGrad.addColorStop(0.75, "#2B105E");
+    hubGrad.addColorStop(1, "#12062A");
+    ctx.fillStyle = hubGrad;
+    ctx.fill();
+    ctx.lineWidth = 6;
+    ctx.strokeStyle = "#FDE68A";
+    ctx.stroke();
+
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "900 20px 'Plus Jakarta Sans', 'Segoe UI', sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("PROBİZ", cx, cy + 7);
+    ctx.restore();
+
+    // Üst altın ibre (hafif titreşimli)
+    ctx.save();
+    ctx.translate(cx, cy - radius - 24);
+    ctx.rotate(state.wheel.pointerBounce);
+    ctx.beginPath();
+    ctx.moveTo(0, 52);
+    ctx.lineTo(-24, -14);
+    ctx.lineTo(0, -4);
+    ctx.lineTo(24, -14);
+    ctx.closePath();
+    ctx.fillStyle = "#FBBF24";
+    ctx.shadowColor = "rgba(251, 191, 36, 0.85)";
+    ctx.shadowBlur = 18;
+    ctx.fill();
+    ctx.strokeStyle = "#FFFFFF";
+    ctx.lineWidth = 3.5;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function openLuckyWheelModal() {
+    const usage = loadWheelUsage();
+    if (usage.lastWinner) {
+      state.wheel.lastWinner = usage.lastWinner;
+      document.getElementById("wheelResultTitle").textContent = `🎉 ${usage.lastWinner.game} + ${usage.lastWinner.dessert}!`;
+      document.getElementById("wheelResultDesc").textContent = usage.lastWinner.desc;
+      const resBtn = document.getElementById("wheelReserveBtn");
+      if (resBtn) resBtn.style.display = "inline-flex";
+    }
+    openModal("luckyWheelModal");
+    drawLuckyWheel();
+    updateWheelLimitUI();
+  }
+
+  async function spinLuckyWheel() {
+    if (state.wheel.spinning) return;
+
+    const usage = loadWheelUsage();
+    if (usage.count >= WHEEL_DAILY_LIMIT) {
+      updateWheelLimitUI(0);
+      showToast("⏳ Bugünkü Şans Çarkı kullanım hakkınız doldu!");
+      return;
+    }
+
+    state.wheel.spinning = true;
+    const spinBtn = document.getElementById("spinWheelBtn");
+    const resBox = document.getElementById("wheelResultBox");
+    if (spinBtn) {
+      spinBtn.disabled = true;
+      spinBtn.textContent = "🎡 Çark Dönüyor...";
+    }
+    if (resBox) resBox.classList.remove("winner-glow");
+
+    // Sunucu aktifse sonucu ve kullanım limitini sunucu tarafında doğrula
+    let serverWinnerIdx = null;
+    let serverRemaining = null;
+    if (state.backend.available) {
+      try {
+        const resp = await fetch("/api/wheel/spin", { method: "POST" });
+        const data = await resp.json();
+        if (!resp.ok || !data.ok) {
+          state.wheel.spinning = false;
+          if (typeof data.remaining === "number") updateWheelLimitUI(data.remaining);
+          showToast("⚠️ " + (data.message || "Çark çevirme limiti doldu."));
+          return;
+        }
+        serverWinnerIdx = data.winner_index;
+        serverRemaining = data.remaining;
+      } catch (_) {}
+    }
+
+    const sliceAngle = (Math.PI * 2) / WHEEL_COMBOS.length;
+    const chosenIdx = serverWinnerIdx !== null ? serverWinnerIdx : Math.floor(Math.random() * WHEEL_COMBOS.length);
+    const startAngle = state.wheel.angle;
+
+    // Hedef dilimi üst ibrenin (-PI/2 => 1.5*PI) tam merkezine hizala (hafif doğal sapma ile)
+    const sliceCenter = (chosenIdx + 0.5 + (Math.random() - 0.5) * 0.45) * sliceAngle;
+    const desiredMod = ((Math.PI * 1.5 - sliceCenter) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+    const currentMod = ((startAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+    const deltaToTarget = ((desiredMod - currentMod) + Math.PI * 2) % (Math.PI * 2);
+    const fullTurns = Math.PI * 2 * (6 + Math.floor(Math.random() * 2));
+    const targetAngle = startAngle + fullTurns + deltaToTarget;
+
+    const duration = prefersReducedMotion() ? 350 : 4400;
+    const startTime = performance.now();
+    let prevSliceStep = -1;
+
+    const finishSpin = () => {
+      state.wheel.spinning = false;
+      state.wheel.angle = targetAngle % (Math.PI * 2);
+      state.wheel.pointerBounce = 0;
+      drawLuckyWheel();
+
+      const winner = WHEEL_COMBOS[chosenIdx];
+      state.wheel.lastWinner = winner;
+
+      const updated = loadWheelUsage();
+      updated.count += 1;
+      updated.lastWinner = winner;
+      saveWheelUsage(updated);
+
+      document.getElementById("wheelResultTitle").textContent = `🎉 ${winner.game} + ${winner.dessert}!`;
+      document.getElementById("wheelResultDesc").textContent = winner.desc;
+      if (resBox) resBox.classList.add("winner-glow");
+      const reserveBtn = document.getElementById("wheelReserveBtn");
+      if (reserveBtn) reserveBtn.style.display = "inline-flex";
+
+      updateWheelLimitUI(serverRemaining);
+      launchNeonConfetti(90);
+      showToast(`🎡 Şanslı Kombin: ${winner.game} + ${winner.dessert}!`);
+    };
+
+    const animate = (now) => {
+      const elapsed = now - startTime;
+      const t = Math.min(1, elapsed / duration);
+      // Gerçekçi hızlanma + sürtünmeli yavaşlama eğrisi (easeInOut -> quartic out)
+      const eased = t < 0.14
+        ? 0.08 * Math.pow(t / 0.14, 2)
+        : 0.08 + 0.92 * (1 - Math.pow(1 - (t - 0.14) / 0.86, 3.6));
+
+      state.wheel.angle = startAngle + (targetAngle - startAngle) * eased;
+      state.wheel.ledTick = Math.floor(elapsed / 110);
+
+      const curSliceStep = Math.floor(state.wheel.angle / sliceAngle);
+      if (curSliceStep !== prevSliceStep) {
+        prevSliceStep = curSliceStep;
+        state.wheel.pointerBounce = -0.18 * (1 - t * 0.6);
+      } else {
+        state.wheel.pointerBounce *= 0.82;
+      }
+
+      drawLuckyWheel();
+      if (t < 1) {
+        requestAnimationFrame(animate);
+      } else {
+        finishSpin();
+      }
+    };
+    requestAnimationFrame(animate);
+  }
+
+  /* ------------------------------------------------------------------------
+     6. OYUNLAR KÜTÜPHANESİ (YENİDEN TASARLANMIŞ KOLEKSİYON KARTLARI)
+     ------------------------------------------------------------------------ */
+  function renderGames() {
+    const grid = document.getElementById("gamesGrid");
+    const countLabel = document.getElementById("gamesCountLabel");
+    if (!grid) return;
+
+    const q = state.filterQuery.trim().toLocaleLowerCase("tr-TR");
+    const filtered = GAMES_DATA.filter((g) => {
+      const matchPlayer = state.filterPlayer === "all" || g.players.includes(state.filterPlayer);
+      const matchCat = state.filterCategory === "all" || g.categories.includes(state.filterCategory);
+      const matchQ =
+        !q ||
+        g.name.toLocaleLowerCase("tr-TR").includes(q) ||
+        g.desc.toLocaleLowerCase("tr-TR").includes(q) ||
+        g.mood.toLocaleLowerCase("tr-TR").includes(q) ||
+        g.categories.some((c) => c.toLocaleLowerCase("tr-TR").includes(q));
+      return matchPlayer && matchCat && matchQ;
+    });
+
+    if (countLabel) countLabel.textContent = `${filtered.length} oyun listeleniyor`;
+
+    if (filtered.length === 0) {
+      grid.innerHTML = `
+        <div class="empty-state">
+          <div style="font-size:2.4rem; margin-bottom:10px;">🎲</div>
+          <h3 style="margin-bottom:6px;">Seçtiğin filtrelere uygun oyun bulunamadı</h3>
+          <p style="color:var(--text-muted); margin-bottom:16px;">Farklı bir kişi sayısı veya oyun türü deneyerek kütüphanemizi keşfedebilirsin.</p>
+          <button type="button" class="btn btn-primary btn-sm" id="inlineResetGamesBtn">Filtreleri Sıfırla</button>
+        </div>
+      `;
+      document.getElementById("inlineResetGamesBtn")?.addEventListener("click", resetGameFilters);
+      return;
+    }
+
+    grid.innerHTML = filtered
+      .map(
+        (g) => `
+        <article class="game-card">
+          <div class="game-card-img-wrap">
+            <img
+              src="${g.image}"
+              ${g.imageSm ? `srcset="${g.imageSm} 640w, ${g.image} 1344w" sizes="(max-width: 620px) 100vw, (max-width: 920px) 50vw, 33vw"` : ""}
+              width="1344"
+              height="756"
+              alt="${escapeHtml(g.name)} kutu oyunu"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="game-mood-chip">${escapeHtml(g.mood)}</span>
+            <span class="game-duration-chip">⏱️ ${escapeHtml(g.duration)}</span>
+            <div class="game-card-title-overlay">
+              <h3>${escapeHtml(g.name)}</h3>
+            </div>
+          </div>
+          <div class="game-card-body">
+            <div class="game-tags">
+              <span class="tag tag-players">👥 ${escapeHtml(g.playerLabel)}</span>
+              ${g.categories.map((c) => `<span class="tag">${escapeHtml(c)}</span>`).join("")}
+            </div>
+            <p class="game-desc">${escapeHtml(g.desc)}</p>
+            <div class="game-card-footer">
+              <span style="font-size:0.8rem; color:var(--accent-soft); font-weight:700;">Masa Ücreti: 0 ₺</span>
+              <button type="button" class="btn btn-secondary btn-sm reserve-game-btn" data-game="${escapeHtml(g.name)}">
+                📅 Masa Ayırt
+              </button>
+            </div>
+          </div>
+        </article>
+      `
+      )
+      .join("");
+
+    grid.querySelectorAll(".reserve-game-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const gameName = btn.dataset.game;
+        const select = document.getElementById("stdGame");
+        if (select) select.value = gameName;
+        switchReservationTab("standard");
+        navigateTo("reservation");
+        showToast(`🎲 "${gameName}" rezervasyon formunda seçildi!`);
+      });
+    });
+  }
+
+  function resetGameFilters() {
+    state.filterPlayer = "all";
+    state.filterCategory = "all";
+    state.filterQuery = "";
+    const input = document.getElementById("gameSearchInput");
+    if (input) input.value = "";
+    document.querySelectorAll("#playerFilterGroup .filter-pill").forEach((p) => {
+      p.classList.toggle("active", p.dataset.player === "all");
+    });
+    document.querySelectorAll("#categoryFilterGroup .filter-pill").forEach((p) => {
+      p.classList.toggle("active", p.dataset.category === "all");
+    });
+    renderGames();
+  }
+
+  /* ------------------------------------------------------------------------
+     8. MENÜ SAYFASI (YALNIZCA KONSEPT OYUN TATLILARI & İÇECEKLER — SEPET YOK)
+     ------------------------------------------------------------------------ */
+  function attach3DTilt(cardEl) {
+    if (prefersReducedMotion()) return;
+    cardEl.addEventListener("mousemove", (e) => {
+      const rect = cardEl.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const rx = ((y / rect.height) - 0.5) * -10;
+      const ry = ((x / rect.width) - 0.5) * 10;
+      cardEl.style.setProperty("--mx", `${(x / rect.width) * 100}%`);
+      cardEl.style.setProperty("--my", `${(y / rect.height) * 100}%`);
+      cardEl.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-5px) scale(1.012)`;
+    });
+    cardEl.addEventListener("mouseleave", () => {
+      cardEl.style.transform = "";
+    });
+  }
+
+  function renderDessertCard(item, categoryLabel) {
+    const steamHtml = item.hot
+      ? `<span class="hot-badge">🔥 Sıcak Servis</span>
+         <div class="hot-steam-layer" aria-hidden="true">
+           <span class="steam-wisp w1"></span><span class="steam-wisp w2"></span><span class="steam-wisp w3"></span>
+           <span class="sparkle-dot s1"></span><span class="sparkle-dot s2"></span>
+         </div>`
+      : `<div class="hot-steam-layer" aria-hidden="true"><span class="sparkle-dot s1"></span></div>`;
+
+    return `
+      <article class="menu-card tilt-card" data-menu-id="${escapeHtml(item.id)}" data-menu-cat="${escapeHtml(categoryLabel)}" tabindex="0" role="button" aria-label="${escapeHtml(item.name)} — Yakından incele">
+        <div class="menu-card-media">
+          <img
+            src="${item.image}"
+            ${item.imageSm ? `srcset="${item.imageSm} 540w, ${item.image} 1152w" sizes="(max-width: 620px) 100vw, 33vw"` : ""}
+            alt="${escapeHtml(item.name)}"
+            loading="lazy"
+            decoding="async"
+          />
+          ${steamHtml}
+          <span class="menu-ribbon">${escapeHtml(item.ribbon)}</span>
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-top">
+            <h3>${escapeHtml(item.name)}</h3>
+            <span class="price-tag">${escapeHtml(item.price)}</span>
+          </div>
+          <p>${escapeHtml(item.desc)}</p>
+          <div class="menu-inspect-hint">
+            <span>🔍 Yakından İncele</span>
+            <span>🎲 ${escapeHtml(item.pairing)}</span>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function openMenuDetailModal(item, categoryLabel) {
+    state.detailItem = { ...item, categoryLabel };
+    document.getElementById("dessertDetailTitle").textContent = item.name;
+    document.getElementById("detailImg").src = item.image || "assets/drinks_bar.webp";
+    document.getElementById("detailImg").alt = item.name;
+    document.getElementById("detailRibbon").textContent = item.ribbon || categoryLabel;
+    document.getElementById("detailCategoryBadge").textContent = categoryLabel;
+    document.getElementById("detailPrice").textContent = item.price;
+    document.getElementById("detailDesc").textContent = item.desc;
+    document.getElementById("detailPairing").textContent = item.pairing || "Tüm Kutu Oyunları";
+    openModal("dessertDetailModal");
+  }
+
+  function renderMenu() {
+    const conceptGrid = document.getElementById("conceptDessertsGrid");
+    const hotList = document.getElementById("hotDrinksList");
+    const coldList = document.getElementById("coldDrinksList");
+
+    if (conceptGrid) {
+      conceptGrid.innerHTML = CONCEPT_DESSERTS.map((i) => renderDessertCard(i, "Konsept Oyun Tatlısı")).join("");
+    }
+
+    document.querySelectorAll("#conceptDessertsGrid .menu-card.tilt-card").forEach((card) => {
+      attach3DTilt(card);
+      const triggerOpen = () => {
+        const found = CONCEPT_DESSERTS.find((d) => d.id === card.dataset.menuId);
+        if (found) openMenuDetailModal(found, card.dataset.menuCat);
+      };
+      card.addEventListener("click", triggerOpen);
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          triggerOpen();
+        }
+      });
+    });
+
+    const renderDrinks = (listEl, items, catLabel) => {
+      if (!listEl) return;
+      listEl.innerHTML = items
+        .map(
+          (d) => `
+          <li class="drink-item clickable-drink" data-drink-id="${escapeHtml(d.id)}" tabindex="0" role="button">
+            <div>
+              <strong>${escapeHtml(d.name)}</strong>
+              <small>${escapeHtml(d.desc)}</small>
+            </div>
+            <span class="price-tag">${escapeHtml(d.price)}</span>
+          </li>
+        `
+        )
+        .join("");
+
+      listEl.querySelectorAll(".clickable-drink").forEach((li) => {
+        const triggerOpen = () => {
+          const found = items.find((x) => x.id === li.dataset.drinkId);
+          if (found) {
+            openMenuDetailModal({ ...found, image: "assets/drinks_bar.webp", ribbon: catLabel }, catLabel);
+          }
+        };
+        li.addEventListener("click", triggerOpen);
+        li.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            triggerOpen();
+          }
+        });
+      });
+    };
+
+    renderDrinks(hotList, HOT_DRINKS, "Sıcak İçecek");
+    renderDrinks(coldList, COLD_DRINKS, "Soğuk İçecek");
+    applyMenuTab(state.menuTab);
+  }
+
+  function applyMenuTab(tab) {
+    state.menuTab = tab === "drinks" ? "drinks" : "concept";
+    document.querySelectorAll("#menuTabs .menu-tab").forEach((btn) => {
+      const active = btn.dataset.menuTab === state.menuTab;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    document.querySelectorAll("[data-menu-section]").forEach((sec) => {
+      const key = sec.getAttribute("data-menu-section");
+      sec.style.display = key === state.menuTab ? "block" : "none";
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     9. BARDAK STÜDYOSU — 3D KONİK KARTON BARDAK CANVAS MOTORU (KORUNDU)
+     ------------------------------------------------------------------------ */
+
+  const COLOR_LABELS = {
+    "matte-black": "Siyah Mat",
+    "kraft-white": "Kraft/Beyaz",
+    "neon-purple": "Mor Neon",
+    black: "Siyah Mat",
+    white: "Kraft/Beyaz"
+  };
+  const LID_LABELS = {
+    black: "Siyah Kapak",
+    white: "Beyaz Kapak"
+  };
+  const STYLE_LABELS = { classic: "Klasik", framed: "Çerçeveli", minimal: "Minimal" };
+
+  const GAME_UNIVERSES = {
+    original: {
+      name: "Orijinal (Temasız)",
+      short: "Orijinal",
+      auraColors: ["#9D4EDD", "#E0AAFF"],
+      particleType: "sparkle",
+      prompt: "",
+      slogan: "Play ProBiz Anıları Her Yudumda!",
+      drink: "Ev Yapımı Naneli Limonata veya Buzlu Karamel Latte"
+    },
+    hogwarts: {
+      name: "Büyücü Okulu (Hogwarts) Evreni",
+      short: "Hogwarts",
+      auraColors: ["#F59E0B", "#A855F7", "#FDE68A"],
+      particleType: "magic",
+      prompt:
+        "Strictly preserve the exact facial features, facial identity, hair silhouette and expression of the person/people in the uploaded photo, while COMPLETELY transforming their clothing, background, lighting, and rendering style into a cinematic 3D animated fantasy movie character (Pixar/Disney-level 3D stylized character art). Dress the subject in a detailed dark velvet wizard school robe with purple-gold scarf accents holding a glowing magic wand emitting warm golden sparks. Replace the entire background with an enchanted grand castle hall filled with hundreds of floating glowing candles, magical floating spellbooks, and warm violet-gold starlight. Do NOT just add a border or frame — fully transform the character, outfit, and world seamlessly for printing on a takeaway coffee cup. No text or watermarks.",
+      slogan: "Asanı Kaldır, Kahven Büyülensin!",
+      drink: "Sıcak Çikolata & Hogwarts Brownie"
+    },
+    monopoly: {
+      name: "Monopoly Emlak Kralı Evreni",
+      short: "Monopoly",
+      auraColors: ["#10B981", "#FBBF24", "#FDE68A"],
+      particleType: "gold",
+      prompt:
+        "Strictly preserve the exact facial features, identity and expression of the person/people in the uploaded photo, while COMPLETELY transforming their outfit, background, lighting, and art style into a vibrant 3D stylized animated real-estate tycoon character. Dress them in a classy tailored tuxedo jacket with a sleek vintage top hat and emerald-gold bowtie. Replace the entire background with a dazzling glowing nighttime luxury metropolis skyline featuring iconic miniature red hotels, sparkling emerald skyscrapers, golden dice, and fluttering stylized banknotes swirling in cinematic golden-emerald light. Do NOT just add a frame — fully re-render the person, costume, and environment seamlessly. No messy text or watermarks.",
+      slogan: "Tüm Mülkler Senin, Kahven Bizden!",
+      drink: "Buzlu Karamel Latte & Monopoly Pastası"
+    },
+    uno: {
+      name: "UNO Neon Aksiyon Evreni",
+      short: "UNO",
+      auraColors: ["#EF4444", "#FACC15", "#3B82F6", "#22C55E"],
+      particleType: "neon",
+      prompt:
+        "Strictly preserve the exact facial features, identity and expression of the person/people in the uploaded photo, while COMPLETELY transforming their clothing, background, lighting, and style into a hyper-energetic 3D comic-animation (Spider-Verse inspired) character portrait. Dress them in stylish futuristic neon streetwear hoodie with vibrant red, yellow, electric blue, and neon green accents. Replace the entire background with an explosive neon arcade energy vortex filled with floating glowing +4 wild action cards, electric lightning arcs, and glossy halftone comic highlights. Do NOT just add a frame — completely transform outfit, background, and stylized shading. No messy gibberish text or watermarks.",
+      slogan: "+4 Enerji, Sınırsız Kahkaha!",
+      drink: "Mor Neon Berry Milkshake & UNO Cheesecake"
+    },
+    catan: {
+      name: "Catan Ada Kaşifi Evreni",
+      short: "Catan",
+      auraColors: ["#F59E0B", "#FDE047", "#FB923C"],
+      particleType: "sunset",
+      prompt:
+        "Strictly preserve the exact facial features, identity and expression of the person/people in the uploaded photo, while COMPLETELY transforming their outfit, background, lighting, and art style into a rich painterly 3D animated adventure explorer character. Dress them in a detailed leather-trimmed island explorer cloak with a brass compass pendant. Replace the entire background with a breathtaking golden-hour sunset island landscape featuring lush golden wheat fields, rolling pine hills, distant hexagonal coastal cliffs, cozy wooden settlements, and tiny sailboats on a shimmering sea. Do NOT just add a border — fully transform costume, scenery, and warm sunset lighting. No text or watermarks.",
+      slogan: "Altın Buğday, Kazanan Strateji!",
+      drink: "Filtre Kahve & Catan Cookie"
+    },
+    space: {
+      name: "Uzay / Among Us Evreni",
+      short: "Uzay",
+      auraColors: ["#A855F7", "#38BDF8", "#F472B6"],
+      particleType: "stars",
+      prompt:
+        "Strictly preserve the exact facial features, identity and expression of the person/people in the uploaded photo, while COMPLETELY transforming their outfit, background, lighting, and style into a polished 3D animated sci-fi character. Dress them in a sleek glowing purple neon space-explorer astronaut suit with an open/clear glowing glass helmet visor so their face stays completely recognizable and crisp. Replace the entire background with a colorful deep-space cosmic nebula, glowing galaxy stars, cute floating crewmate silhouettes, and a futuristic purple-lit orbital space station window. Do NOT just add a border — completely transform suit, cosmic lighting, and space station world. No text or watermarks.",
+      slogan: "Galaksideki En İyi Hamle Senin!",
+      drink: "Mor Neon Berry Milkshake & Lost in Space Tart"
+    },
+    dnd: {
+      name: "D&D Fantastik Macera Evreni",
+      short: "D&D",
+      auraColors: ["#C026D3", "#7C3AED", "#F59E0B"],
+      particleType: "arcane",
+      prompt:
+        "Strictly preserve the exact facial features, identity and expression of the person/people in the uploaded photo, while COMPLETELY transforming their clothing, background, lighting, and style into an epic 3D stylized tabletop RPG fantasy hero illustration. Dress them in an ornate mystical adventurer cloak with glowing purple runes and silver pauldrons, with a luminous levitating crystalline purple D20 polyhedral die radiating arcane sparks beside them. Replace the entire background with an enchanting torch-lit fantasy tavern and mystical glowing crystal cavern horizon. Do NOT just add a frame — fully re-render the character costume, arcane lighting, and fantasy environment seamlessly. No text or watermarks.",
+      slogan: "Kritik 20 Geldi, Macera Başladı!",
+      drink: "Sıcak Çikolata & D&D Lava Cake"
+    }
+  };
+
+  const AMBIENT_PARTICLES = Array.from({ length: 22 }, (_, i) => ({
+    angle: (i / 22) * Math.PI * 2,
+    radiusX: 145 + (i % 5) * 26,
+    radiusY: 118 + ((i * 3) % 5) * 26,
+    speed: 0.004 + (i % 4) * 0.0022,
+    size: 2.2 + (i % 4) * 1.35,
+    phase: i * 0.72
+  }));
+
+  function startMugAmbientLoop() {
+    if (state.mug.ambientRaf || prefersReducedMotion()) return;
+    let lastTs = 0;
+    const step = (ts) => {
+      if (state.currentPage !== "mug-studio") {
+        state.mug.ambientRaf = null;
+        return;
+      }
+      if (ts - lastTs >= 42) {
+        lastTs = ts;
+        state.mug.ambientTick += 0.055;
+        drawMugCanvas();
+      }
+      state.mug.ambientRaf = requestAnimationFrame(step);
+    };
+    state.mug.ambientRaf = requestAnimationFrame(step);
+  }
+
+  function stopMugAmbientLoop() {
+    if (state.mug.ambientRaf) {
+      cancelAnimationFrame(state.mug.ambientRaf);
+      state.mug.ambientRaf = null;
+    }
+  }
+
+  function updateUniverseBadgeUI() {
+    const badge = document.getElementById("universeSourceBadge");
+    const toggleBtn = document.getElementById("beforeAfterToggleBtn");
+    const uni = GAME_UNIVERSES[state.mug.gameUniverse] || GAME_UNIVERSES.original;
+
+    if (toggleBtn) {
+      toggleBtn.classList.toggle("showing-original", state.mug.showBeforeOriginal);
+      toggleBtn.textContent = state.mug.showBeforeOriginal
+        ? "🔄 Şu an: Orijinal (Öncesi) — Evreni Göster"
+        : "🔄 Orijinal ↔ Evren Dönüşümü (Öncesi/Sonrası)";
+    }
+
+    if (!badge) return;
+    if (state.mug.showBeforeOriginal || state.mug.gameUniverse === "original") {
+      badge.className = "source-badge source-cache";
+      badge.textContent = state.mug.showBeforeOriginal ? "📷 Orijinal (Öncesi)" : "📷 Orijinal Görünüm";
+      return;
+    }
+
+    const hasLive =
+      state.mug.aiTransformedImg && state.mug.aiTransformedUniverse === state.mug.gameUniverse;
+    if (hasLive) {
+      badge.className = "source-badge source-live";
+      badge.textContent = `🌌 Gerçek Gemini AI Evren (${uni.short})`;
+    } else if (state.mug.imageSource === "canvas_fallback") {
+      badge.className = "source-badge source-fallback";
+      badge.textContent = `🎨 Stilize Evren Önizleme (${uni.short})`;
+    } else {
+      badge.className = "source-badge source-cache";
+      badge.textContent = `✨ Evren Hazır — AI Dönüşümü Bekliyor (${uni.short})`;
+    }
+  }
+
+  function drawUniverseOverlay(ctx, px, py, pw, ph, uniKey, isAiImage) {
+    ctx.save();
+    const alphaScale = isAiImage ? 0.45 : 1;
+
+    if (uniKey === "monopoly") {
+      // Zümrüt & Altın Emlak Kralı atmosferi + Tapu Kartı Çerçevesi + Otel siluetleri
+      const wash = ctx.createLinearGradient(px, py, px, py + ph);
+      wash.addColorStop(0, `rgba(6, 95, 70, ${0.26 * alphaScale})`);
+      wash.addColorStop(0.55, "rgba(251, 191, 36, 0.08)");
+      wash.addColorStop(1, `rgba(6, 78, 59, ${0.48 * alphaScale})`);
+      ctx.fillStyle = wash;
+      ctx.fillRect(px, py, pw, ph);
+
+      // Altın tapu çift çerçeve
+      ctx.strokeStyle = "#FBBF24";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(px + 3, py + 3, pw - 6, ph - 6);
+      ctx.strokeStyle = "rgba(253, 230, 138, 0.75)";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(px + 7, py + 7, pw - 14, ph - 14);
+
+      // Üst Zümrüt Tapu Şeridi
+      ctx.fillStyle = "rgba(6, 95, 70, 0.92)";
+      ctx.fillRect(px + 8, py + 8, pw - 16, 17);
+      ctx.fillStyle = "#FDE68A";
+      ctx.font = "900 8.5px 'Segoe UI', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("🎩 MONOPOLY • TAPU SENEDİ", px + pw / 2, py + 19.5);
+
+      // Alt köşede kırmızı otel & altın zar siluetleri
+      ctx.fillStyle = "#DC2626";
+      ctx.fillRect(px + 12, py + ph - 20, 11, 11);
+      ctx.fillStyle = "#10B981";
+      ctx.fillRect(px + 26, py + ph - 17, 9, 8);
+      ctx.fillStyle = "#FBBF24";
+      ctx.font = "800 9px 'Segoe UI', sans-serif";
+      ctx.textAlign = "right";
+      ctx.fillText("★ ₺200", px + pw - 11, py + ph - 11);
+    } else if (uniKey === "uno") {
+      // Kırmızı / Sarı / Mavi / Yeşil Neon Enerji Patlamaları & +4 Aksiyon Kartı Çerçevesi
+      const glow = ctx.createRadialGradient(px + pw / 2, py + ph / 2, pw * 0.15, px + pw / 2, py + ph / 2, pw * 0.72);
+      glow.addColorStop(0, "rgba(255,255,255,0)");
+      glow.addColorStop(0.75, `rgba(239, 68, 68, ${0.28 * alphaScale})`);
+      glow.addColorStop(1, `rgba(59, 130, 246, ${0.42 * alphaScale})`);
+      ctx.fillStyle = glow;
+      ctx.fillRect(px, py, pw, ph);
+
+      // 4 renkli neon kenar çerçevesi
+      const borderGrad = ctx.createLinearGradient(px, py, px + pw, py + ph);
+      borderGrad.addColorStop(0, "#EF4444");
+      borderGrad.addColorStop(0.35, "#FACC15");
+      borderGrad.addColorStop(0.68, "#22C55E");
+      borderGrad.addColorStop(1, "#3B82F6");
+      ctx.strokeStyle = borderGrad;
+      ctx.lineWidth = 5;
+      ctx.strokeRect(px + 3, py + 3, pw - 6, ph - 6);
+
+      // Köşe +4 rozeti (sol üst & sağ alt)
+      ctx.fillStyle = "#EF4444";
+      drawRoundedRect(ctx, px + 8, py + 8, 28, 20, 6);
+      ctx.fill();
+      ctx.strokeStyle = "#FFFFFF";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.fillStyle = "#FEF08A";
+      ctx.font = "900 11px 'Segoe UI', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("+4", px + 22, py + 22);
+
+      ctx.fillStyle = "#2563EB";
+      drawRoundedRect(ctx, px + pw - 42, py + ph - 26, 34, 18, 6);
+      ctx.fill();
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "900 9px 'Segoe UI', sans-serif";
+      ctx.fillText("UNO!", px + pw - 25, py + ph - 14);
+    } else if (uniKey === "catan") {
+      // Gün batımı altın buğday ışığı + Altıgen Ada Çerçevesi
+      const sun = ctx.createLinearGradient(px, py, px, py + ph);
+      sun.addColorStop(0, `rgba(245, 158, 11, ${0.30 * alphaScale})`);
+      sun.addColorStop(0.5, "rgba(251, 191, 36, 0.06)");
+      sun.addColorStop(1, `rgba(120, 53, 15, ${0.42 * alphaScale})`);
+      ctx.fillStyle = sun;
+      ctx.fillRect(px, py, pw, ph);
+
+      // Altıgen petek kenar desenleri
+      ctx.strokeStyle = "rgba(253, 224, 71, 0.58)";
+      ctx.lineWidth = 1.6;
+      const drawHex = (cx, cy, r) => {
+        ctx.beginPath();
+        for (let i = 0; i < 6; i++) {
+          const a = (Math.PI / 3) * i - Math.PI / 6;
+          const hx = cx + Math.cos(a) * r;
+          const hy = cy + Math.sin(a) * r;
+          if (i === 0) ctx.moveTo(hx, hy);
+          else ctx.lineTo(hx, hy);
+        }
+        ctx.closePath();
+        ctx.stroke();
+      };
+      drawHex(px + 18, py + 18, 12);
+      drawHex(px + pw - 18, py + 18, 12);
+      drawHex(px + 18, py + ph - 26, 11);
+      drawHex(px + pw - 18, py + ph - 26, 11);
+
+      ctx.strokeStyle = "#F59E0B";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(px + 2, py + 2, pw - 4, ph - 4);
+
+      ctx.fillStyle = "rgba(120, 53, 15, 0.88)";
+      ctx.fillRect(px + 6, py + ph - 20, pw - 12, 15);
+      ctx.fillStyle = "#FEF3C7";
+      ctx.font = "800 8px 'Segoe UI', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("🌾 CATAN ADASI • STRATEJİ KAŞİFİ", px + pw / 2, py + ph - 9.5);
+    } else if (uniKey === "paramanya") {
+      // Mor-Turkuaz Neon Pasaport Stili + Şans Zarları
+      const neon = ctx.createLinearGradient(px, py, px + pw, py + ph);
+      neon.addColorStop(0, `rgba(123, 44, 191, ${0.34 * alphaScale})`);
+      neon.addColorStop(0.5, "rgba(6, 182, 212, 0.08)");
+      neon.addColorStop(1, `rgba(6, 182, 212, ${0.38 * alphaScale})`);
+      ctx.fillStyle = neon;
+      ctx.fillRect(px, py, pw, ph);
+
+      ctx.strokeStyle = "#22D3EE";
+      ctx.setLineDash([7, 4]);
+      ctx.lineWidth = 2.6;
+      ctx.strokeRect(px + 4, py + 4, pw - 8, ph - 8);
+      ctx.setLineDash([]);
+
+      // Pasaport damgası (sağ üst)
+      ctx.save();
+      ctx.translate(px + pw - 26, py + 22);
+      ctx.rotate(-0.22);
+      ctx.strokeStyle = "#22D3EE";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(0, 0, 15, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = "#A5F3FC";
+      ctx.font = "900 7px 'Segoe UI', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("DÜNYA", 0, -1);
+      ctx.fillText("TURU", 0, 7);
+      ctx.restore();
+
+      ctx.fillStyle = "rgba(18, 8, 38, 0.86)";
+      ctx.fillRect(px + 6, py + ph - 20, pw - 12, 15);
+      ctx.fillStyle = "#67E8F9";
+      ctx.font = "800 8px 'Segoe UI', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("🎲 PARAMANYA • PASAPORT VIP", px + pw / 2, py + ph - 9.5);
+    } else if (uniKey === "dixit") {
+      // Masalsı Galaksi Bulutları, Pastel Yıldız Tozları & Sürreal İllüstrasyon Çerçevesi
+      const dream = ctx.createRadialGradient(px + pw * 0.25, py + ph * 0.2, 10, px + pw * 0.5, py + ph * 0.5, pw * 0.8);
+      dream.addColorStop(0, `rgba(244, 114, 182, ${0.32 * alphaScale})`);
+      dream.addColorStop(0.55, `rgba(124, 58, 237, ${0.18 * alphaScale})`);
+      dream.addColorStop(1, `rgba(30, 27, 75, ${0.46 * alphaScale})`);
+      ctx.fillStyle = dream;
+      ctx.fillRect(px, py, pw, ph);
+
+      // Yıldız tozları & hilal
+      const stars = [
+        [0.14, 0.16, 2.3], [0.84, 0.18, 2.6], [0.22, 0.82, 2.0],
+        [0.78, 0.78, 2.4], [0.5, 0.11, 2.1], [0.88, 0.48, 1.8]
+      ];
+      ctx.fillStyle = "#FEF08A";
+      stars.forEach(([rx, ry, sr]) => {
+        ctx.beginPath();
+        ctx.arc(px + pw * rx, py + ph * ry, sr, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      ctx.strokeStyle = "#F5D0FE";
+      ctx.lineWidth = 2.2;
+      drawRoundedRect(ctx, px + 4, py + 4, pw - 8, ph - 8, 10);
+      ctx.stroke();
+
+      ctx.fillStyle = "#FEF08A";
+      ctx.font = "700 10px Georgia, serif";
+      ctx.textAlign = "left";
+      ctx.fillText("🌙", px + 9, py + 20);
+      ctx.textAlign = "center";
+      ctx.font = "italic 700 9px Georgia, serif";
+      ctx.fillStyle = "#F5D0FE";
+      ctx.fillText("✦ DIXIT RÜYA EVRENİ ✦", px + pw / 2, py + ph - 9);
+    } else if (uniKey === "jenga") {
+      // Sıcak Ahşap Blok Çerçevesi, Dramatik Spot Işığı & "DİKKAT YIKILABİLİR!" Şeridi
+      const spot = ctx.createRadialGradient(px + pw / 2, py + ph * 0.25, 12, px + pw / 2, py + ph * 0.5, pw * 0.75);
+      spot.addColorStop(0, "rgba(253, 230, 138, 0.16)");
+      spot.addColorStop(0.65, "rgba(0, 0, 0, 0.08)");
+      spot.addColorStop(1, `rgba(28, 16, 6, ${0.58 * alphaScale})`);
+      ctx.fillStyle = spot;
+      ctx.fillRect(px, py, pw, ph);
+
+      // Sol ve sağ ahşap blok çerçevesi
+      ctx.fillStyle = "#D97706";
+      ctx.strokeStyle = "#78350F";
+      ctx.lineWidth = 1;
+      for (let y = py + 2; y < py + ph - 22; y += 14) {
+        ctx.fillRect(px + 2, y, 8, 12);
+        ctx.strokeRect(px + 2, y, 8, 12);
+        ctx.fillRect(px + pw - 10, y, 8, 12);
+        ctx.strokeRect(px + pw - 10, y, 8, 12);
+      }
+
+      // Alt Sarı-Siyah "DİKKAT YIKILABİLİR!" şeridi
+      const bandY = py + ph - 19;
+      ctx.fillStyle = "#FACC15";
+      ctx.fillRect(px + 2, bandY, pw - 4, 17);
+      ctx.fillStyle = "#111827";
+      for (let sx = px - 10; sx < px + pw + 10; sx += 16) {
+        ctx.beginPath();
+        ctx.moveTo(sx, bandY);
+        ctx.lineTo(sx + 6, bandY);
+        ctx.lineTo(sx + 1, bandY + 17);
+        ctx.lineTo(sx - 5, bandY + 17);
+        ctx.closePath();
+        ctx.globalAlpha = 0.22;
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = "#111827";
+      ctx.font = "900 8px 'Segoe UI', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("⚠️ DİKKAT YIKILABİLİR!", px + pw / 2, bandY + 11.5);
+    }
+
+    ctx.restore();
+  }
+
+  function drawStylizedUniversePreview(ctx, pw, ph, uniKey) {
+    ctx.save();
+    if (uniKey === "hogwarts") {
+      const grad = ctx.createRadialGradient(pw * 0.5, ph * 0.35, pw * 0.12, pw * 0.5, ph * 0.5, pw * 0.78);
+      grad.addColorStop(0, "rgba(253, 230, 138, 0.10)");
+      grad.addColorStop(0.65, "rgba(88, 28, 135, 0.32)");
+      grad.addColorStop(1, "rgba(30, 10, 58, 0.62)");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, pw, ph);
+      [[0.15, 0.16], [0.84, 0.19], [0.22, 0.82], [0.80, 0.78], [0.5, 0.12]].forEach(([rx, ry]) => {
+        const g = ctx.createRadialGradient(pw * rx, ph * ry, 1, pw * rx, ph * ry, 18);
+        g.addColorStop(0, "rgba(254, 243, 199, 0.95)");
+        g.addColorStop(0.35, "rgba(245, 158, 11, 0.52)");
+        g.addColorStop(1, "rgba(245, 158, 11, 0)");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(pw * rx, ph * ry, 18, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    } else if (uniKey === "monopoly") {
+      const grad = ctx.createLinearGradient(0, 0, 0, ph);
+      grad.addColorStop(0, "rgba(6, 95, 70, 0.36)");
+      grad.addColorStop(0.5, "rgba(251, 191, 36, 0.10)");
+      grad.addColorStop(1, "rgba(6, 78, 59, 0.56)");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, pw, ph);
+      [[0.16, 0.24], [0.84, 0.22], [0.76, 0.82], [0.24, 0.84]].forEach(([rx, ry]) => {
+        const g = ctx.createRadialGradient(pw * rx, ph * ry, 1, pw * rx, ph * ry, 16);
+        g.addColorStop(0, "rgba(253, 230, 138, 0.9)");
+        g.addColorStop(1, "rgba(251, 191, 36, 0)");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(pw * rx, ph * ry, 16, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    } else if (uniKey === "uno") {
+      const grad = ctx.createRadialGradient(pw * 0.5, ph * 0.5, pw * 0.2, pw * 0.5, ph * 0.5, pw * 0.78);
+      grad.addColorStop(0, "rgba(255, 255, 255, 0)");
+      grad.addColorStop(0.7, "rgba(239, 68, 68, 0.34)");
+      grad.addColorStop(1, "rgba(37, 99, 235, 0.52)");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, pw, ph);
+    } else if (uniKey === "catan") {
+      const grad = ctx.createLinearGradient(0, 0, 0, ph);
+      grad.addColorStop(0, "rgba(245, 158, 11, 0.36)");
+      grad.addColorStop(0.45, "rgba(253, 224, 71, 0.08)");
+      grad.addColorStop(1, "rgba(120, 53, 15, 0.52)");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, pw, ph);
+    } else if (uniKey === "space") {
+      const grad = ctx.createRadialGradient(pw * 0.5, ph * 0.45, pw * 0.18, pw * 0.5, ph * 0.5, pw * 0.78);
+      grad.addColorStop(0, "rgba(56, 189, 248, 0.06)");
+      grad.addColorStop(0.68, "rgba(124, 58, 237, 0.38)");
+      grad.addColorStop(1, "rgba(15, 23, 42, 0.68)");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, pw, ph);
+      [[0.12, 0.15], [0.88, 0.2], [0.18, 0.76], [0.85, 0.8], [0.46, 0.1], [0.68, 0.14]].forEach(([rx, ry]) => {
+        ctx.fillStyle = "rgba(255,255,255,0.88)";
+        ctx.beginPath();
+        ctx.arc(pw * rx, ph * ry, 2, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    } else if (uniKey === "dnd") {
+      const grad = ctx.createRadialGradient(pw * 0.5, ph * 0.42, pw * 0.16, pw * 0.5, ph * 0.5, pw * 0.78);
+      grad.addColorStop(0, "rgba(192, 38, 211, 0.08)");
+      grad.addColorStop(0.65, "rgba(91, 33, 182, 0.38)");
+      grad.addColorStop(1, "rgba(24, 9, 44, 0.68)");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, pw, ph);
+    }
+    ctx.restore();
+  }
+
+  function updateCanvasStatusTag() {
+    const tag = document.getElementById("canvasStatusTag");
+    if (tag) {
+      const sign = state.mug.rotationDeg > 0 ? "+" : "";
+      const uniShort = (GAME_UNIVERSES[state.mug.gameUniverse] || GAME_UNIVERSES.original).short;
+      const colorLabel = COLOR_LABELS[state.mug.cupColor] || "Mor Neon";
+      const lidLabel = LID_LABELS[state.mug.lidColor] || "Siyah Kapak";
+      tag.textContent = `${uniShort} • ${colorLabel} • ${lidLabel} • ${STYLE_LABELS[state.mug.printStyle]} • ${sign}${state.mug.rotationDeg}°`;
+    }
+    updateUniverseBadgeUI();
+  }
+
+  function showStudioAlert(message, type = "warn") {
+    const el = document.getElementById("studioAlert");
+    if (!el) return;
+    if (!message) {
+      el.className = "studio-alert";
+      el.textContent = "";
+      return;
+    }
+    el.className = `studio-alert show ${type}`;
+    el.textContent = message;
+  }
+
+  function drawRoundedRect(ctx, x, y, w, h, r) {
+    const rr = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rr);
+    ctx.arcTo(x + w, y + h, x, y + h, rr);
+    ctx.arcTo(x, y + h, x, y, rr);
+    ctx.arcTo(x, y, x + w, y, rr);
+    ctx.closePath();
+  }
+
+  function drawCurvedMugText(ctx, text, centerX, baselineY, curveDepth, maxHalfWidth, font, fillColor) {
+    ctx.save();
+    ctx.font = font;
+    ctx.fillStyle = fillColor;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    const chars = Array.from(text);
+    const widths = chars.map((ch) => ctx.measureText(ch).width);
+    const totalWidth = widths.reduce((a, b) => a + b, 0);
+    const scale = totalWidth > maxHalfWidth * 2 ? (maxHalfWidth * 2) / totalWidth : 1;
+
+    let cursor = -((totalWidth * scale) / 2);
+    for (let i = 0; i < chars.length; i++) {
+      const cw = widths[i] * scale;
+      const charMid = cursor + cw / 2;
+      const norm = charMid / Math.max(1, maxHalfWidth);
+      const yOffset = (1 - norm * norm) * curveDepth;
+      const tiltAngle = -norm * 0.14;
+
+      ctx.save();
+      ctx.translate(centerX + charMid, baselineY + yOffset);
+      ctx.rotate(tiltAngle);
+      ctx.scale(scale, 1);
+      ctx.fillText(chars[i], 0, 0);
+      ctx.restore();
+      cursor += cw;
+    }
+    ctx.restore();
+  }
+
+  function drawAmbientUniverseAura(ctx, cx, cy, uniKey, tick) {
+    const uni = GAME_UNIVERSES[uniKey] || GAME_UNIVERSES.original;
+    const colors = uni.auraColors || ["#9D4EDD", "#E0AAFF"];
+    ctx.save();
+
+    const aura = ctx.createRadialGradient(cx, cy, 40, cx, cy, 220);
+    aura.addColorStop(0, `${colors[0]}38`);
+    aura.addColorStop(0.55, `${colors[1] || colors[0]}18`);
+    aura.addColorStop(1, "rgba(13, 5, 29, 0)");
+    ctx.fillStyle = aura;
+    ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+
+    AMBIENT_PARTICLES.forEach((p, idx) => {
+      const a = p.angle + tick * p.speed * 14;
+      const px = cx + Math.cos(a) * p.radiusX;
+      const py = cy + Math.sin(a * 0.9) * p.radiusY - Math.sin(tick + p.phase) * 8;
+      if (Math.abs(px - cx) < 95 && py > 85 && py < 395) return;
+
+      const pulse = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(tick * 1.9 + p.phase));
+      const col = colors[idx % colors.length];
+      ctx.globalAlpha = uniKey === "original" ? pulse * 0.42 : pulse * 0.85;
+      ctx.fillStyle = col;
+      ctx.shadowColor = col;
+      ctx.shadowBlur = 10;
+
+      if (uni.particleType === "stars" || uni.particleType === "magic" || uni.particleType === "arcane") {
+        const s = p.size * 1.65;
+        ctx.beginPath();
+        ctx.moveTo(px, py - s);
+        ctx.quadraticCurveTo(px, py, px + s, py);
+        ctx.quadraticCurveTo(px, py, px, py + s);
+        ctx.quadraticCurveTo(px, py, px - s, py);
+        ctx.quadraticCurveTo(px, py, px, py - s);
+        ctx.fill();
+      } else {
+        ctx.beginPath();
+        ctx.arc(px, py, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    });
+    ctx.restore();
+  }
+
+  function drawMugCanvas() {
+    const canvas = document.getElementById("mugCanvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    const W = canvas.width;
+    const H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+
+    const rotDeg = state.mug.rotationDeg;
+    const rotRad = (rotDeg * Math.PI) / 180;
+    const rotShiftX = Math.sin(rotRad) * 52;
+    const foreshorten = Math.max(0.78, Math.cos(rotRad * 0.88));
+    const cx = W / 2;
+
+    const activeUniverse = state.mug.showBeforeOriginal ? "original" : state.mug.gameUniverse;
+    const hasLiveAiForUniverse =
+      !state.mug.showBeforeOriginal &&
+      state.mug.aiTransformedImg &&
+      state.mug.aiTransformedUniverse === state.mug.gameUniverse &&
+      state.mug.gameUniverse !== "original";
+
+    // 1. Stüdyo Arka Planı + Canlı Evren Partikülleri
+    const bgGrad = ctx.createRadialGradient(cx, H * 0.46, 30, cx, H * 0.5, W * 0.66);
+    bgGrad.addColorStop(0, "rgba(48, 22, 102, 0.78)");
+    bgGrad.addColorStop(0.6, "rgba(20, 9, 44, 0.94)");
+    bgGrad.addColorStop(1, "rgba(10, 4, 22, 1)");
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    drawAmbientUniverseAura(ctx, cx, H * 0.48, activeUniverse, state.mug.ambientTick);
+
+    // 2. Zemin Gölgesi (Konik karton bardak tabanı)
+    ctx.save();
+    ctx.fillStyle = "rgba(0, 0, 0, 0.56)";
+    ctx.beginPath();
+    ctx.ellipse(cx, 412, 118, 19, 0, 0, Math.PI * 2);
+    ctx.fill();
+    if (state.mug.cupColor === "neon-purple") {
+      ctx.fillStyle = "rgba(157, 78, 221, 0.28)";
+      ctx.beginPath();
+      ctx.ellipse(cx, 414, 140, 23, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+
+    const bodyKey =
+      state.mug.cupColor === "black"
+        ? "matte-black"
+        : state.mug.cupColor === "white"
+        ? "kraft-white"
+        : state.mug.cupColor;
+
+    const bodyPalette =
+      bodyKey === "kraft-white"
+        ? {
+            left: "#CBB8A0", mid: "#FAF6F0", mid2: "#EFE5D8", right: "#B9A288",
+            accentText: "#4C1D95", paperGrain: "rgba(120, 80, 40, 0.04)"
+          }
+        : bodyKey === "matte-black"
+        ? {
+            left: "#0A0A0F", mid: "#262632", mid2: "#181822", right: "#08080D",
+            accentText: "#E0AAFF", paperGrain: "rgba(255, 255, 255, 0.02)"
+          }
+        : {
+            left: "#3B0E6B", mid: "#9D4EDD", mid2: "#7B2CBF", right: "#360A63",
+            accentText: "#FFFFFF", paperGrain: "rgba(255, 255, 255, 0.03)"
+          };
+
+    // Konik karton kahve bardağı geometrisi (KULP YOK! Üst geniş, alt konik dar)
+    const cupTopY = 104;
+    const cupBotY = 402;
+    const cupH = cupBotY - cupTopY;
+    const topHalfW = 108;
+    const botHalfW = 76;
+
+    const halfWidthAtY = (y) => {
+      const t = Math.max(0, Math.min(1, (y - cupTopY) / cupH));
+      return topHalfW + (botHalfW - topHalfW) * t;
+    };
+
+    // 3. KONİK KARTON BARDAK GÖVDESİ
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(cx - topHalfW, cupTopY);
+    ctx.lineTo(cx - botHalfW, cupBotY - 12);
+    ctx.quadraticCurveTo(cx, cupBotY + 18, cx + botHalfW, cupBotY - 12);
+    ctx.lineTo(cx + topHalfW, cupTopY);
+    ctx.closePath();
+
+    const cupGrad = ctx.createLinearGradient(cx - topHalfW, 0, cx + topHalfW, 0);
+    cupGrad.addColorStop(0, bodyPalette.left);
+    cupGrad.addColorStop(0.28, bodyPalette.mid);
+    cupGrad.addColorStop(0.56, bodyPalette.mid2);
+    cupGrad.addColorStop(1, bodyPalette.right);
+    ctx.fillStyle = cupGrad;
+    ctx.fill();
+
+    if (bodyKey === "neon-purple") {
+      ctx.strokeStyle = "rgba(224, 170, 255, 0.45)";
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+    }
+    ctx.clip();
+
+    ctx.fillStyle = bodyPalette.paperGrain;
+    for (let x = cx - topHalfW; x < cx + topHalfW; x += 6) {
+      ctx.fillRect(x, cupTopY, 2, cupH + 20);
+    }
+
+    // 4. KONİK PERSPEKTİFLİ GÖRSEL BASKI ALANI
+    const style = state.mug.printStyle;
+    const printTopY = style === "minimal" ? cupTopY + 56 : style === "classic" ? cupTopY + 34 : cupTopY + 42;
+    const printH = style === "minimal" ? 142 : style === "classic" ? 186 : 162;
+    const widthScale = style === "minimal" ? 0.68 : style === "classic" ? 0.90 : 0.78;
+    const printBotY = printTopY + printH;
+
+    const topPrintHalf = halfWidthAtY(printTopY) * widthScale * foreshorten;
+    const botPrintHalf = halfWidthAtY(printBotY) * widthScale * foreshorten;
+    const printCenterX = cx + rotShiftX;
+
+    if (style === "framed") {
+      const padT = 10;
+      const padB = 30;
+      const padX = 9 * foreshorten;
+      const fTopW = halfWidthAtY(printTopY - padT) * widthScale * foreshorten + padX;
+      const fBotW = halfWidthAtY(printBotY + padB) * widthScale * foreshorten + padX;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(printCenterX - fTopW, printTopY - padT);
+      ctx.quadraticCurveTo(printCenterX, printTopY - padT + 7, printCenterX + fTopW, printTopY - padT);
+      ctx.lineTo(printCenterX + fBotW, printBotY + padB);
+      ctx.quadraticCurveTo(printCenterX, printBotY + padB + 9, printCenterX - fBotW, printBotY + padB);
+      ctx.closePath();
+      ctx.fillStyle = bodyKey === "kraft-white" ? "#1B0E3C" : "#FAF6FF";
+      ctx.shadowColor = "rgba(0,0,0,0.34)";
+      ctx.shadowBlur = 12;
+      ctx.fill();
+      ctx.strokeStyle = "#C77DFF";
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+      ctx.restore();
+
+      drawCurvedMugText(
+        ctx,
+        "PLAY PROBİZ • BANDIRMA",
+        printCenterX,
+        printBotY + 16,
+        5.5,
+        fBotW - 10,
+        "800 8.5px 'Plus Jakarta Sans', 'Segoe UI', sans-serif",
+        bodyKey === "kraft-white" ? "#E0AAFF" : "#5B21B6"
+      );
+    }
+
+    const activeImg = hasLiveAiForUniverse ? state.mug.aiTransformedImg : state.mug.photoImg;
+    const bufW = 280;
+    const bufH = Math.round((printH / Math.max(1, topPrintHalf * 2)) * bufW);
+    const artBuf = document.createElement("canvas");
+    artBuf.width = bufW;
+    artBuf.height = Math.max(160, bufH);
+    const bctx = artBuf.getContext("2d");
+
+    if (activeImg) {
+      const imgRatio = activeImg.width / activeImg.height;
+      const boxRatio = artBuf.width / artBuf.height;
+      let drawW, drawH;
+      if (imgRatio > boxRatio) {
+        drawH = artBuf.height;
+        drawW = artBuf.height * imgRatio;
+      } else {
+        drawW = artBuf.width;
+        drawH = artBuf.width / imgRatio;
+      }
+      const zoom = state.mug.zoomPct / 100;
+      drawW *= zoom;
+      drawH *= zoom;
+      const dx = (artBuf.width - drawW) / 2 + state.mug.panX * 1.6;
+      const dy = (artBuf.height - drawH) / 2 + state.mug.panY * 1.6;
+
+      if (!hasLiveAiForUniverse && activeUniverse !== "original") {
+        const filters = {
+          hogwarts: "contrast(1.16) saturate(1.22) sepia(0.16) hue-rotate(-8deg)",
+          monopoly: "contrast(1.14) saturate(1.20) sepia(0.15)",
+          uno: "contrast(1.24) saturate(1.42)",
+          catan: "contrast(1.10) saturate(1.28) sepia(0.24) brightness(1.04)",
+          space: "contrast(1.18) saturate(1.32) hue-rotate(16deg)",
+          dnd: "contrast(1.20) saturate(1.25) hue-rotate(-14deg)"
+        };
+        bctx.filter = filters[activeUniverse] || "none";
+      }
+      bctx.drawImage(activeImg, dx, dy, drawW, drawH);
+      bctx.filter = "none";
+
+      if (!hasLiveAiForUniverse && activeUniverse !== "original") {
+        drawStylizedUniversePreview(bctx, artBuf.width, artBuf.height, activeUniverse);
+      }
+    } else {
+      const phGrad = bctx.createLinearGradient(0, 0, artBuf.width, artBuf.height);
+      phGrad.addColorStop(0, "rgba(123, 44, 191, 0.55)");
+      phGrad.addColorStop(1, "rgba(18, 8, 38, 0.88)");
+      bctx.fillStyle = phGrad;
+      bctx.fillRect(0, 0, artBuf.width, artBuf.height);
+
+      bctx.strokeStyle = "rgba(224, 170, 255, 0.65)";
+      bctx.setLineDash([7, 7]);
+      bctx.lineWidth = 2.5;
+      bctx.strokeRect(10, 10, artBuf.width - 20, artBuf.height - 20);
+      bctx.setLineDash([]);
+
+      bctx.fillStyle = "#F3E8FF";
+      bctx.font = "800 18px 'Segoe UI', sans-serif";
+      bctx.textAlign = "center";
+      bctx.fillText("📸 Fotoğraf Bekleniyor", artBuf.width / 2, artBuf.height / 2 - 8);
+      bctx.font = "600 13px 'Segoe UI', sans-serif";
+      bctx.fillStyle = "#D8B4FE";
+      bctx.fillText("Soldan yükle veya demo seç", artBuf.width / 2, artBuf.height / 2 + 18);
+    }
+
+    ctx.save();
+    if (style === "minimal") {
+      const midPrintY = printTopY + printH / 2;
+      const midHalf = (topPrintHalf + botPrintHalf) / 2;
+      ctx.beginPath();
+      ctx.ellipse(printCenterX, midPrintY, midHalf, printH / 2, 0, 0, Math.PI * 2);
+      ctx.closePath();
+    } else {
+      ctx.beginPath();
+      ctx.moveTo(printCenterX - topPrintHalf, printTopY);
+      ctx.quadraticCurveTo(printCenterX, printTopY + 8, printCenterX + topPrintHalf, printTopY);
+      ctx.lineTo(printCenterX + botPrintHalf, printBotY);
+      ctx.quadraticCurveTo(printCenterX, printBotY + 10, printCenterX - botPrintHalf, printBotY);
+      ctx.closePath();
+    }
+    ctx.clip();
+
+    const strips = 42;
+    const srcStripH = artBuf.height / strips;
+    const dstStripH = (printH + 12) / strips;
+    for (let s = 0; s < strips; s++) {
+      const t = s / strips;
+      const curY = printTopY + t * printH;
+      const curHalfW = topPrintHalf + (botPrintHalf - topPrintHalf) * t;
+      ctx.drawImage(
+        artBuf,
+        0,
+        s * srcStripH,
+        artBuf.width,
+        srcStripH + 1,
+        printCenterX - curHalfW,
+        curY,
+        curHalfW * 2,
+        dstStripH + 1
+      );
+    }
+    ctx.restore();
+
+    if (style === "minimal") {
+      const midPrintY = printTopY + printH / 2;
+      const midHalf = (topPrintHalf + botPrintHalf) / 2;
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(printCenterX, midPrintY, midHalf + 3, printH / 2 + 3, 0, 0, Math.PI * 2);
+      ctx.strokeStyle = bodyKey === "kraft-white" ? "rgba(91,33,182,0.55)" : "rgba(255,255,255,0.55)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 5. KAVİSLİ AI SLOGANI
+    if (state.mug.showSlogan && state.mug.slogan) {
+      const sloganY = style === "framed" ? cupBotY - 38 : cupBotY - 46;
+      const txt = state.mug.slogan.length > 34 ? state.mug.slogan.slice(0, 33) + "…" : state.mug.slogan;
+      drawCurvedMugText(
+        ctx,
+        `“${txt}”`,
+        printCenterX,
+        sloganY,
+        8.5,
+        halfWidthAtY(sloganY) * 0.84 * foreshorten,
+        "800 11.5px 'Plus Jakarta Sans', 'Segoe UI', sans-serif",
+        bodyPalette.accentText
+      );
+    } else if (style !== "framed") {
+      drawCurvedMugText(
+        ctx,
+        "PLAY PROBİZ • TAKEAWAY HATIRA",
+        printCenterX,
+        cupBotY - 42,
+        6.5,
+        halfWidthAtY(cupBotY - 42) * 0.82 * foreshorten,
+        "700 9.5px 'Segoe UI', sans-serif",
+        bodyPalette.accentText
+      );
+    }
+
+    // 6. SİLİNDİRİK KONİK IŞIK-GÖLGE & KAĞIT PARLAMASI
+    const lightShift = Math.max(0.18, Math.min(0.45, 0.27 - rotDeg * 0.002));
+    const cylShade = ctx.createLinearGradient(cx - topHalfW, 0, cx + topHalfW, 0);
+    cylShade.addColorStop(0, "rgba(0, 0, 0, 0.44)");
+    cylShade.addColorStop(0.14, "rgba(0, 0, 0, 0.10)");
+    cylShade.addColorStop(lightShift, "rgba(255, 255, 255, 0.22)");
+    cylShade.addColorStop(lightShift + 0.12, "rgba(255, 255, 255, 0.03)");
+    cylShade.addColorStop(0.78, "rgba(0, 0, 0, 0.08)");
+    cylShade.addColorStop(1, "rgba(0, 0, 0, 0.46)");
+    ctx.fillStyle = cylShade;
+    ctx.fillRect(cx - topHalfW - 4, cupTopY, topHalfW * 2 + 8, cupH + 24);
+
+    const lidShadow = ctx.createLinearGradient(0, cupTopY, 0, cupTopY + 26);
+    lidShadow.addColorStop(0, "rgba(0, 0, 0, 0.45)");
+    lidShadow.addColorStop(1, "rgba(0, 0, 0, 0)");
+    ctx.fillStyle = lidShadow;
+    ctx.fillRect(cx - topHalfW, cupTopY, topHalfW * 2, 26);
+
+    ctx.beginPath();
+    ctx.moveTo(cx - botHalfW - 4, cupBotY - 14);
+    ctx.quadraticCurveTo(cx, cupBotY + 12, cx + botHalfW + 4, cupBotY - 14);
+    ctx.strokeStyle = "rgba(255,255,255,0.16)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.restore();
+
+    // 7. GERÇEKÇİ PLASTİK KAHVE BARDAĞI KAPAĞI (Siyah veya Beyaz Kapak!)
+    const isWhiteLid = state.mug.lidColor === "white";
+    const lidPal = isWhiteLid
+      ? {
+          skirtLeft: "#C8C4D4", skirtMid: "#FFFFFF", skirtRight: "#B9B3C7",
+          domeLeft: "#DDD9E8", domeMid: "#FFFFFF", domeRight: "#C5BFD4",
+          topFill: "#F2EFF9", rimStroke: "#DDD6EC", sipHole: "#372952", gloss: "rgba(255,255,255,0.8)"
+        }
+      : {
+          skirtLeft: "#0B0B10", skirtMid: "#2E2E3B", skirtRight: "#0A0A0F",
+          domeLeft: "#12121A", domeMid: "#3A3A4A", domeRight: "#111118",
+          topFill: "#1C1C26", rimStroke: "#4B4B5E", sipHole: "#050508", gloss: "rgba(255,255,255,0.28)"
+        };
+
+    ctx.save();
+    const lidW = topHalfW + 12;
+    const skirtGrad = ctx.createLinearGradient(cx - lidW, 0, cx + lidW, 0);
+    skirtGrad.addColorStop(0, lidPal.skirtLeft);
+    skirtGrad.addColorStop(0.32, lidPal.skirtMid);
+    skirtGrad.addColorStop(1, lidPal.skirtRight);
+
+    ctx.beginPath();
+    ctx.moveTo(cx - lidW, cupTopY - 10);
+    ctx.lineTo(cx - lidW, cupTopY + 7);
+    ctx.quadraticCurveTo(cx, cupTopY + 23, cx + lidW, cupTopY + 7);
+    ctx.lineTo(cx + lidW, cupTopY - 10);
+    ctx.quadraticCurveTo(cx, cupTopY + 5, cx - lidW, cupTopY - 10);
+    ctx.closePath();
+    ctx.fillStyle = skirtGrad;
+    ctx.fill();
+    ctx.strokeStyle = lidPal.rimStroke;
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    const domeW = topHalfW + 3;
+    const domeTopY = cupTopY - 30;
+    const domeGrad = ctx.createLinearGradient(cx - domeW, 0, cx + domeW, 0);
+    domeGrad.addColorStop(0, lidPal.domeLeft);
+    domeGrad.addColorStop(0.34, lidPal.domeMid);
+    domeGrad.addColorStop(1, lidPal.domeRight);
+
+    ctx.beginPath();
+    ctx.moveTo(cx - domeW, cupTopY - 9);
+    ctx.lineTo(cx - domeW + 10, domeTopY);
+    ctx.quadraticCurveTo(cx, domeTopY + 12, cx + domeW - 10, domeTopY);
+    ctx.lineTo(cx + domeW, cupTopY - 9);
+    ctx.quadraticCurveTo(cx, cupTopY + 5, cx - domeW, cupTopY - 9);
+    ctx.closePath();
+    ctx.fillStyle = domeGrad;
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.ellipse(cx, domeTopY, domeW - 10, 14, 0, 0, Math.PI * 2);
+    ctx.fillStyle = lidPal.topFill;
+    ctx.fill();
+    ctx.strokeStyle = lidPal.rimStroke;
+    ctx.lineWidth = 1.3;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.ellipse(cx, domeTopY + 1, domeW - 26, 8.5, 0, 0, Math.PI * 2);
+    ctx.strokeStyle = isWhiteLid ? "rgba(120,110,150,0.35)" : "rgba(255,255,255,0.12)";
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    const sipX = cx + 48 * foreshorten + rotShiftX * 0.35;
+    ctx.beginPath();
+    ctx.ellipse(sipX, domeTopY + 4, 8, 3.2, -0.08, 0, Math.PI * 2);
+    ctx.fillStyle = lidPal.sipHole;
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(cx - lidW + 24, cupTopY + 2);
+    ctx.quadraticCurveTo(cx - 24, cupTopY + 11, cx + 10, cupTopY + 10);
+    ctx.strokeStyle = lidPal.gloss;
+    ctx.lineWidth = 2.4;
+    ctx.lineCap = "round";
+    ctx.stroke();
+    ctx.restore();
+
+    // 8. Alt durum şeridi
+    ctx.save();
+    ctx.fillStyle = "rgba(255, 255, 255, 0.62)";
+    ctx.font = "600 11px 'Segoe UI', sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText("Play ProBiz AI Karton Bardak Stüdyosu", 18, H - 14);
+    ctx.textAlign = "right";
+    ctx.fillText(
+      `${COLOR_LABELS[state.mug.cupColor] || "Mor Neon"} | ${LID_LABELS[state.mug.lidColor] || "Siyah Kapak"} | ${rotDeg > 0 ? "+" : ""}${rotDeg}°`,
+      W - 18,
+      H - 14
+    );
+    ctx.restore();
+  }
+
+  function captureMugThumbnail() {
+    const canvas = document.getElementById("mugCanvas");
+    if (!canvas) return "";
+    try {
+      const thumb = document.createElement("canvas");
+      thumb.width = 240;
+      thumb.height = 184;
+      thumb.getContext("2d").drawImage(canvas, 0, 0, 240, 184);
+      return thumb.toDataURL("image/jpeg", 0.72);
+    } catch (_) {
+      return "";
+    }
+  }
+
+  function loadImageIntoStudio(src, demoTag = "") {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => {
+        const off = document.createElement("canvas");
+        const maxDim = 960;
+        let tw = img.naturalWidth || img.width;
+        let th = img.naturalHeight || img.height;
+        if (tw > maxDim || th > maxDim) {
+          const scale = Math.min(maxDim / tw, maxDim / th);
+          tw = Math.round(tw * scale);
+          th = Math.round(th * scale);
+        }
+        off.width = tw;
+        off.height = th;
+        off.getContext("2d").drawImage(img, 0, 0, tw, th);
+
+        let dataUrl = src;
+        try {
+          dataUrl = off.toDataURL("image/jpeg", 0.86);
+        } catch (_) {
+          if (!String(src).startsWith("data:")) dataUrl = "";
+        }
+
+        state.mug.photoImg = img;
+        state.mug.photoDataUrl = dataUrl;
+        state.mug.demoTag = demoTag;
+        showStudioAlert("");
+        drawMugCanvas();
+        resolve();
+      };
+      img.onerror = () => {
+        showStudioAlert("Görsel yüklenemedi. Lütfen geçerli bir JPG veya PNG dosyası seçin.", "warn");
+        reject(new Error("IMAGE_LOAD_ERROR"));
+      };
+      img.src = src;
+    });
+  }
+
+  function handleUploadedFile(file) {
+    if (!file) return;
+    if (!/^image\/(jpeg|jpg|png|webp)$/i.test(file.type)) {
+      showStudioAlert("Yalnızca JPG veya PNG formatında fotoğraf yükleyebilirsiniz.", "warn");
+      return;
+    }
+    document.querySelectorAll(".demo-photo-btn").forEach((b) => b.classList.remove("active"));
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      loadImageIntoStudio(ev.target.result, "").then(() => {
+        showToast("📸 Fotoğraf 3D kupa önizlemesine yerleştirildi!");
+      });
+    };
+    reader.readAsDataURL(file);
+  }
+
+  /* ------------------------------------------------------------------------
+     MOR NEON HTML E-POSTA ŞABLONLARI + GELEN KUTUSU ÖNİZLEME (BROWSER + PYWEBVIEW)
+     ------------------------------------------------------------------------ */
+  function wrapBrowserEmailHtml(title, subtitle, bodyHtml, badgeText) {
+    return `<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8" /></head>
+      <body style="margin:0;padding:20px;background:#0e0621;font-family:'Segoe UI',Arial,sans-serif;color:#f8f5ff;">
+        <div style="max-width:560px;margin:0 auto;background:linear-gradient(145deg,#1f1147,#120826);border:1px solid #7b2cbf;border-radius:18px;overflow:hidden;">
+          <div style="background:linear-gradient(135deg,#7b2cbf,#9d4edd);padding:20px 24px;text-align:center;">
+            <div style="display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(18,8,38,0.45);color:#f3d9ff;font-size:11px;font-weight:700;letter-spacing:1px;margin-bottom:6px;">${escapeHtml(badgeText)}</div>
+            <h1 style="margin:0;font-size:22px;color:#fff;">🎲 Play ProBiz</h1>
+            <p style="margin:4px 0 0;font-size:13px;color:#f3e8ff;">${escapeHtml(subtitle)}</p>
+          </div>
+          <div style="padding:22px 24px;color:#e9d5ff;font-size:13.5px;line-height:1.6;">
+            <h2 style="margin:0 0 10px;font-size:18px;color:#fff;">${escapeHtml(title)}</h2>
+            ${bodyHtml}
+          </div>
+          <div style="padding:14px 24px;background:rgba(12,5,26,0.8);border-top:1px solid rgba(157,78,221,0.3);text-align:center;font-size:11.5px;color:#a78bfa;">
+            <strong>Play ProBiz Bandırma</strong> • 17 Eylül Mah. Atatürk Cd. No: 42/B • Masa Ücreti: 0 ₺<br />PLAY • TAT • TEKRAR OYNA
+          </div>
+        </div>
+      </body></html>`;
+  }
+
+  function pushInboxNotification(emailObj, autoOpen = true) {
+    if (!emailObj) return;
+    state.inbox.unshift(emailObj);
+    if (!isPyWebView()) {
+      try {
+        localStorage.setItem(STORAGE_INBOX, JSON.stringify(state.inbox.slice(0, 20)));
+      } catch (_) {}
+    }
+    updateInboxBadge();
+    if (autoOpen) {
+      openInboxModal(0);
+    }
+  }
+
+  function updateInboxBadge() {
+    const clubInboxBtn = document.getElementById("clubOpenInboxBtn");
+    if (clubInboxBtn && state.inbox.length > 0) {
+      clubInboxBtn.textContent = `📬 Bildirimlerim (${state.inbox.length})`;
+    }
+  }
+
+  function renderInboxEmailAt(idx) {
+    const empty = document.getElementById("inboxEmptyState");
+    const wrap = document.getElementById("inboxViewerWrap");
+    if (!state.inbox.length) {
+      empty.style.display = "block";
+      wrap.style.display = "none";
+      return;
+    }
+    empty.style.display = "none";
+    wrap.style.display = "block";
+
+    const select = document.getElementById("inboxSelectDropdown");
+    select.innerHTML = state.inbox
+      .map((m, i) => `<option value="${i}" ${i === idx ? "selected" : ""}>${escapeHtml(m.subject.slice(0, 48))}</option>`)
+      .join("");
+
+    const mail = state.inbox[idx] || state.inbox[0];
+    const pill = document.getElementById("inboxStatusPill");
+    if (mail.status === "sent") {
+      pill.className = "source-badge source-live";
+      pill.textContent = "🟢 Gerçek SMTP ile Gönderildi";
+    } else if (mail.status === "smtp_error") {
+      pill.className = "source-badge source-fallback";
+      pill.textContent = "🟠 SMTP Hatası — HTML Önizleme";
+    } else {
+      pill.className = "source-badge source-cache";
+      pill.textContent = "📬 Gelen Kutusu HTML Önizleme";
+    }
+    document.getElementById("inboxSubject").textContent = mail.subject;
+    document.getElementById("inboxRecipient").textContent = mail.recipient || "misafir@playprobiz.com";
+    document.getElementById("inboxDate").textContent = mail.created_at || "";
+    document.getElementById("inboxNoticeText").textContent = mail.notice || "";
+    document.getElementById("emailPreviewFrame").srcdoc = mail.html || "";
+  }
+
+  function openInboxModal(index = 0) {
+    renderInboxEmailAt(index);
+    openModal("inboxModal");
+  }
+
+  /* ------------------------------------------------------------------------
+     PLAY PROBİZ CLUB ÜYELİK SİSTEMİ (PYWEBVIEW SQLITE + TARAYICI PBKDF2 YEDEK)
+     ------------------------------------------------------------------------ */
+  function computeTierJS(points) {
+    if (points >= 450) return { name: "ProBiz Efsane VIP", badge: "👑", next_tier: "Maksimum Seviye", next_target: 450, progress_pct: 100 };
+    if (points >= 200) return { name: "Neon Stratejist", badge: "⚡", next_tier: "ProBiz Efsane VIP", next_target: 450, progress_pct: Math.min(100, Math.round(((points - 200) / 250) * 100)) };
+    return { name: "Mor Başlangıç", badge: "🎲", next_tier: "Neon Stratejist", next_target: 200, progress_pct: Math.min(100, Math.round((points / 200) * 100)) };
+  }
+
+  async function browserPbkdf2Hash(password, saltHex) {
+    const salt = saltHex || Array.from(crypto.getRandomValues(new Uint8Array(16))).map((b) => b.toString(16).padStart(2, "0")).join("");
+    if (window.crypto && window.crypto.subtle) {
+      const enc = new TextEncoder();
+      const keyMat = await crypto.subtle.importKey("raw", enc.encode(password), "PBKDF2", false, ["deriveBits"]);
+      const bits = await crypto.subtle.deriveBits(
+        { name: "PBKDF2", salt: enc.encode(salt), iterations: 120000, hash: "SHA-256" },
+        keyMat,
+        256
+      );
+      const hashHex = Array.from(new Uint8Array(bits)).map((b) => b.toString(16).padStart(2, "0")).join("");
+      return { salt, hashHex };
+    }
+    // file:// secure context kısıtında hafif salted özeti
+    let h = 2166136261;
+    const raw = salt + ":" + password;
+    for (let i = 0; i < raw.length; i++) {
+      h ^= raw.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return { salt, hashHex: (h >>> 0).toString(16).padStart(8, "0") + salt.slice(0, 16) };
+  }
+
+  function loadBrowserUsers() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_USERS) || "{}");
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function saveBrowserUsers(map) {
+    try {
+      localStorage.setItem(STORAGE_USERS, JSON.stringify(map));
+    } catch (_) {}
+  }
+
+  function awardBrowserPoints(delta, reason) {
+    if (!state.currentUser || isPyWebView()) return 0;
+    const users = loadBrowserUsers();
+    const u = users[state.currentUser.email];
+    if (!u) return 0;
+    u.points = (u.points || 0) + delta;
+    u.points_ledger = u.points_ledger || [];
+    u.points_ledger.unshift({ delta, reason, created_at: new Date().toISOString().slice(0, 19) });
+    u.tier = computeTierJS(u.points);
+    users[u.email] = u;
+    saveBrowserUsers(users);
+    state.currentUser = u;
+    updateClubNavUI();
+    return delta;
+  }
+
+  async function registerMember(fullName, email, password) {
+    if (isPyWebView()) {
+      const res = await window.pywebview.api.register_member(fullName, email, password);
+      if (!res.ok) return res;
+      state.currentUser = res.user;
+      updateClubNavUI();
+      if (res.email_notification) pushInboxNotification(res.email_notification, true);
+      return res;
+    }
+
+    const cleanName = fullName.trim();
+    const cleanEmail = email.trim().toLowerCase();
+    if (cleanName.length < 2) return { ok: false, message: "Ad ve soyad en az 2 karakter olmalıdır." };
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(cleanEmail)) return { ok: false, message: "Geçerli bir e-posta adresi girin." };
+    if (password.length < 6) return { ok: false, message: "Şifreniz en az 6 karakter olmalıdır." };
+
+    const users = loadBrowserUsers();
+    if (users[cleanEmail]) return { ok: false, message: "Bu e-posta ile zaten bir Play ProBiz Club hesabı kayıtlı." };
+
+    const { salt, hashHex } = await browserPbkdf2Hash(password);
+    const memberCode = `PBZ-VIP-${Math.floor(1000 + Math.random() * 9000)}`;
+    const now = new Date().toISOString().slice(0, 19);
+    const user = {
+      id: Date.now(),
+      full_name: cleanName,
+      email: cleanEmail,
+      password_salt: salt,
+      password_hash: hashHex,
+      member_code: memberCode,
+      points: 50,
+      tier: computeTierJS(50),
+      created_at: now,
+      points_ledger: [{ delta: 50, reason: "Play ProBiz Club Hoş Geldin Bonusu", created_at: now }],
+      reservations: [],
+      mug_designs: []
+    };
+    users[cleanEmail] = user;
+    saveBrowserUsers(users);
+    localStorage.setItem(STORAGE_ACTIVE_EMAIL, cleanEmail);
+    state.currentUser = user;
+    updateClubNavUI();
+
+    const html = wrapBrowserEmailHtml(
+      "Play ProBiz Club VIP Üyeliğin Aktif!",
+      "Bandırma Kutu Oyunu & Tatlı Kafesi",
+      `<p>Merhaba <strong>${escapeHtml(cleanName)}</strong>, Play ProBiz Club ailesine hoş geldin!</p>
+       <div style="margin:14px 0;padding:16px;border-radius:14px;background:rgba(123,44,191,0.35);border:1px solid #c77dff;text-align:center;">
+         <div style="font-size:11px;color:#e0aaff;letter-spacing:1.5px;">DİJİTAL VIP KART KODUN</div>
+         <div style="font-size:22px;font-weight:900;color:#fff;letter-spacing:2px;margin:4px 0;">${memberCode}</div>
+         <div style="color:#6ee7b7;font-weight:700;">✨ Hoş Geldin Hediyesi: +50 Club Puanı Yüklendi!</div>
+       </div>
+       <p>Masa rezervasyonlarında <strong>+100 puan</strong>, AI Bardak tasarımlarında <strong>+75 puan</strong> kazanabilirsin.</p>`,
+      "PLAY PROBİZ CLUB VIP"
+    );
+    pushInboxNotification(
+      {
+        id: `MAIL-${Date.now()}`,
+        recipient: cleanEmail,
+        subject: `🎉 Play ProBiz Club'a Hoş Geldin ${cleanName}! (+50 Puan)`,
+        html,
+        created_at: now,
+        status: "preview_only",
+        notice: "Tarayıcı önizleme modundasınız. Masaüstü .exe sürümünde SMTP girildiğinde bu e-posta gerçek Gmail'den gönderilir."
+      },
+      true
+    );
+
+    return { ok: true, points_awarded: 50, user, message: `Hoş geldin ${cleanName}! +50 Club puanı hesabına yüklendi.` };
+  }
+
+  async function loginMember(email, password) {
+    if (isPyWebView()) {
+      const res = await window.pywebview.api.login_member(email, password);
+      if (res.ok) {
+        state.currentUser = res.user;
+        updateClubNavUI();
+      }
+      return res;
+    }
+
+    const cleanEmail = email.trim().toLowerCase();
+    const users = loadBrowserUsers();
+    const u = users[cleanEmail];
+    if (!u) return { ok: false, message: "E-posta veya şifre hatalı." };
+    const { hashHex } = await browserPbkdf2Hash(password, u.password_salt);
+    if (hashHex !== u.password_hash) return { ok: false, message: "E-posta veya şifre hatalı." };
+
+    u.tier = computeTierJS(u.points || 0);
+    localStorage.setItem(STORAGE_ACTIVE_EMAIL, cleanEmail);
+    state.currentUser = u;
+    updateClubNavUI();
+    return { ok: true, user: u, message: `Tekrar hoş geldin, ${u.full_name}!` };
+  }
+
+  async function logoutMember() {
+    if (isPyWebView()) {
+      await window.pywebview.api.logout_member();
+    } else {
+      localStorage.removeItem(STORAGE_ACTIVE_EMAIL);
+    }
+    state.currentUser = null;
+    updateClubNavUI();
+    navigateTo("home");
+    showToast("Play ProBiz Club oturumunuz kapatıldı.");
+  }
+
+  function renderAvatarHtml(avatarVal, fallbackEmoji = "👑", imgClass = "") {
+    if (avatarVal && String(avatarVal).startsWith("data:image")) {
+      return `<img src="${avatarVal}" alt="Profil Fotoğrafı" class="${imgClass}" />`;
+    }
+    if (avatarVal && String(avatarVal).length <= 6) {
+      return escapeHtml(avatarVal);
+    }
+    return fallbackEmoji;
+  }
+
+  function updateClubNavUI() {
+    const footerBtn = document.getElementById("footerClubBtn");
+    if (!footerBtn) return;
+    if (state.currentUser) {
+      footerBtn.textContent = `👑 ${state.currentUser.nickname || state.currentUser.full_name.split(" ")[0]} (${state.currentUser.points} P)`;
+    } else {
+      footerBtn.textContent = "👑 Play ProBiz Club";
+    }
+  }
+
+  async function redeemReward(rewardId) {
+    if (!state.currentUser) {
+      openModal("authModal");
+      return;
+    }
+    let res;
+    if (isPyWebView()) {
+      res = await window.pywebview.api.redeem_reward(rewardId);
+      if (res.ok && res.user) state.currentUser = res.user;
+    } else {
+      const reward = REWARD_CATALOG.find((r) => r.id === rewardId);
+      if (!reward) return;
+      const users = loadBrowserUsers();
+      const u = users[state.currentUser.email];
+      if (!u) return;
+      if ((u.points || 0) < reward.cost_points) {
+        showToast(`⚠️ Bu ödül için ${reward.cost_points - (u.points || 0)} puan daha gerekli!`);
+        return;
+      }
+      const code = `PBZ-ODL-${Math.floor(1000 + Math.random() * 9000)}`;
+      const now = new Date();
+      const exp = new Date(now.getTime() + 30 * 86400000).toISOString().slice(0, 10);
+      const coupon = {
+        code,
+        reward_id: reward.id,
+        title: reward.title,
+        discount_type: reward.discount_type,
+        discount_value: reward.discount_value,
+        cost_points: reward.cost_points,
+        status: "active",
+        expires_at: exp,
+        created_at: now.toISOString().slice(0, 19)
+      };
+      u.points -= reward.cost_points;
+      u.tier = computeTierJS(u.points);
+      u.coupons = u.coupons || [];
+      u.coupons.unshift(coupon);
+      u.points_ledger = u.points_ledger || [];
+      u.points_ledger.unshift({
+        delta: -reward.cost_points,
+        reason: `VIP Ödül Kuponu: ${reward.title} (${code})`,
+        created_at: coupon.created_at
+      });
+      users[u.email] = u;
+      saveBrowserUsers(users);
+      state.currentUser = u;
+
+      const mailHtml = wrapBrowserEmailHtml(
+        "VIP Ödül Kuponun Tanımlandı!",
+        "Play ProBiz Club Ödül Mağazası",
+        `<p>Tebrikler <strong>${escapeHtml(u.full_name)}</strong>! Biriktirdiğin <strong>${reward.cost_points} puan</strong> ile VIP ödülünü açtın:</p>
+         <div style="margin:14px 0;padding:16px;border-radius:14px;background:rgba(245,158,11,0.18);border:2px dashed #fbbf24;text-align:center;">
+           <div style="font-size:11px;color:#fde68a;letter-spacing:1.5px;">VIP İNDİRİM / HEDİYE KUPONU</div>
+           <div style="font-size:17px;font-weight:800;color:#fff;margin:5px 0;">🎁 ${escapeHtml(reward.title)}</div>
+           <div style="font-size:22px;font-weight:900;color:#6ee7b7;letter-spacing:2px;margin:6px 0;">${code}</div>
+           <div style="font-size:12px;color:#e9d5ff;">Son Kullanma Tarihi: ${exp}</div>
+         </div>
+         <p>Bu kuponu <strong>Menü → Masa Sipariş Sepeti</strong>nde anında uygulayabilirsin!</p>`,
+        "VIP ÖDÜL KUPONU"
+      );
+      res = {
+        ok: true,
+        message: `🎁 Tebrikler! '${reward.title}' kuponun oluşturuldu (${code}).`,
+        coupon,
+        user: u,
+        email_notification: {
+          id: `MAIL-${Date.now()}`,
+          recipient: u.email,
+          subject: `🎁 Play ProBiz VIP Kuponun Hazır: ${reward.title} (${code})`,
+          html: mailHtml,
+          created_at: coupon.created_at,
+          status: "preview_only",
+          notice: "VIP kupon bildirimi Gelen Kutusu'na eklendi."
+        }
+      };
+    }
+
+    if (!res || !res.ok) {
+      showToast("⚠️ " + (res?.message || "Kupon alınamadı."));
+      return;
+    }
+    updateClubNavUI();
+    renderClubProfile();
+    launchNeonConfetti(125);
+    showToast(res.message);
+    if (res.email_notification) pushInboxNotification(res.email_notification, true);
+  }
+
+  async function markCouponUsed(couponCode) {
+    if (!state.currentUser) return;
+    if (isPyWebView()) {
+      const res = await window.pywebview.api.mark_coupon_used(couponCode);
+      if (res.ok && res.user) state.currentUser = res.user;
+      showToast(res.message || "Güncellendi.");
+    } else {
+      const users = loadBrowserUsers();
+      const u = users[state.currentUser.email];
+      if (!u || !Array.isArray(u.coupons)) return;
+      const target = u.coupons.find((c) => c.code === couponCode);
+      if (target) target.status = "used";
+      saveBrowserUsers(users);
+      state.currentUser = u;
+      if (state.selectedCouponCode === couponCode) state.selectedCouponCode = "";
+      showToast(`✅ ${couponCode} kasada kullanıldı olarak işaretlendi.`);
+    }
+    
+    renderClubProfile();
+  }
+
+  async function saveProfileCustomization(updates) {
+    if (!state.currentUser) return;
+    let res;
+    if (isPyWebView()) {
+      res = await window.pywebview.api.update_member_profile(updates);
+      if (res.ok && res.user) state.currentUser = res.user;
+    } else {
+      const users = loadBrowserUsers();
+      const u = users[state.currentUser.email];
+      if (!u) return;
+      u.full_name = (updates.full_name || u.full_name).trim() || u.full_name;
+      u.nickname = (updates.nickname || "").trim();
+      u.favorite_game = updates.favorite_game || "Catan";
+      u.card_theme = updates.card_theme || "purple";
+      u.bio = (updates.bio || "").trim();
+      u.avatar_data_url = updates.avatar_data_url !== undefined ? updates.avatar_data_url : (u.avatar_data_url || "");
+      users[u.email] = u;
+      saveBrowserUsers(users);
+      state.currentUser = u;
+      res = { ok: true, message: "✨ Profilin (PP & VIP Kart Teması) güncellendi!" };
+    }
+    if (res && res.ok) {
+      updateClubNavUI();
+      renderClubProfile();
+      showToast(res.message);
+    } else {
+      showToast("⚠️ " + (res?.message || "Profil güncellenemedi."));
+    }
+  }
+
+  function renderClubProfile() {
+    const u = state.currentUser;
+    if (!u) return;
+    const tier = u.tier || computeTierJS(u.points || 0);
+    const theme = u.card_theme || "purple";
+
+    // Holografik VIP Kart (Tema + PP + Takma ad + Favori Oyun + Bio)
+    const cardEl = document.getElementById("vipHoloCard");
+    if (cardEl) {
+      cardEl.className = `vip-holo-card theme-${theme}`;
+    }
+    document.getElementById("vipCardAvatar").innerHTML = renderAvatarHtml(u.avatar_data_url, tier.badge || "👑");
+    document.getElementById("vipTierChip").textContent = `${tier.badge} ${tier.name}`;
+    document.getElementById("vipCardCode").textContent = u.member_code;
+    document.getElementById("vipCardMetaLine").textContent = `🎲 Favori Oyun: ${u.favorite_game || "Catan"}`;
+    document.getElementById("vipNicknameLine").textContent = u.nickname ? u.nickname : "ÜYE ADI";
+    document.getElementById("vipMemberName").textContent = u.full_name;
+    document.getElementById("vipMemberEmail").textContent = u.email;
+    document.getElementById("vipMemberBio").textContent = u.bio ? `“${u.bio}”` : "";
+    document.getElementById("vipPointsValue").textContent = `${u.points} P`;
+
+    document.getElementById("vipTierProgressLabel").textContent =
+      tier.progress_pct >= 100 ? "👑 En Üst VIP Seviyedesin!" : `Sonraki Seviye: ${tier.next_tier} (${u.points}/${tier.next_target} P)`;
+    document.getElementById("vipTierProgressPct").textContent = `${tier.progress_pct}%`;
+    document.getElementById("vipTierProgressFill").style.width = `${tier.progress_pct}%`;
+
+    // Profil Kişiselleştirme formunu doldur
+    state.draftAvatar = u.avatar_data_url || "";
+    state.draftTheme = theme;
+    const ppPrev = document.getElementById("ppEditorPreview");
+    if (ppPrev) ppPrev.innerHTML = renderAvatarHtml(state.draftAvatar, tier.badge || "👑");
+    const fName = document.getElementById("profFullName");
+    if (fName) fName.value = u.full_name || "";
+    const fNick = document.getElementById("profNickname");
+    if (fNick) fNick.value = u.nickname || "";
+    const fGame = document.getElementById("profFavGame");
+    if (fGame) fGame.value = u.favorite_game || "Catan";
+    const fBio = document.getElementById("profBio");
+    if (fBio) fBio.value = u.bio || "";
+    document.querySelectorAll("#vipThemeSwatches .theme-swatch-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.cardTheme === theme);
+    });
+
+    // Tab 1: VIP Ödül Mağazası & Dijital Kuponlarım
+    const storeGrid = document.getElementById("vipRewardsStoreGrid");
+    const catalog = u.reward_catalog || REWARD_CATALOG;
+    if (storeGrid) {
+      storeGrid.innerHTML = catalog
+        .map((r) => {
+          const canRedeem = u.points >= r.cost_points;
+          const missing = Math.max(0, r.cost_points - u.points);
+          return `
+            <div class="reward-card ${canRedeem ? "unlocked" : ""}">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                <strong style="font-size:0.96rem;">${r.icon} ${escapeHtml(r.title)}</strong>
+                <span class="reward-cost-pill">${r.cost_points} P</span>
+              </div>
+              <p style="font-size:0.82rem; color:var(--text-muted); margin:0;">${escapeHtml(r.desc)}</p>
+              <button type="button" class="btn ${canRedeem ? "btn-primary" : "btn-ghost"} btn-sm redeem-reward-btn" data-reward-id="${escapeHtml(r.id)}" ${canRedeem ? "" : "disabled"}>
+                ${canRedeem ? "🎁 Kuponu Al & Aktifleştir" : `🔒 ${missing} puan daha gerekli`}
+              </button>
+            </div>
+          `;
+        })
+        .join("");
+      storeGrid.querySelectorAll(".redeem-reward-btn").forEach((btn) => {
+        btn.addEventListener("click", () => redeemReward(btn.dataset.rewardId));
+      });
+    }
+
+    const myCouponsEl = document.getElementById("vipMyCouponsList");
+    const coupons = u.coupons || [];
+    if (myCouponsEl) {
+      myCouponsEl.innerHTML = coupons.length
+        ? coupons
+            .map(
+              (c) => `
+            <div class="coupon-ticket ${c.status === "used" ? "used" : ""}">
+              <div>
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+                  <span class="coupon-code-badge">${escapeHtml(c.code)}</span>
+                  <span class="tag ${c.status === "active" ? "tag-players" : ""}">${c.status === "active" ? "🟢 Aktif Kupon" : "✔️ Kullanıldı"}</span>
+                </div>
+                <strong style="display:block; font-size:0.95rem;">🎁 ${escapeHtml(c.title)}</strong>
+                <small style="color:var(--text-muted);">Son Kullanma: ${escapeHtml(c.expires_at)} • Harcanan: ${c.cost_points} P</small>
+              </div>
+              ${
+                c.status === "active"
+                  ? `<div style="display:flex; gap:8px; flex-wrap:wrap;">
+                      <button type="button" class="btn btn-primary btn-sm apply-coupon-menu-btn" data-code="${escapeHtml(c.code)}">🛒 Sepette Uygula</button>
+                      <button type="button" class="btn btn-ghost btn-sm mark-coupon-used-btn" data-code="${escapeHtml(c.code)}">✅ Kasada Kullandım</button>
+                    </div>`
+                  : ""
+              }
+            </div>
+          `
+            )
+            .join("")
+        : `<p style="color:var(--text-muted); font-size:0.88rem;">Henüz alınmış kuponun yok. 100 puana ulaştığında ilk ücretsiz içecek veya %15 tatlı indirimi kuponunu hemen alabilirsin!</p>`;
+
+      myCouponsEl.querySelectorAll(".apply-coupon-menu-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.selectedCouponCode = btn.dataset.code;
+          
+          navigateTo("menu");
+          showToast(`🎟️ ${btn.dataset.code} kuponu Masa Sipariş Sepeti için seçildi!`);
+        });
+      });
+      myCouponsEl.querySelectorAll(".mark-coupon-used-btn").forEach((btn) => {
+        btn.addEventListener("click", () => markCouponUsed(btn.dataset.code));
+      });
+    }
+
+    // Rezervasyon geçmişi
+    const resEl = document.getElementById("clubTabReservations");
+    const resList = u.reservations || [];
+    resEl.innerHTML = resList.length
+      ? resList
+          .map(
+            (r) => `
+          <div class="recent-res-item" style="margin-bottom:10px;">
+            <div style="display:flex; justify-content:space-between; gap:8px;">
+              <strong>${r.type === "event" ? `🎉 ${escapeHtml(r.group_name)}` : `🎲 ${escapeHtml(r.preferred_game || "Masa")}`}</strong>
+              <span style="color:#6EE7B7; font-family:monospace; font-weight:800;">${escapeHtml(r.code)}</span>
+            </div>
+            <div style="color:var(--text-muted); font-size:0.82rem; margin-top:4px;">
+              ${escapeHtml(r.date)} • ${escapeHtml(r.time)} — ${escapeHtml(r.guest_count)} kişi
+              ${r.souvenir_mug_requested ? " • ☕ Hatıra Bardağı" : ""}
+            </div>
+          </div>
+        `
+          )
+          .join("")
+      : `<p style="color:var(--text-muted); font-size:0.9rem;">Henüz profiline bağlı rezervasyon yok. İlk rezervasyonunda <strong>+100 puan</strong> kazan!</p>`;
+
+    // AI Bardak Tasarımlarım
+    const mugsEl = document.getElementById("clubTabMugs");
+    const mugList = u.mug_designs || [];
+    mugsEl.innerHTML = mugList.length
+      ? `<div class="mug-history-grid">${mugList
+          .map(
+            (m) => `
+          <div class="mug-history-card">
+            ${m.thumbnail_data_url ? `<img src="${m.thumbnail_data_url}" alt="Kupa tasarımı" />` : `<div style="width:82px;height:64px;border-radius:10px;background:#261257;display:flex;align-items:center;justify-content:center;font-size:1.5rem;">☕</div>`}
+            <div style="min-width:0;">
+              <strong style="display:block; font-size:0.9rem;">“${escapeHtml(m.slogan)}”</strong>
+              <div style="font-size:0.78rem; color:var(--accent-soft);">${escapeHtml(m.cup_color)} • ${escapeHtml(m.print_style)} (${m.rotation_deg || 0}°)</div>
+              <div style="font-size:0.76rem; color:var(--text-muted);">🥤 ${escapeHtml(m.drink_suggestion)}</div>
+            </div>
+          </div>
+        `
+          )
+          .join("")}</div>`
+      : `<p style="color:var(--text-muted); font-size:0.9rem;">Henüz kayıtlı AI Bardak tasarımın yok. AI Bardak Stüdyosu'nu kullan ve <strong>+75 puan</strong> kazan!</p>`;
+
+    // Puan Hareketlerim
+    const ptsEl = document.getElementById("clubTabPoints");
+    const ledger = u.points_ledger || [];
+    ptsEl.innerHTML = ledger.length
+      ? ledger
+          .map(
+            (p) => `
+          <div class="recent-res-item" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <div>
+              <strong>${escapeHtml(p.reason)}</strong>
+              <div style="font-size:0.76rem; color:var(--text-dim);">${escapeHtml(p.created_at)}</div>
+            </div>
+            <span style="color:${p.delta >= 0 ? "#6EE7B7" : "#FBBF24"}; font-weight:900; font-size:1rem;">${p.delta >= 0 ? "+" : ""}${p.delta} P</span>
+          </div>
+        `
+          )
+          .join("")
+      : `<p style="color:var(--text-muted);">Puan hareketi bulunamadı.</p>`;
+  }
+
+  /* ------------------------------------------------------------------------
+     GEMINI VISION ANALİZİ (CANLI + CACHE + RETRY + ÇEVRİMDIŞI YEDEK + +75 PUAN)
+     ------------------------------------------------------------------------ */
+
+  /* ------------------------------------------------------------------------
+     9B. BARDAK STÜDYOSU — SUNUCU TARAFLI ANALİZ & ANLIK EVREN ÖNİZLEME
+     ------------------------------------------------------------------------ */
+  function selectGameUniverse(uniKey) {
+    state.mug.gameUniverse = GAME_UNIVERSES[uniKey] ? uniKey : "original";
+    state.mug.showBeforeOriginal = false;
+    document.querySelectorAll("#gameUniverseGroup .universe-pill").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.universe === state.mug.gameUniverse);
+    });
+    updateUniverseBadgeUI();
+    updateCanvasStatusTag();
+    drawMugCanvas();
+  }
+
+  function applyUniversePreview() {
+    if (!state.mug.photoImg) {
+      showStudioAlert("Lütfen önce fotoğraf yükleyin veya hazır örneklerden birini seçin.", "warn");
+      return;
+    }
+    const u = GAME_UNIVERSES[state.mug.gameUniverse] || GAME_UNIVERSES.original;
+    if (!state.mug.slogan) {
+      state.mug.slogan = u.slogan;
+      const customInp = document.getElementById("mugCustomSloganInput");
+      if (customInp && !customInp.value.trim()) customInp.value = u.slogan;
+    }
+    state.mug.showBeforeOriginal = false;
+    updateUniverseBadgeUI();
+    updateCanvasStatusTag();
+    drawMugCanvas();
+    showStudioAlert(`✨ ${u.name} önizlemesi bardağınıza uygulandı! Tasarımınızı PNG olarak indirebilir, kafemize geldiğinizde bastırabilirsiniz.`, "info");
+    showToast(`🥤 ${u.short} bardak önizlemesi hazır!`);
+  }
+
+  async function runMugAnalysis() {
+    if (!state.mug.photoDataUrl) {
+      showStudioAlert("Lütfen önce fotoğraf yükleyin veya hazır örneklerden birini seçin.", "warn");
+      return;
+    }
+    if (state.mug.analyzing) return;
+    state.mug.analyzing = true;
+    const btn = document.getElementById("analyzeMugBtn");
+    const btnTxt = document.getElementById("analyzeBtnText");
+    if (btn) btn.disabled = true;
+    if (btnTxt) btnTxt.textContent = "Tasarım Yorumlanıyor...";
+
+    try {
+      if (state.backend.available && state.backend.aiConfigured) {
+        const resp = await fetch("/api/mug-analyze", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            cup_color: COLOR_LABELS[state.mug.cupColor] || state.mug.cupColor,
+            print_style: STYLE_LABELS[state.mug.printStyle] || state.mug.printStyle,
+            universe: (GAME_UNIVERSES[state.mug.gameUniverse] || GAME_UNIVERSES.original).name,
+            custom_slogan: state.mug.slogan || ""
+          })
+        });
+        const data = await resp.json();
+        if (resp.ok && data.ok && data.result) {
+          renderMugAiResult(data.result, "Canlı Yapay Zekâ", "source-live");
+          return;
+        }
+      }
+
+      // Sunucu AI anahtarı yoksa kullanıcıya açıkça bildir, yerel önizleme kılavuzunu dürüstçe göster
+      const u = GAME_UNIVERSES[state.mug.gameUniverse] || GAME_UNIVERSES.original;
+      renderMugAiResult(
+        {
+          bardak_slogani: state.mug.slogan || u.slogan,
+          fotograf_yorumu:
+            "Canlı yapay zekâ görsel yorumlama için sunucuda GEMINI_API_KEY tanımlanmalıdır. Seçtiğiniz bardak rengi, kapak ve evren filtresi önizlemenizde canlı olarak uygulanmaya devam etmektedir.",
+          baski_kalite_ve_yerlesim_onerisi:
+            `${STYLE_LABELS[state.mug.printStyle]} baskı stili ve ${COLOR_LABELS[state.mug.cupColor]} gövde ile fotoğrafınızı 3D kaydırıcılarla hizalayabilirsiniz.`,
+          uyumlu_icecek_onerisi: u.drink,
+          hazirlik_suresi_notu: "Kişiye özel baskılı bardaklar yalnızca Bandırma kafemizde ortalama +20–30 dakikada hazırlanır."
+        },
+        "Yerel Tasarım Önizleme",
+        "source-fallback"
+      );
+    } finally {
+      state.mug.analyzing = false;
+      if (btn) btn.disabled = false;
+      if (btnTxt) btnTxt.textContent = "Tasarım Yorumu & Slogan Önerisi Al";
+    }
+  }
+
+  function renderMugAiResult(d, badgeText, badgeCls) {
+    document.getElementById("aiPlaceholderState").style.display = "none";
+    document.getElementById("aiResultContent").style.display = "flex";
+    const badge = document.getElementById("aiSourceBadge");
+    if (badge) {
+      badge.className = `source-badge ${badgeCls}`;
+      badge.textContent = badgeText;
+    }
+    document.getElementById("resSlogan").textContent = d.bardak_slogani || "";
+    document.getElementById("resComment").textContent = d.fotograf_yorumu || "";
+    document.getElementById("resPlacement").textContent = d.baski_kalite_ve_yerlesim_onerisi || "";
+    document.getElementById("resDrink").textContent = d.uyumlu_icecek_onerisi || "";
+    document.getElementById("resPrep").textContent = d.hazirlik_suresi_notu || "";
+
+    if (d.bardak_slogani && !document.getElementById("mugCustomSloganInput")?.value.trim()) {
+      state.mug.slogan = d.bardak_slogani;
+      drawMugCanvas();
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     10. MAĞAZA SAYFASI (FİZİKSEL KAFE DİJİTAL VİTRİNİ — SEPET YOK)
+     ------------------------------------------------------------------------ */
+  function renderMagazaProducts() {
+    const grid = document.getElementById("storeProductsGrid");
+    if (!grid) return;
+
+    const filtered = MAGAZA_PRODUCTS.filter(
+      (p) => state.magaza.category === "all" || p.category === state.magaza.category
+    );
+
+    grid.innerHTML = filtered
+      .map((p) => {
+        const colorInfo = p.colors
+          .map((c) => `<span class="magaza-variant-pill">${escapeHtml(c)}</span>`)
+          .join("");
+        const sizeInfo = p.sizes
+          .map((s) => `<span class="magaza-variant-pill">${escapeHtml(s)}</span>`)
+          .join("");
+
+        return `
+          <article class="store-card tilt-card">
+            <div class="store-card-media">
+              <img src="${p.image}" width="560" height="418" alt="${escapeHtml(p.name)}" loading="lazy" decoding="async" />
+              <span class="store-card-badge">${escapeHtml(p.badge)}</span>
+            </div>
+            <div class="store-card-body">
+              <div class="store-card-title-row">
+                <h3 class="store-card-title">${escapeHtml(p.name)}</h3>
+                <span class="price-tag">${p.price} ₺</span>
+              </div>
+              <p class="store-card-desc">${escapeHtml(p.desc)}</p>
+              <div class="store-variant-row">
+                <span style="font-size:0.72rem; color:var(--text-muted); font-weight:700;">Renk:</span>
+                ${colorInfo}
+              </div>
+              <div class="store-variant-row">
+                <span style="font-size:0.72rem; color:var(--text-muted); font-weight:700;">${p.sizes.length > 1 ? "Beden:" : "Özellik:"}</span>
+                ${sizeInfo}
+              </div>
+              <div class="magaza-cafe-footer">
+                <span>📍 Yalnızca kafemize özel.</span>
+                <span>Bandırma Şubesi</span>
+              </div>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+
+    grid.querySelectorAll(".store-card.tilt-card").forEach((card) => attach3DTilt(card));
+  }
+
+  /* ------------------------------------------------------------------------
+     11. KURAL KURABİYESİ — GERÇEK SUNUCU TABANLI YAPAY ZEKÂ SOHBETİ
+     ------------------------------------------------------------------------ */
+  function formatChatText(raw) {
+    const safe = escapeHtml(raw);
+    const lines = safe.split(/\n/);
+    let html = "";
+    let inList = false;
+
+    for (const line of lines) {
+      const trimmed = line.trim();
+      if (/^[-*•]\s+/.test(trimmed)) {
+        if (!inList) {
+          html += "<ul>";
+          inList = true;
+        }
+        const item = trimmed.replace(/^[-*•]\s+/, "").replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+        html += `<li>${item}</li>`;
+      } else {
+        if (inList) {
+          html += "</ul>";
+          inList = false;
+        }
+        if (trimmed) {
+          html += `<p>${trimmed.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")}</p>`;
+        }
+      }
+    }
+    if (inList) html += "</ul>";
+    return html || `<p>${safe}</p>`;
+  }
+
+  function currentClockLabel() {
+    const d = new Date();
+    return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+  }
+
+  function renderKuralChat() {
+    const box = document.getElementById("kuralChatMessages");
+    if (!box) return;
+
+    box.innerHTML = state.kural.messages
+      .map((m) => {
+        const isUser = m.role === "user";
+        const avatar = isUser
+          ? ""
+          : `<div class="kural-avatar-badge" style="width:32px;height:32px;font-size:1rem;" aria-hidden="true">🍪</div>`;
+        return `
+          <div class="chat-row ${isUser ? "user" : "assistant"}${m.isError ? " error" : ""}">
+            ${avatar}
+            <div class="chat-bubble">
+              ${formatChatText(m.content)}
+              <span class="chat-meta-time">${isUser ? "Sen" : "Kural Kurabiyesi"} • ${escapeHtml(m.time || "")}</span>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+
+    if (state.kural.asking) {
+      box.innerHTML += `
+        <div class="chat-row assistant" id="kuralTypingRow">
+          <div class="kural-avatar-badge" style="width:32px;height:32px;font-size:1rem;" aria-hidden="true">🍪</div>
+          <div class="chat-bubble">
+            <div class="typing-dots" aria-label="Kural Kurabiyesi yanıt hazırlıyor">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function resetKuralChat() {
+    state.kural.messages = [
+      {
+        role: "assistant",
+        content: KURAL_WELCOME_MESSAGE,
+        time: currentClockLabel()
+      }
+    ];
+    renderKuralChat();
+    const mood = document.getElementById("kuralMascotMood");
+    if (mood) mood.textContent = "Yeni sohbet başlatıldı — sorunu bekliyorum!";
+  }
+
+  async function sendKuralMessage(overrideText, overrideGame) {
+    if (state.kural.asking) return;
+    const input = document.getElementById("kuralChatInput");
+    const rawText = (overrideText !== undefined ? overrideText : input?.value || "").trim();
+
+    if (!rawText) {
+      showToast("🍪 Lütfen boş olmayan bir soru yazın.");
+      if (input) input.focus();
+      return;
+    }
+
+    if (overrideGame) {
+      state.kural.selectedGame = overrideGame;
+      document.querySelectorAll("#refereeGameGroup .filter-pill").forEach((b) => {
+        b.classList.toggle("active", b.dataset.refGame === overrideGame);
+      });
+    }
+
+    if (input) {
+      input.value = "";
+      input.style.height = "auto";
+    }
+
+    state.kural.messages.push({
+      role: "user",
+      content: rawText,
+      time: currentClockLabel()
+    });
+    state.kural.asking = true;
+    renderKuralChat();
+
+    const mascot = document.getElementById("cookieMascotWrap");
+    const mood = document.getElementById("kuralMascotMood");
+    const sendBtn = document.getElementById("kuralSendBtn");
+    if (mascot) mascot.classList.add("thinking");
+    if (mood) mood.textContent = "Kuralları inceliyorum...";
+    if (sendBtn) sendBtn.disabled = true;
+
+    // Yalnızca gerçek mesaj geçmişini gönder (hata balonları hariç)
+    const apiMessages = state.kural.messages
+      .filter((m) => !m.isError)
+      .slice(-14)
+      .map((m) => ({ role: m.role, content: m.content }));
+
+    try {
+      const resp = await fetch("/api/kural-kurabiyesi", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          selectedGame: state.kural.selectedGame,
+          messages: apiMessages
+        })
+      });
+
+      let data = null;
+      try {
+        data = await resp.json();
+      } catch (_) {}
+
+      if (resp.ok && data && data.ok && data.reply) {
+        state.kural.messages.push({
+          role: "assistant",
+          content: data.reply,
+          time: currentClockLabel()
+        });
+        if (mood) mood.textContent = "Yanıt hazır! Takip sorun varsa sorabilirsin 🍪";
+      } else {
+        const errMsg =
+          (data && data.message) ||
+          "Kural Kurabiyesi yapay zekâ servisine şu anda bağlanılamadı. Gerçek yapay zekâ yanıtları için sunucunun (server.py) çalıştırılması ve sunucu ortam değişkeninde GEMINI_API_KEY veya OPENAI_API_KEY tanımlanması gerekir.";
+        state.kural.messages.push({
+          role: "assistant",
+          content: `⚠️ ${errMsg}`,
+          time: currentClockLabel(),
+          isError: true
+        });
+        if (mood) mood.textContent = "Yapay zekâ bağlantısı bekleniyor";
+      }
+    } catch (_) {
+      state.kural.messages.push({
+        role: "assistant",
+        content:
+          "⚠️ Kural Kurabiyesi gerçek yapay zekâ endpoint'ine (/api/kural-kurabiyesi) ulaşılamadı. Şu an statik dosya önizlemesindesiniz veya sunucu çalışmıyor. Gerçek yapay zekâ sohbeti için sunucu tarafında GEMINI_API_KEY (veya OPENAI_API_KEY) tanımlayıp sunucuyu başlatın — sahte/hazır yanıt gösterilmemektedir.",
+        time: currentClockLabel(),
+        isError: true
+      });
+      if (mood) mood.textContent = "Sunucu bağlantısı gerekli";
+    } finally {
+      state.kural.asking = false;
+      if (mascot) mascot.classList.remove("thinking");
+      if (sendBtn) sendBtn.disabled = false;
+      renderKuralChat();
+    }
+  }
+
+  async function checkBackendHealth() {
+    const statusLine = document.getElementById("kuralAiStatusLine");
+    try {
+      const resp = await fetch("/api/health", { cache: "no-store" });
+      if (!resp.ok) throw new Error("not ok");
+      const data = await resp.json();
+      state.backend.available = true;
+      state.backend.aiConfigured = Boolean(data.ai_configured);
+      state.backend.provider = data.provider || null;
+      state.backend.model = data.model || null;
+
+      if (statusLine) {
+        if (state.backend.aiConfigured) {
+          statusLine.textContent = `● Canlı Yapay Zekâ Aktif (${data.model || data.provider})`;
+          statusLine.style.color = "#6EE7B7";
+        } else {
+          statusLine.textContent = "● Sunucu aktif — API anahtarı (GEMINI_API_KEY / OPENAI_API_KEY) tanımlı değil";
+          statusLine.style.color = "#FDE68A";
+        }
+      }
+    } catch (_) {
+      state.backend.available = false;
+      state.backend.aiConfigured = false;
+      if (statusLine) {
+        statusLine.textContent = "● Statik önizleme modu — Canlı AI için backend sunucu gerekli";
+        statusLine.style.color = "#FDE68A";
+      }
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     REZERVASYON & MODALLAR (KORUNAN İŞLEVLER + GÜNCEL DOĞRULAMA)
+     ------------------------------------------------------------------------ */
+  function switchReservationTab(tabName) {
+    document.querySelectorAll(".res-tab-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.resTab === tabName);
+    });
+    document.getElementById("standardResForm").style.display = tabName === "standard" ? "block" : "none";
+    document.getElementById("eventResForm").style.display = tabName === "event" ? "block" : "none";
+  }
+
+  function populateGameDropdown() {
+    const select = document.getElementById("stdGame");
+    if (!select) return;
+    select.innerHTML =
+      `<option value="Masada Seçeceğiz">Henüz karar vermedik (Masada seçeceğiz)</option>` +
+      GAMES_DATA.map((g) => `<option value="${escapeHtml(g.name)}">${escapeHtml(g.name)} (${escapeHtml(g.playerLabel)})</option>`).join("");
+  }
+
+  function setDefaultDates() {
+    const d = new Date();
+    const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    ["stdDate", "evtDate"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.min = today;
+        if (!el.value) el.value = today;
+      }
+    });
+  }
+
+  function createReservationInBrowser(payload) {
+    const isEvent = payload.type === "event";
+    if (!payload.full_name) return { ok: false, message: "Lütfen adınızı ve soyadınızı giriniz." };
+    if (isEvent && !payload.group_name) return { ok: false, message: "Lütfen topluluk veya grup adını giriniz." };
+    if (!payload.date || !payload.time) return { ok: false, message: "Lütfen geçerli bir tarih ve saat seçiniz." };
+    if (!payload.kvkk_accepted) return { ok: false, message: "Devam etmek için KVKK Aydınlatma Metni onayını işaretleyiniz." };
+
+    const prefix = isEvent ? "ETK" : "PBZ";
+    const code = `${prefix}-${Math.random().toString(16).slice(2, 6).toUpperCase()}`;
+    const record = {
+      ...payload,
+      code,
+      created_at: new Date().toISOString().slice(0, 16).replace("T", " "),
+      summary_title: isEvent
+        ? `${payload.group_name} — ${payload.event_type}`
+        : `${payload.full_name} — ${payload.guest_count} Kişilik Masa`
+    };
+
+    let list = [];
+    try {
+      list = JSON.parse(localStorage.getItem(STORAGE_RESERVATIONS) || "[]");
+    } catch (_) {}
+    list.unshift(record);
+    try {
+      localStorage.setItem(STORAGE_RESERVATIONS, JSON.stringify(list.slice(0, 20)));
+    } catch (_) {}
+
+    if (state.currentUser) {
+      awardBrowserPoints(100, `Rezervasyon Onayı (${code})`);
+      state.currentUser.reservations = state.currentUser.reservations || [];
+      state.currentUser.reservations.unshift(record);
+      const users = loadBrowserUsers();
+      users[state.currentUser.email] = state.currentUser;
+      saveBrowserUsers(users);
+    }
+
+    const htmlBody = wrapBrowserEmailHtml(
+      isEvent ? "Etkinlik Rezervasyon Talebiniz Alındı!" : "Masa Rezervasyonunuz Onaylandı!",
+      `Play ProBiz Bandırma • Kod: ${code}`,
+      `<p>Merhaba <strong>${escapeHtml(payload.full_name)}</strong>, Play ProBiz rezervasyonunuz oluşturuldu.</p>
+       <p><strong>Tarih &amp; Saat:</strong> ${escapeHtml(payload.date)} • ${escapeHtml(payload.time)}<br/>
+       <strong>Kişi Sayısı:</strong> ${escapeHtml(String(payload.guest_count))}<br/>
+       <strong>Masa Ücreti:</strong> 0 ₺</p>`,
+      isEvent ? "ETKİNLİK" : "REZERVASYON"
+    );
+
+    const emailNotification = {
+      id: `MAIL-${Date.now()}`,
+      recipient: payload.email || state.currentUser?.email || "misafir@playprobiz.com",
+      subject: `🎲 Play ProBiz Rezervasyon Onayı — ${code}`,
+      html: htmlBody,
+      created_at: new Date().toISOString().slice(0, 19),
+      status: "preview_only",
+      notice: "Rezervasyon özetiniz dijital bildirimlerinize eklendi."
+    };
+
+    return { ok: true, reservation: record, email_notification: emailNotification };
+  }
+
+  function renderConfirmationSummary(res) {
+    const mount = document.getElementById("reservationConfirmationMount");
+    if (!mount || !res) return;
+    mount.innerHTML = `
+      <div class="glass-card" style="padding:24px; border-color:rgba(16,185,129,0.5);">
+        <span class="source-badge source-live">✅ REZERVASYON ONAYLANDI</span>
+        <h3 style="font-size:1.18rem; font-weight:800; margin:10px 0 6px;">${escapeHtml(res.summary_title)}</h3>
+        <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:12px;">
+          Kod: <strong style="color:#6EE7B7;">${escapeHtml(res.code)}</strong> • ${escapeHtml(res.date)} ${escapeHtml(res.time)} • Masa Ücreti: 0 ₺
+        </p>
+        <button type="button" class="btn btn-secondary btn-sm" id="openLatestEmailFromConfBtn">📬 Onay Özetini Görüntüle</button>
+      </div>
+    `;
+    document.getElementById("openLatestEmailFromConfBtn")?.addEventListener("click", () => openInboxModal(0));
+  }
+
+  function refreshRecentReservations() {
+    let list = [];
+    try {
+      list = JSON.parse(localStorage.getItem(STORAGE_RESERVATIONS) || "[]");
+    } catch (_) {}
+    const countEl = document.getElementById("recentResCount");
+    const box = document.getElementById("recentReservationsList");
+    if (countEl) countEl.textContent = `${list.length} kayıt`;
+    if (!box) return;
+    if (list.length === 0) {
+      box.innerHTML = `<p style="font-size:0.85rem; color:var(--text-dim);">Henüz kayıtlı bir rezervasyon yok.</p>`;
+      return;
+    }
+    box.innerHTML = list
+      .slice(0, 6)
+      .map(
+        (r) => `
+        <div class="recent-res-item">
+          <div>
+            <strong>${escapeHtml(r.type === "event" ? `🎉 ${r.group_name}` : `🎲 ${r.full_name}`)}</strong>
+            <small>${escapeHtml(r.date)} • ${escapeHtml(r.time)} • ${escapeHtml(String(r.guest_count))} Kişi</small>
+          </div>
+          <span class="tag">${escapeHtml(r.code)}</span>
+        </div>
+      `
+      )
+      .join("");
+  }
+
+  function submitReservation(payload, formEl) {
+    const res = createReservationInBrowser(payload);
+    if (!res.ok) {
+      showToast("⚠️ " + res.message);
+      return;
+    }
+    formEl.reset();
+    setDefaultDates();
+    renderConfirmationSummary(res.reservation);
+    refreshRecentReservations();
+    if (res.email_notification) pushInboxNotification(res.email_notification, false);
+    launchNeonConfetti(90);
+    showToast(`🎉 Rezervasyonunuz onaylandı! Kod: ${res.reservation.code}`);
+  }
+
+  function openModal(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.add("open");
+    const closeBtn = el.querySelector(".modal-close");
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeModal(id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove("open");
+  }
+
+  function openLegalModal(type) {
+    const item = LEGAL_CONTENT[type] || LEGAL_CONTENT.kvkk;
+    document.getElementById("legalModalTitle").textContent = item.title;
+    document.getElementById("legalModalBody").innerHTML = item.html;
+    openModal("legalModal");
+  }
+
+  function restoreSession() {
+    try {
+      const savedInbox = JSON.parse(localStorage.getItem(STORAGE_INBOX) || "[]");
+      if (Array.isArray(savedInbox)) state.inbox = savedInbox;
+      const activeEmail = localStorage.getItem(STORAGE_ACTIVE_EMAIL);
+      if (activeEmail) {
+        const users = loadBrowserUsers();
+        if (users[activeEmail]) state.currentUser = users[activeEmail];
+      }
+    } catch (_) {}
+    updateClubNavUI();
+    updateInboxBadge();
+  }
+
+  /* ------------------------------------------------------------------------
+     OLAY BAĞLANTILARI (EVENT BINDING)
+     ------------------------------------------------------------------------ */
+  function bindEvents() {
+    document.querySelectorAll("[data-nav]").forEach((el) => {
+      el.addEventListener("click", (ev) => {
+        ev.preventDefault();
+        navigateTo(el.dataset.nav);
+      });
+    });
+
+    const mobileBtn = document.getElementById("mobileMenuBtn");
+    const navLinks = document.getElementById("navLinks");
+    if (mobileBtn && navLinks) {
+      mobileBtn.addEventListener("click", () => {
+        const open = navLinks.classList.toggle("open");
+        mobileBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    }
+
+    // Footer Club VIP bağlantısı
+    document.getElementById("footerClubBtn")?.addEventListener("click", () => {
+      if (state.currentUser) navigateTo("club");
+      else openModal("authModal");
+    });
+    document.getElementById("clubOpenInboxBtn")?.addEventListener("click", () => openInboxModal(0));
+    document.getElementById("clubLogoutBtn")?.addEventListener("click", logoutMember);
+    document.getElementById("inboxSelectDropdown")?.addEventListener("change", (e) => {
+      renderInboxEmailAt(Number(e.target.value));
+    });
+
+    // Global Şans Çarkı (Sağ alt sabit ikon + Ana Sayfa & Oyunlar butonları)
+    document.getElementById("globalWheelTrigger")?.addEventListener("click", openLuckyWheelModal);
+    document.getElementById("heroWheelJumpBtn")?.addEventListener("click", openLuckyWheelModal);
+    document.getElementById("gamesToWheelBtn")?.addEventListener("click", openLuckyWheelModal);
+    document.getElementById("spinWheelBtn")?.addEventListener("click", spinLuckyWheel);
+    document.getElementById("wheelReserveBtn")?.addEventListener("click", () => {
+      const w = state.wheel.lastWinner;
+      if (!w) return;
+      const sel = document.getElementById("stdGame");
+      const notes = document.getElementById("stdNotes");
+      if (sel) sel.value = w.game;
+      if (notes) notes.value = `🎡 Şanslı Masa Çarkı Kombini: ${w.game} + ${w.dessert}`;
+      closeModal("luckyWheelModal");
+      switchReservationTab("standard");
+      navigateTo("reservation");
+      showToast(`🎲 ${w.game} + ${w.dessert} rezervasyon formuna aktarıldı!`);
+    });
+
+    // Oyun Filtreleri
+    document.querySelectorAll("#playerFilterGroup .filter-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        state.filterPlayer = pill.dataset.player;
+        document.querySelectorAll("#playerFilterGroup .filter-pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        renderGames();
+      });
+    });
+
+    document.querySelectorAll("#categoryFilterGroup .filter-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        state.filterCategory = pill.dataset.category;
+        document.querySelectorAll("#categoryFilterGroup .filter-pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        renderGames();
+      });
+    });
+
+    document.getElementById("gameSearchInput")?.addEventListener("input", (e) => {
+      state.filterQuery = e.target.value;
+      renderGames();
+    });
+    document.getElementById("resetGameFiltersBtn")?.addEventListener("click", resetGameFilters);
+
+    // Menü Sekmeleri & Detay Modalı "Masa Ayırt"
+    document.querySelectorAll("#menuTabs .menu-tab").forEach((btn) => {
+      btn.addEventListener("click", () => applyMenuTab(btn.dataset.menuTab));
+    });
+    document.getElementById("detailReserveBtn")?.addEventListener("click", () => {
+      closeModal("dessertDetailModal");
+      if (state.detailItem) {
+        const notes = document.getElementById("stdNotes");
+        if (notes) notes.value = `🍰 Kafede denemek istediğimiz lezzet: ${state.detailItem.name}`;
+      }
+      switchReservationTab("standard");
+      navigateTo("reservation");
+    });
+
+    // Mağaza Kategori Filtreleri
+    document.querySelectorAll("#storeCategoryFilter .filter-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.magaza.category = btn.dataset.storeCat || "all";
+        document.querySelectorAll("#storeCategoryFilter .filter-pill").forEach((b) => b.classList.toggle("active", b === btn));
+        renderMagazaProducts();
+      });
+    });
+
+    // AI Bardak Stüdyosu Kontrolleri (Anlık Canlı Güncelleme)
+    const dropzone = document.getElementById("uploadDropzone");
+    const fileInput = document.getElementById("mugPhotoInput");
+    if (dropzone && fileInput) {
+      dropzone.addEventListener("click", () => fileInput.click());
+      dropzone.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          fileInput.click();
+        }
+      });
+      dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("dragover"); });
+      dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+      dropzone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dropzone.classList.remove("dragover");
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) handleUploadedFile(e.dataTransfer.files[0]);
+      });
+      fileInput.addEventListener("change", (e) => {
+        if (e.target.files && e.target.files[0]) handleUploadedFile(e.target.files[0]);
+      });
+    }
+
+    document.querySelectorAll(".demo-photo-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".demo-photo-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const imgEl = btn.querySelector("img");
+        loadImageIntoStudio(imgEl ? imgEl.src : btn.dataset.src, btn.dataset.demo || "").then(() => {
+          showToast(`🎯 Örnek fotoğraf yüklendi: ${btn.querySelector("span").textContent}`);
+        });
+      });
+    });
+
+    document.getElementById("clearPhotoBtn")?.addEventListener("click", () => {
+      state.mug.photoImg = null;
+      state.mug.photoDataUrl = "";
+      state.mug.aiTransformedImg = null;
+      state.mug.aiTransformedUniverse = "";
+      state.mug.showBeforeOriginal = false;
+      state.mug.demoTag = "";
+      if (fileInput) fileInput.value = "";
+      document.querySelectorAll(".demo-photo-btn").forEach((b) => b.classList.remove("active"));
+      updateCanvasStatusTag();
+      drawMugCanvas();
+      showStudioAlert("");
+      showToast("Fotoğraf kaldırıldı.");
+    });
+
+    document.querySelectorAll("#gameUniverseGroup .universe-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectGameUniverse(btn.dataset.universe || "original");
+        const u = GAME_UNIVERSES[state.mug.gameUniverse];
+        showToast(`🌌 ${u.name} önizlemesi bardağa uygulandı!`);
+      });
+    });
+
+    document.getElementById("beforeAfterToggleBtn")?.addEventListener("click", () => {
+      if (state.mug.gameUniverse === "original") {
+        showToast("Öncesi/Sonrası karşılaştırması için önce 6 oyun evreninden birini seçin.");
+        return;
+      }
+      state.mug.showBeforeOriginal = !state.mug.showBeforeOriginal;
+      updateUniverseBadgeUI();
+      drawMugCanvas();
+    });
+
+    document.querySelectorAll("#cupColorGroup .swatch-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.mug.cupColor = btn.dataset.color;
+        document.querySelectorAll("#cupColorGroup .swatch-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        updateCanvasStatusTag();
+        drawMugCanvas();
+      });
+    });
+
+    document.querySelectorAll("#lidColorGroup .swatch-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.mug.lidColor = btn.dataset.lid;
+        document.querySelectorAll("#lidColorGroup .swatch-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        updateCanvasStatusTag();
+        drawMugCanvas();
+      });
+    });
+
+    document.querySelectorAll("#printStyleGroup .swatch-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.mug.printStyle = btn.dataset.style;
+        document.querySelectorAll("#printStyleGroup .swatch-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        updateCanvasStatusTag();
+        drawMugCanvas();
+      });
+    });
+
+    document.getElementById("mugCustomSloganInput")?.addEventListener("input", (e) => {
+      state.mug.slogan = e.target.value.trim();
+      drawMugCanvas();
+    });
+
+    const rotSlider = document.getElementById("mugRotateSlider");
+    const zoomSlider = document.getElementById("mugZoomSlider");
+    const panXSlider = document.getElementById("mugPanXSlider");
+    const panYSlider = document.getElementById("mugPanYSlider");
+
+    rotSlider?.addEventListener("input", () => {
+      state.mug.rotationDeg = Number(rotSlider.value);
+      document.getElementById("mugRotateVal").textContent = `${state.mug.rotationDeg > 0 ? "+" : ""}${state.mug.rotationDeg}°`;
+      updateCanvasStatusTag();
+      drawMugCanvas();
+    });
+    zoomSlider?.addEventListener("input", () => {
+      state.mug.zoomPct = Number(zoomSlider.value);
+      document.getElementById("mugZoomVal").textContent = `${state.mug.zoomPct}%`;
+      drawMugCanvas();
+    });
+    panXSlider?.addEventListener("input", () => {
+      state.mug.panX = Number(panXSlider.value);
+      document.getElementById("mugPanXVal").textContent = String(state.mug.panX);
+      drawMugCanvas();
+    });
+    panYSlider?.addEventListener("input", () => {
+      state.mug.panY = Number(panYSlider.value);
+      document.getElementById("mugPanYVal").textContent = String(state.mug.panY);
+      drawMugCanvas();
+    });
+
+    document.getElementById("resetMugTransformBtn")?.addEventListener("click", () => {
+      state.mug.rotationDeg = 0;
+      state.mug.zoomPct = 100;
+      state.mug.panX = 0;
+      state.mug.panY = 0;
+      if (rotSlider) rotSlider.value = "0";
+      if (zoomSlider) zoomSlider.value = "100";
+      if (panXSlider) panXSlider.value = "0";
+      if (panYSlider) panYSlider.value = "0";
+      document.getElementById("mugRotateVal").textContent = "0°";
+      document.getElementById("mugZoomVal").textContent = "100%";
+      document.getElementById("mugPanXVal").textContent = "0";
+      document.getElementById("mugPanYVal").textContent = "0";
+      updateCanvasStatusTag();
+      drawMugCanvas();
+    });
+
+    document.getElementById("showSloganOnMug")?.addEventListener("change", (e) => {
+      state.mug.showSlogan = e.target.checked;
+      drawMugCanvas();
+    });
+
+    document.getElementById("downloadMugBtn")?.addEventListener("click", () => {
+      const canvas = document.getElementById("mugCanvas");
+      if (!canvas) return;
+      const link = document.createElement("a");
+      link.download = `play-probiz-${state.mug.gameUniverse}-${state.mug.cupColor}-${state.mug.printStyle}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showToast("💾 Bardak tasarımınız PNG olarak indirildi!");
+    });
+
+    document.getElementById("transformUniverseBtn")?.addEventListener("click", applyUniversePreview);
+    document.getElementById("analyzeMugBtn")?.addEventListener("click", runMugAnalysis);
+
+    // Kural Kurabiyesi Sohbet Olayları
+    document.querySelectorAll("#refereeGameGroup .filter-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.kural.selectedGame = btn.dataset.refGame || "Genel";
+        document.querySelectorAll("#refereeGameGroup .filter-pill").forEach((b) => b.classList.toggle("active", b === btn));
+        const mood = document.getElementById("kuralMascotMood");
+        if (mood) mood.textContent = `${state.kural.selectedGame} seçildi — sorunu yazabilirsin!`;
+      });
+    });
+
+    document.querySelectorAll("#refereeQuickChips .quick-chip-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        sendKuralMessage(btn.dataset.chipQ, btn.dataset.chipGame || "Genel");
+      });
+    });
+
+    document.getElementById("kuralNewChatBtn")?.addEventListener("click", resetKuralChat);
+
+    const kuralForm = document.getElementById("kuralChatForm");
+    const kuralInput = document.getElementById("kuralChatInput");
+    if (kuralForm) {
+      kuralForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        sendKuralMessage();
+      });
+    }
+    if (kuralInput) {
+      kuralInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault();
+          sendKuralMessage();
+        }
+      });
+      kuralInput.addEventListener("input", () => {
+        kuralInput.style.height = "auto";
+        kuralInput.style.height = `${Math.min(120, kuralInput.scrollHeight)}px`;
+      });
+    }
+
+    // Rezervasyon Formları
+    document.querySelectorAll(".res-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchReservationTab(btn.dataset.resTab));
+    });
+
+    document.getElementById("standardResForm")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      submitReservation(
+        {
+          type: "standard",
+          full_name: document.getElementById("stdFullName").value.trim(),
+          email: document.getElementById("stdEmail").value.trim(),
+          phone: document.getElementById("stdPhone").value.trim(),
+          guest_count: Number(document.getElementById("stdGuests").value),
+          preferred_game: document.getElementById("stdGame").value,
+          date: document.getElementById("stdDate").value,
+          time: document.getElementById("stdTime").value,
+          notes: document.getElementById("stdNotes").value.trim(),
+          kvkk_accepted: document.getElementById("stdKvkk").checked
+        },
+        e.target
+      );
+    });
+
+    document.getElementById("eventResForm")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      submitReservation(
+        {
+          type: "event",
+          event_type: document.getElementById("evtType").value,
+          group_name: document.getElementById("evtGroupName").value.trim(),
+          full_name: document.getElementById("evtFullName").value.trim(),
+          email: document.getElementById("evtEmail").value.trim(),
+          guest_count: Number(document.getElementById("evtGuests").value),
+          date: document.getElementById("evtDate").value,
+          time: document.getElementById("evtTime").value,
+          phone: document.getElementById("evtPhone").value.trim(),
+          souvenir_mug_requested: document.getElementById("evtSouvenirMug").checked,
+          special_requests: document.getElementById("evtSpecial").value.trim(),
+          kvkk_accepted: document.getElementById("evtKvkk").checked
+        },
+        e.target
+      );
+    });
+
+    // Club VIP Profil & Auth Modal
+    const vipCard = document.getElementById("vipHoloCard");
+    if (vipCard && !prefersReducedMotion()) {
+      vipCard.addEventListener("mousemove", (e) => {
+        const r = vipCard.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width;
+        const py = (e.clientY - r.top) / r.height;
+        vipCard.style.setProperty("--hx", `${(px * 100).toFixed(1)}%`);
+        vipCard.style.setProperty("--hy", `${(py * 100).toFixed(1)}%`);
+        vipCard.style.transform = `rotateX(${((py - 0.5) * -14).toFixed(2)}deg) rotateY(${((px - 0.5) * 16).toFixed(2)}deg)`;
+      });
+      vipCard.addEventListener("mouseleave", () => {
+        vipCard.style.transform = "";
+      });
+    }
+
+    document.querySelectorAll("#clubHistoryTabs .menu-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tab = btn.dataset.clubTab;
+        document.querySelectorAll("#clubHistoryTabs .menu-tab").forEach((b) => b.classList.toggle("active", b === btn));
+        document.getElementById("clubTabRewards").style.display = tab === "rewards" ? "block" : "none";
+        document.getElementById("clubTabCustomize").style.display = tab === "customize" ? "block" : "none";
+        document.getElementById("clubTabReservations").style.display = tab === "reservations" ? "block" : "none";
+        document.getElementById("clubTabMugs").style.display = tab === "mugs" ? "block" : "none";
+        document.getElementById("clubTabPoints").style.display = tab === "points" ? "block" : "none";
+      });
+    });
+
+    document.querySelectorAll("#authModalTabs .modal-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tab = btn.dataset.authTab;
+        document.querySelectorAll("#authModalTabs .modal-tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        document.getElementById("registerForm").style.display = tab === "register" ? "block" : "none";
+        document.getElementById("loginForm").style.display = tab === "login" ? "block" : "none";
+      });
+    });
+
+    document.getElementById("registerForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const pw = document.getElementById("regPassword").value;
+      const pwConfirm = document.getElementById("regPasswordConfirm").value;
+      if (pw !== pwConfirm) {
+        showToast("⚠️ Girdiğiniz şifreler eşleşmiyor. Lütfen tekrar kontrol edin.");
+        return;
+      }
+      const res = await registerMember(
+        document.getElementById("regFullName").value,
+        document.getElementById("regEmail").value,
+        pw
+      );
+      if (!res.ok) {
+        showToast("⚠️ " + res.message);
+        return;
+      }
+      e.target.reset();
+      closeModal("authModal");
+      launchNeonConfetti(100);
+      showToast("🎉 " + res.message);
+      navigateTo("club");
+    });
+
+    document.getElementById("loginForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const res = await loginMember(
+        document.getElementById("loginEmail").value,
+        document.getElementById("loginPassword").value
+      );
+      if (!res.ok) {
+        showToast("⚠️ " + res.message);
+        return;
+      }
+      e.target.reset();
+      closeModal("authModal");
+      showToast("👑 " + res.message);
+      navigateTo("club");
+    });
+
+    const ppFileInput = document.getElementById("ppFileInput");
+    document.getElementById("uploadPpBtn")?.addEventListener("click", () => ppFileInput?.click());
+    ppFileInput?.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement("canvas");
+          c.width = 180;
+          c.height = 180;
+          const ctx = c.getContext("2d");
+          const minSide = Math.min(img.width, img.height);
+          ctx.drawImage(img, (img.width - minSide) / 2, (img.height - minSide) / 2, minSide, minSide, 0, 0, 180, 180);
+          state.draftAvatar = c.toDataURL("image/jpeg", 0.82);
+          document.getElementById("ppEditorPreview").innerHTML = renderAvatarHtml(state.draftAvatar);
+          document.getElementById("vipCardAvatar").innerHTML = renderAvatarHtml(state.draftAvatar);
+          showToast("📸 Profil fotoğrafı önizlendi — kaydetmeyi unutma!");
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+    document.getElementById("clearPpBtn")?.addEventListener("click", () => {
+      state.draftAvatar = "";
+      if (ppFileInput) ppFileInput.value = "";
+      document.getElementById("ppEditorPreview").innerHTML = "👑";
+      document.getElementById("vipCardAvatar").innerHTML = "👑";
+    });
+    document.querySelectorAll("#presetAvatarsRow .preset-avatar-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.draftAvatar = btn.dataset.emoji || "👑";
+        document.getElementById("ppEditorPreview").innerHTML = renderAvatarHtml(state.draftAvatar);
+        document.getElementById("vipCardAvatar").innerHTML = renderAvatarHtml(state.draftAvatar);
+      });
+    });
+    document.querySelectorAll("#vipThemeSwatches .theme-swatch-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.draftTheme = btn.dataset.cardTheme || "purple";
+        document.querySelectorAll("#vipThemeSwatches .theme-swatch-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        const card = document.getElementById("vipHoloCard");
+        if (card) card.className = `vip-holo-card theme-${state.draftTheme}`;
+      });
+    });
+    document.getElementById("profileCustomizeForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await saveProfileCustomization({
+        full_name: document.getElementById("profFullName").value.trim(),
+        nickname: document.getElementById("profNickname").value.trim(),
+        favorite_game: document.getElementById("profFavGame").value,
+        bio: document.getElementById("profBio").value.trim(),
+        card_theme: state.draftTheme,
+        avatar_data_url: state.draftAvatar
+      });
+    });
+
+    // Yasal & Genel Modal Kapatma + Klavye Erişilebilirliği
+    document.querySelectorAll("[data-legal]").forEach((btn) => {
+      btn.addEventListener("click", () => openLegalModal(btn.dataset.legal));
+    });
+    document.querySelectorAll("[data-close-modal]").forEach((btn) => {
+      btn.addEventListener("click", () => closeModal(btn.dataset.closeModal));
+    });
+    document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) backdrop.classList.remove("open");
+      });
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        document.querySelectorAll(".modal-backdrop.open").forEach((m) => m.classList.remove("open"));
+        const mobileNav = document.getElementById("navLinks");
+        if (mobileNav) mobileNav.classList.remove("open");
+      }
+    });
+
+    window.addEventListener("hashchange", () => {
+      const next = resolveRoute(window.location.hash);
+      if (next !== state.currentPage) navigateTo(next, { instant: true });
+    });
+  }
+
+  function init() {
+    restoreSession();
+    initHeroTicker();
+    renderGames();
+    renderMenu();
+    renderMagazaProducts();
+    populateGameDropdown();
+    setDefaultDates();
+    updateCanvasStatusTag();
+    drawMugCanvas();
+    drawLuckyWheel();
+    resetKuralChat();
+    bindEvents();
+    refreshRecentReservations();
+    checkBackendHealth();
+
+    const initialHash = window.location.hash;
+    if (initialHash) {
+      const target = resolveRoute(initialHash);
+      if (target !== "home" && target !== "club") {
+        navigateTo(target, { instant: true });
+      }
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", init);
+})();
