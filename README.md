@@ -12,7 +12,7 @@ YBS3159 Üretici Yapay Zekâ dersi final projesi · Team ProBiz
 
 | Parça | Klasör | Durum |
 |---|---|---|
-| 1. Web sitesi (front-end) | `website/` | 9 ayrı sayfa, ortak tasarım token'ları (`css/tokens.css`) ve erişilebilir navigasyon (İstem 08) |
+| 1. Web sitesi (front-end) | `website/` | 11 ayrı sayfa (Galeri ve İletişim dahil), ortak tasarım token'ları ve erişilebilir navigasyon (İstem 08–09); formlar henüz sunucuya bağlı değil |
 | 1. Web sitesi (back-end) | `backend/` | Eski Python sunucusu mevcut; Vercel + Supabase + Resend'e taşınacak |
 | 2. CRM paneli | `crm/` | Henüz başlanmadı |
 | 3. Yapay zekâ uygulaması | `ai-app/` | Kural Kurabiyesi masaüstü uygulamasına dönüştürülecek |

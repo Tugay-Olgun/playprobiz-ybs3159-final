@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galeri — Play ProBiz</title>
+  <meta name="description" content="Play ProBiz kafesinin atmosferi, kutu oyunu masaları ve oyun temalı konsept tatlılarından yapay zekâ ile üretilmiş konsept görseller." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231B0B3B'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-size='36'%3E%F0%9F%8E%B2%3C/text%3E%3C/svg%3E" />
+  <link rel="preload" href="assets/fonts/baloo-2-latin-ext-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-ext-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="gallery">
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <a class="skip-link" href="#ana-icerik">Ana içeriğe geç</a>
+  <header class="navbar" role="banner">
+    <div class="navbar-inner">
+      <a class="brand-btn" href="index.html" data-nav="home" aria-label="Play ProBiz Ana Sayfa">
+        <img src="assets/logo.webp" alt="Play ProBiz" class="brand-logo" width="180" height="104" />
+      </a>
+
+      <nav aria-label="Ana menü">
+        <ul class="nav-links" id="navLinks">
+          <li><a class="nav-link" href="oyunlar.html" data-nav="games">🎲 Oyunlar</a></li>
+          <li><a class="nav-link" href="menu.html" data-nav="menu">🍰 Menü</a></li>
+          <li><a class="nav-link" href="kural-kurabiyesi.html" data-nav="kural-kurabiyesi">🍪 Kural Kurabiyesi</a></li>
+          <li><a class="nav-link" href="bardak-studyosu.html" data-nav="mug-studio">🥤 AI Bardak</a></li>
+          <li><a class="nav-link" href="galeri.html" data-nav="gallery" aria-current="page">📸 Galeri</a></li>
+          <li><a class="nav-link" href="hakkimizda.html" data-nav="about">💜 Hakkımızda</a></li>
+          <li><a class="nav-link" href="iletisim.html" data-nav="contact">✉️ İletişim</a></li>
+          <li class="nav-cta-item"><a class="btn btn-primary nav-cta" href="rezervasyon.html" data-nav="reservation">📅 Masa Ayırt</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menüyü aç veya kapat" aria-expanded="false" aria-controls="navLinks">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrapper" id="ana-icerik" tabindex="-1">
+    <section class="page-section active" id="page-gallery" aria-label="Galeri">
+      <div class="page-hero-banner">
+        <h1>📸 Galeri</h1>
+        <p>Mor neon ışıklar, raflar dolusu kutu oyunu ve oyun temalı tatlılar: Play ProBiz'de bir akşam böyle görünüyor. Görsele dokunarak büyütebilirsin.</p>
+      </div>
+
+      <p class="gallery-note" role="note">ℹ️ Bu sayfadaki görseller yapay zekâ ile üretilmiş konsept görsellerdir; gerçek mekân fotoğrafı değildir.</p>
+
+      <ul class="gallery-grid" id="galleryGrid">
+        <li class="gallery-item">
+          <button type="button" class="gallery-trigger" data-gallery-index="0" data-full="assets/hero.webp" aria-label="Büyüt: Kafe atmosferi">
+            <img src="assets/hero-sm.webp" alt="Akşam saatlerinde Play ProBiz kafesinde masada kutu oyunu oynayıp gülen arkadaş grubu; arkada mor neon ışıklı oyun rafları" width="640" height="480" loading="lazy" decoding="async" />
+            <span class="gallery-caption">Kafe atmosferi</span>
+            <span class="gallery-zoom" aria-hidden="true">Büyüt</span>
+          </button>
+        </li>
+        <li class="gallery-item">
+          <button type="button" class="gallery-trigger" data-gallery-index="1" data-full="assets/demo_friends.webp" aria-label="Büyüt: Arkadaşlarla oyun gecesi">
+            <img src="assets/demo_friends.webp" alt="Kutu oyunu masasında selfie çeken dört arkadaş; önlerinde Catan kutusu ve kahve fincanları" width="640" height="480" loading="lazy" decoding="async" />
+            <span class="gallery-caption">Arkadaşlarla oyun gecesi</span>
+            <span class="gallery-zoom" aria-hidden="true">Büyüt</span>
+          </button>
+        </li>
+        <li class="gallery-item">
+          <button type="button" class="gallery-trigger" data-gallery-index="2" data-full="assets/demo_boardgame.webp" aria-label="Büyüt: Oyun ve kahve">
+            <img src="assets/demo_boardgame.webp" alt="Ahşap masada kart oyunu, renkli zarlar ve köpüklü latte" width="640" height="480" loading="lazy" decoding="async" />
+            <span class="gallery-caption">Oyun ve kahve</span>
+            <span class="gallery-zoom" aria-hidden="true">Büyüt</span>
+          </button>
+        </li>
+        <li class="gallery-item">
+          <button type="button" class="gallery-trigger" data-gallery-index="3" data-full="assets/demo_cat.webp" aria-label="Büyüt: Kafenin maskot kedisi">
+            <img src="assets/demo_cat.webp" alt="Mor papyon takmış gri kafe kedisi, yanında sıcak çikolata ve zarlar" width="640" height="480" loading="lazy" decoding="async" />
+            <span class="gallery-caption">Kafenin maskot kedisi</span>
+            <span class="gallery-zoom" aria-hidden="true">Büyüt</span>
+          </button>
+        </li>
+        <li class="gallery-item">
+          <button type="button" class="gallery-trigger" data-gallery-index="4" data-full="assets/drinks_bar.webp" aria-label="Büyüt: İçecek barı">
+            <img src="assets/drinks_bar-sm.webp" alt="Bar tezgâhında karamelli milkshake, böğürtlenli milkshake ve naneli limonata" width="640" height="480" loading="lazy" decoding="async" />
+            <span class="gallery-caption">İçecek barı</span>
+            <span class="gallery-zoom" aria-hidden="true">Büyüt</span>
+          </button>
+        </li>
+        <li class="gallery-item">
+          <button type="button" class="gallery-trigger" data-gallery-index="5" data-full="assets/c_monopoly.webp" aria-label="Büyüt: Monopoly Pastası">
+            <img src="assets/c_monopoly-sm.webp" alt="Üzerinde mini evler, zarlar ve silindir şapka süsü olan çikolatalı Monopoly Pastası" width="640" height="480" loading="lazy" decoding="async" />
+            <span class="gallery-caption">Monopoly Pastası</span>
+            <span class="gallery-zoom" aria-hidden="true">Büyüt</span>
+          </button>
+        </li>
+        <li class="gallery-item">
+          <button type="button" class="gallery-trigger" data-gallery-index="6" data-full="assets/c_uno.webp" aria-label="Büyüt: UNO Cheesecake">
+            <img src="assets/c_uno-sm.webp" alt="Makaron ve orman meyveleriyle süslenmiş UNO Cheesecake dilimi" width="640" height="480" loading="lazy" decoding="async" />
+            <span class="gallery-caption">UNO Cheesecake</span>
+            <span class="gallery-zoom" aria-hidden="true">Büyüt</span>
+          </button>
+        </li>
+        <li class="gallery-item">
+          <button type="button" class="gallery-trigger" data-gallery-index="7" data-full="assets/c_catan.webp" aria-label="Büyüt: Catan Cookie">
+            <img src="assets/c_catan-sm.webp" alt="Renkli altıgen şekerlemelerle süslenmiş büyük Catan Cookie" width="640" height="480" loading="lazy" decoding="async" />
+            <span class="gallery-caption">Catan Cookie</span>
+            <span class="gallery-zoom" aria-hidden="true">Büyüt</span>
+          </button>
+        </li>
+        <li class="gallery-item">
+          <button type="button" class="gallery-trigger" data-gallery-index="8" data-full="assets/c_hogwarts.webp" aria-label="Büyüt: Hogwarts Brownie">
+            <img src="assets/c_hogwarts-sm.webp" alt="Altın kanatlı süsle taçlanmış kat kat Hogwarts Brownie" width="640" height="480" loading="lazy" decoding="async" />
+            <span class="gallery-caption">Hogwarts Brownie</span>
+            <span class="gallery-zoom" aria-hidden="true">Büyüt</span>
+          </button>
+        </li>
+        <li class="gallery-item">
+          <button type="button" class="gallery-trigger" data-gallery-index="9" data-full="assets/c_dnd.webp" aria-label="Büyüt: D&amp;D Lava Cake">
+            <img src="assets/c_dnd-sm.webp" alt="Üzerinde D20 zar süsü olan akışkan çikolatalı D&amp;D Lava Cake" width="640" height="480" loading="lazy" decoding="async" />
+            <span class="gallery-caption">D&amp;D Lava Cake</span>
+            <span class="gallery-zoom" aria-hidden="true">Büyüt</span>
+          </button>
+        </li>
+        <li class="gallery-item">
+          <button type="button" class="gallery-trigger" data-gallery-index="10" data-full="assets/game_catan.webp" aria-label="Büyüt: Catan masası">
+            <img src="assets/game_catan-sm.webp" alt="Ahşap masada altıgen ada taşlarıyla kurulmuş Catan oyunu" width="640" height="480" loading="lazy" decoding="async" />
+            <span class="gallery-caption">Catan masası</span>
+            <span class="gallery-zoom" aria-hidden="true">Büyüt</span>
+          </button>
+        </li>
+        <li class="gallery-item">
+          <button type="button" class="gallery-trigger" data-gallery-index="11" data-full="assets/game_jenga.webp" aria-label="Büyüt: Jenga gerilimi">
+            <img src="assets/game_jenga-sm.webp" alt="Kafe masasında bir bloğu yarıya kadar çekilmiş yüksek Jenga kulesi" width="640" height="480" loading="lazy" decoding="async" />
+            <span class="gallery-caption">Jenga gerilimi</span>
+            <span class="gallery-zoom" aria-hidden="true">Büyüt</span>
+          </button>
+        </li>
+      </ul>
+
+      <dialog class="gallery-dialog" id="galleryDialog" aria-labelledby="galleryDialogTitle">
+        <div class="gallery-dialog-inner">
+          <div class="gallery-dialog-bar">
+            <h2 class="gallery-dialog-title" id="galleryDialogTitle">Görsel</h2>
+            <span class="gallery-counter" id="galleryCounter" aria-live="polite">1 / 12</span>
+            <button type="button" class="gallery-close" id="galleryClose" aria-label="Kapat">×</button>
+          </div>
+          <figure class="gallery-figure">
+            <img id="galleryDialogImg" src="" alt="" />
+          </figure>
+          <div class="gallery-dialog-nav">
+            <button type="button" class="btn btn-secondary btn-sm" id="galleryPrev" aria-label="Önceki görsel">← Önceki</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="galleryNext" aria-label="Sonraki görsel">Sonraki →</button>
+          </div>
+        </div>
+      </dialog>
+    </section>
+</main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-grid-v2">
+      <div>
+        <a class="brand-btn" href="index.html" data-nav="home" aria-label="Play ProBiz Ana Sayfa" style="margin-bottom:10px;">
+          <img src="assets/logo.webp" alt="Play ProBiz" style="height:44px; width:auto;" loading="lazy" />
+        </a>
+        <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.6; max-width:320px;">
+          Bandırma'nın yeni nesil kutu oyunu ve konsept tatlı kafesi. Masa ücreti olmadan oyun, lezzet ve topluluk deneyimi.
+        </p>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Keşfet</div>
+        <ul class="footer-nav-list">
+          <li><a class="footer-nav-link" href="oyunlar.html" data-nav="games">🎲 Oyunlar</a></li>
+          <li><a class="footer-nav-link" href="menu.html" data-nav="menu">🍰 Menü</a></li>
+          <li><a class="footer-nav-link" href="bardak-studyosu.html" data-nav="mug-studio">🥤 AI Bardak</a></li>
+          <li><a class="footer-nav-link" href="galeri.html" data-nav="gallery">📸 Galeri</a></li>
+          <li><a class="footer-nav-link" href="hakkimizda.html" data-nav="about">💜 Hakkımızda</a></li>
+          <li><a class="footer-nav-link" href="iletisim.html" data-nav="contact">✉️ İletişim</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Deneyim</div>
+        <ul class="footer-nav-list">
+          <li><a class="footer-nav-link" href="kural-kurabiyesi.html" data-nav="kural-kurabiyesi">🍪 Kural Kurabiyesi</a></li>
+          <li><a class="footer-nav-link" href="magaza.html" data-nav="magaza">🛍️ Mağaza</a></li>
+          <li><a class="footer-nav-link" href="rezervasyon.html" data-nav="reservation">📅 Rezervasyon</a></li>
+          <li><button type="button" class="footer-nav-link" id="footerClubBtn">👑 Play ProBiz Club</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">İletişim &amp; Yasal</div>
+        <ul class="footer-nav-list">
+          <li style="font-size:0.84rem; color:var(--text-muted);">📍 Atatürk Cd. No: 42/B, Bandırma</li>
+          <li style="font-size:0.84rem; color:var(--text-muted);">📞 +90 (266) 714 00 42</li>
+          <li style="font-size:0.84rem; color:var(--text-muted);">📸 Instagram: <strong>@playprobiz</strong></li>
+          <li><button type="button" class="footer-nav-link" data-legal="kvkk">KVKK Aydınlatma Metni</button></li>
+          <li><button type="button" class="footer-nav-link" data-legal="privacy">Gizlilik Politikası</button></li>
+          <li><button type="button" class="footer-nav-link" data-legal="cookies">Çerez &amp; Yerel Depolama</button></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom-bar">
+      <span>© 2026 Play ProBiz • Bandırma Kutu Oyunu &amp; Konsept Tatlı Kafesi</span>
+      <span>Kurucular: Buse Naz Yürek, Tugay Olgun, Ayça Bekçi</span>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       GLOBAL SABİT ŞANS ÇARKI İKONU (TÜM SAYFALARDA SAĞ ALT KÖŞEDE)
+       ====================================================================== -->
+  <button type="button" class="global-wheel-fab" id="globalWheelTrigger" aria-label="Şans Çarkını Aç" aria-haspopup="dialog" aria-controls="luckyWheelModal">
+    <span class="global-wheel-fab-pointer" aria-hidden="true"></span>
+    <span class="global-wheel-fab-tooltip" aria-hidden="true">Şans Çarkını Çevir 🎡</span>
+    <svg class="global-wheel-fab-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="fabGoldRim" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#FDE68A"/>
+          <stop offset="50%" stop-color="#F59E0B"/>
+          <stop offset="100%" stop-color="#C084FC"/>
+        </linearGradient>
+      </defs>
+      <circle cx="50" cy="50" r="46" fill="#180A36" stroke="url(#fabGoldRim)" stroke-width="4.5"/>
+      <path d="M50,50 L50,8 A42,42 0 0,1 79.7,20.3 Z" fill="#6D28D9"/>
+      <path d="M50,50 L79.7,20.3 A42,42 0 0,1 92,50 Z" fill="#DB2777"/>
+      <path d="M50,50 L92,50 A42,42 0 0,1 79.7,79.7 Z" fill="#7C3AED"/>
+      <path d="M50,50 L79.7,79.7 A42,42 0 0,1 50,92 Z" fill="#C026D3"/>
+      <path d="M50,50 L50,92 A42,42 0 0,1 20.3,79.7 Z" fill="#5B21B6"/>
+      <path d="M50,50 L20.3,79.7 A42,42 0 0,1 8,50 Z" fill="#9333EA"/>
+      <path d="M50,50 L8,50 A42,42 0 0,1 20.3,20.3 Z" fill="#A21CAF"/>
+      <path d="M50,50 L20.3,20.3 A42,42 0 0,1 50,8 Z" fill="#4C1D95"/>
+      <circle cx="50" cy="50" r="42" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
+      <circle cx="50" cy="50" r="14" fill="#180A36" stroke="#FDE68A" stroke-width="3"/>
+      <circle cx="50" cy="50" r="5" fill="#FBBF24"/>
+    </svg>
+  </button>
+
+  <!-- ======================================================================
+       GLOBAL ŞANS ÇARKI MODALI (AÇIK DURUM)
+       ====================================================================== -->
+  <div class="modal-backdrop wheel-modal-backdrop" id="luckyWheelModal" role="dialog" aria-modal="true" aria-labelledby="luckyWheelModalTitle">
+    <div class="modal-dialog wheel-modal-dialog">
+      <div class="modal-header">
+        <h2 id="luckyWheelModalTitle">🎡 Play ProBiz Şanslı Masa Çarkı</h2>
+        <button type="button" class="modal-close" data-close-modal="luckyWheelModal" aria-label="Şans Çarkını Kapat">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="wheel-modal-grid">
+          <div class="wheel-modal-stage">
+            <canvas id="luckyWheelCanvas" width="760" height="760" aria-label="Play ProBiz Şanslı Masa Çarkı"></canvas>
+          </div>
+
+          <div>
+            <span class="tag" style="margin-bottom:10px; display:inline-block;">🎲 OYUN &amp; TATLI EŞLEŞTİRİCİ</span>
+            <h3 style="font-size:1.45rem; font-weight:900; margin-bottom:8px;">Masanın Şanslı Kombini</h3>
+            <p style="color:var(--text-muted); font-size:0.92rem; line-height:1.55;">
+              Hangi oyunu oynayıp hangi konsept tatlıyı deneyeceğinize karar veremediniz mi?
+              Çarkı çevirin, masanıza özel <strong>Oyun + Tatlı</strong> eşleşmesi anında belirlensin!
+            </p>
+
+            <div class="wheel-result-box" id="wheelResultBox">
+              <div style="font-size:0.76rem; color:#FDE68A; font-weight:800; letter-spacing:0.08em; text-transform:uppercase;">
+                GÜNÜN ŞANSLI ÖNERİSİ
+              </div>
+              <div id="wheelResultTitle" style="font-size:1.25rem; font-weight:900; margin:6px 0 4px;">
+                Çarkı çevirmeye hazır mısın? 🎲🍰
+              </div>
+              <div id="wheelResultDesc" style="font-size:0.88rem; color:var(--text-muted);">
+                8 özel Play ProBiz oyun ve konsept tatlı kombini seni bekliyor.
+              </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <button type="button" class="btn btn-primary" id="spinWheelBtn">🎡 Çarkı Çevir!</button>
+              <button type="button" class="btn btn-secondary" id="wheelReserveBtn" style="display:none;">📅 Bu Kombinle Masa Ayırt</button>
+            </div>
+
+            <div class="wheel-limit-meta" id="wheelLimitMeta"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 1: PLAY PROBİZ CLUB GİRİŞ YAP / ÜYE OL
+       ====================================================================== -->
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="authModalTitle">👑 Play ProBiz Club</h2>
+        <button type="button" class="modal-close" data-close-modal="authModal" aria-label="Kapat">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-tabs" id="authModalTabs">
+          <button type="button" class="modal-tab-btn active" data-auth-tab="register">✨ Üye Ol (+50 Puan)</button>
+          <button type="button" class="modal-tab-btn" data-auth-tab="login">🔑 Giriş Yap</button>
+        </div>
+
+        <form id="registerForm" novalidate>
+          <p style="font-size:0.86rem;">
+            Üye ol, <strong>PBKDF2-HMAC</strong> güvenliğiyle hesabını koru; anında holografik VIP kartın ve
+            <strong>+50 Club puanın</strong> tanımlansın!
+          </p>
+          <div class="form-field" style="margin-bottom:12px;">
+            <label for="regFullName">Ad Soyad *</label>
+            <input type="text" id="regFullName" class="form-input" placeholder="Adınızı ve soyadınızı giriniz" required />
+          </div>
+          <div class="form-field" style="margin-bottom:12px;">
+            <label for="regEmail">E-posta Adresi *</label>
+            <input type="email" id="regEmail" class="form-input" placeholder="E-posta adresinizi giriniz" required />
+          </div>
+          <div class="form-field" style="margin-bottom:12px;">
+            <label for="regPassword">Şifre (En az 6 karakter) *</label>
+            <input type="password" id="regPassword" class="form-input" placeholder="Şifrenizi giriniz" required />
+          </div>
+          <div class="form-field" style="margin-bottom:16px;">
+            <label for="regPasswordConfirm">Şifre Tekrar *</label>
+            <input type="password" id="regPasswordConfirm" class="form-input" placeholder="Şifrenizi tekrar giriniz" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">🎉 Üye Ol &amp; +50 Puan Kazan</button>
+        </form>
+
+        <form id="loginForm" style="display:none;" novalidate>
+          <div class="form-field" style="margin-bottom:12px;">
+            <label for="loginEmail">E-posta Adresi *</label>
+            <input type="email" id="loginEmail" class="form-input" placeholder="E-posta adresinizi giriniz" required />
+          </div>
+          <div class="form-field" style="margin-bottom:16px;">
+            <label for="loginPassword">Şifre *</label>
+            <input type="password" id="loginPassword" class="form-input" placeholder="Şifrenizi giriniz" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">🔑 Play ProBiz Club'a Giriş Yap</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 2: GELEN KUTUSU BİLDİRİMİ (REZERVASYON & CLUB ÖNİZLEME)
+       ====================================================================== -->
+  <div class="modal-backdrop" id="inboxModal" role="dialog" aria-modal="true" aria-labelledby="inboxModalTitle">
+    <div class="modal-dialog modal-wide">
+      <div class="modal-header">
+        <h2 id="inboxModalTitle">📬 Bildirimlerim</h2>
+        <button type="button" class="modal-close" data-close-modal="inboxModal" aria-label="Kapat">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="inboxEmptyState" style="text-align:center; padding:30px 14px; color:var(--text-muted);">
+          Henüz oluşturulmuş bir bildirim yok. Üye olun, rezervasyon yapın veya kupon kazanın!
+        </div>
+        <div id="inboxViewerWrap" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <span class="source-badge source-fallback" id="inboxStatusPill">Dijital Önizleme</span>
+            <select id="inboxSelectDropdown" class="form-select" style="width:auto; min-width:240px; padding:7px 12px; font-size:0.82rem;" aria-label="Bildirim seç"></select>
+          </div>
+          <div class="email-meta-bar">
+            <div><strong>Konu:</strong> <span id="inboxSubject"></span></div>
+            <div><strong>Alıcı:</strong> <span id="inboxRecipient"></span> • <strong>Tarih:</strong> <span id="inboxDate"></span></div>
+            <div id="inboxNoticeText" style="color:#E0AAFF; font-size:0.8rem;"></div>
+          </div>
+          <iframe id="emailPreviewFrame" class="email-preview-frame" title="HTML E-posta Önizlemesi" sandbox=""></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 3: YAKINDAN İNCELE (TATLI / İÇECEK KAFE DETAYI — SİPARİŞSİZ)
+       ====================================================================== -->
+  <div class="modal-backdrop" id="dessertDetailModal" role="dialog" aria-modal="true" aria-labelledby="dessertDetailTitle">
+    <div class="modal-dialog modal-wide">
+      <div class="modal-header">
+        <h2 id="dessertDetailTitle">Ürün Detayı</h2>
+        <button type="button" class="modal-close" data-close-modal="dessertDetailModal" aria-label="Kapat">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="dessert-detail-grid">
+          <div class="dessert-detail-photo">
+            <img id="detailImg" src="assets/c_chimney.webp" alt="Ürün görseli" />
+            <span class="menu-ribbon" id="detailRibbon"></span>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+              <span class="tag" id="detailCategoryBadge">Konsept Oyun Tatlısı</span>
+              <span class="price-tag" id="detailPrice" style="font-size:1.35rem;">155 ₺</span>
+            </div>
+            <p id="detailDesc" style="margin:0; font-size:0.95rem; color:var(--text-main); line-height:1.6;"></p>
+            <div style="padding:11px 14px; border-radius:12px; background:rgba(123,44,191,0.2); border:1px solid var(--border-subtle); font-size:0.85rem;">
+              🎲 <strong>Önerilen Oyun Eşleşmesi:</strong> <span id="detailPairing"></span>
+            </div>
+            <div class="menu-detail-cafe-note">
+              <span>☕ Bandırma kafemizde masanızda servis edilir • Masa Ücreti: 0 ₺</span>
+              <button type="button" class="btn btn-primary btn-sm" id="detailReserveBtn">📅 Masa Ayırt</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 4: KVKK / GİZLİLİK / ÇEREZ AYDINLATMA METİNLERİ
+       ====================================================================== -->
+  <div class="modal-backdrop" id="legalModal" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="legalModalTitle">KVKK Aydınlatma Metni</h2>
+        <button type="button" class="modal-close" data-close-modal="legalModal" aria-label="Kapat">✕</button>
+      </div>
+      <div class="modal-body" id="legalModalBody"></div>
+      <div style="text-align:right; margin-top:16px;">
+        <button type="button" class="btn btn-primary btn-sm" data-close-modal="legalModal">Okudum, Anladım</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Bildirimi -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>

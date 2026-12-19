@@ -95,3 +95,43 @@ Dokuz `.html` sayfası, `css/tokens.css`, `css/style.css`, `js/app.js`, `assets/
 **Doğrulama:** Testler Playwright ile Chrome'da otomatik çalıştırıldı (9 sayfa × 4 ekran genişliği).
 
 **Bilinen sınırlar (sonraki istemlerde ele alınacak):** Hero için ayrı mobil kadraj (`<picture>`) yok; Galeri ve İletişim formu sayfaları henüz yok; rezervasyon kaydı hâlâ tarayıcıda tutuluyor.
+
+---
+
+## İSTEM 09 · Hero mobil kadrajı, Galeri ve İletişim sayfaları
+Parça: Web sitesi / Front-end   Araç: Claude   Tarih: 19.12.2026   Etiket: [ORİJİNAL]
+
+**C — Context (Bağlam):**
+Play ProBiz sitesi İstem 08 ile 9 ayrı sayfaya bölündü; `css/tokens.css`, ortak header/footer ve `js/app.js` hazır. Rubriğe göre hâlâ üç açık var: (1) Hero görselinin telefon için ayrı bir kadrajı yok ve birincil CTA rezervasyona değil oyun listesine gidiyor; (2) büyütülerek açılan bir Galeri sayfası yok; (3) "Bize Ulaşın" formu olan bir İletişim sayfası yok. İletişim bilgileri şu an Hakkımızda sayfasının içinde. Arka yüz (veritabanı ve e-posta) bir sonraki istemde kurulacak.
+
+**O — Objective (Amaç):**
+1. **Hero:** `assets/hero.webp` görselinden yüzleri kesmeyen kare bir mobil kadraj (`hero-mobile.webp`) üret; `<picture>` ile 767 px ve altında bu kadrajı göster. Hero CTA sırasını rubriğe göre düzenle: birincil "📅 Masa Ayırt" → `rezervasyon.html`, ikincil "🎲 Oyunları Keşfet" → `oyunlar.html`, üçüncül Şans Çarkı. Başlık ve açıklama metninin zemine karşı kontrastını ölç (en az 4,5:1).
+2. **Galeri (`galeri.html`):** Mevcut yapay zekâ görsellerinden en az 12 görsellik eşit oranlı grid (masaüstü 3, tablet 2, mobil 1 sütun). Her görsel gerçek bir `<button>` ile yerel `<dialog>` içinde büyük açılsın; sol/sağ ok düğmeleri ve klavye ok tuşlarıyla geçiş, "3 / 12" sayacı, × ve Escape ile kapanış, kapanınca odak tetikleyiciye dönsün. Sayfada "Görseller yapay zekâ ile üretilmiş konsept görsellerdir" notu bulunsun. Her görselin anlamlı alt metni olsun.
+3. **İletişim (`iletisim.html`):** İletişim bilgileri ve konum haritası Hakkımızda sayfasından buraya taşınsın; Hakkımızda yalnızca hikâye ve ekibi anlatsın. "Bize Ulaşın" formu: Ad soyad*, E-posta*, Telefon (isteğe bağlı), Konu* (seçim listesi), Mesaj* (10–2000 karakter), KVKK onayı*, isteğe bağlı kampanya iletişim izni ve ekranda görünmeyen bir honeypot (spam tuzağı) alanı. Tarayıcı tarafında Türkçe hata mesajları alanın altında `aria-describedby` ile gösterilsin, `aria-live` ile duyurulsun. Form `POST /api/contact` adresine JSON göndersin; sunucu henüz yoksa "gönderildi" denmesin, dürüst bir hata mesajı gösterilsin.
+4. Header'a Galeri ve İletişim bağlantılarını ekle; Mağaza'yı header'dan çıkarıp footer'da tut ki menü 1024 px'te tek satıra sığsın. Bütün sayfalarda header ve footer aynı kalsın.
+
+**S — Style (Biçim):**
+HTML5 + CSS3 + Vanilla JS; çok sayfalı yapı korunur, kütüphane (lightbox, jQuery vb.) eklenmez. Yalnızca `tokens.css` değişkenleri kullanılır; mevcut `glass-card`, `form-card`, `form-grid`, `kvkk-check` bileşenleri yeniden kullanılır. Otomatik dönen carousel yok; `prefers-reduced-motion` açıkken animasyon yok.
+
+**T — Tone (Üslup):**
+Kıdemli frontend geliştirici ve erişilebilirlik denetçisi gibi davran. Arayüz metinleri samimi ama net Türkçe; sistem mesajları kısa, kibar ve dürüst.
+
+**A — Audience (Kitle):**
+Kafeyi ziyaret etmeden önce mekânı görmek ve soru sormak isteyen öğrenciler; mobil, klavye ve ekran okuyucu kullanıcıları.
+
+**R — Response (Çıktı):**
+`assets/hero-mobile.webp`, güncellenmiş `index.html` ve `hakkimizda.html`, yeni `galeri.html` ve `iletisim.html`, `js/app.js` içinde galeri ve iletişim formu modülleri, `css/style.css` eklemeleri, bütün sayfalarda güncellenmiş header/footer; kabul kriterleri raporu.
+
+**Kabul kriterleri:**
+- 390 px'te hero kare görseli gösteriyor ve yüzler kesilmiyor; masaüstünde geniş görsel duruyor; hero görselinde `fetchpriority="high"` var, `loading="lazy"` yok.
+- Birincil CTA `rezervasyon.html`'e, ikincil CTA `oyunlar.html`'e gidiyor.
+- Hero başlık ve açıklama kontrastı ≥ 4,5:1.
+- Galeri: 12 görsel, her biri klavyeyle açılıyor; ok tuşları, sayaç, Escape ve odak dönüşü çalışıyor.
+- İletişim formu: boş gönderimde hangi alanların eksik olduğu söyleniyor; KVKK işaretlenmeden gönderilmiyor; honeypot görünmüyor; sunucu yokken "gönderildi" yazmıyor.
+- 11 sayfanın hepsinde tek h1, doğru aria-current; 1024, 390 ve 320 px'te yatay taşma yok; konsol hatası yok.
+
+**Sonuç notu:** Kabul kriterleri sağlandı: 390 px'te hero kare kadrajı (`hero-mobile.webp`, 670×670) yüzleri kesmeden gösteriliyor; birincil CTA "Masa Ayırt"; galeri 12 görselle klavye, ok tuşları, sayaç, Escape ve odak dönüşüyle çalışıyor; iletişim formu boş gönderimde eksik alanları listeliyor, KVKK onayı olmadan göndermiyor, sunucu yokken "gönderildi" yerine dürüst bir hata gösteriyor; 11 sayfada tek h1, 1024/390/320 px'te taşma ve konsol hatası yok. Testte iki sorun çıktı ve düzeltildi: (1) genel `* { margin: 0 }` sıfırlaması `<dialog>`'un ortalanmasını bozduğu için galeri penceresi mobilde üstte açılıyordu, `margin: auto` eklendi; (2) hero başlığındaki mor vurgulu kelimelerin kontrastı en kötü zemin pikseline göre 4,43:1 ölçüldü, renk açılarak 6,07:1'e çıkarıldı (beyaz başlık 7,60:1, açıklama 5,53:1).
+
+**Doğrulama:** Playwright + Chrome ile 11 sayfa × 4 ekran genişliği; kontrast, ekran görüntüsündeki zemin piksellerinden WCAG formülüyle hesaplandı.
+
+**Not:** Mobil hero kadrajı yeni bir görsel üretilmeden, mevcut hero görselinden kırpılarak hazırlandı.

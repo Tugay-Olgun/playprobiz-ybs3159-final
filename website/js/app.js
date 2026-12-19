@@ -22,7 +22,9 @@
     "magaza",
     "reservation",
     "about",
-    "club"
+    "club",
+    "gallery",
+    "contact"
   ];
 
   // Eski URL / hash yönlendirmeleri (#store -> #magaza, #rule-referee -> #kural-kurabiyesi)
@@ -40,7 +42,9 @@
     "kural-kurabiyesi": "Kural Kurabiyesi — Play ProBiz Yapay Zekâ Oyun Asistanı",
     magaza: "Mağaza — Play ProBiz (Yalnızca Kafemize Özel)",
     reservation: "Rezervasyon & Etkinlikler — Play ProBiz",
-    about: "Biz Kimiz & İletişim — Play ProBiz",
+    about: "Hakkımızda — Play ProBiz",
+    gallery: "Galeri — Play ProBiz",
+    contact: "İletişim — Play ProBiz",
     club: "Hesabım — Play ProBiz Club VIP"
   };
 
@@ -54,7 +58,9 @@
     magaza: "magaza.html",
     reservation: "rezervasyon.html",
     about: "hakkimizda.html",
-    club: "club.html"
+    club: "club.html",
+    gallery: "galeri.html",
+    contact: "iletisim.html"
   };
   const CURRENT_PAGE = (document.body && document.body.dataset.page) || "home";
 
@@ -3990,6 +3996,171 @@
 
   }
 
+
+  /* ------------------------------------------------------------------------
+     İSTEM 09 · GALERİ (yerel <dialog> ile büyük görüntüleme)
+     ------------------------------------------------------------------------ */
+  function initGallery() {
+    const grid = document.getElementById("galleryGrid");
+    const dialog = document.getElementById("galleryDialog");
+    if (!grid || !dialog || typeof dialog.showModal !== "function") return;
+    const triggers = Array.from(grid.querySelectorAll(".gallery-trigger"));
+    const img = document.getElementById("galleryDialogImg");
+    const title = document.getElementById("galleryDialogTitle");
+    const counter = document.getElementById("galleryCounter");
+    let current = 0;
+    let opener = null;
+
+    function show(i) {
+      current = (i + triggers.length) % triggers.length;
+      const t = triggers[current];
+      const thumb = t.querySelector("img");
+      img.src = t.dataset.full;
+      img.alt = thumb ? thumb.alt : "";
+      title.textContent = t.querySelector(".gallery-caption")?.textContent || "Görsel";
+      counter.textContent = `${current + 1} / ${triggers.length}`;
+    }
+    triggers.forEach((t, i) =>
+      t.addEventListener("click", () => {
+        opener = t;
+        show(i);
+        dialog.showModal();
+        document.body.classList.add("dialog-open");
+      })
+    );
+    document.getElementById("galleryPrev")?.addEventListener("click", () => show(current - 1));
+    document.getElementById("galleryNext")?.addEventListener("click", () => show(current + 1));
+    document.getElementById("galleryClose")?.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") { e.preventDefault(); show(current - 1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); show(current + 1); }
+    });
+    // Pencere dışına (backdrop) tıklayınca kapat
+    dialog.addEventListener("click", (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+    dialog.addEventListener("close", () => {
+      document.body.classList.remove("dialog-open");
+      if (opener) opener.focus();
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     İSTEM 09 · BİZE ULAŞIN FORMU (tarayıcı doğrulaması + POST /api/contact)
+     Sunucu yoksa "gönderildi" denmez; dürüst hata mesajı gösterilir.
+     ------------------------------------------------------------------------ */
+  const CONTACT_RULES = {
+    name: (v) => (v.trim().length < 2 ? "Lütfen adınızı ve soyadınızı yazın." : ""),
+    email: (v) =>
+      !v.trim()
+        ? "Lütfen e-posta adresinizi yazın."
+        : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())
+          ? ""
+          : "E-posta adresi geçerli görünmüyor (ör. ad@ornek.com).",
+    phone: (v) => (!v.trim() || /^[0-9+()\s-]{10,20}$/.test(v.trim()) ? "" : "Telefon numarası yalnızca rakam içermeli (ör. 0532 123 45 67)."),
+    subject: (v) => (v ? "" : "Lütfen bir konu seçin."),
+    message: (v) =>
+      v.trim().length < 10 ? "Mesajınız en az 10 karakter olmalı." : v.length > 2000 ? "Mesajınız en fazla 2000 karakter olabilir." : "",
+    kvkk: (checked) => (checked ? "" : "Mesaj gönderebilmek için KVKK Aydınlatma Metni'ni onaylamanız gerekiyor.")
+  };
+
+  function setFieldError(input, errEl, msg) {
+    if (!input || !errEl) return;
+    errEl.textContent = msg ? "⚠️ " + msg : "";
+    errEl.hidden = !msg;
+    input.setAttribute("aria-invalid", msg ? "true" : "false");
+  }
+
+  function initContactForm() {
+    const form = document.getElementById("contactForm");
+    if (!form) return;
+    const fields = {
+      name: [document.getElementById("ctName"), document.getElementById("ctNameErr")],
+      email: [document.getElementById("ctEmail"), document.getElementById("ctEmailErr")],
+      phone: [document.getElementById("ctPhone"), document.getElementById("ctPhoneErr")],
+      subject: [document.getElementById("ctSubject"), document.getElementById("ctSubjectErr")],
+      message: [document.getElementById("ctMessage"), document.getElementById("ctMessageErr")],
+      kvkk: [document.getElementById("ctKvkk"), document.getElementById("ctKvkkErr")]
+    };
+    const status = document.getElementById("contactStatus");
+    const submitBtn = document.getElementById("ctSubmit");
+    const msg = fields.message[0];
+    const count = document.getElementById("ctMessageCount");
+    msg?.addEventListener("input", () => {
+      if (count) count.textContent = `${msg.value.length} / 2000`;
+    });
+
+    const validateOne = (key) => {
+      const [input, err] = fields[key];
+      const value = key === "kvkk" ? input.checked : input.value;
+      const error = CONTACT_RULES[key](value);
+      setFieldError(input, err, error);
+      return error;
+    };
+    Object.keys(fields).forEach((key) => {
+      const input = fields[key][0];
+      input?.addEventListener(key === "kvkk" || key === "subject" ? "change" : "blur", () => validateOne(key));
+    });
+
+    const showStatus = (type, html) => {
+      status.hidden = false;
+      status.className = "form-status form-status-" + type;
+      status.innerHTML = html;
+    };
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errors = Object.keys(fields).map((k) => [k, validateOne(k)]).filter(([, er]) => er);
+      if (errors.length) {
+        const labels = { name: "Ad Soyad", email: "E-posta", phone: "Telefon", subject: "Konu", message: "Mesaj", kvkk: "KVKK onayı" };
+        showStatus("error", `Lütfen işaretli alanları düzeltin: <strong>${errors.map(([k]) => labels[k]).join(", ")}</strong>.`);
+        fields[errors[0][0]][0].focus();
+        return;
+      }
+      const payload = {
+        name: fields.name[0].value.trim(),
+        email: fields.email[0].value.trim(),
+        phone: fields.phone[0].value.trim(),
+        subject: fields.subject[0].value,
+        message: fields.message[0].value.trim(),
+        kvkkConsent: true,
+        marketingConsent: !!document.getElementById("ctMarketing")?.checked,
+        website: document.getElementById("ctWebsite")?.value || ""
+      };
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Gönderiliyor…";
+      try {
+        const resp = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (resp.ok && data.ok) {
+          form.reset();
+          if (count) count.textContent = "0 / 2000";
+          showStatus(
+            "success",
+            `✅ Mesajın bize ulaştı. Kayıt numaran: <strong>${escapeHtml(data.ticketNo || data.id || "")}</strong>. En geç 1 iş günü içinde e-posta ile dönüş yapacağız.`
+          );
+        } else if (data.errors) {
+          Object.entries(data.errors).forEach(([k, m]) => fields[k] && setFieldError(fields[k][0], fields[k][1], m));
+          showStatus("error", escapeHtml(data.message || "Lütfen işaretli alanları düzeltin."));
+        } else {
+          throw new Error(data.message || "Sunucu hatası");
+        }
+      } catch (err) {
+        showStatus(
+          "error",
+          "⚠️ Mesajın şu anda gönderilemedi; sunucuya ulaşılamıyor. Lütfen biraz sonra tekrar dene ya da <strong>merhaba@playprobiz.com</strong> adresine yaz."
+        );
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "✉️ Mesajı Gönder";
+      }
+    });
+  }
+
   function init() {
     restoreSession();
     initHeroTicker();
@@ -4017,6 +4188,8 @@
     }
 
     // Sayfaya özel başlatma
+    initGallery();
+    initContactForm();
     if (state.currentPage === "mug-studio") startMugAmbientLoop();
     if (state.currentPage === "reservation") applyReservationPrefill(readReservationPrefillFromUrl());
     if (state.currentPage === "club") {

@@ -4252,3 +4252,162 @@ textarea:focus-visible,
     backdrop-filter: blur(14px);
   }
 }
+
+/* ==========================================================================
+   İSTEM 09 EKLERİ — Hero mobil kadrajı, Galeri, İletişim formu
+   ========================================================================== */
+.hero-right picture { display: contents; }
+
+/* --- Galeri --- */
+.gallery-note {
+  margin: 0 0 var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--border-strong);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+.gallery-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+.gallery-trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--bg-card-solid);
+  cursor: zoom-in;
+  aspect-ratio: 4 / 3;
+}
+.gallery-trigger img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+.gallery-caption {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: var(--space-5) var(--space-3) var(--space-3);
+  background: linear-gradient(0deg, rgba(18, 8, 38, 0.92), rgba(18, 8, 38, 0));
+  color: var(--text-main);
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-align: left;
+}
+.gallery-zoom {
+  position: absolute;
+  top: var(--space-3); right: var(--space-3);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(18, 8, 38, 0.85);
+  color: var(--text-main);
+  font-size: 0.78rem;
+  font-weight: 700;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+@media (hover: hover) {
+  .gallery-trigger:hover img { transform: scale(1.04); filter: brightness(0.85); }
+  .gallery-trigger:hover .gallery-zoom { opacity: 1; }
+}
+.gallery-trigger:focus-visible .gallery-zoom { opacity: 1; }
+
+.gallery-dialog {
+  width: min(1100px, 94vw);
+  max-height: 92vh;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-deep);
+  color: var(--text-main);
+}
+.gallery-dialog::backdrop { background: rgba(8, 3, 20, 0.82); }
+.gallery-dialog-inner { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4); }
+.gallery-dialog-bar { display: flex; align-items: center; gap: var(--space-3); }
+.gallery-dialog-title { margin: 0; font-size: 1.15rem; flex: 1; }
+.gallery-counter { color: var(--text-muted); font-weight: 700; font-variant-numeric: tabular-nums; }
+.gallery-close {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.gallery-figure { margin: 0; display: flex; justify-content: center; }
+.gallery-figure img {
+  max-width: 100%;
+  max-height: 70vh;
+  border-radius: var(--radius-md);
+  object-fit: contain;
+}
+.gallery-dialog-nav { display: flex; justify-content: space-between; gap: var(--space-3); }
+body.dialog-open { overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .gallery-dialog[open] { animation: galleryIn 0.2s ease; }
+  @keyframes galleryIn { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: none; } }
+}
+@media (max-width: 980px) { .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .gallery-grid { grid-template-columns: 1fr; } }
+
+/* --- Hakkımızda: iletişime yönlendirme kartı --- */
+.about-contact-cta {
+  margin-top: var(--space-6);
+  padding: var(--space-5) var(--space-6);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+.about-contact-actions { display: flex; gap: var(--space-3); flex-wrap: wrap; }
+
+/* --- İletişim formu --- */
+.contact-form-layout { margin-top: var(--space-6); }
+.contact-form .section-subtitle { margin-bottom: var(--space-5); }
+.field-optional { font-weight: 500; color: var(--text-dim); }
+.field-error {
+  margin: 0;
+  color: #FDA4AF;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+.field-meta { display: flex; justify-content: space-between; gap: var(--space-3); align-items: flex-start; }
+.char-count { margin-left: auto; color: var(--text-dim); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+[aria-invalid="true"].form-input,
+[aria-invalid="true"].form-select,
+[aria-invalid="true"].form-textarea { border-color: #FB7185; }
+.hp-field {
+  position: absolute !important;
+  left: -10000px !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+}
+.form-actions { margin-top: var(--space-5); }
+.form-status {
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+.form-status-error { background: rgba(251, 113, 133, 0.12); border: 1px solid rgba(251, 113, 133, 0.55); color: #FFE4E6; }
+.form-status-success { background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.55); color: #D1FAE5; }
+
+/* Hero başlığındaki vurgulu kısım: zemine karşı kontrast ≥ 4,5:1 (ölçüm: İstem 09) */
+.hero-title span { color: #F0D4FF; }
+
+/* Genel "* { margin:0 }" sıfırlaması yerel <dialog>'un ortalanmasını bozuyordu */
+.gallery-dialog { margin: auto; }
