@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Bardak Stüdyosu — Play ProBiz</title>
+  <meta name="description" content="Fotoğrafını yükle, oyun evrenini seç ve kafemizde basılacak hatıra karton bardağını canlı 3D önizlemeyle tasarla." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231B0B3B'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-size='36'%3E%F0%9F%8E%B2%3C/text%3E%3C/svg%3E" />
+  <link rel="preload" href="assets/fonts/baloo-2-latin-ext-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-ext-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="mug-studio">
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <a class="skip-link" href="#ana-icerik">Ana içeriğe geç</a>
+  <header class="navbar" role="banner">
+    <div class="navbar-inner">
+      <a class="brand-btn" href="index.html" data-nav="home" aria-label="Play ProBiz Ana Sayfa">
+        <img src="assets/logo.webp" alt="Play ProBiz" class="brand-logo" width="180" height="104" />
+      </a>
+
+      <nav aria-label="Ana menü">
+        <ul class="nav-links" id="navLinks">
+          <li><a class="nav-link" href="oyunlar.html" data-nav="games">🎲 Oyunlar</a></li>
+          <li><a class="nav-link" href="menu.html" data-nav="menu">🍰 Menü</a></li>
+          <li><a class="nav-link" href="bardak-studyosu.html" data-nav="mug-studio" aria-current="page">🥤 AI Bardak</a></li>
+          <li><a class="nav-link" href="kural-kurabiyesi.html" data-nav="kural-kurabiyesi">🍪 Kural Kurabiyesi</a></li>
+          <li><a class="nav-link" href="magaza.html" data-nav="magaza">🛍️ Mağaza</a></li>
+          <li><a class="nav-link" href="hakkimizda.html" data-nav="about">💜 Hakkımızda</a></li>
+          <li class="nav-cta-item"><a class="btn btn-primary nav-cta" href="rezervasyon.html" data-nav="reservation">📅 Masa Ayırt</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menüyü aç veya kapat" aria-expanded="false" aria-controls="navLinks">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrapper" id="ana-icerik" tabindex="-1">
+    <!-- ====================================================================
+         4. SAYFA: AI BARDAK TASARLA (SOL SABİT ÖNİZLEME + SAĞ KAYAN SEÇENEKLER)
+         ==================================================================== -->
+    <section class="page-section active" id="page-mug-studio" data-page-index="3" aria-label="AI Bardak Tasarla">
+      <div class="page-hero-banner">
+        <h1>🥤 AI Karton Bardak Stüdyosu</h1>
+        <p>
+          Fotoğrafını yükle, <strong>6 büyülü oyun evreni</strong>nden birini seç, bardak ve kapak rengini özelleştir;
+          yaptığın tüm değişiklikleri sol taraftaki canlı 3D konik karton bardak üzerinde anında gör!
+        </p>
+        <div class="cafe-exclusive-pill">✨ Yalnızca kafemize özel.</div>
+      </div>
+
+      <div class="studio-grid">
+        <!-- SOL SÜTUN (SABİT / STICKY): Canlı 3D Konik Karton Bardak Önizleme -->
+        <div class="mug-preview-col">
+          <div class="glass-card studio-panel" style="gap:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <strong style="font-size:0.98rem;">🥤 Canlı Konik Karton Bardak Önizleme</strong>
+              <span class="tag" id="canvasStatusTag">Mor Neon • Siyah Kapak • Çerçeveli • 0°</span>
+            </div>
+
+            <div class="canvas-stage">
+              <canvas id="mugCanvas" width="560" height="460" aria-label="Kişiye özel fotoğraf baskılı kapaklı karton kahve bardağı önizlemesi"></canvas>
+
+              <div class="before-after-bar">
+                <button type="button" class="compare-toggle-btn" id="beforeAfterToggleBtn">
+                  🔄 Orijinal ↔ Evren Dönüşümü
+                </button>
+                <span class="source-badge source-cache" id="universeSourceBadge">📷 Orijinal Görünüm</span>
+              </div>
+
+              <div class="canvas-toolbar">
+                <label class="toggle-inline">
+                  <input type="checkbox" id="showSloganOnMug" checked />
+                  <span>Sloganı Kavisli Yazdır</span>
+                </label>
+                <button type="button" class="btn btn-primary btn-sm" id="downloadMugBtn">💾 Tasarımı PNG İndir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SAĞ SÜTUN (KAYDIRILABİLİR): Tüm Kişiselleştirme Seçenekleri -->
+        <div class="mug-controls-col">
+          <div class="glass-card studio-panel">
+            <div>
+              <div class="studio-step-title"><span class="step-num">1</span> Fotoğraf Yükle (JPG / PNG) veya Hazır Örnek Seç</div>
+              <div class="upload-dropzone" id="uploadDropzone" tabindex="0" role="button" aria-label="Fotoğraf yüklemek için tıklayın veya sürükleyin">
+                <div style="font-size:1.85rem;">📸</div>
+                <strong>Fotoğrafını buraya sürükle veya tıkla</strong>
+                <span>JPG / PNG / WebP desteklenir • Anlık bardak önizlemesi için kullanılır</span>
+                <input type="file" id="mugPhotoInput" accept="image/jpeg,image/png,image/webp" hidden />
+              </div>
+
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px;">
+                <span style="font-size:0.82rem; color:var(--accent-soft); font-weight:700;">🎯 Hızlı Deneme Fotoğrafları:</span>
+                <button type="button" class="btn btn-ghost btn-sm" id="clearPhotoBtn" style="padding:5px 11px; font-size:0.78rem;">Fotoğrafı Kaldır</button>
+              </div>
+              <div class="demo-photos-row" id="demoPhotosRow">
+                <button type="button" class="demo-photo-btn" data-demo="friends" data-src="assets/demo_friends.webp">
+                  <img src="assets/demo_friends.webp" width="600" height="448" loading="lazy" alt="Arkadaş Grubu Örneği" />
+                  <span>Arkadaş Grubu</span>
+                </button>
+                <button type="button" class="demo-photo-btn" data-demo="boardgame" data-src="assets/demo_boardgame.webp">
+                  <img src="assets/demo_boardgame.webp" width="600" height="448" loading="lazy" alt="Oyun Gecesi Örneği" />
+                  <span>Oyun Gecesi</span>
+                </button>
+                <button type="button" class="demo-photo-btn" data-demo="cat" data-src="assets/demo_cat.webp">
+                  <img src="assets/demo_cat.webp" width="600" height="448" loading="lazy" alt="Kafe Kedisi Örneği" />
+                  <span>Kafe Kedisi</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- ADIM 2: OYUN EVRENİ SEÇİCİ -->
+            <div>
+              <div class="studio-step-title"><span class="step-num">2</span> 🌌 Oyun Evreni Stili Seç</div>
+              <div class="universe-grid" id="gameUniverseGroup" role="group" aria-label="Oyun evreni seçici">
+                <button type="button" class="universe-pill full-span active" data-universe="original">
+                  <span class="universe-icon">📷</span>
+                  <div><strong>Orijinal (Temasız)</strong><small>Fotoğrafını doğal haliyle konik karton bardağa yerleştir</small></div>
+                </button>
+                <button type="button" class="universe-pill" data-universe="hogwarts">
+                  <span class="universe-icon">🪄</span>
+                  <div><strong>Büyücü Okulu (Hogwarts)</strong><small>Büyülü ışıklar, altın parıltı ve şato atmosferi</small></div>
+                </button>
+                <button type="button" class="universe-pill" data-universe="monopoly">
+                  <span class="universe-icon">🎩</span>
+                  <div><strong>Monopoly Emlak Kralı</strong><small>Altın detaylar, klasik emlak ve lüks şehir stili</small></div>
+                </button>
+                <button type="button" class="universe-pill" data-universe="uno">
+                  <span class="universe-icon">⚡</span>
+                  <div><strong>UNO Neon Aksiyon</strong><small>Neon sokak stili ve canlı renk geçişleri</small></div>
+                </button>
+                <button type="button" class="universe-pill" data-universe="catan">
+                  <span class="universe-icon">🌾</span>
+                  <div><strong>Catan Ada Kaşifi</strong><small>Gün batımı altın buğday ve altıgen ada tonları</small></div>
+                </button>
+                <button type="button" class="universe-pill" data-universe="space">
+                  <span class="universe-icon">🚀</span>
+                  <div><strong>Uzay / Among Us Evreni</strong><small>Mor neon galaksi yıldızları ve kozmik derinlik</small></div>
+                </button>
+                <button type="button" class="universe-pill" data-universe="dnd">
+                  <span class="universe-icon">🐉</span>
+                  <div><strong>D&amp;D Fantastik Macera</strong><small>Parlayan D20 zar ve destansı fantezi atmosferi</small></div>
+                </button>
+              </div>
+            </div>
+
+            <!-- ADIM 3: KARTON BARDAK GÖVDE, KAPAK RENGİ & BASKI STİLİ -->
+            <div>
+              <div class="studio-step-title"><span class="step-num">3</span> Bardak Rengi, Kapak, Slogan &amp; Baskı Stili</div>
+              <div class="swatch-row" id="cupColorGroup" style="margin-bottom:8px;">
+                <button type="button" class="swatch-btn" data-color="matte-black">
+                  <span class="swatch-dot swatch-black"></span> Siyah Mat
+                </button>
+                <button type="button" class="swatch-btn" data-color="kraft-white">
+                  <span class="swatch-dot swatch-kraft"></span> Kraft / Beyaz
+                </button>
+                <button type="button" class="swatch-btn active" data-color="neon-purple">
+                  <span class="swatch-dot swatch-purple"></span> Mor Neon
+                </button>
+              </div>
+              <div class="swatch-row" id="lidColorGroup" style="margin-bottom:8px;">
+                <button type="button" class="swatch-btn active" data-lid="black">
+                  <span class="swatch-dot swatch-black"></span> Siyah Kapak
+                </button>
+                <button type="button" class="swatch-btn" data-lid="white">
+                  <span class="swatch-dot swatch-white"></span> Beyaz Kapak
+                </button>
+              </div>
+              <div class="swatch-row" id="printStyleGroup" style="margin-bottom:12px;">
+                <button type="button" class="swatch-btn" data-style="classic">Klasik</button>
+                <button type="button" class="swatch-btn active" data-style="framed">Çerçeveli</button>
+                <button type="button" class="swatch-btn" data-style="minimal">Minimal</button>
+              </div>
+              <div class="form-field">
+                <label for="mugCustomSloganInput">Bardak Üstü Özel Yazı (İsteğe Bağlı)</label>
+                <input type="text" id="mugCustomSloganInput" class="form-input" maxlength="38" placeholder="Bardağa yazılacak kısa metni giriniz" />
+              </div>
+            </div>
+
+            <!-- ADIM 4: 3D AÇI, YAKINLAŞTIRMA & KONUM -->
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <div class="studio-step-title" style="margin-bottom:0;"><span class="step-num">4</span> 3D Açı, Yakınlaştırma &amp; Konum</div>
+                <button type="button" class="btn btn-ghost btn-sm" id="resetMugTransformBtn" style="padding:4px 10px; font-size:0.76rem;">Açıyı Sıfırla</button>
+              </div>
+              <div class="mug-controls-box">
+                <div class="slider-row">
+                  <div class="slider-header">
+                    <span>🔄 Bardağı Sağa / Sola Döndür</span>
+                    <span id="mugRotateVal">0°</span>
+                  </div>
+                  <input type="range" id="mugRotateSlider" class="neon-range" min="-35" max="35" value="0" step="1" />
+                </div>
+
+                <div class="slider-row">
+                  <div class="slider-header">
+                    <span>🔍 Fotoğraf Yakınlaştırma</span>
+                    <span id="mugZoomVal">100%</span>
+                  </div>
+                  <input type="range" id="mugZoomSlider" class="neon-range" min="80" max="180" value="100" step="2" />
+                </div>
+
+                <div class="slider-dual-grid">
+                  <div class="slider-row">
+                    <div class="slider-header">
+                      <span>↔️ Yatay Konum</span>
+                      <span id="mugPanXVal">0</span>
+                    </div>
+                    <input type="range" id="mugPanXSlider" class="neon-range" min="-60" max="60" value="0" step="2" />
+                  </div>
+                  <div class="slider-row">
+                    <div class="slider-header">
+                      <span>↕️ Dikey Konum</span>
+                      <span id="mugPanYVal">0</span>
+                    </div>
+                    <input type="range" id="mugPanYSlider" class="neon-range" min="-60" max="60" value="0" step="2" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="prep-warning-box" role="note">
+              <span style="font-size:1.3rem;">⏱️</span>
+              <div>
+                <strong>Kafe İçi Hazırlık Bilgisi:</strong> Kişiye özel fotoğraf baskılı hatıra bardakları yalnızca
+                Bandırma kafemizde hazırlanır ve baskı süreci nedeniyle ortalama +20–30 dakika gerektirir.
+              </div>
+            </div>
+
+            <div class="studio-alert" id="studioAlert" role="status"></div>
+
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <button type="button" class="btn btn-universe-cta" id="transformUniverseBtn" style="width:100%; padding:15px 20px; font-size:0.95rem;">
+                <span id="transformBtnIcon">🌌</span>
+                <span id="transformBtnText">Evren Stiliyle Canlı Önizlemeyi Uygula</span>
+              </button>
+              <button type="button" class="btn btn-secondary" id="analyzeMugBtn" style="width:100%; padding:12px 18px; font-size:0.89rem;">
+                <span id="analyzeBtnIcon">✨</span>
+                <span id="analyzeBtnText">Tasarım Yorumu &amp; Slogan Önerisi Al</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Tasarım & Slogan Sonuç Kartı -->
+          <div class="ai-result-card" id="aiResultCard">
+            <div class="ai-result-header">
+              <strong style="font-size:1.02rem;">🤖 Bardak Tasarım Asistanı</strong>
+              <span class="source-badge source-fallback" id="aiSourceBadge">Hazır</span>
+            </div>
+
+            <div id="aiPlaceholderState" style="color:var(--text-muted); font-size:0.89rem; padding:6px 0;">
+              Fotoğrafını yükleyip renk, stil ve evren seçimlerini yaptıktan sonra tasarımını PNG olarak indirebilir
+              veya kafemize geldiğinde barista ekibimizle birlikte hatıra bardağını bastırabilirsin.
+            </div>
+
+            <div id="aiResultContent" style="display:none; flex-direction:column; gap:14px;">
+              <div id="aiNoticeLine" style="font-size:0.83rem; color:#E9D5FF; opacity:0.92;"></div>
+
+              <div class="slogan-highlight">
+                <small>✨ Önerilen Bardak Sloganı (Bardağa Kavisli Uygulandı)</small>
+                <strong id="resSlogan"></strong>
+              </div>
+
+              <div class="ai-fields-grid">
+                <div class="ai-field-box">
+                  <h4>🖼️ Tasarım Yorumu</h4>
+                  <p id="resComment"></p>
+                </div>
+                <div class="ai-field-box">
+                  <h4>📐 Yerleşim Önerisi</h4>
+                  <p id="resPlacement"></p>
+                </div>
+                <div class="ai-field-box">
+                  <h4>🥤 Uyumlu İçecek Önerisi</h4>
+                  <p id="resDrink"></p>
+                </div>
+                <div class="ai-field-box">
+                  <h4>⏱️ Hazırlık Süresi Notu</h4>
+                  <p id="resPrep"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-grid-v2">
+      <div>
+        <a class="brand-btn" href="index.html" data-nav="home" aria-label="Play ProBiz Ana Sayfa" style="margin-bottom:10px;">
+          <img src="assets/logo.webp" alt="Play ProBiz" style="height:44px; width:auto;" loading="lazy" />
+        </a>
+        <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.6; max-width:320px;">
+          Bandırma'nın yeni nesil kutu oyunu ve konsept tatlı kafesi. Masa ücreti olmadan oyun, lezzet ve topluluk deneyimi.
+        </p>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Keşfet</div>
+        <ul class="footer-nav-list">
+          <li><a class="footer-nav-link" href="oyunlar.html" data-nav="games">🎲 Oyunlar</a></li>
+          <li><a class="footer-nav-link" href="menu.html" data-nav="menu">🍰 Menü</a></li>
+          <li><a class="footer-nav-link" href="bardak-studyosu.html" data-nav="mug-studio">🥤 AI Bardak</a></li>
+          <li><a class="footer-nav-link" href="hakkimizda.html" data-nav="about">💜 Biz Kimiz</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Deneyim</div>
+        <ul class="footer-nav-list">
+          <li><a class="footer-nav-link" href="kural-kurabiyesi.html" data-nav="kural-kurabiyesi">🍪 Kural Kurabiyesi</a></li>
+          <li><a class="footer-nav-link" href="magaza.html" data-nav="magaza">🛍️ Mağaza</a></li>
+          <li><a class="footer-nav-link" href="rezervasyon.html" data-nav="reservation">📅 Rezervasyon</a></li>
+          <li><button type="button" class="footer-nav-link" id="footerClubBtn">👑 Play ProBiz Club</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">İletişim &amp; Yasal</div>
+        <ul class="footer-nav-list">
+          <li style="font-size:0.84rem; color:var(--text-muted);">📍 Atatürk Cd. No: 42/B, Bandırma</li>
+          <li style="font-size:0.84rem; color:var(--text-muted);">📞 +90 (266) 714 00 42</li>
+          <li style="font-size:0.84rem; color:var(--text-muted);">📸 Instagram: <strong>@playprobiz</strong></li>
+          <li><button type="button" class="footer-nav-link" data-legal="kvkk">KVKK Aydınlatma Metni</button></li>
+          <li><button type="button" class="footer-nav-link" data-legal="privacy">Gizlilik Politikası</button></li>
+          <li><button type="button" class="footer-nav-link" data-legal="cookies">Çerez &amp; Yerel Depolama</button></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom-bar">
+      <span>© 2026 Play ProBiz • Bandırma Kutu Oyunu &amp; Konsept Tatlı Kafesi</span>
+      <span>Kurucular: Buse Naz Yürek, Tugay Olgun, Ayça Bekçi</span>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       GLOBAL SABİT ŞANS ÇARKI İKONU (TÜM SAYFALARDA SAĞ ALT KÖŞEDE)
+       ====================================================================== -->
+  <button type="button" class="global-wheel-fab" id="globalWheelTrigger" aria-label="Şans Çarkını Aç" aria-haspopup="dialog" aria-controls="luckyWheelModal">
+    <span class="global-wheel-fab-pointer" aria-hidden="true"></span>
+    <span class="global-wheel-fab-tooltip" aria-hidden="true">Şans Çarkını Çevir 🎡</span>
+    <svg class="global-wheel-fab-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="fabGoldRim" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#FDE68A"/>
+          <stop offset="50%" stop-color="#F59E0B"/>
+          <stop offset="100%" stop-color="#C084FC"/>
+        </linearGradient>
+      </defs>
+      <circle cx="50" cy="50" r="46" fill="#180A36" stroke="url(#fabGoldRim)" stroke-width="4.5"/>
+      <path d="M50,50 L50,8 A42,42 0 0,1 79.7,20.3 Z" fill="#6D28D9"/>
+      <path d="M50,50 L79.7,20.3 A42,42 0 0,1 92,50 Z" fill="#DB2777"/>
+      <path d="M50,50 L92,50 A42,42 0 0,1 79.7,79.7 Z" fill="#7C3AED"/>
+      <path d="M50,50 L79.7,79.7 A42,42 0 0,1 50,92 Z" fill="#C026D3"/>
+      <path d="M50,50 L50,92 A42,42 0 0,1 20.3,79.7 Z" fill="#5B21B6"/>
+      <path d="M50,50 L20.3,79.7 A42,42 0 0,1 8,50 Z" fill="#9333EA"/>
+      <path d="M50,50 L8,50 A42,42 0 0,1 20.3,20.3 Z" fill="#A21CAF"/>
+      <path d="M50,50 L20.3,20.3 A42,42 0 0,1 50,8 Z" fill="#4C1D95"/>
+      <circle cx="50" cy="50" r="42" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
+      <circle cx="50" cy="50" r="14" fill="#180A36" stroke="#FDE68A" stroke-width="3"/>
+      <circle cx="50" cy="50" r="5" fill="#FBBF24"/>
+    </svg>
+  </button>
+
+  <!-- ======================================================================
+       GLOBAL ŞANS ÇARKI MODALI (AÇIK DURUM)
+       ====================================================================== -->
+  <div class="modal-backdrop wheel-modal-backdrop" id="luckyWheelModal" role="dialog" aria-modal="true" aria-labelledby="luckyWheelModalTitle">
+    <div class="modal-dialog wheel-modal-dialog">
+      <div class="modal-header">
+        <h2 id="luckyWheelModalTitle">🎡 Play ProBiz Şanslı Masa Çarkı</h2>
+        <button type="button" class="modal-close" data-close-modal="luckyWheelModal" aria-label="Şans Çarkını Kapat">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="wheel-modal-grid">
+          <div class="wheel-modal-stage">
+            <canvas id="luckyWheelCanvas" width="760" height="760" aria-label="Play ProBiz Şanslı Masa Çarkı"></canvas>
+          </div>
+
+          <div>
+            <span class="tag" style="margin-bottom:10px; display:inline-block;">🎲 OYUN &amp; TATLI EŞLEŞTİRİCİ</span>
+            <h3 style="font-size:1.45rem; font-weight:900; margin-bottom:8px;">Masanın Şanslı Kombini</h3>
+            <p style="color:var(--text-muted); font-size:0.92rem; line-height:1.55;">
+              Hangi oyunu oynayıp hangi konsept tatlıyı deneyeceğinize karar veremediniz mi?
+              Çarkı çevirin, masanıza özel <strong>Oyun + Tatlı</strong> eşleşmesi anında belirlensin!
+            </p>
+
+            <div class="wheel-result-box" id="wheelResultBox">
+              <div style="font-size:0.76rem; color:#FDE68A; font-weight:800; letter-spacing:0.08em; text-transform:uppercase;">
+                GÜNÜN ŞANSLI ÖNERİSİ
+              </div>
+              <div id="wheelResultTitle" style="font-size:1.25rem; font-weight:900; margin:6px 0 4px;">
+                Çarkı çevirmeye hazır mısın? 🎲🍰
+              </div>
+              <div id="wheelResultDesc" style="font-size:0.88rem; color:var(--text-muted);">
+                8 özel Play ProBiz oyun ve konsept tatlı kombini seni bekliyor.
+              </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <button type="button" class="btn btn-primary" id="spinWheelBtn">🎡 Çarkı Çevir!</button>
+              <button type="button" class="btn btn-secondary" id="wheelReserveBtn" style="display:none;">📅 Bu Kombinle Masa Ayırt</button>
+            </div>
+
+            <div class="wheel-limit-meta" id="wheelLimitMeta"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 1: PLAY PROBİZ CLUB GİRİŞ YAP / ÜYE OL
+       ====================================================================== -->
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="authModalTitle">👑 Play ProBiz Club</h2>
+        <button type="button" class="modal-close" data-close-modal="authModal" aria-label="Kapat">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-tabs" id="authModalTabs">
+          <button type="button" class="modal-tab-btn active" data-auth-tab="register">✨ Üye Ol (+50 Puan)</button>
+          <button type="button" class="modal-tab-btn" data-auth-tab="login">🔑 Giriş Yap</button>
+        </div>
+
+        <form id="registerForm" novalidate>
+          <p style="font-size:0.86rem;">
+            Üye ol, <strong>PBKDF2-HMAC</strong> güvenliğiyle hesabını koru; anında holografik VIP kartın ve
+            <strong>+50 Club puanın</strong> tanımlansın!
+          </p>
+          <div class="form-field" style="margin-bottom:12px;">
+            <label for="regFullName">Ad Soyad *</label>
+            <input type="text" id="regFullName" class="form-input" placeholder="Adınızı ve soyadınızı giriniz" required />
+          </div>
+          <div class="form-field" style="margin-bottom:12px;">
+            <label for="regEmail">E-posta Adresi *</label>
+            <input type="email" id="regEmail" class="form-input" placeholder="E-posta adresinizi giriniz" required />
+          </div>
+          <div class="form-field" style="margin-bottom:12px;">
+            <label for="regPassword">Şifre (En az 6 karakter) *</label>
+            <input type="password" id="regPassword" class="form-input" placeholder="Şifrenizi giriniz" required />
+          </div>
+          <div class="form-field" style="margin-bottom:16px;">
+            <label for="regPasswordConfirm">Şifre Tekrar *</label>
+            <input type="password" id="regPasswordConfirm" class="form-input" placeholder="Şifrenizi tekrar giriniz" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">🎉 Üye Ol &amp; +50 Puan Kazan</button>
+        </form>
+
+        <form id="loginForm" style="display:none;" novalidate>
+          <div class="form-field" style="margin-bottom:12px;">
+            <label for="loginEmail">E-posta Adresi *</label>
+            <input type="email" id="loginEmail" class="form-input" placeholder="E-posta adresinizi giriniz" required />
+          </div>
+          <div class="form-field" style="margin-bottom:16px;">
+            <label for="loginPassword">Şifre *</label>
+            <input type="password" id="loginPassword" class="form-input" placeholder="Şifrenizi giriniz" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">🔑 Play ProBiz Club'a Giriş Yap</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 2: GELEN KUTUSU BİLDİRİMİ (REZERVASYON & CLUB ÖNİZLEME)
+       ====================================================================== -->
+  <div class="modal-backdrop" id="inboxModal" role="dialog" aria-modal="true" aria-labelledby="inboxModalTitle">
+    <div class="modal-dialog modal-wide">
+      <div class="modal-header">
+        <h2 id="inboxModalTitle">📬 Bildirimlerim</h2>
+        <button type="button" class="modal-close" data-close-modal="inboxModal" aria-label="Kapat">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="inboxEmptyState" style="text-align:center; padding:30px 14px; color:var(--text-muted);">
+          Henüz oluşturulmuş bir bildirim yok. Üye olun, rezervasyon yapın veya kupon kazanın!
+        </div>
+        <div id="inboxViewerWrap" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <span class="source-badge source-fallback" id="inboxStatusPill">Dijital Önizleme</span>
+            <select id="inboxSelectDropdown" class="form-select" style="width:auto; min-width:240px; padding:7px 12px; font-size:0.82rem;" aria-label="Bildirim seç"></select>
+          </div>
+          <div class="email-meta-bar">
+            <div><strong>Konu:</strong> <span id="inboxSubject"></span></div>
+            <div><strong>Alıcı:</strong> <span id="inboxRecipient"></span> • <strong>Tarih:</strong> <span id="inboxDate"></span></div>
+            <div id="inboxNoticeText" style="color:#E0AAFF; font-size:0.8rem;"></div>
+          </div>
+          <iframe id="emailPreviewFrame" class="email-preview-frame" title="HTML E-posta Önizlemesi" sandbox=""></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 3: YAKINDAN İNCELE (TATLI / İÇECEK KAFE DETAYI — SİPARİŞSİZ)
+       ====================================================================== -->
+  <div class="modal-backdrop" id="dessertDetailModal" role="dialog" aria-modal="true" aria-labelledby="dessertDetailTitle">
+    <div class="modal-dialog modal-wide">
+      <div class="modal-header">
+        <h2 id="dessertDetailTitle">Ürün Detayı</h2>
+        <button type="button" class="modal-close" data-close-modal="dessertDetailModal" aria-label="Kapat">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="dessert-detail-grid">
+          <div class="dessert-detail-photo">
+            <img id="detailImg" src="assets/c_chimney.webp" alt="Ürün görseli" />
+            <span class="menu-ribbon" id="detailRibbon"></span>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+              <span class="tag" id="detailCategoryBadge">Konsept Oyun Tatlısı</span>
+              <span class="price-tag" id="detailPrice" style="font-size:1.35rem;">155 ₺</span>
+            </div>
+            <p id="detailDesc" style="margin:0; font-size:0.95rem; color:var(--text-main); line-height:1.6;"></p>
+            <div style="padding:11px 14px; border-radius:12px; background:rgba(123,44,191,0.2); border:1px solid var(--border-subtle); font-size:0.85rem;">
+              🎲 <strong>Önerilen Oyun Eşleşmesi:</strong> <span id="detailPairing"></span>
+            </div>
+            <div class="menu-detail-cafe-note">
+              <span>☕ Bandırma kafemizde masanızda servis edilir • Masa Ücreti: 0 ₺</span>
+              <button type="button" class="btn btn-primary btn-sm" id="detailReserveBtn">📅 Masa Ayırt</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 4: KVKK / GİZLİLİK / ÇEREZ AYDINLATMA METİNLERİ
+       ====================================================================== -->
+  <div class="modal-backdrop" id="legalModal" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="legalModalTitle">KVKK Aydınlatma Metni</h2>
+        <button type="button" class="modal-close" data-close-modal="legalModal" aria-label="Kapat">✕</button>
+      </div>
+      <div class="modal-body" id="legalModalBody"></div>
+      <div style="text-align:right; margin-top:16px;">
+        <button type="button" class="btn btn-primary btn-sm" data-close-modal="legalModal">Okudum, Anladım</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Bildirimi -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>

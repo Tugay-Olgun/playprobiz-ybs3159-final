@@ -44,6 +44,20 @@
     club: "Hesabım — Play ProBiz Club VIP"
   };
 
+  // İSTEM 08: Çok sayfalı yapı — her bölüm kendi .html dosyasında
+  const PAGE_FILES = {
+    home: "index.html",
+    games: "oyunlar.html",
+    menu: "menu.html",
+    "mug-studio": "bardak-studyosu.html",
+    "kural-kurabiyesi": "kural-kurabiyesi.html",
+    magaza: "magaza.html",
+    reservation: "rezervasyon.html",
+    about: "hakkimizda.html",
+    club: "club.html"
+  };
+  const CURRENT_PAGE = (document.body && document.body.dataset.page) || "home";
+
   // 3. Ana Sayfa Üst Bilgilendirme Kutucuğu — Merkezi Veri Yapısı
   const HERO_TICKER_MESSAGES = [
     "Zarlar hazır, sıra sende! 🎲",
@@ -478,8 +492,8 @@
      UYGULAMA DURUMU (STATE) — E-TİCARET & SEPET STATE'LERİ TAMAMEN TEMİZLENDİ
      ------------------------------------------------------------------------ */
   const state = {
-    currentPage: "home",
-    currentPageIndex: 0,
+    currentPage: CURRENT_PAGE,
+    currentPageIndex: Math.max(0, PAGE_ORDER.indexOf(CURRENT_PAGE)),
     filterPlayer: "all",
     filterCategory: "all",
     filterQuery: "",
@@ -658,69 +672,66 @@
     return PAGE_ORDER.includes(mapped) ? mapped : "home";
   }
 
+  /**
+   * Sayfalar arası geçiş (İstem 08).
+   * Her bölüm artık ayrı bir .html dosyası olduğu için geçiş gerçek sayfa yüklemesiyle yapılır.
+   * options.prefill: rezervasyon formuna taşınacak bilgiler ({ game, notes, tab }) — URL parametresi olarak gönderilir.
+   */
   function navigateTo(pageId, options = {}) {
     pageId = resolveRoute(pageId);
-    const mobileNav = document.getElementById("navLinks");
-    const mobileBtn = document.getElementById("mobileMenuBtn");
-    if (mobileNav) mobileNav.classList.remove("open");
-    if (mobileBtn) mobileBtn.setAttribute("aria-expanded", "false");
+    closeMobileNav();
 
     if (pageId === "club" && !state.currentUser) {
       openModal("authModal");
       return;
     }
 
-    if (pageId === state.currentPage && !options.force) {
+    if (pageId === state.currentPage) {
+      if (pageId === "club") renderClubProfile();
+      if (pageId === "reservation" && options.prefill) applyReservationPrefill(options.prefill);
       window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
       return;
     }
 
-    const oldSection = document.getElementById(`page-${state.currentPage}`);
-    const newSection = document.getElementById(`page-${pageId}`);
-    if (!newSection) return;
+    let url = PAGE_FILES[pageId] || "index.html";
+    if (options.prefill) {
+      const q = new URLSearchParams();
+      if (options.prefill.game) q.set("oyun", options.prefill.game);
+      if (options.prefill.notes) q.set("not", options.prefill.notes);
+      if (options.prefill.tab) q.set("sekme", options.prefill.tab);
+      const qs = q.toString();
+      if (qs) url += "?" + qs;
+    }
+    window.location.href = url;
+  }
 
-    const newIndex = PAGE_ORDER.indexOf(pageId);
-    const directionClass = newIndex >= state.currentPageIndex ? "page-enter-right" : "page-enter-left";
+  /** Rezervasyon formunu (URL parametresinden veya aynı sayfadan) önceden doldurur. */
+  function applyReservationPrefill(prefill) {
+    if (!prefill) return;
+    switchReservationTab(prefill.tab === "event" ? "event" : "standard");
+    const sel = document.getElementById("stdGame");
+    const notes = document.getElementById("stdNotes");
+    if (sel && prefill.game) {
+      const exists = Array.from(sel.options).some((o) => o.value === prefill.game);
+      if (exists) sel.value = prefill.game;
+    }
+    if (notes && prefill.notes) notes.value = prefill.notes;
+    if (prefill.game || prefill.notes) showToast("🎲 Seçimin rezervasyon formuna aktarıldı!");
+  }
 
-    document.querySelectorAll(".nav-link").forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.nav === pageId);
-    });
+  function readReservationPrefillFromUrl() {
+    const q = new URLSearchParams(window.location.search);
+    const prefill = { game: q.get("oyun") || "", notes: q.get("not") || "", tab: q.get("sekme") || "" };
+    return prefill.game || prefill.notes || prefill.tab ? prefill : null;
+  }
 
-    const activateNew = () => {
-      document.querySelectorAll(".page-section").forEach((sec) => {
-        sec.classList.remove("active", "page-leave", "page-enter-right", "page-enter-left");
-      });
-      newSection.classList.add("active");
-      if (!prefersReducedMotion()) newSection.classList.add(directionClass);
-      state.currentPage = pageId;
-      state.currentPageIndex = newIndex;
-      document.title = PAGE_TITLES[pageId] || PAGE_TITLES.home;
-
-      if (window.location.hash !== `#${pageId}`) {
-        try {
-          history.replaceState(null, "", `#${pageId}`);
-        } catch (_) {}
-      }
-      window.scrollTo(0, 0);
-
-      if (pageId === "mug-studio") {
-        drawMugCanvas();
-        startMugAmbientLoop();
-      } else {
-        stopMugAmbientLoop();
-      }
-      if (pageId === "club") renderClubProfile();
-
-      setTimeout(() => {
-        newSection.classList.remove("page-enter-right", "page-enter-left");
-      }, 420);
-    };
-
-    if (oldSection && oldSection !== newSection && !options.instant && !prefersReducedMotion()) {
-      oldSection.classList.add("page-leave");
-      setTimeout(activateNew, 150);
-    } else {
-      activateNew();
+  function closeMobileNav(returnFocus = false) {
+    const mobileNav = document.getElementById("navLinks");
+    const mobileBtn = document.getElementById("mobileMenuBtn");
+    if (mobileNav) mobileNav.classList.remove("open");
+    if (mobileBtn) {
+      mobileBtn.setAttribute("aria-expanded", "false");
+      if (returnFocus) mobileBtn.focus();
     }
   }
 
@@ -1099,11 +1110,7 @@
     grid.querySelectorAll(".reserve-game-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const gameName = btn.dataset.game;
-        const select = document.getElementById("stdGame");
-        if (select) select.value = gameName;
-        switchReservationTab("standard");
-        navigateTo("reservation");
-        showToast(`🎲 "${gameName}" rezervasyon formunda seçildi!`);
+        navigateTo("reservation", { prefill: { game: gameName, tab: "standard" } });
       });
     });
   }
@@ -3473,10 +3480,21 @@
      OLAY BAĞLANTILARI (EVENT BINDING)
      ------------------------------------------------------------------------ */
   function bindEvents() {
+    // Gerçek <a href> bağlantıları tarayıcı tarafından açılır; yalnızca kart gibi
+    // bağlantı olmayan öğeler (data-nav taşıyan article vb.) JavaScript ile yönlendirilir.
     document.querySelectorAll("[data-nav]").forEach((el) => {
-      el.addEventListener("click", (ev) => {
+      if (el.tagName === "A") return;
+      if (!el.hasAttribute("tabindex") && el.tagName !== "BUTTON") {
+        el.setAttribute("tabindex", "0");
+        el.setAttribute("role", "link");
+      }
+      const go = (ev) => {
         ev.preventDefault();
         navigateTo(el.dataset.nav);
+      };
+      el.addEventListener("click", go);
+      el.addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter") go(ev);
       });
     });
 
@@ -3486,6 +3504,16 @@
       mobileBtn.addEventListener("click", () => {
         const open = navLinks.classList.toggle("open");
         mobileBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      // Menü dışına tıklayınca kapat
+      document.addEventListener("click", (ev) => {
+        if (!navLinks.classList.contains("open")) return;
+        if (navLinks.contains(ev.target) || mobileBtn.contains(ev.target)) return;
+        closeMobileNav();
+      });
+      // Masaüstü genişliğine dönünce menü durumunu sıfırla
+      window.matchMedia("(min-width: 981px)").addEventListener("change", (e) => {
+        if (e.matches) closeMobileNav();
       });
     }
 
@@ -3508,14 +3536,10 @@
     document.getElementById("wheelReserveBtn")?.addEventListener("click", () => {
       const w = state.wheel.lastWinner;
       if (!w) return;
-      const sel = document.getElementById("stdGame");
-      const notes = document.getElementById("stdNotes");
-      if (sel) sel.value = w.game;
-      if (notes) notes.value = `🎡 Şanslı Masa Çarkı Kombini: ${w.game} + ${w.dessert}`;
       closeModal("luckyWheelModal");
-      switchReservationTab("standard");
-      navigateTo("reservation");
-      showToast(`🎲 ${w.game} + ${w.dessert} rezervasyon formuna aktarıldı!`);
+      navigateTo("reservation", {
+        prefill: { game: w.game, notes: `🎡 Şanslı Masa Çarkı Kombini: ${w.game} + ${w.dessert}`, tab: "standard" }
+      });
     });
 
     // Oyun Filtreleri
@@ -3549,12 +3573,8 @@
     });
     document.getElementById("detailReserveBtn")?.addEventListener("click", () => {
       closeModal("dessertDetailModal");
-      if (state.detailItem) {
-        const notes = document.getElementById("stdNotes");
-        if (notes) notes.value = `🍰 Kafede denemek istediğimiz lezzet: ${state.detailItem.name}`;
-      }
-      switchReservationTab("standard");
-      navigateTo("reservation");
+      const notesText = state.detailItem ? `🍰 Kafede denemek istediğimiz lezzet: ${state.detailItem.name}` : "";
+      navigateTo("reservation", { prefill: { notes: notesText, tab: "standard" } });
     });
 
     // Mağaza Kategori Filtreleri
@@ -3964,14 +3984,10 @@
       if (e.key === "Escape") {
         document.querySelectorAll(".modal-backdrop.open").forEach((m) => m.classList.remove("open"));
         const mobileNav = document.getElementById("navLinks");
-        if (mobileNav) mobileNav.classList.remove("open");
+        if (mobileNav && mobileNav.classList.contains("open")) closeMobileNav(true);
       }
     });
 
-    window.addEventListener("hashchange", () => {
-      const next = resolveRoute(window.location.hash);
-      if (next !== state.currentPage) navigateTo(next, { instant: true });
-    });
   }
 
   function init() {
@@ -3990,12 +4006,22 @@
     refreshRecentReservations();
     checkBackendHealth();
 
-    const initialHash = window.location.hash;
-    if (initialHash) {
+    // Eski tek sayfa bağlantıları (ör. index.html#menu) yeni sayfalara yönlendirilir.
+    const initialHash = window.location.hash.replace(/^#/, "");
+    if (state.currentPage === "home" && initialHash && initialHash !== "ana-icerik") {
       const target = resolveRoute(initialHash);
-      if (target !== "home" && target !== "club") {
-        navigateTo(target, { instant: true });
+      if (target !== "home" && PAGE_FILES[target]) {
+        window.location.replace(PAGE_FILES[target]);
+        return;
       }
+    }
+
+    // Sayfaya özel başlatma
+    if (state.currentPage === "mug-studio") startMugAmbientLoop();
+    if (state.currentPage === "reservation") applyReservationPrefill(readReservationPrefillFromUrl());
+    if (state.currentPage === "club") {
+      if (state.currentUser) renderClubProfile();
+      else openModal("authModal");
     }
   }
 
