@@ -135,3 +135,47 @@ Kafeyi ziyaret etmeden önce mekânı görmek ve soru sormak isteyen öğrencile
 **Doğrulama:** Playwright + Chrome ile 11 sayfa × 4 ekran genişliği; kontrast, ekran görüntüsündeki zemin piksellerinden WCAG formülüyle hesaplandı.
 
 **Not:** Mobil hero kadrajı yeni bir görsel üretilmeden, mevcut hero görselinden kırpılarak hazırlandı.
+
+---
+
+## İSTEM 10 · Veritabanı şeması (Supabase / PostgreSQL)
+Parça: Veritabanı   Araç: Claude   Tarih: 19.12.2026   Etiket: [ORİJİNAL]
+
+**C — Context (Bağlam):**
+Play ProBiz'in web sitesi 11 sayfaya ayrıldı; rezervasyon ve "Bize Ulaşın" formları hazır ama veriyi kaydedecek bir veritabanı yok. Final rubriğinin altın kuralı: web sitesi ve CRM aynı veritabanını kullanmalı; sitede yapılan rezervasyon CRM'de görünmeli. Veritabanı olarak Supabase (PostgreSQL, Frankfurt/İrlanda bölgesi, ücretsiz plan) seçildi. CRM tasarımında Ders 11 atölyesindeki 10 tablolu model (Customers, Products, Orders, OrderItems, Interactions, Tickets, Campaigns, CampaignEvents, Consents, Reservations) temel alınacak. İş modeli: masa/oyun ücreti yok, gelir yalnızca tatlı, içecek ve mağaza satışlarından geliyor; müşteriler çoğunlukla Bandırma'daki üniversite öğrencileri ve öğrenci toplulukları.
+
+**O — Objective (Amaç):**
+Play ProBiz için tek seferde çalıştırılabilen bir SQL şeması yaz:
+1. Atölye modelinin 10 tablosunu Play ProBiz'e uyarla; ek olarak oyun kütüphanesi (`games`), destek kaydı geçmişi (`ticket_activities`) ve CRM yöneticileri (`crm_admins`) tablolarını ekle. Her eklemeyi gerekçesiyle belgele.
+2. Web formlarının veriyi doğrudan tablolara değil, doğrulama yapan üç veritabanı fonksiyonuyla yazmasını sağla: `create_web_reservation`, `create_web_contact`, `subscribe_newsletter`. Bu fonksiyonlar müşteriyi e-posta veya telefona göre bulsun ya da yeni müşteri açsın, kaydı oluştursun ve insanların okuyabileceği bir kayıt numarası (ör. `RZV-000123`) döndürsün.
+3. Gerçek menüyü (12 konsept tatlı, 10 içecek, 6 mağaza ürünü) ve 9 oyunu katalog olarak yükle.
+4. Satırın sentetik (CRM gösterimi için üretilmiş) mi gerçek mi olduğunu her işlem tablosunda `is_synthetic` alanıyla ayır.
+5. Satır düzeyi güvenliği (RLS) aç: ziyaretçiler hiçbir kişisel veriyi okuyamasın; CRM'e yalnızca `crm_admins` tablosunda kayıtlı, giriş yapmış yöneticiler erişebilsin; yazma fonksiyonlarını yalnızca sunucu (service role) çağırabilsin.
+
+**S — Style (Biçim):**
+PostgreSQL 15+ uyumlu, Supabase SQL Editor'da tek seferde çalışan; `snake_case` adlar; para birimi kuruş cinsinden tamsayı (`*_kurus`); zamanlar `timestamptz`; seçenekli alanlar için `CHECK` kısıtları; sipariş tutarları saklanmaz, kalemlerden hesaplanır (görünüm/view). İletişim izni geçmişi silinmez ve güncellenmez; yeni durum yeni satırdır. Bütün tablolar ve önemli kolonlar Türkçe `COMMENT` ile açıklanır. Betik tekrar çalıştırılırsa hata vermemeli (idempotent).
+
+**T — Tone (Üslup):**
+Veri modellemesi ve KVKK'ya uygun veri güvenliği konusunda deneyimli bir veritabanı mimarı gibi davran; kararları kısa, öğretici Türkçeyle açıkla.
+
+**A — Audience (Kitle):**
+Supabase'i ilk kez kullanan YBS öğrencileri (SQL Editor'a yapıştırıp çalıştıracaklar); ileride CRM ekranlarını ve sunucu fonksiyonlarını yazacak geliştirici; şemayı inceleyecek ders hocası.
+
+**R — Response (Çıktı):**
+`database/01_schema.sql` (tablolar, kısıtlar, indeksler, görünümler, RLS, fonksiyonlar), `database/02_katalog.sql` (ürün ve oyun kataloğu), `database/README.md` (çalıştırma adımları ve tablo özeti) ve `docs/er-diyagrami.md` (Mermaid ER diyagramı).
+
+**Kabul kriterleri:**
+- Betikler boş bir PostgreSQL veritabanında hatasız çalışıyor ve ikinci kez çalıştırıldığında da hata vermiyor.
+- `create_web_reservation` geçerli veriyle `RZV-` ile başlayan bir kayıt numarası döndürüyor; KVKK onayı yoksa, geçmiş bir tarih seçilmişse, çalışma saatleri dışındaysa veya e-posta ve telefonun ikisi de boşsa reddediyor.
+- Aynı e-postayla gelen ikinci form yeni müşteri açmıyor, var olan müşteriye bağlanıyor.
+- Ziyaretçi rolü (`anon`) müşteri, rezervasyon ve mesaj tablolarından tek satır okuyamıyor; yazma fonksiyonlarını çağıramıyor.
+- Katalogda 28 ürün ve 9 oyun var; fiyatlar sitedekiyle aynı.
+
+**Sonuç notu:** Şema, Supabase'in `anon`, `authenticated` ve `service_role` rollerini ve `auth.uid()` fonksiyonunu taklit eden yerel bir PostgreSQL 16 veritabanında iki kez üst üste hatasız çalıştı (13 tablo, 28 ürün, 9 oyun). 21 test senaryosunun tamamı beklenen sonucu verdi:
+- Geçerli masa rezervasyonu `RZV-000001` döndürdü; aynı e-posta büyük harfle tekrar gelince yeni müşteri açılmadı (müşteri sayısı 3, Defne'nin 2 rezervasyonu).
+- KVKK onayı yok / geçmiş tarih / gece 03:00 / iletişim bilgisi yok / masa için 20 kişi → her biri ilgili alanda Türkçe hata mesajıyla reddedildi; spam alanı dolu kayıt yazılmadı.
+- Etkinlik rezervasyonu müşteriyi `topluluk` tipine çevirdi; şikâyet mesajı `yuksek` öncelik ve `yeni` durumla `TLP-000001` olarak açıldı.
+- İzin kaydı güncellenmek istendiğinde tetikleyici engelledi.
+- `anon` rolü müşteri tablosundan 0 satır gördü, menüden 28 ürün gördü, yazma fonksiyonunu çağıramadı; yönetici olmayan giriş yapmış kullanıcı 0, `crm_admins`'teki yönetici 3 rezervasyon gördü ve durum güncelleyebildi.
+
+Testte bir kusur bulundu ve düzeltildi: bültene ilk kez abone olan kişide `alreadySubscribed` alanı `false` yerine `null` dönüyordu (`coalesce` eklendi).
