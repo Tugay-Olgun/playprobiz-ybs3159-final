@@ -23,7 +23,7 @@ YBS3159 Üretici Yapay Zekâ dersi final projesi · Team ProBiz
 
 ## Bağlantılar
 
-- Canlı site: _yayına alındığında eklenecek_
+- Canlı site: https://playprobiz.vercel.app
 - CRM paneli: _eklenecek_
 - Tanıtım videosu: _eklenecek_
 

@@ -226,4 +226,4 @@ Siteyi kullanan Bandırma'daki üniversite öğrencileri; bildirim e-postasını
 - Canlıya alırken bulunan hata: `package.json` dosyası Node.js 20 sürümünü istiyordu; Vercel bu sürümü artık desteklemediği için ilk yayın denemesi "Found invalid or discontinued Node.js Version" hatasıyla durdu. Sürüm `24.x` olarak güncellendi.
 - Bilinen sınır: hız sınırı her Vercel sunucu örneğinin kendi belleğinde tutulduğu için "en iyi çaba" düzeyindedir; asıl koruma honeypot alanı ve veritabanı doğrulamasıdır.
 
-**Canlı test:** _(Vercel'e yayınlandıktan sonra eklenecek)_
+**Canlı test (20.12.2026, https://playprobiz.vercel.app):** Vercel'de 4 ortam değişkeniyle (`SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, `CONTACT_TO_EMAIL`) yayına alındı. Rezervasyon sayfasından gönderilen gerçek talep `RZV-000001` kodunu aldı ve Supabase `reservations` tablosunda `beklemede` durumuyla göründü. İletişim formundan gönderilen mesaj `TLP-…` kodlu destek kaydı olarak `tickets` tablosuna yazıldı. İki işlem için de ekibe Resend bildirim e-postası ulaştı. Test kayıtlarının notunda "CANLI TEST" yazıyor.
