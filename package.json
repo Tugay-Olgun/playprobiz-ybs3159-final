@@ -5,7 +5,7 @@
   "description": "Play ProBiz — web sitesi sunucu fonksiyonları (Vercel) · YBS3159 Üretici Yapay Zekâ final projesi",
   "type": "module",
   "engines": {
-    "node": "20.x"
+    "node": "24.x"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.50.0"

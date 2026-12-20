@@ -8,7 +8,7 @@ Bu belge, sitenin internette yayınlanması ve formların veritabanına kaydedil
 Ziyaretçi (tarayıcı)
    │  rezervasyon.html / iletisim.html formu
    ▼
-Vercel ─ /api/reservation , /api/contact   (api/*.js — Node.js 20)
+Vercel ─ /api/reservation , /api/contact   (api/*.js — Node.js 24)
    │  service role anahtarıyla
    ├──► Supabase: create_web_reservation / create_web_contact  →  reservations / tickets tabloları
    └──► Resend: ekibe bildirim e-postası
