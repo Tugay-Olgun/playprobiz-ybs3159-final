@@ -30,6 +30,10 @@ Kitapçığın dürüst ve izlenebilir olması için her istem şu etiketlerden 
 | 05 | Kutu oyunu ve konsept tatlı görselleri (13 alt istem) | Görsel üretim | Antigravity | [ORİJİNAL] |
 | 06 | Kural Kurabiyesi sistem istemi | Yapay zekâ | Antigravity | [ORİJİNAL] |
 | 07 | Mobil uygulama + CRM ana istemi | Mobil / CRM | Antigravity | [ORİJİNAL · CO-STAR DIŞI] |
+| 08 | Çok sayfalı yapıya geçiş, tasarım sistemi ve navigasyon | Web sitesi | Claude | [ORİJİNAL] |
+| 09 | Hero mobil kadrajı, Galeri ve İletişim sayfaları | Web sitesi | Claude | [ORİJİNAL] |
+| 10 | Veritabanı şeması (Supabase / PostgreSQL) | Veritabanı | Claude | [ORİJİNAL] |
+| 11 | Sunucu fonksiyonları: formları veritabanına ve e-postaya bağlama | Web sitesi (back-end) | Claude | [ORİJİNAL] |
 
 > Aşama 1 istemlerinin tam metinleri ve CO-STAR karşılıkları sonraki güncellemede bu dosyaya eklenecektir. Şimdilik kaynak dosyalar: `istem-arsivi-antigravity/01_…05_*.md`.
 
@@ -179,3 +183,46 @@ Supabase'i ilk kez kullanan YBS öğrencileri (SQL Editor'a yapıştırıp çal�
 - `anon` rolü müşteri tablosundan 0 satır gördü, menüden 28 ürün gördü, yazma fonksiyonunu çağıramadı; yönetici olmayan giriş yapmış kullanıcı 0, `crm_admins`'teki yönetici 3 rezervasyon gördü ve durum güncelleyebildi.
 
 Testte bir kusur bulundu ve düzeltildi: bültene ilk kez abone olan kişide `alreadySubscribed` alanı `false` yerine `null` dönüyordu (`coalesce` eklendi).
+
+---
+
+## İSTEM 11 · Sunucu fonksiyonları: formları veritabanına ve e-postaya bağlama
+Parça: Web sitesi (back-end)   Araç: Claude   Tarih: 20.12.2026   Etiket: [ORİJİNAL]
+
+**C — Context (Bağlam):**
+Play ProBiz'in 11 sayfalık sitesi ve Supabase veritabanı (İstem 10) hazır. Ancak rezervasyon formu kaydı yalnızca ziyaretçinin tarayıcısına (localStorage) yazıyor; işletme bu kaydı hiç görmüyor. "Bize Ulaşın" formu da `/api/contact` adresine gönderiyor ama bu adreste çalışan bir sunucu yok. Final rubriği "Yol A"yı öneriyor: site Vercel'de yayınlanacak, formlar Vercel sunucu fonksiyonları (Node.js) üzerinden Supabase'e yazılacak, bildirim e-postası Resend ile gönderilecek. Veritabanına yazan fonksiyonlar (`create_web_reservation`, `create_web_contact`) doğrulamayı zaten yapıyor ve yalnızca `service_role` yetkisiyle çağrılabiliyor. Gizli anahtarlar hiçbir zaman koda veya GitHub'a girmeyecek; yalnızca Vercel ortam değişkenlerinde duracak.
+
+**O — Objective (Amaç):**
+1. `api/reservation.js` ve `api/contact.js` adında iki Vercel sunucu fonksiyonu yaz. Her biri yalnızca `POST` kabul etsin; gövdeyi beyaz listeyle ve uzunluk sınırlarıyla temizlesin; gizli spam alanı (honeypot) doluysa veritabanına hiç gitmesin; aynı IP'den kısa sürede gelen çok sayıda isteği sınırlasın; veritabanı fonksiyonunu `service_role` anahtarıyla çağırsın ve hata mesajlarını alan bazında geri döndürsün.
+2. Kayıt başarılı olunca ekibe Resend ile bir bildirim e-postası gönder (rezervasyon kodu veya destek kaydı numarası, kişi, tarih, mesaj). E-posta gönderilemezse kayıt yine başarılı sayılsın; e-posta hatası ziyaretçiye yansımasın.
+3. Ortam değişkeni eksikse fonksiyon gizli bilgi sızdırmadan anlaşılır bir hata versin; değişken adlarını `.env.example`'a yaz.
+4. Rezervasyon sayfasında localStorage kaydını kaldır: iki form da (masa ve etkinlik) `/api/reservation`'a göndersin; alan bazında hata göstersin; KVKK onayı ve isteğe bağlı kampanya izni alsın; honeypot alanı eklensin; başarıda gerçek `RZV-` kodunu ve "talebiniz alındı, ekibimiz onaylayınca dönüş yapacak" mesajını göstersin. Rezervasyon veritabanında `beklemede` başladığı için "onaylandı" denmesin.
+5. `vercel.json` ile sitenin `website/` klasöründen yayınlanmasını ve temel güvenlik başlıklarını ayarla; bağımlılıkları `package.json`'a yaz.
+
+**S — Style (Biçim):**
+Node.js 20, ES modülleri, tek dış bağımlılık `@supabase/supabase-js`. Yardımcı kod `api/_lib/` altında (alt çizgiyle başlayan klasör Vercel'de ayrı fonksiyon olmaz). JSON yanıt biçimi: başarı `{ "ok": true, "code": "RZV-000123" }`, doğrulama hatası `422 { "ok": false, "errors": { "alan": "mesaj" } }`. E-postadaki kullanıcı girdileri HTML olarak kaçışlanır (escape). Ön yüzde mevcut İletişim formu deseni (`field-error`, `form-status`) yeniden kullanılır.
+
+**T — Tone (Üslup):**
+Güvenliğe ve KVKK'ya dikkat eden, açıklamaları sade Türkçeyle yazan deneyimli bir back-end geliştirici gibi davran; ziyaretçiye giden hata mesajları nazik ve yol gösterici olsun.
+
+**A — Audience (Kitle):**
+Siteyi kullanan Bandırma'daki üniversite öğrencileri; bildirim e-postasını okuyan kafe ekibi; Vercel ve Resend'i ilk kez kuracak YBS öğrencileri; kodu inceleyecek ders hocası.
+
+**R — Response (Çıktı):**
+`api/reservation.js`, `api/contact.js`, `api/_lib/*.js`, `package.json`, `vercel.json`, güncellenmiş `website/rezervasyon.html` ve `website/js/app.js`, `.env.example` ve `docs/kurulum-vercel-resend.md` (adım adım kurulum).
+
+**Kabul kriterleri:**
+- Geçerli masa rezervasyonu `200 { ok: true, code: "RZV-…" }` döndürüyor ve kayıt Supabase'deki `reservations` tablosunda `beklemede` durumuyla görünüyor.
+- KVKK onayı olmayan, geçmiş tarihli veya iletişim bilgisi olmayan istek `422` ile ilgili alanın hata mesajını döndürüyor; ön yüz bu mesajı alanın altında gösteriyor.
+- Honeypot dolu istek veritabanına ulaşmıyor; `GET` isteği `405` alıyor; aynı IP'den 10 dakikada 9. istek `429` alıyor ve sayfa "sunucuya ulaşılamıyor" yerine sunucunun kendi mesajını gösteriyor.
+- Ortam değişkenleri yoksa `500` ile "sunucu yapılandırması eksik" mesajı dönüyor; yanıtta anahtar veya iç hata ayrıntısı yer almıyor.
+- Resend hata verse bile kayıt başarılı dönüyor.
+- Repoda gerçek anahtar yok; `.env.example` yalnızca boş değişken adlarını içeriyor.
+
+**Sonuç notu (yerel test, 20.12.2026):** Fonksiyonlar, Supabase'in REST arayüzünü taklit eden küçük bir test sunucusu ve İstem 10'daki yerel PostgreSQL veritabanıyla denendi; Resend çağrıları yakalandı, gerçek e-posta gönderilmedi.
+- Sunucu testleri (21/21): geçerli masa ve etkinlik talebi `RZV-` kodu döndürdü; KVKK yok / geçmiş tarih / iletişim yok / saat dışı / masa için 30 kişi / grup adı yok → `422` ve doğru alan hatası; `GET` → `405`; bozuk JSON → `400`; honeypot dolu istek veritabanına hiç ulaşmadı; 9. istek → `429`; ortam değişkeni yokken `500` ve yanıtta anahtar adı yok; yanlış anahtarla veritabanı reddetti, ziyaretçiye iç hata sızmadan `502` döndü; Resend hata verince kayıt yine başarılı sayıldı; e-postadaki `<b>` gibi girdiler kaçışlandı.
+- Tarayıcı testleri (1440 ve 390 px): boş form alan bazında hata ve odak; sunucunun saat hatası ilgili alanın altında; başarılı talep `RZV-…` kodu, "Talebiniz alındı · onay bekliyor" kartı ve veritabanında `beklemede` kayıt; iletişim formu `TLP-…` kodu; yatay taşma yok; sunucuya ulaşılamazsa dürüst hata.
+- Testte bulunan ve düzeltilen kusur: hız sınırına takılan ziyaretçiye "sunucuya ulaşılamıyor" yazıyordu; artık sunucunun kendi mesajı gösteriliyor. Sınır, düzeltme yapan gerçek kullanıcılar takılmasın diye 5'ten 8 isteğe çıkarıldı.
+- Bilinen sınır: hız sınırı her Vercel sunucu örneğinin kendi belleğinde tutulduğu için "en iyi çaba" düzeyindedir; asıl koruma honeypot alanı ve veritabanı doğrulamasıdır.
+
+**Canlı test:** _(Vercel'e yayınlandıktan sonra eklenecek)_

@@ -71,19 +71,23 @@
             <div class="form-grid">
               <div class="form-field">
                 <label for="stdFullName">Ad Soyad *</label>
-                <input type="text" id="stdFullName" class="form-input" placeholder="Adınızı ve soyadınızı giriniz" required />
+                <input type="text" id="stdFullName" class="form-input" placeholder="Adınızı ve soyadınızı giriniz" required autocomplete="name" maxlength="80" aria-describedby="stdFullNameErr" />
+                <p class="field-error" id="stdFullNameErr" hidden></p>
               </div>
               <div class="form-field">
-                <label for="stdEmail">E-posta Adresi</label>
-                <input type="email" id="stdEmail" class="form-input" placeholder="E-posta adresinizi giriniz" />
+                <label for="stdEmail">E-posta Adresi <span class="field-optional">(e-posta veya telefondan biri zorunlu)</span></label>
+                <input type="email" id="stdEmail" class="form-input" placeholder="E-posta adresinizi giriniz" autocomplete="email" maxlength="120" aria-describedby="stdEmailErr" />
+                <p class="field-error" id="stdEmailErr" hidden></p>
               </div>
               <div class="form-field">
-                <label for="stdPhone">Telefon Numarası (İsteğe bağlı)</label>
-                <input type="tel" id="stdPhone" class="form-input" placeholder="Telefon numaranızı giriniz" />
+                <label for="stdPhone">Telefon Numarası</label>
+                <input type="tel" id="stdPhone" class="form-input" placeholder="Telefon numaranızı giriniz" autocomplete="tel" maxlength="20" aria-describedby="stdPhoneErr" />
+                <p class="field-error" id="stdPhoneErr" hidden></p>
               </div>
               <div class="form-field">
                 <label for="stdGuests">Kişi Sayısı *</label>
-                <input type="number" id="stdGuests" class="form-input" min="1" max="14" value="4" required />
+                <input type="number" id="stdGuests" class="form-input" min="1" max="14" value="4" required aria-describedby="stdGuestsErr" />
+                <p class="field-error" id="stdGuestsErr" hidden></p>
               </div>
               <div class="form-field">
                 <label for="stdGame">Tercih Edilen Oyun</label>
@@ -91,27 +95,43 @@
               </div>
               <div class="form-field">
                 <label for="stdDate">Tarih *</label>
-                <input type="date" id="stdDate" class="form-input" required />
+                <input type="date" id="stdDate" class="form-input" required aria-describedby="stdDateErr" />
+                <p class="field-error" id="stdDateErr" hidden></p>
               </div>
               <div class="form-field full">
                 <label for="stdTime">Saat *</label>
-                <input type="time" id="stdTime" class="form-input" value="19:00" required />
+                <input type="time" id="stdTime" class="form-input" value="19:00" required aria-describedby="stdTimeErr" />
+                <p class="field-error" id="stdTimeErr" hidden></p>
               </div>
               <div class="form-field full">
                 <label for="stdNotes">Mesaj / Özel İstek</label>
-                <textarea id="stdNotes" class="form-textarea" placeholder="Mesajınızı yazınız"></textarea>
+                <textarea id="stdNotes" class="form-textarea" placeholder="Mesajınızı yazınız" maxlength="1000" aria-describedby="stdNotesErr"></textarea>
+                <p class="field-error" id="stdNotesErr" hidden></p>
               </div>
               <div class="form-field full">
                 <label class="kvkk-check">
-                  <input type="checkbox" id="stdKvkk" required />
+                  <input type="checkbox" id="stdKvkk" required aria-describedby="stdKvkkErr" />
                   <span>
                     <button type="button" class="kvkk-inline-link" data-legal="kvkk">KVKK Aydınlatma Metni</button>'ni
                     okudum, rezervasyon iletişimim amacıyla verilerimin işlenmesini onaylıyorum. *
                   </span>
                 </label>
+                <p class="field-error" id="stdKvkkErr" hidden></p>
+              </div>
+              <!-- Spam tuzağı (honeypot): insanlar görmez, botlar doldurur. Doluysa sunucu kaydetmez. -->
+              <div class="hp-field" aria-hidden="true">
+                <label for="stdWebsite">Web siteniz</label>
+                <input id="stdWebsite" name="website" type="text" tabindex="-1" autocomplete="off" />
               </div>
               <div class="form-field full">
-                <button type="submit" class="btn btn-primary" style="width:100%;">✅ Masa Rezervasyonunu Tamamla</button>
+                <label class="kvkk-check">
+                  <input type="checkbox" id="stdMarketing" />
+                  <span>Yeni tatlılar, turnuvalar ve öğrenci kampanyalarından e-posta ile haberdar olmak istiyorum. <span class="field-optional">(isteğe bağlı)</span></span>
+                </label>
+              </div>
+              <div class="form-field full">
+                <button type="submit" class="btn btn-primary" id="stdSubmit" style="width:100%;">✅ Masa Rezervasyon Talebini Gönder</button>
+                <div class="form-status" id="stdStatus" role="status" aria-live="polite" hidden></div>
               </div>
             </div>
           </form>
@@ -130,31 +150,38 @@
               </div>
               <div class="form-field">
                 <label for="evtGroupName">Topluluk / Grup Adı *</label>
-                <input type="text" id="evtGroupName" class="form-input" placeholder="Topluluk veya grup adını giriniz" required />
+                <input type="text" id="evtGroupName" class="form-input" placeholder="Topluluk veya grup adını giriniz" required maxlength="100" aria-describedby="evtGroupNameErr" />
+                <p class="field-error" id="evtGroupNameErr" hidden></p>
               </div>
               <div class="form-field">
                 <label for="evtFullName">Yetkili Ad Soyad *</label>
-                <input type="text" id="evtFullName" class="form-input" placeholder="Adınızı ve soyadınızı giriniz" required />
+                <input type="text" id="evtFullName" class="form-input" placeholder="Adınızı ve soyadınızı giriniz" required autocomplete="name" maxlength="80" aria-describedby="evtFullNameErr" />
+                <p class="field-error" id="evtFullNameErr" hidden></p>
               </div>
               <div class="form-field">
-                <label for="evtEmail">Yetkili E-posta Adresi</label>
-                <input type="email" id="evtEmail" class="form-input" placeholder="E-posta adresinizi giriniz" />
+                <label for="evtEmail">Yetkili E-posta Adresi <span class="field-optional">(e-posta veya telefondan biri zorunlu)</span></label>
+                <input type="email" id="evtEmail" class="form-input" placeholder="E-posta adresinizi giriniz" autocomplete="email" maxlength="120" aria-describedby="evtEmailErr" />
+                <p class="field-error" id="evtEmailErr" hidden></p>
               </div>
               <div class="form-field">
                 <label for="evtGuests">Katılımcı Sayısı *</label>
-                <input type="number" id="evtGuests" class="form-input" min="6" max="80" value="20" required />
+                <input type="number" id="evtGuests" class="form-input" min="6" max="80" value="20" required aria-describedby="evtGuestsErr" />
+                <p class="field-error" id="evtGuestsErr" hidden></p>
               </div>
               <div class="form-field">
                 <label for="evtPhone">İletişim Telefonu</label>
-                <input type="tel" id="evtPhone" class="form-input" placeholder="Telefon numaranızı giriniz" />
+                <input type="tel" id="evtPhone" class="form-input" placeholder="Telefon numaranızı giriniz" autocomplete="tel" maxlength="20" aria-describedby="evtPhoneErr" />
+                <p class="field-error" id="evtPhoneErr" hidden></p>
               </div>
               <div class="form-field">
                 <label for="evtDate">Tarih *</label>
-                <input type="date" id="evtDate" class="form-input" required />
+                <input type="date" id="evtDate" class="form-input" required aria-describedby="evtDateErr" />
+                <p class="field-error" id="evtDateErr" hidden></p>
               </div>
               <div class="form-field">
                 <label for="evtTime">Saat *</label>
-                <input type="time" id="evtTime" class="form-input" value="18:30" required />
+                <input type="time" id="evtTime" class="form-input" value="18:30" required aria-describedby="evtTimeErr" />
+                <p class="field-error" id="evtTimeErr" hidden></p>
               </div>
               <div class="form-field full">
                 <label class="mug-checkbox-card">
@@ -169,19 +196,33 @@
               </div>
               <div class="form-field full">
                 <label for="evtSpecial">Özel İstekleriniz / Mesajınız</label>
-                <textarea id="evtSpecial" class="form-textarea" placeholder="Mesajınızı yazınız"></textarea>
+                <textarea id="evtSpecial" class="form-textarea" placeholder="Mesajınızı yazınız" maxlength="1000" aria-describedby="evtSpecialErr"></textarea>
+                <p class="field-error" id="evtSpecialErr" hidden></p>
               </div>
               <div class="form-field full">
                 <label class="kvkk-check">
-                  <input type="checkbox" id="evtKvkk" required />
+                  <input type="checkbox" id="evtKvkk" required aria-describedby="evtKvkkErr" />
                   <span>
                     <button type="button" class="kvkk-inline-link" data-legal="kvkk">KVKK Aydınlatma Metni</button>'ni
                     okudum, etkinlik planlaması amacıyla verilerimin işlenmesini onaylıyorum. *
                   </span>
                 </label>
+                <p class="field-error" id="evtKvkkErr" hidden></p>
+              </div>
+              <!-- Spam tuzağı (honeypot): insanlar görmez, botlar doldurur. Doluysa sunucu kaydetmez. -->
+              <div class="hp-field" aria-hidden="true">
+                <label for="evtWebsite">Web siteniz</label>
+                <input id="evtWebsite" name="website" type="text" tabindex="-1" autocomplete="off" />
               </div>
               <div class="form-field full">
-                <button type="submit" class="btn btn-primary" style="width:100%;">🎉 Etkinlik Talebini Onayla</button>
+                <label class="kvkk-check">
+                  <input type="checkbox" id="evtMarketing" />
+                  <span>Yeni tatlılar, turnuvalar ve öğrenci kampanyalarından e-posta ile haberdar olmak istiyorum. <span class="field-optional">(isteğe bağlı)</span></span>
+                </label>
+              </div>
+              <div class="form-field full">
+                <button type="submit" class="btn btn-primary" id="evtSubmit" style="width:100%;">🎉 Etkinlik Talebini Gönder</button>
+                <div class="form-status" id="evtStatus" role="status" aria-live="polite" hidden></div>
               </div>
             </div>
           </form>
@@ -193,19 +234,20 @@
               <h3 style="font-size:1.1rem; font-weight:800; margin-bottom:10px;">💡 Rezervasyon Bilgileri</h3>
               <ul style="padding-left:18px; color:var(--text-muted); font-size:0.9rem; display:flex; flex-direction:column; gap:8px;">
                 <li><strong>Masa ücreti kesinlikle yoktur.</strong> Kafemizde dilediğiniz kadar kutu oyunu oynayabilirsiniz.</li>
-                <li>Play ProBiz Club üyesiyseniz her onaylanan rezervasyonda hesabınıza <strong>+100 Club puanı</strong> eklenir.</li>
-                <li>Onay özetiniz anında burada görünür ve dijital bildirim oluşturulur.</li>
+                <li>Rezervasyon saatleri: hafta içi <strong>11:00–22:30</strong>, hafta sonu <strong>11:00–23:30</strong>. Talepler en az 1 saat önceden, en fazla 90 gün sonrası için alınır.</li>
+                <li>Talebiniz kayıt numarasıyla ekibimize ulaşır; masanızı onayladığımızda size telefon veya e-posta ile dönüş yaparız.</li>
+                <li>Play ProBiz Club üyesiyseniz her rezervasyon talebinde hesabınıza <strong>+100 Club puanı</strong> eklenir.</li>
               </ul>
             </div>
           </div>
 
           <div class="glass-card" style="padding:22px;">
             <div style="display:flex; justify-content:space-between; align-items:center;">
-              <h3 style="font-size:1rem; font-weight:800;">🗂️ Son Kaydedilen Rezervasyonlar</h3>
+              <h3 style="font-size:1rem; font-weight:800;">🗂️ Bu Cihazdan Gönderilen Talepler</h3>
               <span class="tag" id="recentResCount">0 kayıt</span>
             </div>
             <div class="recent-res-list" id="recentReservationsList">
-              <p style="font-size:0.85rem; color:var(--text-dim);">Henüz kayıtlı bir rezervasyon yok.</p>
+              <p style="font-size:0.85rem; color:var(--text-dim);">Bu cihazdan henüz bir talep gönderilmedi.</p>
             </div>
           </div>
         </div>

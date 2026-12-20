@@ -3329,63 +3329,94 @@
     });
   }
 
-  function createReservationInBrowser(payload) {
-    const isEvent = payload.type === "event";
-    if (!payload.full_name) return { ok: false, message: "Lütfen adınızı ve soyadınızı giriniz." };
-    if (isEvent && !payload.group_name) return { ok: false, message: "Lütfen topluluk veya grup adını giriniz." };
-    if (!payload.date || !payload.time) return { ok: false, message: "Lütfen geçerli bir tarih ve saat seçiniz." };
-    if (!payload.kvkk_accepted) return { ok: false, message: "Devam etmek için KVKK Aydınlatma Metni onayını işaretleyiniz." };
+  /* İSTEM 11 · Rezervasyon artık tarayıcıda değil, sunucuda kaydedilir:
+     POST /api/reservation → Supabase create_web_reservation → "beklemede" durumlu RZV- kaydı → ekibe e-posta.
+     Tarayıcıda yalnızca bu cihazdan gönderilen taleplerin kısa özeti (kod, tarih, kişi) tutulur. */
+  const RES_FIELD_IDS = {
+    std: { fullName: "stdFullName", email: "stdEmail", phone: "stdPhone", guests: "stdGuests", date: "stdDate", time: "stdTime", notes: "stdNotes", kvkk: "stdKvkk" },
+    evt: {
+      fullName: "evtFullName", email: "evtEmail", phone: "evtPhone", guests: "evtGuests", date: "evtDate", time: "evtTime",
+      notes: "evtSpecial", kvkk: "evtKvkk", groupName: "evtGroupName"
+    }
+  };
+  const RES_LABELS = {
+    fullName: "Ad Soyad", email: "E-posta", phone: "Telefon", guests: "Kişi sayısı", date: "Tarih", time: "Saat",
+    notes: "Not", kvkk: "KVKK onayı", groupName: "Topluluk / grup adı"
+  };
 
-    const prefix = isEvent ? "ETK" : "PBZ";
-    const code = `${prefix}-${Math.random().toString(16).slice(2, 6).toUpperCase()}`;
-    const record = {
-      ...payload,
-      code,
-      created_at: new Date().toISOString().slice(0, 16).replace("T", " "),
-      summary_title: isEvent
-        ? `${payload.group_name} — ${payload.event_type}`
-        : `${payload.full_name} — ${payload.guest_count} Kişilik Masa`
+  function resField(prefix, key) {
+    const id = RES_FIELD_IDS[prefix][key];
+    if (!id) return [null, null];
+    return [document.getElementById(id), document.getElementById(id + "Err")];
+  }
+
+  function readReservationForm(prefix) {
+    const val = (id) => (document.getElementById(id)?.value || "").trim();
+    const checked = (id) => !!document.getElementById(id)?.checked;
+    const isEvent = prefix === "evt";
+    return {
+      reservationType: isEvent ? "etkinlik" : "masa",
+      fullName: val(prefix + "FullName"),
+      email: val(prefix + "Email"),
+      phone: val(prefix + "Phone"),
+      guests: Number.parseInt(val(prefix + "Guests"), 10),
+      date: val(prefix + "Date"),
+      time: val(prefix + "Time"),
+      game: isEvent ? "" : val("stdGame"),
+      notes: val(isEvent ? "evtSpecial" : "stdNotes"),
+      groupName: isEvent ? val("evtGroupName") : "",
+      eventType: isEvent ? val("evtType") : "",
+      souvenirMug: isEvent ? checked("evtSouvenirMug") : false,
+      kvkkConsent: checked(prefix + "Kvkk"),
+      marketingConsent: checked(prefix + "Marketing"),
+      website: document.getElementById(prefix + "Website")?.value || ""
     };
+  }
 
+  // Tarayıcıdaki ön kontrol: hızlı geri bildirim içindir. Asıl doğrulama sunucuda ve veritabanında yapılır.
+  function validateReservationClient(prefix, p) {
+    const e = {};
+    if (p.fullName.length < 2) e.fullName = "Lütfen adınızı ve soyadınızı yazın.";
+    if (p.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(p.email)) e.email = "E-posta adresi geçerli görünmüyor (ör. ad@ornek.com).";
+    if (!p.email && !p.phone) e.email = "Size ulaşabilmemiz için e-posta veya telefondan en az birini yazın.";
+    if (p.phone && !/^[0-9+()\s-]{10,20}$/.test(p.phone)) e.phone = "Telefon numarası geçerli görünmüyor (ör. 0532 123 45 67).";
+    const [min, max] = prefix === "evt" ? [6, 80] : [1, 14];
+    if (!Number.isInteger(p.guests) || p.guests < min || p.guests > max) {
+      e.guests = prefix === "evt"
+        ? "Etkinlik rezervasyonu 6–80 kişi içindir."
+        : "Masa rezervasyonu 1–14 kişi içindir; daha kalabalık gruplar için Etkinlik sekmesini kullanın.";
+    }
+    if (!p.date) e.date = "Lütfen bir tarih seçin.";
+    if (!p.time) e.time = "Lütfen bir saat seçin.";
+    if (prefix === "evt" && !p.groupName) e.groupName = "Lütfen topluluk veya grup adını yazın.";
+    if (!p.kvkkConsent) e.kvkk = "Rezervasyon için KVKK Aydınlatma Metni'ni onaylamanız gerekiyor.";
+    return e;
+  }
+
+  function showReservationErrors(prefix, errors) {
+    Object.keys(RES_FIELD_IDS[prefix]).forEach((key) => {
+      const [input, err] = resField(prefix, key);
+      setFieldError(input, err, errors[key] || "");
+    });
+  }
+
+  function showReservationStatus(prefix, type, html) {
+    const status = document.getElementById(prefix + "Status");
+    if (!status) return;
+    status.hidden = false;
+    status.className = "form-status form-status-" + type;
+    status.innerHTML = html;
+  }
+
+  function rememberReservationOnDevice(record) {
     let list = [];
     try {
       list = JSON.parse(localStorage.getItem(STORAGE_RESERVATIONS) || "[]");
     } catch (_) {}
     list.unshift(record);
     try {
-      localStorage.setItem(STORAGE_RESERVATIONS, JSON.stringify(list.slice(0, 20)));
+      localStorage.setItem(STORAGE_RESERVATIONS, JSON.stringify(list.slice(0, 10)));
     } catch (_) {}
-
-    if (state.currentUser) {
-      awardBrowserPoints(100, `Rezervasyon Onayı (${code})`);
-      state.currentUser.reservations = state.currentUser.reservations || [];
-      state.currentUser.reservations.unshift(record);
-      const users = loadBrowserUsers();
-      users[state.currentUser.email] = state.currentUser;
-      saveBrowserUsers(users);
-    }
-
-    const htmlBody = wrapBrowserEmailHtml(
-      isEvent ? "Etkinlik Rezervasyon Talebiniz Alındı!" : "Masa Rezervasyonunuz Onaylandı!",
-      `Play ProBiz Bandırma • Kod: ${code}`,
-      `<p>Merhaba <strong>${escapeHtml(payload.full_name)}</strong>, Play ProBiz rezervasyonunuz oluşturuldu.</p>
-       <p><strong>Tarih &amp; Saat:</strong> ${escapeHtml(payload.date)} • ${escapeHtml(payload.time)}<br/>
-       <strong>Kişi Sayısı:</strong> ${escapeHtml(String(payload.guest_count))}<br/>
-       <strong>Masa Ücreti:</strong> 0 ₺</p>`,
-      isEvent ? "ETKİNLİK" : "REZERVASYON"
-    );
-
-    const emailNotification = {
-      id: `MAIL-${Date.now()}`,
-      recipient: payload.email || state.currentUser?.email || "misafir@playprobiz.com",
-      subject: `🎲 Play ProBiz Rezervasyon Onayı — ${code}`,
-      html: htmlBody,
-      created_at: new Date().toISOString().slice(0, 19),
-      status: "preview_only",
-      notice: "Rezervasyon özetiniz dijital bildirimlerinize eklendi."
-    };
-
-    return { ok: true, reservation: record, email_notification: emailNotification };
   }
 
   function renderConfirmationSummary(res) {
@@ -3393,12 +3424,12 @@
     if (!mount || !res) return;
     mount.innerHTML = `
       <div class="glass-card" style="padding:24px; border-color:rgba(16,185,129,0.5);">
-        <span class="source-badge source-live">✅ REZERVASYON ONAYLANDI</span>
+        <span class="source-badge source-live">✅ TALEBİNİZ ALINDI · ONAY BEKLİYOR</span>
         <h3 style="font-size:1.18rem; font-weight:800; margin:10px 0 6px;">${escapeHtml(res.summary_title)}</h3>
         <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:12px;">
           Kod: <strong style="color:#6EE7B7;">${escapeHtml(res.code)}</strong> • ${escapeHtml(res.date)} ${escapeHtml(res.time)} • Masa Ücreti: 0 ₺
         </p>
-        <button type="button" class="btn btn-secondary btn-sm" id="openLatestEmailFromConfBtn">📬 Onay Özetini Görüntüle</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="openLatestEmailFromConfBtn">📬 Talep Özetini Görüntüle</button>
       </div>
     `;
     document.getElementById("openLatestEmailFromConfBtn")?.addEventListener("click", () => openInboxModal(0));
@@ -3414,7 +3445,7 @@
     if (countEl) countEl.textContent = `${list.length} kayıt`;
     if (!box) return;
     if (list.length === 0) {
-      box.innerHTML = `<p style="font-size:0.85rem; color:var(--text-dim);">Henüz kayıtlı bir rezervasyon yok.</p>`;
+      box.innerHTML = `<p style="font-size:0.85rem; color:var(--text-dim);">Bu cihazdan henüz bir talep gönderilmedi.</p>`;
       return;
     }
     box.innerHTML = list
@@ -3433,19 +3464,111 @@
       .join("");
   }
 
-  function submitReservation(payload, formEl) {
-    const res = createReservationInBrowser(payload);
-    if (!res.ok) {
-      showToast("⚠️ " + res.message);
+  async function submitReservation(prefix, formEl) {
+    const payload = readReservationForm(prefix);
+    const clientErrors = validateReservationClient(prefix, payload);
+    showReservationErrors(prefix, clientErrors);
+    const errorKeys = Object.keys(clientErrors);
+    if (errorKeys.length) {
+      showReservationStatus(prefix, "error", `Lütfen işaretli alanları düzeltin: <strong>${errorKeys.map((k) => RES_LABELS[k]).join(", ")}</strong>.`);
+      resField(prefix, errorKeys[0])[0]?.focus();
       return;
     }
-    formEl.reset();
-    setDefaultDates();
-    renderConfirmationSummary(res.reservation);
-    refreshRecentReservations();
-    if (res.email_notification) pushInboxNotification(res.email_notification, false);
-    launchNeonConfetti(90);
-    showToast(`🎉 Rezervasyonunuz onaylandı! Kod: ${res.reservation.code}`);
+
+    const btn = document.getElementById(prefix + "Submit");
+    const btnText = btn ? btn.textContent : "";
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "Gönderiliyor…";
+    }
+    try {
+      const resp = await fetch("/api/reservation", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const data = await resp.json().catch(() => ({}));
+
+      if (resp.ok && data.ok) {
+        const isEvent = prefix === "evt";
+        const record = {
+          type: isEvent ? "event" : "standard",
+          code: data.code || "—",
+          full_name: payload.fullName,
+          group_name: payload.groupName,
+          date: payload.date,
+          time: payload.time,
+          guest_count: payload.guests,
+          summary_title: isEvent ? `${payload.groupName} — ${payload.eventType}` : `${payload.fullName} — ${payload.guests} Kişilik Masa`
+        };
+        rememberReservationOnDevice(record);
+
+        if (state.currentUser) {
+          awardBrowserPoints(100, `Rezervasyon Talebi (${record.code})`);
+          state.currentUser.reservations = state.currentUser.reservations || [];
+          state.currentUser.reservations.unshift(record);
+          const users = loadBrowserUsers();
+          users[state.currentUser.email] = state.currentUser;
+          saveBrowserUsers(users);
+        }
+
+        pushInboxNotification(
+          {
+            id: `MAIL-${Date.now()}`,
+            recipient: payload.email || state.currentUser?.email || "misafir@playprobiz.com",
+            subject: `🎲 Play ProBiz Rezervasyon Talebi — ${record.code}`,
+            html: wrapBrowserEmailHtml(
+              isEvent ? "Etkinlik Talebiniz Alındı!" : "Masa Rezervasyon Talebiniz Alındı!",
+              `Play ProBiz Bandırma • Kod: ${record.code}`,
+              `<p>Merhaba <strong>${escapeHtml(payload.fullName)}</strong>, talebiniz ekibimize ulaştı. Onayladığımızda size dönüş yapacağız.</p>
+               <p><strong>Tarih &amp; Saat:</strong> ${escapeHtml(payload.date)} • ${escapeHtml(payload.time)}<br/>
+               <strong>Kişi Sayısı:</strong> ${escapeHtml(String(payload.guests))}<br/>
+               <strong>Masa Ücreti:</strong> 0 ₺</p>`,
+              isEvent ? "ETKİNLİK" : "REZERVASYON"
+            ),
+            created_at: new Date().toISOString().slice(0, 19),
+            status: "preview_only",
+            notice: "Talep özetiniz bu cihazdaki bildirimlerinize eklendi."
+          },
+          false
+        );
+
+        formEl.reset();
+        setDefaultDates();
+        showReservationErrors(prefix, {});
+        renderConfirmationSummary(record);
+        refreshRecentReservations();
+        showReservationStatus(
+          prefix,
+          "success",
+          `✅ Talebiniz alındı. Kayıt numaranız: <strong>${escapeHtml(record.code)}</strong>. ${isEvent ? "Etkinliğinizi" : "Masanızı"} onayladığımızda size telefon veya e-posta ile dönüş yapacağız.`
+        );
+        launchNeonConfetti(90);
+        showToast(`🎉 Rezervasyon talebiniz alındı! Kod: ${record.code}`);
+      } else if (data.errors && Object.keys(data.errors).length) {
+        showReservationErrors(prefix, data.errors);
+        const first = Object.keys(data.errors).find((k) => RES_FIELD_IDS[prefix][k]);
+        showReservationStatus(
+          prefix,
+          "error",
+          `Lütfen işaretli alanları düzeltin: <strong>${Object.keys(data.errors).map((k) => RES_LABELS[k] || k).join(", ")}</strong>.`
+        );
+        if (first) resField(prefix, first)[0]?.focus();
+      } else {
+        showReservationStatus(prefix, "error", "⚠️ " + escapeHtml(data.message || "Talebiniz şu anda kaydedilemedi. Lütfen biraz sonra tekrar deneyin."));
+      }
+    } catch (err) {
+      showReservationStatus(
+        prefix,
+        "error",
+        `⚠️ Talebiniz şu anda gönderilemedi; sunucuya ulaşılamıyor. Lütfen biraz sonra tekrar deneyin ya da bizi <strong>+90 (266) 714 00 42</strong> numarasından arayın.`
+      );
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = btnText;
+      }
+    }
   }
 
   function openModal(id) {
@@ -3802,42 +3925,12 @@
 
     document.getElementById("standardResForm")?.addEventListener("submit", (e) => {
       e.preventDefault();
-      submitReservation(
-        {
-          type: "standard",
-          full_name: document.getElementById("stdFullName").value.trim(),
-          email: document.getElementById("stdEmail").value.trim(),
-          phone: document.getElementById("stdPhone").value.trim(),
-          guest_count: Number(document.getElementById("stdGuests").value),
-          preferred_game: document.getElementById("stdGame").value,
-          date: document.getElementById("stdDate").value,
-          time: document.getElementById("stdTime").value,
-          notes: document.getElementById("stdNotes").value.trim(),
-          kvkk_accepted: document.getElementById("stdKvkk").checked
-        },
-        e.target
-      );
+      submitReservation("std", e.target);
     });
 
     document.getElementById("eventResForm")?.addEventListener("submit", (e) => {
       e.preventDefault();
-      submitReservation(
-        {
-          type: "event",
-          event_type: document.getElementById("evtType").value,
-          group_name: document.getElementById("evtGroupName").value.trim(),
-          full_name: document.getElementById("evtFullName").value.trim(),
-          email: document.getElementById("evtEmail").value.trim(),
-          guest_count: Number(document.getElementById("evtGuests").value),
-          date: document.getElementById("evtDate").value,
-          time: document.getElementById("evtTime").value,
-          phone: document.getElementById("evtPhone").value.trim(),
-          souvenir_mug_requested: document.getElementById("evtSouvenirMug").checked,
-          special_requests: document.getElementById("evtSpecial").value.trim(),
-          kvkk_accepted: document.getElementById("evtKvkk").checked
-        },
-        e.target
-      );
+      submitReservation("evt", e.target);
     });
 
     // Club VIP Profil & Auth Modal
@@ -4147,7 +4240,7 @@
           Object.entries(data.errors).forEach(([k, m]) => fields[k] && setFieldError(fields[k][0], fields[k][1], m));
           showStatus("error", escapeHtml(data.message || "Lütfen işaretli alanları düzeltin."));
         } else {
-          throw new Error(data.message || "Sunucu hatası");
+          showStatus("error", "⚠️ " + escapeHtml(data.message || "Mesajın şu anda kaydedilemedi. Lütfen biraz sonra tekrar dene."));
         }
       } catch (err) {
         showStatus(
