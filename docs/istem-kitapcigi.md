@@ -37,6 +37,7 @@ Kitapçığın dürüst ve izlenebilir olması için her istem şu etiketlerden 
 | 12 | Sentetik veri üreticisi ve CRM analiz katmanı (RFM, kohort, kampanya) | Veritabanı / CRM | Claude | [ORİJİNAL] |
 | 13 | CRM paneli 1: giriş, yönetici paneli, rezervasyonlar, gelen mesajlar | CRM | Claude | [ORİJİNAL] |
 | 14 | CRM paneli 2: müşteri listesi, 360° profil, kampanyalar, analitik | CRM | Claude | [ORİJİNAL] |
+| 15 | Canlıda bulunan zaman aşımı: RLS ve kampanya sorgusu performansı | Veritabanı / CRM | Claude | [ORİJİNAL] |
 
 > Aşama 1 istemlerinin tam metinleri ve CO-STAR karşılıkları sonraki güncellemede bu dosyaya eklenecektir. Şimdilik kaynak dosyalar: `istem-arsivi-antigravity/01_…05_*.md`.
 
@@ -319,7 +320,7 @@ Play ProBiz'in kurucu ortakları ve vardiya sorumluları (teknik olmayan kullan�
 - Metin/zemin kontrastları hesaplandı: en düşük 4,82:1 (ipucu metni, sayfa zemini üzerinde); marka moru 7,1:1.
 - Testte bulunan ve düzeltilen kusurlar: (1) 390 px'te rezervasyon durum sekmeleri ekrandan taşıyordu → sarmalı yapıldı. (2) KPI kartları geniş ekranda 5 + 1 diye bölünüyordu → tek sıraya alındı. (3) "İşlemde" rozetindeki ◐ simgesi fontta olmadığından bozuk görünüyordu → "…" ile değiştirildi. (4) Rezervasyon satırında düğmeler alt alta dizilip satırı uzatıyordu ve "2 gün önce geldi" ifadesi "Geldi" durumuyla karışıyordu → ayrıntı düğmesi kod hücresine taşındı, ifade "Talep: 2 gün önce" oldu.
 
-**Canlı test:** _(CRM Vercel'e yayınlandıktan sonra eklenecek)_
+**Canlı test (22.12.2026, https://playprobiz-crm.vercel.app):** CRM ikinci bir Vercel projesi olarak yayınlandı (Root Directory = `crm`, ortam değişkeni yok; tarayıcıda yalnızca publishable anahtar). Supabase'te açılan yönetici hesabıyla giriş yapıldı; yönetici paneli 6 KPI kartı, grafikler ve siteden gelen `RZV-000001` / `TLP-000001` ile açıldı. **Altın kural testi:** web sitesinden yeni bir masa rezervasyonu gönderildi (`RZV-001960`), CRM'de "Yenile" ile canlı akışta "Beklemede" olarak göründü, Rezervasyonlar sayfasında "Onayla" ile onaylandı ve sayfa yenilendikten sonra da "Onaylandı" olarak kaldı.
 
 ---
 
@@ -360,4 +361,45 @@ Play ProBiz'in kurucu ortakları ve vardiya sorumluları; müşteri listesi, 360
 - İstem 13'ün 37 testi de değişikliklerden sonra yeniden çalıştırıldı ve geçti (toplam 70/70).
 - Testte bulunan ve düzeltilen kusurlar: (1) **Yarış durumu:** arama kutusu silinip hemen başka filtre seçilince eski isteğin cevabı sonradan gelip listeyi yanlış gösterebiliyordu. Rezervasyon, mesaj ve müşteri listelerine "yalnızca en son isteğin cevabı" kontrolü eklendi. (2) 360° fonksiyonundaki kampanya bölümü bütün müşterilerin RFM'ini yeniden hesaplıyordu; doğrudan kampanya olaylarından okunacak şekilde değiştirildi. (3) Sipariş tablosu 50 satırla sayfayı uzatıyordu; ilk 15 + "tümünü göster" yapıldı. (4) RFM tablosu kartın dışına taşıyordu; pay sütunu sadeleştirildi. (5) Tarih alanları iki farklı biçimde gelebiliyordu; yalnızca-tarih alanları için ortak biçimlendirici eklendi.
 
-**Canlı test:** _(CRM Vercel'e yayınlandıktan sonra eklenecek)_
+**Canlı test (22.12.2026):** Müşteriler listesi, arama (gerçek müşteri `MUS-000001`, mor çizgi ve "Web · gerçek" rozetiyle), 360° profil (geçmişte `RZV-000001`, `RZV-001960`, `TLP-000001` ve onaylama) ve Analitik sayfası canlıda açıldı. **Kampanyalar sayfası ise "canceling statement due to statement timeout" hatası verdi** → İstem 15.
+
+---
+
+## İSTEM 15 · Canlıda bulunan zaman aşımı: RLS ve kampanya sorgusu performansı
+Parça: Veritabanı / CRM   Araç: Claude   Tarih: 22.12.2026   Etiket: [ORİJİNAL]
+
+**C — Context (Bağlam):**
+CRM canlıya alındı ve sayfaların çoğu çalıştı, ama Kampanyalar sayfası Supabase'te "canceling statement due to statement timeout" hatası verdi. Supabase, giriş yapmış kullanıcının (`authenticated`) sorgusunu 8 saniyede keser. Yerel testlerde süre sınırı olmadığı için sorun görülmemişti. Yerel ölçüm: `select * from v_campaign_stats` 3.058 ms sürüyor ve RLS'teki `is_crm_admin()` yetki kontrolü tek sorguda **55.448 kez** çalışıyor. Supabase'in kendi `auth.uid()` fonksiyonu her çağrıda oturum bilgisini çözümlediği için orada maliyet daha yüksek.
+
+**O — Objective (Amaç):**
+1. RLS kurallarını Supabase'in önerdiği biçime çevir: `using ((select public.is_crm_admin()))`. Böylece kontrol sorgu başına bir kez çalışsın; güvenlik kuralının anlamı değişmesin.
+2. `v_campaign_stats` görünümünü, aynı sütun ve türleri koruyarak, kampanyalı siparişleri tek geçişte toplayacak şekilde yeniden yaz.
+3. Eksik indeksleri ekle (kampanyalı sipariş, müşteri başına kampanya olayı, rezervasyona bağlı sipariş).
+4. Yerel test sunucusunu Supabase'e daha çok benzet: 8 saniyelik süre sınırı ve Supabase'teki gibi oturum bilgisini çözümleyen `auth.uid()`. Bütün CRM testlerini bu koşullarda yeniden çalıştır ve her isteğin süresini ölç.
+5. Değişikliği `database/07_performans.sql` dosyasına yaz.
+
+**S — Style (Biçim):**
+Tekrar çalıştırılabilir SQL; yorum satırlarında sorun, sebep ve çözüm. Görünümün dışarıya verdiği sütunlar değişmez, yani CRM kodu değişmeden çalışır.
+
+**T — Tone (Üslup):**
+Sorunu ölçerek bulan, düzeltmeyi yine ölçerek kanıtlayan bir veritabanı geliştiricisi gibi davran.
+
+**A — Audience (Kitle):**
+CRM'i her gün kullanacak ekip; yavaş/çalışmayan ekranı fark edecek ders hocası.
+
+**R — Response (Çıktı):**
+`database/07_performans.sql`; güncellenmiş belgeler.
+
+**Kabul kriterleri:**
+- `v_campaign_stats` sonuçları düzeltmeden önceki hâliyle birebir aynı (parmak izi eşit), süresi 100 ms'nin altında.
+- Yetki kontrolü sorgu başına bir kez çalışıyor; yetkisiz kullanıcı yine hiçbir satır göremiyor.
+- 8 saniyelik süre sınırıyla bütün CRM testleri geçiyor; hiçbir istek 1 saniyeyi aşmıyor.
+- Canlıda Kampanyalar sayfası açılıyor.
+
+**Sonuç notu (yerel test, 22.12.2026):**
+- `v_campaign_stats`: 3.058 ms → **7,9 ms**; `is_crm_admin()` çağrısı 55.448 → **4**; sonuç parmak izi (md5) düzeltmeden önce ve sonra aynı.
+- Test sunucusuna Supabase'in 8 saniyelik sınırı ve Supabase biçimindeki `auth.uid()` eklendi; İstem 13'ün 37 ve İstem 14'ün 33 testi bu koşullarda geçti (70/70). Ölçülen 222 isteğin hiçbiri 1 saniyeyi aşmadı: en yavaşı müşteri listesi (~490 ms), dashboard en fazla 149 ms.
+- Not: Müşteri düzenleme akışında bir test çalıştırmasında kayıttan sonra ekranın güncellenmediği **bir kez gözlendi**; aynı akış ardından 40 kez tekrarlandı ve yeniden üretilemedi (her seferinde veritabanına doğru yazıldı ve yenilemeden sonra ekranda kaldı). Canlıda ayrıca kontrol edilecek.
+- Ders: yerel testler canlı ortamın sınırlarıyla (süre sınırı, gerçekçi yetki fonksiyonu) çalıştırılmadığında performans sorunları ancak canlıda görülüyor.
+
+**Canlı test (22.12.2026):** `07_performans.sql` Supabase SQL Editor'da çalıştırıldı ("Success. No rows returned"). Daha önce zaman aşımına uğrayan Kampanyalar sayfası sayfa yenilenince 8 kampanya ve özet kartlarıyla açıldı.

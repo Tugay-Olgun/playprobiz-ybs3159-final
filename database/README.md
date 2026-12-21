@@ -12,6 +12,7 @@ Web sitesi, CRM paneli ve yapay zekâ uygulaması **aynı veritabanını** kulla
 | `04_crm_analitik.sql` | CRM analiz katmanı: RFM, müşteri listesi, kampanya hunisi, dashboard ve kohort fonksiyonları, segmente kampanya oluşturma, destek kaydı günlüğü (İstem 12) |
 | `05_crm_ekranlar.sql` | CRM rezervasyon ve mesaj listelerinin görünümleri: `v_reservation_list`, `v_ticket_list` (İstem 13) |
 | `06_crm_musteri.sql` | Müşteri 360° fonksiyonu `crm_customer_360`, RFM özeti ve R × F ızgarası, kampanya hedef kitlesi (İstem 14) |
+| `07_performans.sql` | RLS yetki kontrolünü sorgu başına bire indirir, kampanya istatistiklerini hızlandırır, indeks ekler (İstem 15) |
 
 Betikler tekrar çalıştırılabilir: var olan veriyi silmez, kopya kayıt oluşturmaz. Sentetik veri betiği, sentetik veri zaten yüklüyse hiçbir şey yapmaz.
 
@@ -25,6 +26,7 @@ SQL Editor → **New query** → dosyanın tamamını yapıştır → **Run**. S
 4. `04_crm_analitik.sql`
 5. `05_crm_ekranlar.sql`
 6. `06_crm_musteri.sql`
+7. `07_performans.sql`
 
 Kontrol: Table Editor'da 13 tablo; `products` 28, `games` 9 satır; `customers` tablosunda 420 sentetik + siteden gelen gerçek müşteriler.
 

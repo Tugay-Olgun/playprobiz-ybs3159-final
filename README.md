@@ -16,7 +16,7 @@ YBS3159 Üretici Yapay Zekâ dersi final projesi · Team ProBiz
 | 1. Web sitesi (back-end) | `api/` | Vercel sunucu fonksiyonları: `/api/reservation`, `/api/contact` → Supabase + Resend e-posta (İstem 11). Kurulum: `docs/kurulum-vercel-resend.md` |
 | Eski sunucu (arşiv) | `backend/legacy-python/` | Antigravity'nin ürettiği Python sunucusu; yalnızca karşılaştırma için saklanıyor |
 | Veritabanı | `database/` | Supabase (PostgreSQL) şeması: 13 tablo, RLS, web formu fonksiyonları, ürün ve oyun kataloğu (İstem 10); sabit seed'li sentetik veri (`seed/`) ve CRM analiz katmanı (İstem 12) |
-| 2. CRM paneli | `crm/` | 8 sayfa: giriş, yönetici paneli, rezervasyonlar, gelen mesajlar (İstem 13); müşteriler, 360° profil, kampanyalar, analitik — RFM ve kohort (İstem 14). Canlı adres yayına alınınca eklenecek. Ayrıntı: `crm/README.md`, KPI tanımları: `docs/kpi-tanimlari.md` |
+| 2. CRM paneli | `crm/` | 8 sayfa: giriş, yönetici paneli, rezervasyonlar, gelen mesajlar (İstem 13); müşteriler, 360° profil, kampanyalar, analitik — RFM ve kohort (İstem 14). Canlı: https://playprobiz-crm.vercel.app. Ayrıntı: `crm/README.md`, KPI tanımları: `docs/kpi-tanimlari.md` |
 | 3. Yapay zekâ uygulaması | `ai-app/` | Kural Kurabiyesi masaüstü uygulamasına dönüştürülecek |
 | Mobil prototip | `mobil-prototip/` | Tek dosyalık mobil uygulama prototipi |
 | Belgeler | `docs/` | İstem kitapçığı ve istem arşivi |
@@ -24,7 +24,7 @@ YBS3159 Üretici Yapay Zekâ dersi final projesi · Team ProBiz
 ## Bağlantılar
 
 - Canlı site: https://playprobiz.vercel.app
-- CRM paneli: _eklenecek_
+- CRM paneli: https://playprobiz-crm.vercel.app (yalnızca yönetici girişiyle; test hesabı bilgisi aşağıda verilecek)
 - Tanıtım videosu: _eklenecek_
 
 ## Ekip
