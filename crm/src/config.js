@@ -4,7 +4,7 @@
 // crm_admins tablosundaki kullanıcı veri görebilir. "secret" / service_role anahtarı ASLA buraya yazılmaz.
 window.PP_CONFIG = {
   SUPABASE_URL: "https://nnrwqxxilxcgpknaorcs.supabase.co",
-  SUPABASE_PUBLISHABLE_KEY: "BURAYA_PUBLISHABLE_KEY",
+  SUPABASE_PUBLISHABLE_KEY: "sb_publishable_ehfTZ4ygxLIihOnSyIdq2A_U0vuR9eP",
   SITE_URL: "https://playprobiz.vercel.app",
   TEAM: ["Ayça Bekçi", "Tugay Olgun", "Buse Naz Yürek"]
 };
