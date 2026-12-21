@@ -35,6 +35,7 @@ Kitapçığın dürüst ve izlenebilir olması için her istem şu etiketlerden 
 | 10 | Veritabanı şeması (Supabase / PostgreSQL) | Veritabanı | Claude | [ORİJİNAL] |
 | 11 | Sunucu fonksiyonları: formları veritabanına ve e-postaya bağlama | Web sitesi (back-end) | Claude | [ORİJİNAL] |
 | 12 | Sentetik veri üreticisi ve CRM analiz katmanı (RFM, kohort, kampanya) | Veritabanı / CRM | Claude | [ORİJİNAL] |
+| 13 | CRM paneli 1: giriş, yönetici paneli, rezervasyonlar, gelen mesajlar | CRM | Claude | [ORİJİNAL] |
 
 > Aşama 1 istemlerinin tam metinleri ve CO-STAR karşılıkları sonraki güncellemede bu dosyaya eklenecektir. Şimdilik kaynak dosyalar: `istem-arsivi-antigravity/01_…05_*.md`.
 
@@ -272,4 +273,49 @@ CRM'i her sabah açıp "dün ne oldu, bugün kimi aramalıyım?" diye bakacak ka
 - Güvenlik ve işlem testleri geçti: ziyaretçi reddedildi; yönetici olmayan kullanıcı 0 satır gördü; kampanya oluşturma 7 hatalı alanı ayrı ayrı bildirdi, aynı adı ikinci kez kabul etmedi ve "Kaybedilmek Üzere" segmentindeki izinli 41 kişiyi hedefledi; destek kaydının durumu ve sorumlusu değişince günlüğe değiştiren yöneticinin adıyla satır düştü.
 - Testte bulunan ve düzeltilen kusurlar: (1) Kampanyalı bir sipariş, müşterinin tıklamasından önce oluşabiliyordu; kampanya olayları siparişlerden önce üretilecek şekilde yeniden sıralandı. (2) İleri tarihli rezervasyonların oluşturulma zamanı gelecekte kalabiliyordu. (3) Aynı seed iki veritabanında farklı veri üretti; sebep, bazı rastgele seçimlerin uuid sırasına göre yapılmasıydı. Bütün seçimler müşteri numarasına göre sıralandı ve parmak izleri eşitlendi. (4) Topluluk kanalındaki "Bahar Turnuvası" kampanyasının hedef kitlesi boş çıkıyordu; topluluklar hedefe eklendi. (5) Kampanya kullanımı ve açık destek kaydı sayısı gerçekçi olmayacak kadar düşüktü; oranlar ayarlandı.
 
-**Canlı kurulum:** _(Supabase'de çalıştırıldıktan sonra eklenecek)_
+**Canlı kurulum (20.12.2026):** `seed/03_sentetik_veri.sql` ve `04_crm_analitik.sql` Supabase SQL Editor'da çalıştırıldı. Sonuç sayıları yerel testle birebir aynı çıktı: 420 sentetik müşteri, 6.640 sipariş, 1.959 rezervasyon (1.958 sentetik + siteden gelen `RZV-000001`), 257 mesaj (256 + siteden gelen `TLP-000001`), 8 kampanya. Sabit seed gerçek ortamda da aynı veriyi üretti. Supabase Authentication'da bir yönetici kullanıcısı açıldı ve `crm_admins` tablosuna eklendi (e-posta onaylı).
+
+---
+
+## İSTEM 13 · CRM paneli 1: giriş, yönetici paneli, rezervasyonlar, gelen mesajlar
+Parça: CRM   Araç: Claude   Tarih: 21.12.2026   Etiket: [ORİJİNAL]
+
+**C — Context (Bağlam):**
+Play ProBiz'in Supabase veritabanında siteden gelen gerçek kayıtlar ve sabit seed'li sentetik veri birlikte duruyor (İstem 10–12). Analiz katmanı (`crm_dashboard`, `v_customer_rfm`, destek kaydı günlüğü) ve bir CRM yöneticisi hazır. Final yönergesinin "altın kuralı": sitede bir rezervasyon yapılır, CRM yenilenir, rezervasyon oradadır. CRM'e yalnızca yönetici e-posta + şifre ile girebilmeli, müşteri verisi herkese açık olmamalı. Panel siteyle aynı marka kimliğini (mor palet, Baloo 2 + Plus Jakarta Sans, logo) taşımalı ama bir yönetim aracı gibi sade ve okunur olmalı; boş liste, yükleniyor ve hata durumları için ekranda mesaj olmalı. Rubrik: dashboard'da 4–6 KPI kartı ve en az 2 grafik; rezervasyon durumu değiştirilebilmeli; gelen mesajlar sorumlu ve çözüm durumuyla listelenmeli; gerçek ve sentetik kayıtlar ayırt edilebilmeli.
+
+**O — Objective (Amaç):**
+1. `crm/` klasöründe, her sayfası ayrı HTML olan bir CRM yaz: `giris.html`, `index.html` (yönetici paneli), `rezervasyonlar.html`, `mesajlar.html`. Ortak kod `src/core.js` ve `src/charts.js` dosyalarında olsun.
+2. Giriş: Supabase Auth (e-posta + şifre). Girişten sonra `crm_admins` kaydı yoksa oturumu kapat ve "yönetici değil" de. Korunan sayfalar oturumsuz açılmasın, giriş ekranına `next` parametresiyle dönsün (yalnızca uygulamanın kendi sayfalarına yönlendirme).
+3. Yönetici paneli: tarih aralığı seçimi (7/30/90 gün, bu ay, 12 ay); 6 KPI kartı (net satış, sipariş ve ortalama sepet, yeni müşteri, aktif müşteri, bugünkü/haftalık rezervasyon ve onay bekleyen, açık mesaj) önceki eşit dönemle karşılaştırmalı; net satış çubuk grafiği (uzun aralıkta haftalık/aylık toplama), kategori payı, en çok satanlar, gün × saat yoğunluk haritası, RFM segment dağılımı; **siteden gelen canlı akış** ve "bugün ilgilen" listesi.
+4. Rezervasyonlar: arama, zaman/tür/kaynak filtresi, sayılı durum sekmeleri, sayfalama; satır içinde durum geçişleri (beklemede → onaylandı → geldi / gelmedi / iptal, geri alma), işlemi yapan yönetici sorumlu olarak yazılsın; saati gelmemiş rezervasyon "geldi/gelmedi" işaretlenemesin.
+5. Gelen mesajlar: açık mesajlar varsayılan, filtreler, yan panelde mesaj, müşteri bağlantısı, durum/öncelik/sorumlu/çözüm notu (kapatmak için not zorunlu), iç not ekleme ve işlem geçmişi.
+6. Gerçek (web) kayıtlar rozet ve satır işaretiyle, sentetik kayıtlar ayrı rozetle gösterilsin; listelerde "yalnızca gerçek" filtresi olsun.
+7. Listelerin okuyacağı görünümleri `database/05_crm_ekranlar.sql` dosyasına yaz.
+
+**S — Style (Biçim):**
+Bağımlılıksız vanilla HTML/CSS/JS; tek dış kütüphane jsDelivr'den sürümü sabitlenmiş `@supabase/supabase-js`. Grafikler kütüphanesiz SVG/HTML: tek eksen, ince çubuk ve yuvarlatılmış uç, silik ızgara, tek seri = marka moru, ısı haritasında tek tonlu mor rampa; her grafikte üzerine gelince ipucu ve "tablo" görünümü. Metin kontrastı WCAG AA (≥ 4,5:1), görünür odak halkası, klavyeyle kullanım, `aria-live` durum mesajları, durum rozetlerinde renk + simge + metin. Para kuruştan TL'ye `Intl.NumberFormat("tr-TR")`, tarihler İstanbul saatiyle. Masaüstü ve 390 px telefonda yatay taşma olmasın; mobilde menü açılır panel. Güvenlik başlıkları `crm/vercel.json`'da (CSP, noindex, çerçeveleme yasağı).
+
+**T — Tone (Üslup):**
+Kafe ekibinin günlük işini hızlandıran, sakin ve net bir yönetim aracı dili: kısa etiketler, eylem odaklı düğmeler ("Onayla", "Geldi"), yol gösteren boş durum mesajları, suçlamayan hata mesajları.
+
+**A — Audience (Kitle):**
+Play ProBiz'in kurucu ortakları ve vardiya sorumluları (teknik olmayan kullanıcılar); paneli canlı akışla test edecek ders hocası.
+
+**R — Response (Çıktı):**
+`crm/giris.html`, `crm/index.html`, `crm/rezervasyonlar.html`, `crm/mesajlar.html`, `crm/css/crm.css`, `crm/src/{config,core,charts,giris,dashboard,rezervasyonlar,mesajlar}.js`, `crm/assets/` (logo, fontlar), `crm/vercel.json`, `crm/README.md`, `database/05_crm_ekranlar.sql`.
+
+**Kabul kriterleri:**
+- Oturumsuz korunan sayfa giriş ekranına yönlendiriyor; yanlış şifre ve boş alan hata veriyor; yönetici olmayan hesap reddediliyor ve oturumu kapatılıyor; çıkıştan sonra korunan sayfa açılmıyor.
+- Dashboard'daki net satış kartı, aynı aralık için bağımsız SQL sorgusuyla aynı.
+- Siteden gelen rezervasyon ve mesaj canlı akışta, rezervasyon listesinde gerçek rozetle görünüyor.
+- "Onayla" veritabanında durumu `onaylandi`, sorumluyu giriş yapan yönetici yapıyor; sayfa yenilenince korunuyor.
+- Mesajı not yazmadan kapatmak engelleniyor; kaydedince işlem geçmişine durum ve sorumlu değişikliği yönetici adıyla düşüyor.
+- 390 px'te yatay taşma yok; konsolda beklenmeyen hata yok.
+
+**Sonuç notu (yerel test, 21.12.2026):** CRM, Supabase'in giriş ve veri arayüzünü (`/auth/v1`, `/rest/v1`) taklit eden küçük bir test sunucusuyla ve Supabase'teki kurulumun birebir kopyası olan yerel PostgreSQL veritabanıyla (01 → 05, gerçek bir web rezervasyonu + mesaj, bir yönetici ve bir yönetici olmayan kullanıcı) Chromium'da uçtan uca test edildi. Test sunucusu her isteği gerçek `anon` / `authenticated` rolleriyle çalıştırdığı için RLS gerçekten devredeydi.
+- 37 kontrolün tamamı geçti: yönlendirme, yanlış şifre, yönetici olmayan hesabın reddi; 6 KPI; net satış kartı = bağımsız SQL (₺407.529); 12 ayda aylık toplama; canlı akışta `RZV-000001` ve `TLP-000001`; grafik ipucu ve tablo görünümü; "Onayla" → veritabanında `onaylandi | Tugay Olgun`, yenileyince korunuyor; yalnızca gerçek filtresi; sayfalama; boş durum mesajı; mesajı notsuz kapatma engeli; kaydedince işlem geçmişinde "Çözüldü" ve "Buse Naz Yürek" değişiklikleri "Tugay Olgun" adıyla; iç not; Escape ile panel kapanıyor; 390 px'te üç sayfada taşma yok; çıkıştan sonra erişim yok.
+- Konsoldaki tek 4xx, testte bilerek yanlış girilen şifreye karşılık gelen `400 /auth/v1/token` yanıtı (Supabase'in gerçek davranışı).
+- Metin/zemin kontrastları hesaplandı: en düşük 4,82:1 (ipucu metni, sayfa zemini üzerinde); marka moru 7,1:1.
+- Testte bulunan ve düzeltilen kusurlar: (1) 390 px'te rezervasyon durum sekmeleri ekrandan taşıyordu → sarmalı yapıldı. (2) KPI kartları geniş ekranda 5 + 1 diye bölünüyordu → tek sıraya alındı. (3) "İşlemde" rozetindeki ◐ simgesi fontta olmadığından bozuk görünüyordu → "…" ile değiştirildi. (4) Rezervasyon satırında düğmeler alt alta dizilip satırı uzatıyordu ve "2 gün önce geldi" ifadesi "Geldi" durumuyla karışıyordu → ayrıntı düğmesi kod hücresine taşındı, ifade "Talep: 2 gün önce" oldu.
+
+**Canlı test:** _(CRM Vercel'e yayınlandıktan sonra eklenecek)_

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Gelen mesajlar — Play ProBiz CRM</title>
+  <meta name="description" content="Play ProBiz CRM: Bize Ulaşın mesajları, şikâyetler ve destek kayıtları.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237B2CBF'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-size='34' fill='white' font-family='Arial' font-weight='700'%3ECRM%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/crm.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" defer></script>
+  <script src="src/config.js" defer></script>
+  <script src="src/core.js" defer></script>
+  <script src="src/mesajlar.js" defer></script>
+</head>
+<body class="guarded">
+  <a class="skip-link" href="#main">İçeriğe geç</a>
+  <div class="app">
+    <div class="mobile-bar">
+      <img src="assets/logo.webp" alt="Play ProBiz CRM" width="59" height="34">
+      <button type="button" class="btn btn-light btn-sm" id="menuToggle" aria-expanded="false" aria-controls="sidebar">☰ Menü</button>
+    </div>
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main" id="main" tabindex="-1">
+      <header class="topbar">
+        <div>
+          <h1>Gelen mesajlar</h1>
+          <p>"Bize Ulaşın" mesajları, şikâyetler ve öneriler — sorumlu atayın, çözüme kavuşturun.</p>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="btn" id="refreshBtn">↻ Yenile</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="card" aria-labelledby="listTitle">
+          <h2 id="listTitle" class="sr-only">Mesaj listesi</h2>
+          <div class="toolbar" role="search">
+            <div class="field grow">
+              <label for="q">Ara</label>
+              <input id="q" type="search" placeholder="Kod, müşteri, konu ya da mesaj metni" maxlength="60" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="durum">Durum</label>
+              <select id="durum">
+                <option value="acik">Açık (yeni + işlemde)</option>
+                <option value="yeni">Yeni</option>
+                <option value="islemde">İşlemde</option>
+                <option value="cozuldu">Çözüldü</option>
+                <option value="kapandi">Kapandı</option>
+                <option value="">Tümü</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="oncelik">Öncelik</label>
+              <select id="oncelik">
+                <option value="">Tümü</option>
+                <option value="yuksek">Yüksek</option>
+                <option value="orta">Orta</option>
+                <option value="dusuk">Düşük</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="tur">Tür</label>
+              <select id="tur">
+                <option value="">Tümü</option>
+                <option value="sikayet">Şikâyet</option>
+                <option value="soru">Soru</option>
+                <option value="talep">Talep</option>
+                <option value="oneri">Öneri</option>
+                <option value="tesekkur">Teşekkür</option>
+                <option value="is-birligi">İş birliği</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="kaynak">Kaynak</label>
+              <select id="kaynak">
+                <option value="">Tümü</option>
+                <option value="gercek">Yalnızca gerçek (web)</option>
+                <option value="sentetik">Yalnızca sentetik</option>
+              </select>
+            </div>
+          </div>
+          <div class="card-body flush" id="list" aria-live="polite"></div>
+          <div class="pager" id="pager" hidden></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="drawer" id="drawer" aria-labelledby="dTitle">
+    <div class="drawer-inner">
+      <div class="drawer-head">
+        <div><h2 id="dTitle">Mesaj</h2><div id="dBadges"></div></div>
+        <button type="button" class="btn btn-ghost" id="dClose" aria-label="Paneli kapat">✕</button>
+      </div>
+      <div class="drawer-body" id="dBody"></div>
+    </div>
+  </dialog>
+</body>
+</html>

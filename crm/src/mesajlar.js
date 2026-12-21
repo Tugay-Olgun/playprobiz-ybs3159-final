@@ -1,0 +1,246 @@
+// Play ProBiz CRM — gelen mesajlar / destek kayıtları
+(function () {
+  "use strict";
+  const { sb, CFG, esc, $, $$, fmt, LABELS, badge, prio, sourceBadge, state, errText, toast, initPage, refreshCounts } = window.PP;
+  const PAGE = 25;
+  const params = new URLSearchParams(location.search);
+  const f = {
+    q: params.get("kod") || params.get("ara") || "",
+    durum: params.has("durum") ? params.get("durum") : params.get("kod") ? "" : "acik",
+    oncelik: params.get("oncelik") || "",
+    tur: params.get("tur") || "",
+    kaynak: params.get("kaynak") || "",
+    page: 0
+  };
+  const openCode = params.get("kod");
+  let admin = null;
+  let rows = [];
+  let current = null;
+
+  function syncUrl() {
+    const p = new URLSearchParams();
+    if (f.q) p.set("ara", f.q);
+    if (f.durum !== "acik") p.set("durum", f.durum);
+    if (f.oncelik) p.set("oncelik", f.oncelik);
+    if (f.tur) p.set("tur", f.tur);
+    if (f.kaynak) p.set("kaynak", f.kaynak);
+    history.replaceState(null, "", location.pathname + (p.toString() ? "?" + p : ""));
+  }
+
+  function rowHtml(t) {
+    return `<tr class="clickable ${t.is_synthetic ? "" : "is-real"}" data-id="${esc(t.id)}" tabindex="0" aria-label="${esc(t.code)} ayrıntısını aç">
+      <td><span class="code">${esc(t.code)}</span><span class="sub">${esc(fmt.ago(t.created_at))}</span></td>
+      <td>${esc(t.customer_name)}<span class="sub">${esc(t.customer_email || t.customer_phone || "")}</span></td>
+      <td>${esc(LABELS.ticketType[t.ticket_type] || t.ticket_type)} · ${esc(LABELS.category[t.category] || t.category)}<span class="sub">${esc((t.message || "").slice(0, 70))}${(t.message || "").length > 70 ? "…" : ""}</span></td>
+      <td>${prio(t.priority)}</td>
+      <td>${badge("ticketStatus", t.status)}</td>
+      <td class="hide-sm">${esc(t.assignee || "—")}</td>
+      <td class="hide-sm">${sourceBadge(t.is_synthetic, t.source)}</td>
+    </tr>`;
+  }
+
+  let reqSeq = 0; // yalnızca en son isteğin cevabı ekrana basılır (yarış durumu)
+  async function loadList() {
+    const seq = ++reqSeq;
+    const list = $("#list");
+    const pager = $("#pager");
+    state(list, "loading", "Mesajlar yükleniyor…");
+    pager.hidden = true;
+    let q = sb.from("v_ticket_list").select("*", { count: "exact" });
+    if (f.durum === "acik") q = q.in("status", ["yeni", "islemde"]);
+    else if (f.durum) q = q.eq("status", f.durum);
+    if (f.oncelik) q = q.eq("priority", f.oncelik);
+    if (f.tur) q = q.eq("ticket_type", f.tur);
+    if (f.kaynak === "gercek") q = q.eq("is_synthetic", false);
+    if (f.kaynak === "sentetik") q = q.eq("is_synthetic", true);
+    const s = f.q.replace(/[,()*%\\]/g, " ").trim();
+    if (s) q = q.or(["code", "customer_name", "customer_email", "subject", "message", "customer_code"].map((c) => `${c}.ilike.*${s}*`).join(","));
+    // Açık mesajlarda en eski en üstte (bekletilen önce), diğerlerinde en yeni en üstte
+    q = q.order("created_at", { ascending: f.durum === "acik" || f.durum === "yeni" || f.durum === "islemde" }).range(f.page * PAGE, f.page * PAGE + PAGE - 1);
+    const { data, error, count } = await q;
+    if (seq !== reqSeq) return;
+    if (error) { state(list, "error", errText(error), loadList); return; }
+    rows = data;
+    if (!rows.length) {
+      state(list, "empty", f.durum === "acik" && !s && !f.oncelik && !f.tur && !f.kaynak ? "Açık mesaj yok — hepsi yanıtlanmış. 🎉" : "Bu filtrelere uyan mesaj yok.");
+      return;
+    }
+    list.innerHTML = `<div class="table-wrap"><table class="data">
+      <thead><tr><th scope="col">Kod</th><th scope="col">Müşteri</th><th scope="col">Tür · konu</th><th scope="col">Öncelik</th><th scope="col">Durum</th><th scope="col" class="hide-sm">Sorumlu</th><th scope="col" class="hide-sm">Kaynak</th></tr></thead>
+      <tbody>${rows.map(rowHtml).join("")}</tbody></table></div>`;
+    const from = f.page * PAGE + 1;
+    const to = f.page * PAGE + rows.length;
+    pager.hidden = false;
+    pager.innerHTML = `<span>${fmt.num(from)}–${fmt.num(to)} / ${fmt.num(count ?? to)} mesaj</span>
+      <span><button type="button" class="btn btn-sm" id="prevBtn" ${f.page === 0 ? "disabled" : ""}>← Önceki</button>
+      <button type="button" class="btn btn-sm" id="nextBtn" ${to >= (count ?? 0) ? "disabled" : ""}>Sonraki →</button></span>`;
+    $("#prevBtn").onclick = () => { f.page--; loadList(); };
+    $("#nextBtn").onclick = () => { f.page++; loadList(); };
+    if (openCode && !current) {
+      const t = rows.find((x) => x.code === openCode);
+      if (t) openDrawer(t);
+    }
+  }
+
+  // ------------------------------------------------------------- yan panel
+  const ACT = { olusturuldu: "Kayıt oluşturuldu", durum: "Durum", atama: "Sorumlu", oncelik: "Öncelik", not: "İç not", yanit: "Yanıt" };
+  const valLabel = (type, v) => {
+    if (v == null) return "—";
+    if (type === "durum" || type === "olusturuldu") return LABELS.ticketStatus[v]?.[0] || v;
+    if (type === "oncelik") return LABELS.priority[v]?.[0] || v;
+    return v;
+  };
+
+  async function loadTimeline(t) {
+    const el = $("#dTimeline");
+    state(el, "loading");
+    const { data, error } = await sb.from("ticket_activities").select("id,at,activity_type,from_value,to_value,note,actor").eq("ticket_id", t.id).order("at", { ascending: true });
+    if (error) { state(el, "error", errText(error), () => loadTimeline(t)); return; }
+    if (!data.length) { state(el, "empty", "Henüz işlem yok."); return; }
+    el.innerHTML = `<ol class="timeline">${data
+      .map((a) => `<li><strong>${esc(ACT[a.activity_type] || a.activity_type)}</strong>${a.activity_type === "not" || a.activity_type === "yanit" ? "" : a.activity_type === "olusturuldu" ? ` · ${esc(valLabel("durum", a.to_value))}` : `: ${esc(valLabel(a.activity_type, a.from_value))} → ${esc(valLabel(a.activity_type, a.to_value))}`}
+        ${a.note ? `<div>${esc(a.note)}</div>` : ""}
+        <div class="when">${esc(fmt.dateTime(a.at))} · ${esc(a.actor || "sistem")}</div></li>`)
+      .join("")}</ol>`;
+  }
+
+  function openDrawer(t) {
+    current = t;
+    const team = Array.from(new Set([...(CFG.TEAM || []), admin.full_name, t.assignee].filter(Boolean)));
+    $("#dTitle").textContent = `${t.code} · ${LABELS.ticketType[t.ticket_type] || t.ticket_type}`;
+    $("#dBadges").innerHTML = `${badge("ticketStatus", t.status)} ${sourceBadge(t.is_synthetic, t.source)} <span class="hint">${esc(fmt.dateTime(t.created_at))} · ${esc(LABELS.channel[t.channel] || t.channel)}</span>`;
+    const replySubject = encodeURIComponent(`Play ProBiz — ${t.code} hakkında`);
+    $("#dBody").innerHTML = `
+      <section>
+        <h3>Mesaj</h3>
+        <div class="message-box">${esc(t.message)}</div>
+        <p class="hint">Konu: ${esc(t.subject || "—")} · Kategori: ${esc(LABELS.category[t.category] || t.category)}${t.order_code ? ` · İlgili sipariş: <strong>${esc(t.order_code)}</strong>` : ""}</p>
+      </section>
+      <section>
+        <h3>Müşteri</h3>
+        <p><a href="musteri.html?kod=${encodeURIComponent(t.customer_code)}"><strong>${esc(t.customer_name)}</strong> (${esc(t.customer_code)}) — 360° profil →</a><br>
+        ${t.customer_email ? `<a href="mailto:${esc(t.customer_email)}?subject=${replySubject}">✉️ ${esc(t.customer_email)} — e-postayla yanıtla</a><br>` : ""}
+        ${t.customer_phone ? `<a href="tel:${esc(t.customer_phone.replace(/\s/g, ""))}">📞 ${esc(t.customer_phone)}</a>` : ""}</p>
+      </section>
+      <section>
+        <h3>Durum ve sorumlu</h3>
+        <form id="tForm" class="form-grid" novalidate>
+          <div class="field"><label for="tStatus">Durum</label>
+            <select id="tStatus">${Object.entries(LABELS.ticketStatus).map(([k, v]) => `<option value="${k}" ${k === t.status ? "selected" : ""}>${esc(v[0])}</option>`).join("")}</select></div>
+          <div class="field"><label for="tPriority">Öncelik</label>
+            <select id="tPriority">${Object.entries(LABELS.priority).map(([k, v]) => `<option value="${k}" ${k === t.priority ? "selected" : ""}>${esc(v[0])}</option>`).join("")}</select></div>
+          <div class="field full"><label for="tAssignee">Sorumlu</label>
+            <select id="tAssignee"><option value="">— Atanmadı —</option>${team.map((n) => `<option ${n === t.assignee ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></div>
+          <div class="field full"><label for="tNote">Çözüm notu <span class="hint">(Çözüldü / Kapandı için zorunlu)</span></label>
+            <textarea id="tNote" maxlength="1000" aria-describedby="tNoteErr">${esc(t.resolution_note || "")}</textarea>
+            <p class="field-error" id="tNoteErr" hidden></p></div>
+          <div class="full"><button type="submit" class="btn btn-primary" id="tSave">Kaydet</button></div>
+        </form>
+      </section>
+      <section>
+        <h3>İç not ekle</h3>
+        <form id="nForm" novalidate>
+          <div class="field"><label for="nText" class="sr-only">İç not</label>
+            <textarea id="nText" maxlength="1000" placeholder="Ör. Müşteri arandı, yarın tekrar dönülecek." aria-describedby="nErr"></textarea>
+            <p class="field-error" id="nErr" hidden></p></div>
+          <button type="submit" class="btn" id="nSave" style="margin-top:8px">Notu ekle</button>
+        </form>
+      </section>
+      <section>
+        <h3>İşlem geçmişi</h3>
+        <div id="dTimeline"></div>
+      </section>`;
+    $("#tForm").addEventListener("submit", saveTicket);
+    $("#nForm").addEventListener("submit", addNote);
+    const dlg = $("#drawer");
+    if (!dlg.open) dlg.showModal();
+    loadTimeline(t);
+  }
+
+  async function saveTicket(e) {
+    e.preventDefault();
+    const t = current;
+    const status = $("#tStatus").value;
+    const priority = $("#tPriority").value;
+    const assignee = $("#tAssignee").value || null;
+    const note = $("#tNote").value.trim();
+    const err = $("#tNoteErr");
+    const closing = status === "cozuldu" || status === "kapandi";
+    if (closing && note.length < 5) {
+      err.textContent = "Mesajı çözüldü/kapandı olarak işaretlemek için kısa bir çözüm notu yazın.";
+      err.hidden = false;
+      $("#tNote").setAttribute("aria-invalid", "true");
+      $("#tNote").focus();
+      return;
+    }
+    err.hidden = true;
+    $("#tNote").setAttribute("aria-invalid", "false");
+    const patch = {};
+    if (status !== t.status) patch.status = status;
+    if (priority !== t.priority) patch.priority = priority;
+    if (assignee !== (t.assignee || null)) patch.assignee = assignee;
+    if ((note || null) !== (t.resolution_note || null)) patch.resolution_note = note || null;
+    if (!patch.assignee && !t.assignee && status === "islemde") patch.assignee = admin.full_name; // işleme alan kişi sorumlu olur
+    if (!Object.keys(patch).length) { toast("Değişiklik yok."); return; }
+    $("#tSave").disabled = true;
+    const { data, error } = await sb.from("tickets").update(patch).eq("id", t.id).select("id,status,priority,assignee,resolution_note,resolved_at,first_response_at,updated_at");
+    $("#tSave").disabled = false;
+    if (error || !data?.length) { toast(`${t.code} kaydedilemedi: ${errText(error) || "yetki yok ya da kayıt bulunamadı."}`, true); return; }
+    Object.assign(t, data[0]);
+    toast(`${t.code} kaydedildi.`);
+    openDrawer(t);
+    const tr = $(`#list tr[data-id="${CSS.escape(t.id)}"]`);
+    if (tr) tr.outerHTML = rowHtml(t);
+    refreshCounts();
+  }
+
+  async function addNote(e) {
+    e.preventDefault();
+    const t = current;
+    const text = $("#nText").value.trim();
+    const err = $("#nErr");
+    if (text.length < 3) { err.textContent = "Not en az 3 karakter olmalı."; err.hidden = false; $("#nText").focus(); return; }
+    err.hidden = true;
+    $("#nSave").disabled = true;
+    const { error } = await sb.from("ticket_activities").insert({ ticket_id: t.id, activity_type: "not", note: text, actor: admin.full_name });
+    $("#nSave").disabled = false;
+    if (error) { toast("Not eklenemedi: " + errText(error), true); return; }
+    $("#nText").value = "";
+    toast("Not eklendi.");
+    loadTimeline(t);
+  }
+
+  function wire() {
+    $("#q").value = f.q;
+    $("#durum").value = f.durum;
+    $("#oncelik").value = f.oncelik;
+    $("#tur").value = f.tur;
+    $("#kaynak").value = f.kaynak;
+    let timer;
+    $("#q").addEventListener("input", () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => { f.q = $("#q").value.trim(); f.page = 0; syncUrl(); loadList(); }, 300);
+    });
+    ["durum", "oncelik", "tur", "kaynak"].forEach((id) =>
+      $("#" + id).addEventListener("change", () => { f[id] = $("#" + id).value; f.page = 0; syncUrl(); loadList(); })
+    );
+    $("#refreshBtn").addEventListener("click", loadList);
+    const openRow = (tr) => { const t = rows.find((x) => x.id === tr.dataset.id); if (t) openDrawer(t); };
+    $("#list").addEventListener("click", (e) => { const tr = e.target.closest("tr[data-id]"); if (tr) openRow(tr); });
+    $("#list").addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("tr[data-id]")) { e.preventDefault(); openRow(e.target); } });
+    const dlg = $("#drawer");
+    $("#dClose").addEventListener("click", () => dlg.close());
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("close", () => {
+      const id = current?.id;
+      current = null;
+      if (id) $(`#list tr[data-id="${CSS.escape(id)}"]`)?.focus();
+    });
+  }
+
+  initPage("mesaj").then((ctx) => {
+    admin = ctx.admin;
+    wire();
+    loadList();
+  }).catch(() => {});
+})();

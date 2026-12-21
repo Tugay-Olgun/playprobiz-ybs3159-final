@@ -1,0 +1,49 @@
+# Play ProBiz CRM
+
+Kafe yöneticisinin her sabah açıp **"dün ne oldu, bugün kimi aramalıyım?"** sorusunun cevabını bulduğu panel. Web sitesiyle **aynı Supabase veritabanını** kullanır: sitede yapılan bir rezervasyon, CRM sayfası yenilenince burada görünür.
+
+## Sayfalar
+
+Her sayfa ayrı bir HTML dosyasıdır (tek sayfalık uygulama değildir).
+
+| Sayfa | Dosya | Ne yapar? | İstem |
+|---|---|---|---|
+| Giriş | `giris.html` | E-posta + şifre ile giriş (Supabase Auth). Yalnızca `crm_admins` tablosundaki kullanıcılar girebilir. | 13 |
+| Yönetici paneli | `index.html` | 6 KPI kartı (önceki dönemle karşılaştırmalı), net satış grafiği, kategori payı, en çok satanlar, gün × saat yoğunluğu, RFM segmentleri, **siteden gelen canlı akış**, "bugün ilgilen" listesi | 13 |
+| Rezervasyonlar | `rezervasyonlar.html` | Arama ve filtre (zaman, tür, durum, gerçek/sentetik), durum değiştirme: beklemede → onaylandı → geldi / gelmedi / iptal | 13 |
+| Gelen mesajlar | `mesajlar.html` | "Bize Ulaşın" mesajları ve şikâyetler. Sorumlu, öncelik, durum, çözüm notu, iç not; işlem geçmişi otomatik tutulur | 13 |
+| Müşteriler | `musteriler.html` | Arama, segment/izin/kaynak filtresi, sıralama; yeni müşteri ekleme | 14 |
+| Müşteri 360° | `musteri.html?kod=MUS-…` | Bir müşterinin bütün rezervasyon, sipariş, mesaj, not ve izinleri tek ekranda; düzenleme ve not ekleme | 14 |
+| Kampanyalar | `kampanyalar.html` | Segmente bağlı kampanya oluşturma, huni ve dönüşüm | 14 |
+| Analitik | `analiz.html` | RFM segmentasyonu ve kohort (geri dönme) tablosu | 14 |
+
+## Klasör yapısı
+
+```
+crm/
+├── *.html            sayfalar
+├── css/crm.css       ortak tasarım (siteyle aynı marka: mor palet, Baloo 2 + Plus Jakarta Sans, logo)
+├── src/
+│   ├── config.js     Supabase Project URL + publishable anahtar (gizli değil)
+│   ├── core.js       oturum/yönetici kontrolü, menü, biçimlendirme, durum ekranları
+│   ├── charts.js     bağımlılıksız SVG/HTML grafikler (ipucu + tablo görünümü)
+│   └── <sayfa>.js    her sayfanın kendi kodu
+├── assets/           logo ve fontlar (SIL Open Font License)
+└── vercel.json       güvenlik başlıkları (CSP, noindex, çerçeveleme yasağı)
+```
+
+## Güvenlik
+
+- Tarayıcıda yalnızca **publishable** anahtar bulunur. Bu anahtar herkese açık olabilir; veriyi koruyan şey veritabanındaki **RLS** kurallarıdır. Giriş yapmamış biri ya da `crm_admins` tablosunda olmayan bir kullanıcı **hiçbir müşteri satırı göremez**.
+- Service role (secret) anahtarı CRM'de **yoktur**. Yalnızca web sitesinin sunucu fonksiyonlarında, Vercel ortam değişkeni olarak durur.
+- Sayfalar oturum doğrulanmadan içerik göstermez. Oturum yoksa giriş ekranına yönlendirir.
+- `vercel.json`: Content-Security-Policy (yalnızca kendi dosyaları, jsDelivr'deki Supabase kütüphanesi ve projenin Supabase adresi), `X-Frame-Options: DENY`, `X-Robots-Tag: noindex`.
+- Kullanıcıdan gelen her metin ekrana basılmadan önce HTML olarak kaçışlanır.
+
+## Gerçek ve sentetik kayıtlar
+
+Siteden gelen kayıtlar **"◆ Web · gerçek"** rozeti ve satırın solundaki mor çizgiyle, sentetik kayıtlar kesikli **"Sentetik"** rozetiyle gösterilir. Listelerdeki **Kaynak** filtresiyle yalnızca gerçek kayıtlar görülebilir. KPI tanımları: [`docs/kpi-tanimlari.md`](../docs/kpi-tanimlari.md).
+
+## Yayın (Vercel)
+
+Ayrı bir Vercel projesi olarak yayınlanır: aynı GitHub deposu, **Root Directory = `crm`**, Framework Preset = Other. Ortam değişkeni gerekmez.
