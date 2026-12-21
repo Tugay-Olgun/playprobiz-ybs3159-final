@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Müşteri 360° — Play ProBiz CRM</title>
+  <meta name="description" content="Play ProBiz CRM: bir müşterinin bütün rezervasyonları, siparişleri, mesajları, notları ve iletişim izinleri.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237B2CBF'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-size='34' fill='white' font-family='Arial' font-weight='700'%3ECRM%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/crm.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" defer></script>
+  <script src="src/config.js" defer></script>
+  <script src="src/core.js" defer></script>
+  <script src="src/charts.js" defer></script>
+  <script src="src/musteri-form.js" defer></script>
+  <script src="src/musteri.js" defer></script>
+</head>
+<body class="guarded">
+  <a class="skip-link" href="#main">İçeriğe geç</a>
+  <div class="app">
+    <div class="mobile-bar">
+      <img src="assets/logo.webp" alt="Play ProBiz CRM" width="59" height="34">
+      <button type="button" class="btn btn-light btn-sm" id="menuToggle" aria-expanded="false" aria-controls="sidebar">☰ Menü</button>
+    </div>
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main" id="main" tabindex="-1">
+      <header class="topbar">
+        <div>
+          <p class="hint"><a href="musteriler.html">← Müşteriler</a></p>
+          <h1 id="cName">Müşteri</h1>
+          <p id="cMeta"></p>
+        </div>
+        <div class="topbar-actions" id="cActions" hidden>
+          <button type="button" class="btn" id="editBtn">✎ Düzenle</button>
+          <button type="button" class="btn" id="noteBtn">＋ Not / görüşme</button>
+          <button type="button" class="btn btn-primary" id="resBtn">＋ Rezervasyon</button>
+        </div>
+      </header>
+      <div class="content" id="content"></div>
+    </main>
+  </div>
+
+  <dialog class="drawer" id="drawer" aria-labelledby="dTitle">
+    <div class="drawer-inner">
+      <div class="drawer-head">
+        <div><h2 id="dTitle"></h2><p class="hint" id="dSub"></p></div>
+        <button type="button" class="btn btn-ghost" data-close aria-label="Paneli kapat">✕</button>
+      </div>
+      <div class="drawer-body" id="dBody"></div>
+    </div>
+  </dialog>
+</body>
+</html>

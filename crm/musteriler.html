@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Müşteriler — Play ProBiz CRM</title>
+  <meta name="description" content="Play ProBiz CRM: müşteri listesi, arama, segment filtresi ve yeni müşteri ekleme.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237B2CBF'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-size='34' fill='white' font-family='Arial' font-weight='700'%3ECRM%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/crm.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" defer></script>
+  <script src="src/config.js" defer></script>
+  <script src="src/core.js" defer></script>
+  <script src="src/musteri-form.js" defer></script>
+  <script src="src/musteriler.js" defer></script>
+</head>
+<body class="guarded">
+  <a class="skip-link" href="#main">İçeriğe geç</a>
+  <div class="app">
+    <div class="mobile-bar">
+      <img src="assets/logo.webp" alt="Play ProBiz CRM" width="59" height="34">
+      <button type="button" class="btn btn-light btn-sm" id="menuToggle" aria-expanded="false" aria-controls="sidebar">☰ Menü</button>
+    </div>
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main" id="main" tabindex="-1">
+      <header class="topbar">
+        <div>
+          <h1>Müşteriler</h1>
+          <p>Öğrenciler ve topluluklar — segment, harcama ve iletişim izniyle.</p>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-primary" id="newBtn">＋ Yeni müşteri</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="card" aria-labelledby="listTitle">
+          <h2 id="listTitle" class="sr-only">Müşteri listesi</h2>
+          <div class="toolbar" role="search">
+            <div class="field grow">
+              <label for="q">Ara</label>
+              <input id="q" type="search" placeholder="Müşteri kodu, ad, e-posta ya da telefon" maxlength="60" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="segment">Segment (RFM)</label>
+              <select id="segment">
+                <option value="">Tümü</option>
+                <option>Şampiyonlar</option>
+                <option>Sadık Müşteriler</option>
+                <option>Potansiyel Sadıklar</option>
+                <option>Yeni Müşteriler</option>
+                <option>İlgi Bekleyenler</option>
+                <option>Kaybedilmek Üzere</option>
+                <option>Uykuda</option>
+                <option>Sipariş Yok</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="kayit">Kayıt tarihi</label>
+              <select id="kayit">
+                <option value="">Tümü</option>
+                <option value="30">Son 30 gün</option>
+                <option value="90">Son 90 gün</option>
+                <option value="365">Son 12 ay</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="durum">Durum</label>
+              <select id="durum">
+                <option value="aktif">Aktif</option>
+                <option value="arsiv">Arşiv</option>
+                <option value="">Tümü</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="izin">E-posta izni</label>
+              <select id="izin">
+                <option value="">Tümü</option>
+                <option value="izinli">İzinli</option>
+                <option value="reddetti">Reddetti</option>
+                <option value="geri-cekti">Geri çekti</option>
+                <option value="yok">Sorulmadı</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="tip">Tür</label>
+              <select id="tip">
+                <option value="">Tümü</option>
+                <option value="bireysel">Bireysel</option>
+                <option value="topluluk">Topluluk</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="kaynak">Kaynak</label>
+              <select id="kaynak">
+                <option value="">Tümü</option>
+                <option value="gercek">Yalnızca gerçek</option>
+                <option value="sentetik">Yalnızca sentetik</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="sirala">Sırala</label>
+              <select id="sirala">
+                <option value="last_activity_at.desc">Son etkinlik (yeni → eski)</option>
+                <option value="revenue_kurus.desc">Harcama (çok → az)</option>
+                <option value="order_count.desc">Sipariş sayısı (çok → az)</option>
+                <option value="recency_days.desc">En uzun süredir gelmeyen</option>
+                <option value="created_at.desc">Kayıt tarihi (yeni → eski)</option>
+                <option value="full_name.asc">Ad (A → Z)</option>
+              </select>
+            </div>
+          </div>
+          <div class="card-body flush" id="list" aria-live="polite"></div>
+          <div class="pager" id="pager" hidden></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="drawer" id="formDrawer" aria-labelledby="fTitle">
+    <div class="drawer-inner">
+      <div class="drawer-head">
+        <div><h2 id="fTitle">Yeni müşteri</h2><p class="hint">Telefonla ya da kafede kayıt olan müşteriler için.</p></div>
+        <button type="button" class="btn btn-ghost" data-close aria-label="Paneli kapat">✕</button>
+      </div>
+      <div class="drawer-body" id="fBody"></div>
+    </div>
+  </dialog>
+</body>
+</html>

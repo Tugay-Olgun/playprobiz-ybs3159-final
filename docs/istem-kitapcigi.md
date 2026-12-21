@@ -36,6 +36,7 @@ Kitapçığın dürüst ve izlenebilir olması için her istem şu etiketlerden 
 | 11 | Sunucu fonksiyonları: formları veritabanına ve e-postaya bağlama | Web sitesi (back-end) | Claude | [ORİJİNAL] |
 | 12 | Sentetik veri üreticisi ve CRM analiz katmanı (RFM, kohort, kampanya) | Veritabanı / CRM | Claude | [ORİJİNAL] |
 | 13 | CRM paneli 1: giriş, yönetici paneli, rezervasyonlar, gelen mesajlar | CRM | Claude | [ORİJİNAL] |
+| 14 | CRM paneli 2: müşteri listesi, 360° profil, kampanyalar, analitik | CRM | Claude | [ORİJİNAL] |
 
 > Aşama 1 istemlerinin tam metinleri ve CO-STAR karşılıkları sonraki güncellemede bu dosyaya eklenecektir. Şimdilik kaynak dosyalar: `istem-arsivi-antigravity/01_…05_*.md`.
 
@@ -317,5 +318,46 @@ Play ProBiz'in kurucu ortakları ve vardiya sorumluları (teknik olmayan kullan�
 - Konsoldaki tek 4xx, testte bilerek yanlış girilen şifreye karşılık gelen `400 /auth/v1/token` yanıtı (Supabase'in gerçek davranışı).
 - Metin/zemin kontrastları hesaplandı: en düşük 4,82:1 (ipucu metni, sayfa zemini üzerinde); marka moru 7,1:1.
 - Testte bulunan ve düzeltilen kusurlar: (1) 390 px'te rezervasyon durum sekmeleri ekrandan taşıyordu → sarmalı yapıldı. (2) KPI kartları geniş ekranda 5 + 1 diye bölünüyordu → tek sıraya alındı. (3) "İşlemde" rozetindeki ◐ simgesi fontta olmadığından bozuk görünüyordu → "…" ile değiştirildi. (4) Rezervasyon satırında düğmeler alt alta dizilip satırı uzatıyordu ve "2 gün önce geldi" ifadesi "Geldi" durumuyla karışıyordu → ayrıntı düğmesi kod hücresine taşındı, ifade "Talep: 2 gün önce" oldu.
+
+**Canlı test:** _(CRM Vercel'e yayınlandıktan sonra eklenecek)_
+
+---
+
+## İSTEM 14 · CRM paneli 2: müşteri listesi, 360° profil, kampanyalar, analitik
+Parça: CRM   Araç: Claude   Tarih: 21.12.2026   Etiket: [ORİJİNAL]
+
+**C — Context (Bağlam):**
+Play ProBiz CRM'inin giriş, yönetici paneli, rezervasyon ve mesaj ekranları hazır (İstem 13). Analiz katmanı RFM segmentlerini, kampanya hunisini ve kohort tablosunu hesaplıyor (İstem 12). Final rubriğinin kalan CRM kalemleri: **müşteri listesi** (arama, segment / tarih / durum filtresi, sıralama), **müşteri 360°** (bir müşterinin bütün rezervasyon, sipariş, mesaj, not ve iletişim izni tek ekranda), **kayıt işlemleri** (yeni müşteri, düzenleme, not; yenileyince kaybolmamalı), **kampanyalar** (oluşturma ve hangi müşteri grubuna gittiği) ve **analitik** (en az 4 RFM segmenti, kohort / geri dönme tablosu, segmente bağlı kampanya). İletişim izni KVKK / İYS gereği geçmişiyle tutuluyor; izinsiz kişiye kampanya gitmemeli.
+
+**O — Objective (Amaç):**
+1. `musteriler.html`: arama (kod, ad, e-posta, telefon), RFM segmenti, kayıt tarihi, durum (aktif/arşiv), e-posta izni, tür ve kaynak (gerçek/sentetik) filtreleri, sıralama (son etkinlik, harcama, sipariş, en uzun süredir gelmeyen, kayıt tarihi, ad), sayfalama ve **yeni müşteri** formu (iletişim izni dahil; aynı e-posta varsa mevcut müşteriye bağlantı ver).
+2. `musteri.html?kod=…`: özet kartları (harcama, sipariş, ortalama sepet, son sipariş, rezervasyon/gelmeme, RFM puanları), segmente göre aksiyon önerisi, sipariş / rezervasyon / mesaj / not / kampanya / izin olaylarını tek akışta filtreli gösteren geçmiş, iletişim bilgileri, izin durumu ve değiştirme (geçmiş silinmeden), favori ürünler, son 12 ay harcama grafiği, kalemleriyle sipariş tablosu. Buradan **düzenleme**, **not / görüşme ekleme** ve telefonla gelen **rezervasyon ekleme** (çalışma saati ve kişi sayısı kontrolüyle) yapılabilsin.
+3. `kampanyalar.html`: özet kartları (aktif kampanya, ulaşılan kişi, açılma ve tıklanma oranı, kampanyalı ciro), kampanya tablosu, satıra tıklayınca huni ve hedef kitle listesi; **yeni kampanya** formu: segment ve kanal seçilince izinli hedef kitlenin kaç kişi olduğu anında gösterilsin, alan bazında hata mesajları olsun.
+4. `analiz.html`: RFM segment özeti (kişi ve pay, ortalama son sipariş / sipariş / harcama, cironun payı, önerilen aksiyon, segmentin müşterilerine ve kampanya oluşturmaya bağlantı), R × F ızgarası, segment kuralları, kohort ısı haritası.
+5. Veritabanı tarafını `database/06_crm_musteri.sql` dosyasına yaz: `crm_customer_360(kod)` (tek çağrıda bütün geçmiş, yalnızca yönetici), `v_rfm_summary`, `v_rfm_grid`, `v_campaign_targets`.
+
+**S — Style (Biçim):**
+İstem 13'teki tasarım sistemi ve bileşenler (kart, tablo, rozet, yan panel, grafik modülü) aynen kullanılır; yeni bağımlılık yok. Formlarda etiketli alanlar, alan altında hata mesajı, `aria-invalid`, hatalı ilk alana odak. Liste ekranlarında arka arkaya gelen isteklerde yalnızca en son isteğin cevabı gösterilir. Para, tarih ve yüzde Türkçe biçimde.
+
+**T — Tone (Üslup):**
+Kafe ekibine "şimdi ne yapmalıyım?" diyen, eylem öneren bir dil ("Geri dönüş kampanyasına alın ya da arayın"); izin konusunda dikkatli ve açık ("Yalnızca müşteri açıkça onay verdiyse kaydedin").
+
+**A — Audience (Kitle):**
+Play ProBiz'in kurucu ortakları ve vardiya sorumluları; müşteri listesi, 360° profil ve analitiği puanlayacak ders hocası.
+
+**R — Response (Çıktı):**
+`crm/musteriler.html`, `crm/musteri.html`, `crm/kampanyalar.html`, `crm/analiz.html`, `crm/src/{musteriler,musteri,musteri-form,kampanyalar,analiz}.js`, `crm/css/crm.css` eklemeleri, `database/06_crm_musteri.sql`; güncellenmiş belgeler.
+
+**Kabul kriterleri:**
+- Liste toplamı ve segment / kayıt tarihi filtreleri bağımsız SQL sayımlarıyla aynı; harcamaya göre sıralama doğru; gerçek müşteri aranınca bulunuyor ve işaretli.
+- Yeni müşteri `source = crm`, `is_synthetic = false` olarak kaydediliyor, seçilen izin `consents` tablosuna yazılıyor; aynı e-posta reddediliyor ve mevcut müşteriye bağlantı veriliyor.
+- 360°'deki sipariş sayısı ve toplam harcama veritabanıyla aynı; not, düzenleme, rezervasyon ve izin değişikliği veritabanına yazılıyor ve sayfa yenilenince duruyor; izin geçmişi silinmiyor.
+- Yeni kampanya seçilen segmentteki izinli müşterilerin tamamını, yalnızca onları hedefliyor; ekrandaki kitle sayısı ile hedeflenen kişi sayısı aynı.
+- Analitikte en az 4 RFM segmenti, 5 × 5 R × F ızgarası ve kohort tablosu var; 390 px'te yatay taşma yok.
+
+**Sonuç notu (yerel test, 21.12.2026):** İstem 13'teki test düzeneğiyle (Supabase taklidi + kurulumun birebir kopyası, 01 → 06) Chromium'da uçtan uca test edildi.
+- 33 kontrolün tamamı geçti: liste toplamı (aktif müşteri) ve "Kaybedilmek Üzere" filtresi (67) SQL ile aynı; harcamaya göre sıralama; gerçek müşteri araması; son 30 gün kayıt filtresi; boş form ve aynı e-posta hataları; yeni müşteri `crm | false | izinli` olarak kaydedildi; 360°'de 80 sipariş ve toplam harcama SQL ile aynı; not, düzenleme (yenileyince duruyor), rezervasyon (30 kişilik masa ve 23:45 reddedildi; geçerli olan `onaylandi | telefon | crm | Tugay Olgun`), izin değişikliği (izin geçmişi korunarak); olmayan müşteri mesajı; 8 kampanya, huni ve hedef kitle; `?segment=` ile açılan formda kitle 43 kişi, oluşturulan kampanya 43 kişiyi hedefledi; 8 RFM segmenti, 5 × 5 ızgara, 16 kohort satırı (ay 0 = %100); dört sayfada 390 px'te taşma yok.
+- İstem 13'ün 37 testi de değişikliklerden sonra yeniden çalıştırıldı ve geçti (toplam 70/70).
+- Testte bulunan ve düzeltilen kusurlar: (1) **Yarış durumu:** arama kutusu silinip hemen başka filtre seçilince eski isteğin cevabı sonradan gelip listeyi yanlış gösterebiliyordu. Rezervasyon, mesaj ve müşteri listelerine "yalnızca en son isteğin cevabı" kontrolü eklendi. (2) 360° fonksiyonundaki kampanya bölümü bütün müşterilerin RFM'ini yeniden hesaplıyordu; doğrudan kampanya olaylarından okunacak şekilde değiştirildi. (3) Sipariş tablosu 50 satırla sayfayı uzatıyordu; ilk 15 + "tümünü göster" yapıldı. (4) RFM tablosu kartın dışına taşıyordu; pay sütunu sadeleştirildi. (5) Tarih alanları iki farklı biçimde gelebiliyordu; yalnızca-tarih alanları için ortak biçimlendirici eklendi.
 
 **Canlı test:** _(CRM Vercel'e yayınlandıktan sonra eklenecek)_

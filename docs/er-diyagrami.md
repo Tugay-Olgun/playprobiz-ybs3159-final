@@ -154,8 +154,10 @@ erDiagram
 | `v_campaign_stats` | campaigns + campaign_events + orders | Kampanya hunisi ve dönüşüm (İstem 12) |
 
 | `v_reservation_list`, `v_ticket_list` | reservations / tickets + customers (+ orders) | CRM listeleri (İstem 13) |
+| `v_rfm_summary`, `v_rfm_grid` | v_customer_rfm | Analitik sayfası (İstem 14) |
+| `v_campaign_targets` | campaign_events + customers + v_customer_rfm | Kampanya hedef kitlesi (İstem 14) |
 
-## Analiz fonksiyonları (İstem 12–13)
+## Analiz fonksiyonları (İstem 12–14)
 
-`crm_dashboard(başlangıç, bitiş)`, `crm_cohort(ay)`, `crm_campaign_audience(segment, kanal)` ve `crm_create_campaign(payload)` yalnızca CRM yöneticisi tarafından çağrılabilir. Tanımlar: [`kpi-tanimlari.md`](kpi-tanimlari.md).
+`crm_dashboard(başlangıç, bitiş)`, `crm_cohort(ay)`, `crm_campaign_audience(segment, kanal)`, `crm_create_campaign(payload)` ve `crm_customer_360(kod)` yalnızca CRM yöneticisi tarafından çağrılabilir. Tanımlar: [`kpi-tanimlari.md`](kpi-tanimlari.md).
 

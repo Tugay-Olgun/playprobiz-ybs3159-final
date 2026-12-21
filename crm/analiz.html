@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Analitik — Play ProBiz CRM</title>
+  <meta name="description" content="Play ProBiz CRM: RFM segmentasyonu ve kohort (geri dönme) analizi.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237B2CBF'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-size='34' fill='white' font-family='Arial' font-weight='700'%3ECRM%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/crm.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" defer></script>
+  <script src="src/config.js" defer></script>
+  <script src="src/core.js" defer></script>
+  <script src="src/charts.js" defer></script>
+  <script src="src/analiz.js" defer></script>
+</head>
+<body class="guarded">
+  <a class="skip-link" href="#main">İçeriğe geç</a>
+  <div class="app">
+    <div class="mobile-bar">
+      <img src="assets/logo.webp" alt="Play ProBiz CRM" width="59" height="34">
+      <button type="button" class="btn btn-light btn-sm" id="menuToggle" aria-expanded="false" aria-controls="sidebar">☰ Menü</button>
+    </div>
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main" id="main" tabindex="-1">
+      <header class="topbar">
+        <div>
+          <h1>Analitik</h1>
+          <p>Kim sadık, kim kaybolmak üzere, yeni gelenler geri dönüyor mu?</p>
+        </div>
+      </header>
+      <div class="content">
+        <section class="card" aria-labelledby="rfmTitle">
+          <div class="card-head"><div><h2 id="rfmTitle">RFM segmentleri</h2>
+            <p>R = son siparişten bu yana gün, F = sipariş sayısı, M = net harcama; her biri müşteriler arasında 1–5 puan (5 en iyi). İptal/iade siparişler sayılmaz.</p></div></div>
+          <div class="card-body flush" id="rfm"></div>
+        </section>
+        <div class="grid grid-2">
+          <section class="card" aria-labelledby="gridTitle">
+            <div class="card-head"><div><h2 id="gridTitle">R × F ızgarası</h2><p>Her hücrede kaç müşteri var · sağ üst köşe en değerli</p></div>
+              <button type="button" class="btn btn-sm view-toggle" id="gridToggle">Değerler</button></div>
+            <div class="card-body"><div id="rfGrid"></div></div>
+          </section>
+          <section class="card" aria-labelledby="ruleTitle">
+            <div class="card-head"><div><h2 id="ruleTitle">Segment kuralları</h2><p>Yukarıdan aşağıya; ilk uyan kural kazanır</p></div></div>
+            <div class="card-body">
+              <table class="mini">
+                <thead><tr><th>Segment</th><th>Kural</th></tr></thead>
+                <tbody>
+                  <tr><td>Şampiyonlar</td><td>R ≥ 4 ve F ≥ 4</td></tr>
+                  <tr><td>Kaybedilmek Üzere</td><td>R ≤ 2 ve F ≥ 3</td></tr>
+                  <tr><td>Sadık Müşteriler</td><td>F ≥ 4</td></tr>
+                  <tr><td>Potansiyel Sadıklar</td><td>R ≥ 4 ve F ≥ 2</td></tr>
+                  <tr><td>Yeni Müşteriler</td><td>R ≥ 4 (F = 1)</td></tr>
+                  <tr><td>İlgi Bekleyenler</td><td>R = 3</td></tr>
+                  <tr><td>Uykuda</td><td>Diğerleri</td></tr>
+                  <tr><td>Sipariş Yok</td><td>Tamamlanmış siparişi yok</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+        <section class="card" aria-labelledby="cohTitle">
+          <div class="card-head"><div><h2 id="cohTitle">Kohort: geri dönme oranı</h2>
+            <p>Satır = ilk siparişin ayı · sütun = kaç ay sonra · hücre = o ay tekrar sipariş veren müşterilerin yüzdesi. Yaz aylarındaki düşüş akademik takvimden.</p></div></div>
+          <div class="card-body"><div id="cohort"></div></div>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

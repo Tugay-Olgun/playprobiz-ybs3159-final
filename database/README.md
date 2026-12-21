@@ -11,6 +11,7 @@ Web sitesi, CRM paneli ve yapay zekâ uygulaması **aynı veritabanını** kulla
 | `seed/03_sentetik_veri.sql` | Sabit seed'li sentetik veri: 420 müşteri, ~6.600 sipariş, ~20.000 kalem, ~1.950 rezervasyon, ~250 destek kaydı, 8 kampanya (İstem 12) |
 | `04_crm_analitik.sql` | CRM analiz katmanı: RFM, müşteri listesi, kampanya hunisi, dashboard ve kohort fonksiyonları, segmente kampanya oluşturma, destek kaydı günlüğü (İstem 12) |
 | `05_crm_ekranlar.sql` | CRM rezervasyon ve mesaj listelerinin görünümleri: `v_reservation_list`, `v_ticket_list` (İstem 13) |
+| `06_crm_musteri.sql` | Müşteri 360° fonksiyonu `crm_customer_360`, RFM özeti ve R × F ızgarası, kampanya hedef kitlesi (İstem 14) |
 
 Betikler tekrar çalıştırılabilir: var olan veriyi silmez, kopya kayıt oluşturmaz. Sentetik veri betiği, sentetik veri zaten yüklüyse hiçbir şey yapmaz.
 
@@ -23,6 +24,7 @@ SQL Editor → **New query** → dosyanın tamamını yapıştır → **Run**. S
 3. `seed/03_sentetik_veri.sql`
 4. `04_crm_analitik.sql`
 5. `05_crm_ekranlar.sql`
+6. `06_crm_musteri.sql`
 
 Kontrol: Table Editor'da 13 tablo; `products` 28, `games` 9 satır; `customers` tablosunda 420 sentetik + siteden gelen gerçek müşteriler.
 
@@ -76,6 +78,9 @@ Bu tabloda olmayan bir kullanıcı giriş yapsa bile hiçbir CRM verisini görem
 | `crm_campaign_audience(segment, kanal)` | fonksiyon | Kampanyanın ulaşacağı izinli kişi sayısı |
 | `crm_create_campaign(payload)` | fonksiyon | Kampanya oluşturur, segmentteki izinli müşterileri hedefler |
 | `v_reservation_list`, `v_ticket_list` | görünüm | CRM rezervasyon ve mesaj listeleri (müşteri bilgisiyle) |
+| `v_rfm_summary`, `v_rfm_grid` | görünüm | Segment özeti ve R × F ızgarası |
+| `v_campaign_targets` | görünüm | Kampanyanın gittiği müşteriler ve huni adımları |
+| `crm_customer_360(kod)` | fonksiyon | Bir müşterinin bütün geçmişi tek çağrıda |
 
 Tanımlar ve iş kuralları: [`docs/kpi-tanimlari.md`](../docs/kpi-tanimlari.md). Analiz fonksiyonları yalnızca `crm_admins` tablosundaki kullanıcı tarafından çağrılabilir.
 
