@@ -34,6 +34,7 @@ Kitapçığın dürüst ve izlenebilir olması için her istem şu etiketlerden 
 | 09 | Hero mobil kadrajı, Galeri ve İletişim sayfaları | Web sitesi | Claude | [ORİJİNAL] |
 | 10 | Veritabanı şeması (Supabase / PostgreSQL) | Veritabanı | Claude | [ORİJİNAL] |
 | 11 | Sunucu fonksiyonları: formları veritabanına ve e-postaya bağlama | Web sitesi (back-end) | Claude | [ORİJİNAL] |
+| 12 | Sentetik veri üreticisi ve CRM analiz katmanı (RFM, kohort, kampanya) | Veritabanı / CRM | Claude | [ORİJİNAL] |
 
 > Aşama 1 istemlerinin tam metinleri ve CO-STAR karşılıkları sonraki güncellemede bu dosyaya eklenecektir. Şimdilik kaynak dosyalar: `istem-arsivi-antigravity/01_…05_*.md`.
 
@@ -227,3 +228,48 @@ Siteyi kullanan Bandırma'daki üniversite öğrencileri; bildirim e-postasını
 - Bilinen sınır: hız sınırı her Vercel sunucu örneğinin kendi belleğinde tutulduğu için "en iyi çaba" düzeyindedir; asıl koruma honeypot alanı ve veritabanı doğrulamasıdır.
 
 **Canlı test (20.12.2026, https://playprobiz.vercel.app):** Vercel'de 4 ortam değişkeniyle (`SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, `CONTACT_TO_EMAIL`) yayına alındı. Rezervasyon sayfasından gönderilen gerçek talep `RZV-000001` kodunu aldı ve Supabase `reservations` tablosunda `beklemede` durumuyla göründü. İletişim formundan gönderilen mesaj `TLP-…` kodlu destek kaydı olarak `tickets` tablosuna yazıldı. İki işlem için de ekibe Resend bildirim e-postası ulaştı. Test kayıtlarının notunda "CANLI TEST" yazıyor.
+
+---
+
+## İSTEM 12 · Sentetik veri üreticisi ve CRM analiz katmanı
+Parça: Veritabanı / CRM   Araç: Claude   Tarih: 20.12.2026   Etiket: [ORİJİNAL]
+
+**C — Context (Bağlam):**
+Play ProBiz'in Supabase veritabanı (İstem 10) ve web formları (İstem 11) canlıda çalışıyor; siteden gelen ilk gerçek kayıtlar (`RZV-000001`, `TLP-…`) veritabanında. Sırada CRM paneli var. Final yönergesi CRM grafiklerinin anlamlı görünmesi için Ders 12'deki gibi sabit seed'li sentetik veri istiyor: "birkaç yüz müşteri, birkaç bin kayıt". Sentetik kayıtlar "Müşteri 0001" gibi adlandırılmalı ve `is_synthetic = true` ile işaretlenmeli. Hesaplar tutarlı olmalı: iptal edilen satışa sayılmamalı, kayıt tarihinden önce sipariş olmamalı, negatif tutar olmamalı. KPI tanımları `docs/` klasöründe yazılı olmalı. CRM'de en az 4 RFM segmenti, bir kohort / geri dönme tablosu ve segmente bağlı kampanya isteniyor. Play ProBiz'in müşterisi Bandırma'daki üniversite öğrencileri ve toplulukları; masa ücreti alınmadığı için gelirin tamamı tatlı, içecek ve mağaza satışlarından geliyor. Akademik takvim (vize/final haftaları, yaz tatili) ziyaretleri doğrudan etkiliyor.
+
+**O — Objective (Amaç):**
+1. `database/seed/03_sentetik_veri.sql`: Sabit seed'li (`setseed(0.20261120)`), tekrar çalıştırılınca kopya üretmeyen bir PL/pgSQL üreticisi yaz. 15.09.2025 açılışından 19.12.2026'ya kadar 400 öğrenci ve 20 topluluk; beş davranış personası (sadık oyuncu, hafta sonu grubu, sınav dönemi, keşifçi, kayıp); persona ve akademik takvime göre ziyaret sıklığı, saati ve grup büyüklüğü; ziyaretten rezervasyon, sipariş ve kalem; 8 kampanya ve huni olayları; iletişim izinleri ve geri çekilmeleri; destek kayıtları ve işlem geçmişi; etkileşim notları.
+2. Bütün tutarlılık kurallarına uy ve her birini sorguyla doğrula. Aynı betik iki ayrı veritabanında birebir aynı veriyi üretmeli.
+3. `database/04_crm_analitik.sql`: RFM puanları ve en az 4 segment (`v_customer_rfm`), CRM müşteri listesi (`v_customer_list`), kampanya hunisi (`v_campaign_stats`), tek çağrıda dashboard (`crm_dashboard`: KPI kartları ve önceki dönem karşılaştırması, günlük seri, kategori payı, en çok satanlar, gün × saat yoğunluğu, siteden gelen canlı akış), kohort tablosu (`crm_cohort`), segmente bağlı kampanya oluşturma (`crm_create_campaign`, yalnızca izinli müşteriler) ve destek kaydı değişikliklerinin otomatik günlüğü.
+4. Analiz fonksiyonlarını yalnızca `crm_admins` tablosundaki kullanıcı çalıştırabilsin; ziyaretçi (anon) hiçbir CRM verisine erişemesin.
+5. `docs/kpi-tanimlari.md`: KPI, RFM, kohort ve kampanya tanımlarını yaz.
+
+**S — Style (Biçim):**
+PostgreSQL 15+ / Supabase SQL Editor'a yapıştırılıp çalıştırılabilir, açıklamaları Türkçe yorum satırları. Tutarlar kuruş cinsinden tam sayı, tarihler İstanbul saatine göre. Görünümler `security_invoker = true`. Fonksiyonlar JSON (`jsonb`) döndürür, hata mesajları alan bazında ve Türkçe. Rastgele seçimler her zaman belirleyici bir sırayla (müşteri numarası) yapılır.
+
+**T — Tone (Üslup):**
+Veri modelini savunabilecek, iş kurallarını açıkça yazan bir CRM analisti ve veritabanı geliştiricisi gibi davran. Sentetik verinin gerçekçi ama abartısız olmasına, sayıların bir kafenin ölçeğine uymasına dikkat et.
+
+**A — Audience (Kitle):**
+CRM'i her sabah açıp "dün ne oldu, bugün kimi aramalıyım?" diye bakacak kafe yöneticisi; veri modelini ve hesapları puanlayacak ders hocası; betikleri Supabase'de çalıştıracak YBS öğrencileri.
+
+**R — Response (Çıktı):**
+`database/seed/03_sentetik_veri.sql`, `database/04_crm_analitik.sql`, `docs/kpi-tanimlari.md`; güncellenmiş `database/README.md` ve `docs/er-diyagrami.md`.
+
+**Kabul kriterleri:**
+- Kayıttan önce sipariş, gerçekleşmeyen rezervasyonun siparişi, çalışma saati dışı sipariş, sıfır/negatif tutar, tıklamadan kampanya indirimi, izinsiz kampanya hedeflemesi ve kalemsiz sipariş sayıları **0**.
+- İki ayrı veritabanında üretilen verinin parmak izleri (md5) aynı; betik ikinci kez çalışınca hiçbir şey eklemiyor.
+- Siteden gelen gerçek kayıtlar değişmiyor ve `is_synthetic = false` olarak kalıyor.
+- Dashboard'daki net satış ve sipariş sayısı, aynı aralık için bağımsız bir sorguyla birebir aynı.
+- Ziyaretçi dashboard'u çağıramıyor ve müşteri listesini okuyamıyor; yönetici olmayan giriş yapmış kullanıcı 0 satır görüyor; yönetici bütün veriyi görüyor.
+- En az 4 RFM segmenti oluşuyor; kampanya oluşturma hatalı girişi alan bazında reddediyor ve yalnızca izinli müşterileri hedefliyor.
+
+**Sonuç notu (yerel test, 20.12.2026):** Betikler Supabase rollerini taklit eden yerel bir PostgreSQL 16 veritabanında, siteden gelmiş bir gerçek rezervasyon ve mesajın yanında çalıştırıldı. Üretim 1,8 saniye sürdü: 420 müşteri, 6.640 sipariş, 20.206 kalem, 1.958 rezervasyon, 256 destek kaydı, 600 etkileşim, 1.312 kampanya olayı.
+- 18 tutarlılık kontrolünün tamamı geçti (kabul kriterlerindeki sayıların hepsi 0, kampanya hunisi her adımda bir öncekinden küçük ya da eşit).
+- RFM 7 segment üretti. Örnek: Şampiyonlar ortalama 5 gün önce gelmiş, 31 sipariş; Kaybedilmek Üzere 203 gün önce, 22 sipariş; Uykuda 248 gün önce, 2 sipariş.
+- Kohort tablosu akademik takvimi yansıtıyor: Temmuz–Ağustos sütunlarında geri dönüş oranı belirgin düşüyor, Eylül'de yeniden yükseliyor.
+- Son 30 gün dashboard'u net satış ve sipariş sayısında bağımsız sorguyla birebir aynı sonucu verdi. Sorgular 0,15–0,9 saniyede döndü.
+- Güvenlik ve işlem testleri geçti: ziyaretçi reddedildi; yönetici olmayan kullanıcı 0 satır gördü; kampanya oluşturma 7 hatalı alanı ayrı ayrı bildirdi, aynı adı ikinci kez kabul etmedi ve "Kaybedilmek Üzere" segmentindeki izinli 41 kişiyi hedefledi; destek kaydının durumu ve sorumlusu değişince günlüğe değiştiren yöneticinin adıyla satır düştü.
+- Testte bulunan ve düzeltilen kusurlar: (1) Kampanyalı bir sipariş, müşterinin tıklamasından önce oluşabiliyordu; kampanya olayları siparişlerden önce üretilecek şekilde yeniden sıralandı. (2) İleri tarihli rezervasyonların oluşturulma zamanı gelecekte kalabiliyordu. (3) Aynı seed iki veritabanında farklı veri üretti; sebep, bazı rastgele seçimlerin uuid sırasına göre yapılmasıydı. Bütün seçimler müşteri numarasına göre sıralandı ve parmak izleri eşitlendi. (4) Topluluk kanalındaki "Bahar Turnuvası" kampanyasının hedef kitlesi boş çıkıyordu; topluluklar hedefe eklendi. (5) Kampanya kullanımı ve açık destek kaydı sayısı gerçekçi olmayacak kadar düşüktü; oranlar ayarlandı.
+
+**Canlı kurulum:** _(Supabase'de çalıştırıldıktan sonra eklenecek)_

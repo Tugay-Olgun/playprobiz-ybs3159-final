@@ -149,3 +149,11 @@ erDiagram
 | `v_order_totals` | orders + order_items | Sipariş tutarları, ciro KPI'ları |
 | `v_current_consents` | consents | Kampanya hedeflemesinde geçerli izin |
 | `v_customer_metrics` | customers + v_order_totals + reservations | RFM, 360° müşteri profili |
+| `v_customer_rfm` | v_customer_metrics | RFM puanı ve segment (İstem 12) |
+| `v_customer_list` | customers + v_customer_metrics + v_customer_rfm + v_current_consents | CRM müşteri listesi (İstem 12) |
+| `v_campaign_stats` | campaigns + campaign_events + orders | Kampanya hunisi ve dönüşüm (İstem 12) |
+
+## Analiz fonksiyonları (İstem 12)
+
+`crm_dashboard(başlangıç, bitiş)`, `crm_cohort(ay)`, `crm_campaign_audience(segment, kanal)` ve `crm_create_campaign(payload)` yalnızca CRM yöneticisi tarafından çağrılabilir. Tanımlar: [`kpi-tanimlari.md`](kpi-tanimlari.md).
+

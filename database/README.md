@@ -8,15 +8,31 @@ Web sitesi, CRM paneli ve yapay zekâ uygulaması **aynı veritabanını** kulla
 |---|---|
 | `01_schema.sql` | 13 tablo, kısıtlar, indeksler, 3 görünüm (view), satır düzeyi güvenlik (RLS) ve web formu fonksiyonları |
 | `02_katalog.sql` | Gerçek menü (12 konsept tatlı, 10 içecek, 6 mağaza ürünü) ve 9 kutu oyunu |
+| `seed/03_sentetik_veri.sql` | Sabit seed'li sentetik veri: 420 müşteri, ~6.600 sipariş, ~20.000 kalem, ~1.950 rezervasyon, ~250 destek kaydı, 8 kampanya (İstem 12) |
+| `04_crm_analitik.sql` | CRM analiz katmanı: RFM, müşteri listesi, kampanya hunisi, dashboard ve kohort fonksiyonları, segmente kampanya oluşturma, destek kaydı günlüğü (İstem 12) |
 
-Her iki betik de tekrar çalıştırılabilir: var olan veriyi silmez, kopya kayıt oluşturmaz.
+Betikler tekrar çalıştırılabilir: var olan veriyi silmez, kopya kayıt oluşturmaz. Sentetik veri betiği, sentetik veri zaten yüklüyse hiçbir şey yapmaz.
 
 ## Supabase'de kurulum
 
-1. Supabase panelinde soldan **SQL Editor** → **New query**.
-2. `01_schema.sql` dosyasının tamamını yapıştırın → **Run**. Sonuç: *Success. No rows returned.*
-3. Yeni bir sorgu açın, `02_katalog.sql` dosyasını yapıştırın → **Run**.
-4. Soldan **Table Editor**'da 13 tablo görünmeli; `products` tablosunda 28, `games` tablosunda 9 satır olmalı.
+SQL Editor → **New query** → dosyanın tamamını yapıştır → **Run**. Sıra önemli:
+
+1. `01_schema.sql`
+2. `02_katalog.sql`
+3. `seed/03_sentetik_veri.sql`
+4. `04_crm_analitik.sql`
+
+Kontrol: Table Editor'da 13 tablo; `products` 28, `games` 9 satır; `customers` tablosunda 420 sentetik + siteden gelen gerçek müşteriler.
+
+### CRM yöneticisi tanımlama
+
+1. Supabase → **Authentication → Users → Add user → Create new user**: e-posta + şifre, **Auto Confirm User** işaretli. Şifreyi yalnızca kendiniz girin, kimseyle paylaşmayın.
+2. SQL Editor'da (e-postayı kendi yönetici e-postanızla değiştirin):
+   ```sql
+   insert into public.crm_admins (user_id, full_name, role)
+   select id, 'Tugay Olgun', 'yonetici' from auth.users where email = 'yonetici@ornek.com';
+   ```
+Bu tabloda olmayan bir kullanıcı giriş yapsa bile hiçbir CRM verisini göremez.
 
 ## Tablolar
 
@@ -43,11 +59,22 @@ Her iki betik de tekrar çalıştırılabilir: var olan veriyi silmez, kopya kay
 - `customers.customer_type = 'topluluk'`: Vize sunumundaki B2B modeli (üniversite toplulukları ile etkinlik ortaklığı) için.
 - Atölyedeki `salesChannel` (salon/gel-al/paket) yerine `masa / gel-al / etkinlik / magaza`: Play ProBiz paket servis yapmıyor; etkinlik ve mağaza satışları ayrı izleniyor.
 
-## Görünümler (hesaplanan değerler)
+## Görünümler ve analiz fonksiyonları
 
-- `v_order_totals` — sipariş başına brüt, indirim, net tutar (kuruş).
-- `v_current_consents` — müşteri ve kanal başına geçerli (en son) izin.
-- `v_customer_metrics` — müşteri başına sipariş sayısı, ciro, ilk/son sipariş, rezervasyon ve gelmeme sayısı (RFM'in temeli).
+| Ad | Tür | Ne verir? |
+|---|---|---|
+| `v_order_totals` | görünüm | Sipariş başına brüt, indirim, net tutar (kuruş) |
+| `v_current_consents` | görünüm | Müşteri ve kanal başına geçerli (en son) izin |
+| `v_customer_metrics` | görünüm | Müşteri başına sipariş sayısı, ciro, ilk/son sipariş, rezervasyon ve gelmeme sayısı |
+| `v_customer_rfm` | görünüm | RFM puanları (1–5) ve 7 segment |
+| `v_customer_list` | görünüm | CRM müşteri listesi: iletişim + metrikler + segment + izinler + son etkinlik |
+| `v_campaign_stats` | görünüm | Kampanya hunisi, dönüşüm, ciro, indirim |
+| `crm_dashboard(başlangıç, bitiş)` | fonksiyon | KPI kartları (önceki dönemle karşılaştırmalı), günlük seri, kategori payı, en çok satanlar, yoğunluk haritası, canlı web akışı |
+| `crm_cohort(ay)` | fonksiyon | İlk sipariş ayına göre geri dönme yüzdeleri |
+| `crm_campaign_audience(segment, kanal)` | fonksiyon | Kampanyanın ulaşacağı izinli kişi sayısı |
+| `crm_create_campaign(payload)` | fonksiyon | Kampanya oluşturur, segmentteki izinli müşterileri hedefler |
+
+Tanımlar ve iş kuralları: [`docs/kpi-tanimlari.md`](../docs/kpi-tanimlari.md). Analiz fonksiyonları yalnızca `crm_admins` tablosundaki kullanıcı tarafından çağrılabilir.
 
 ## Web formu fonksiyonları
 
@@ -64,9 +91,11 @@ Hatalı veride hepsi alan bazında Türkçe mesaj döndürür: `{"ok": false, "e
 ## Güvenlik (RLS)
 
 - **Ziyaretçi (`anon`):** Yalnızca aktif ürünleri ve oyunları okuyabilir. Müşteri, rezervasyon, mesaj tablolarından tek satır göremez; yazma fonksiyonlarını çağıramaz.
-- **Giriş yapmış kullanıcı:** Yalnızca `crm_admins` tablosundaysa bütün CRM verisini okuyup güncelleyebilir.
+- **Giriş yapmış kullanıcı:** Yalnızca `crm_admins` tablosundaysa bütün CRM verisini okuyup güncelleyebilir. CRM panelinde yapılan değişiklikler (rezervasyon durumu, mesaj durumu, yeni müşteri, not) doğrudan bu yetkiyle yazılır; destek kaydındaki her değişiklik `ticket_activities` tablosuna otomatik olarak günlüklenir.
 - **Sunucu (`service_role`):** Web formu fonksiyonlarını çağırır. Bu anahtar yalnızca Vercel ortam değişkenlerinde durur; kodda ve GitHub'da asla bulunmaz.
 
 ## Test
 
 Şema, Supabase rollerini (anon, authenticated, service_role) taklit eden yerel bir PostgreSQL 16 veritabanında iki kez üst üste çalıştırılıp test edildi. Sonuçlar `docs/istem-kitapcigi.md` → İstem 10 → Sonuç notu bölümünde.
+
+Sentetik veri için 18 tutarlılık kontrolü (kayıttan önce sipariş yok, iptal edilen rezervasyonun siparişi yok, çalışma saati dışı sipariş yok, negatif tutar yok, izinsiz kampanya hedeflemesi yok vb.) ve iki ayrı veritabanında birebir aynı veri üretildiğine dair parmak izi (md5) testi yapıldı. Ayrıntılar kitapçıkta, İstem 12 bölümünde.
