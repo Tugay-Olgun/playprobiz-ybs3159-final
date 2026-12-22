@@ -1,0 +1,459 @@
+{
+ "_not": "Bu dosya web sitesinin verisinden (website/js/app.js) ve veritabanı kataloğundan (database/02_katalog.sql) üretildi. Fiyatlar kuruş cinsinden; asistanın gösterdiği bütün fiyatlar buradan okunur.",
+ "menu": [
+  {
+   "id": "c_chimney",
+   "ad": "Chimney Cake",
+   "kategori": "konsept-tatli",
+   "fiyat_kurus": 15500,
+   "fiyat": "155 ₺",
+   "slogan": "Dışı çıtır, içi yumuşak",
+   "aciklama": "Sıcak, çıtır dışı ve yumuşacık içiyle klasikleşmiş bir lezzet; taze tarçın, vanilyalı krema ve akışkan çikolata sosla.",
+   "oyun_eslesmesi": "Tabu veya Paramanya",
+   "sicak_servis": true
+  },
+  {
+   "id": "c_monopoly",
+   "ad": "Monopoly Pastası",
+   "kategori": "konsept-tatli",
+   "fiyat_kurus": 18500,
+   "fiyat": "185 ₺",
+   "slogan": "Tüm mülkler senin olsun!",
+   "aciklama": "Yalnızca kazananlar için değil, her oyuncu için özel yoğun Belçika çikolatalı ve ganajlı kutlama pastası.",
+   "oyun_eslesmesi": "Monopoly",
+   "sicak_servis": false
+  },
+  {
+   "id": "c_uno",
+   "ad": "UNO Cheesecake",
+   "kategori": "konsept-tatli",
+   "fiyat_kurus": 17500,
+   "fiyat": "175 ₺",
+   "slogan": "Bir dilim daha!",
+   "aciklama": "Renkli makaronlar ve orman meyveli sosuyla kartlar kadar eğlenceli, kremsi ve hafif imza cheesecake.",
+   "oyun_eslesmesi": "UNO",
+   "sicak_servis": false
+  },
+  {
+   "id": "c_hogwarts",
+   "ad": "Hogwarts Brownie",
+   "kategori": "konsept-tatli",
+   "fiyat_kurus": 16500,
+   "fiyat": "165 ₺",
+   "slogan": "Hogwarts'tan daha tatlı bir yer yok!",
+   "aciklama": "Büyülü sıcak bitter çikolata, kat kat yoğun brownie dokusu, altın kanat süslemesi ve ılık özel sos.",
+   "oyun_eslesmesi": "Dixit",
+   "sicak_servis": true
+  },
+  {
+   "id": "c_catan",
+   "ad": "Catan Cookie",
+   "kategori": "konsept-tatli",
+   "fiyat_kurus": 13500,
+   "fiyat": "135 ₺",
+   "slogan": "Hayat bir strateji oyunu!",
+   "aciklama": "Kıtalar, kaynaklar ve bol çikolata bir arada; altıgen süslemeli fırından yeni çıkmış dev sıcak kurabiye.",
+   "oyun_eslesmesi": "Catan",
+   "sicak_servis": true
+  },
+  {
+   "id": "c_jenga",
+   "ad": "Jenga Cheesecake Bites",
+   "kategori": "konsept-tatli",
+   "fiyat_kurus": 17000,
+   "fiyat": "170 ₺",
+   "slogan": "Dikkat! Yıkılabilir lezzet!",
+   "aciklama": "Kat kat mutluluk, her lokmada denge senin elinde; karamel ve çikolata soslu paylaşmalık cheesecake kulesi.",
+   "oyun_eslesmesi": "Jenga",
+   "sicak_servis": false
+  },
+  {
+   "id": "c_pacman",
+   "ad": "Pac-Man Donut",
+   "kategori": "konsept-tatli",
+   "fiyat_kurus": 12500,
+   "fiyat": "125 ₺",
+   "slogan": "Puanlar tatlıyla tamamlanır!",
+   "aciklama": "Retro oyunun ruhunda, mango-vanilya glazürlü ve renkli süslemeli günlük taze donut.",
+   "oyun_eslesmesi": "UNO veya Codenames",
+   "sicak_servis": false
+  },
+  {
+   "id": "c_dnd",
+   "ad": "D&D Lava Cake",
+   "kategori": "konsept-tatli",
+   "fiyat_kurus": 17500,
+   "fiyat": "175 ₺",
+   "slogan": "Critical hit!",
+   "aciklama": "Zorlu bir macera, tatlı bir ödül; kaşığı daldırdığında akan sıcak akışkan bitter çikolata volkanı.",
+   "oyun_eslesmesi": "Paramanya veya Catan",
+   "sicak_servis": true
+  },
+  {
+   "id": "c_space",
+   "ad": "Lost in Space Tart",
+   "kategori": "konsept-tatli",
+   "fiyat_kurus": 16500,
+   "fiyat": "165 ₺",
+   "slogan": "Uzayda da tatlılar var!",
+   "aciklama": "Galaksinin en tatlı yolculuğu; yaban mersini, böğürtlen ve parlak galaksi aynalı çıtır tart.",
+   "oyun_eslesmesi": "Dixit",
+   "sicak_servis": false
+  },
+  {
+   "id": "c_chess",
+   "ad": "Chess Cake",
+   "kategori": "konsept-tatli",
+   "fiyat_kurus": 18000,
+   "fiyat": "180 ₺",
+   "slogan": "Her hamle lezzetli!",
+   "aciklama": "Strateji, sabır ve çikolatanın mükemmel dengesi; dama desenli kakao-vanilya şöleni.",
+   "oyun_eslesmesi": "Scrabble veya Strateji Oyunları",
+   "sicak_servis": false
+  },
+  {
+   "id": "c_amongus",
+   "ad": "Among Us Cake",
+   "kategori": "konsept-tatli",
+   "fiyat_kurus": 17000,
+   "fiyat": "170 ₺",
+   "slogan": "Tatlı impostor olma!",
+   "aciklama": "Kimin impostor olduğunu kimse bilemez... Kırmızı kadife dokulu ve beyaz çikolatalı sürpriz pasta.",
+   "oyun_eslesmesi": "Codenames veya Tabu",
+   "sicak_servis": false
+  },
+  {
+   "id": "c_aglayan",
+   "ad": "Ağlayan Pasta",
+   "kategori": "konsept-tatli",
+   "fiyat_kurus": 15500,
+   "fiyat": "155 ₺",
+   "slogan": "Ağlamak yok, yeniden dene!",
+   "aciklama": "Oyun kaybedenler için özel. Çünkü her kayıp, yeni bir oyuna ve yeni bir tatlıya başlamaktır.",
+   "oyun_eslesmesi": "Rövanş Maçı Öncesi Her Oyun",
+   "sicak_servis": false
+  },
+  {
+   "id": "hd_turk",
+   "ad": "Türk Kahvesi",
+   "kategori": "sicak-icecek",
+   "fiyat_kurus": 7500,
+   "fiyat": "75 ₺",
+   "aciklama": "Orta kavrum geleneksel bakır cezvede, lokum eşliğinde",
+   "oyun_eslesmesi": "Scrabble veya Monopoly"
+  },
+  {
+   "id": "hd_latte",
+   "ad": "Latte / Cappuccino",
+   "kategori": "sicak-icecek",
+   "fiyat_kurus": 10500,
+   "fiyat": "105 ₺",
+   "aciklama": "3. nesil espresso ve kadifemsi taze süt köpüğü",
+   "oyun_eslesmesi": "Catan veya Dixit"
+  },
+  {
+   "id": "hd_filtre",
+   "ad": "Filtre Kahve",
+   "kategori": "sicak-icecek",
+   "fiyat_kurus": 9000,
+   "fiyat": "90 ₺",
+   "aciklama": "Günlük taze demlenen aromatik single-origin çekirdek",
+   "oyun_eslesmesi": "Strateji Oyunları"
+  },
+  {
+   "id": "hd_sicakcik",
+   "ad": "Sıcak Çikolata",
+   "kategori": "sicak-icecek",
+   "fiyat_kurus": 11500,
+   "fiyat": "115 ₺",
+   "aciklama": "Gerçek Belçika bitter çikolatası ve krem şanti",
+   "oyun_eslesmesi": "Hogwarts Brownie ile"
+  },
+  {
+   "id": "hd_cay",
+   "ad": "Demleme Rize Çayı",
+   "kategori": "sicak-icecek",
+   "fiyat_kurus": 4500,
+   "fiyat": "45 ₺",
+   "aciklama": "Taze dem, ince belli bardakta sınırsız sohbet eşlikçisi",
+   "oyun_eslesmesi": "Tüm Kutu Oyunları"
+  },
+  {
+   "id": "cd_icelatte",
+   "ad": "Buzlu Karamel Latte",
+   "kategori": "soguk-icecek",
+   "fiyat_kurus": 12000,
+   "fiyat": "120 ₺",
+   "aciklama": "Çift shot espresso, soğuk süt ve el yapımı karamel sos",
+   "oyun_eslesmesi": "Monopoly veya Paramanya"
+  },
+  {
+   "id": "cd_berry",
+   "ad": "Mor Neon Berry Milkshake",
+   "kategori": "soguk-icecek",
+   "fiyat_kurus": 13500,
+   "fiyat": "135 ₺",
+   "aciklama": "Yaban mersini, böğürtlen ve vanilyalı dondurma — kafe imzası!",
+   "oyun_eslesmesi": "UNO veya Tabu"
+  },
+  {
+   "id": "cd_limonata",
+   "ad": "Ev Yapımı Naneli Limonata",
+   "kategori": "soguk-icecek",
+   "fiyat_kurus": 9500,
+   "fiyat": "95 ₺",
+   "aciklama": "Taze sıkılmış limon, bahçe nanesi ve kırık buz",
+   "oyun_eslesmesi": "Jenga veya Codenames"
+  },
+  {
+   "id": "cd_hibiscus",
+   "ad": "Soğuk Hibiskus Çayı",
+   "kategori": "soguk-icecek",
+   "fiyat_kurus": 10000,
+   "fiyat": "100 ₺",
+   "aciklama": "Ferahlatıcı kırmızı meyve ve hibiskus demlemesi",
+   "oyun_eslesmesi": "Dixit"
+  },
+  {
+   "id": "cd_mocha",
+   "ad": "Iced White Mocha",
+   "kategori": "soguk-icecek",
+   "fiyat_kurus": 12500,
+   "fiyat": "125 ₺",
+   "aciklama": "Beyaz çikolata soslu ferahlatıcı soğuk espresso",
+   "oyun_eslesmesi": "Catan"
+  }
+ ],
+ "oyunlar": [
+  {
+   "slug": "paramanya",
+   "ad": "Paramanya",
+   "min_oyuncu": 2,
+   "max_oyuncu": 4,
+   "oyuncu": "2-4 Kişi",
+   "tur": [
+    "Aile",
+    "Strateji"
+   ],
+   "sure": "45-60 dk",
+   "aciklama": "Dünyanın ikonik şehirlerini fethet, simge yapılar kur ve rakiplerini kira stratejisiyle şaşırt!"
+  },
+  {
+   "slug": "monopoly",
+   "ad": "Monopoly",
+   "min_oyuncu": 2,
+   "max_oyuncu": 6,
+   "oyuncu": "2-6 Kişi",
+   "tur": [
+    "Strateji",
+    "Aile"
+   ],
+   "sure": "60-120 dk",
+   "aciklama": "Klasik emlak ticaretinin kralı! Arsaları topla, otellerini dik ve masadaki en büyük yatırımcı ol."
+  },
+  {
+   "slug": "uno",
+   "ad": "UNO",
+   "min_oyuncu": 2,
+   "max_oyuncu": 10,
+   "oyuncu": "2-10 Kişi",
+   "tur": [
+    "Parti",
+    "Hızlı",
+    "Aile"
+   ],
+   "sure": "15-30 dk",
+   "aciklama": "+4 kartlarıyla dostlukları test eden, yüksek tempolu ve kahkaha garantili klasik kart oyunu!"
+  },
+  {
+   "slug": "catan",
+   "ad": "Catan",
+   "min_oyuncu": 3,
+   "max_oyuncu": 4,
+   "oyuncu": "3-4 Kişi",
+   "tur": [
+    "Strateji"
+   ],
+   "sure": "60-90 dk",
+   "aciklama": "Kaynak topla, ticaret pazarlıkları yap, yollar ve şehirler kurarak Catan adasının lideri ol."
+  },
+  {
+   "slug": "tabu",
+   "ad": "Tabu",
+   "min_oyuncu": 4,
+   "max_oyuncu": 12,
+   "oyuncu": "4-10+ Kişi",
+   "tur": [
+    "Parti",
+    "Hızlı"
+   ],
+   "sure": "30-45 dk",
+   "aciklama": "Yasaklı 5 kelimeyi ağzından kaçırmadan takımına en çok kelimeyi anlat; süre daralırken heyecan tavan!"
+  },
+  {
+   "slug": "jenga",
+   "ad": "Jenga",
+   "min_oyuncu": 2,
+   "max_oyuncu": 8,
+   "oyuncu": "2-8 Kişi",
+   "tur": [
+    "Hızlı",
+    "Parti",
+    "Aile"
+   ],
+   "sure": "10-20 dk",
+   "aciklama": "Nefesini tut, tahta bloku tek elle çek ve kuleyi devirmeden en üste yerleştir. Gerilim dorukta!"
+  },
+  {
+   "slug": "dixit",
+   "ad": "Dixit",
+   "min_oyuncu": 3,
+   "max_oyuncu": 8,
+   "oyuncu": "3-8 Kişi",
+   "tur": [
+    "Aile",
+    "Parti"
+   ],
+   "sure": "30-45 dk",
+   "aciklama": "Masalsı illüstrasyonlarla hayal gücünü konuştur; ne çok kolay ne çok zor ipuçlarıyla puanları topla."
+  },
+  {
+   "slug": "codenames",
+   "ad": "Codenames",
+   "min_oyuncu": 4,
+   "max_oyuncu": 12,
+   "oyuncu": "4-8+ Kişi",
+   "tur": [
+    "Parti",
+    "Strateji"
+   ],
+   "sure": "15-30 dk",
+   "aciklama": "Tek bir kelime ipucuyla masadaki kendi ajanlarını bul; siyah suikastçı kelimesinden uzak dur!"
+  },
+  {
+   "slug": "scrabble",
+   "ad": "Scrabble",
+   "min_oyuncu": 2,
+   "max_oyuncu": 4,
+   "oyuncu": "2-4 Kişi",
+   "tur": [
+    "Aile",
+    "Strateji"
+   ],
+   "sure": "45-60 dk",
+   "aciklama": "Harf taşlarını tahtadaki katlama karelerine akıllıca yerleştirerek kelime hazineni yarıştır."
+  }
+ ],
+ "magaza": [
+  {
+   "id": "pbz-tshirt",
+   "ad": "Play ProBiz Oversize Tişört",
+   "tur": "Giyim",
+   "fiyat_kurus": 54900,
+   "fiyat": "549 ₺",
+   "aciklama": "%100 ağır gramaj pamuk, göğüste mor neon kurabiye & zar amblemli rahat oversize sokak stili kesim.",
+   "renkler": [
+    "Siyah",
+    "Mor Neon"
+   ],
+   "bedenler": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ]
+  },
+  {
+   "id": "pbz-cap",
+   "ad": "Play ProBiz Neon Şapka (Cap)",
+   "tur": "Aksesuar",
+   "fiyat_kurus": 32900,
+   "fiyat": "329 ₺",
+   "aciklama": "Ayarlanabilir metal tokalı, ön paneli yüksek yoğunluklu mor zar & kurabiye nakışlı şapka.",
+   "renkler": [
+    "Siyah Mat"
+   ],
+   "bedenler": [
+    "Standart"
+   ]
+  },
+  {
+   "id": "pbz-notebook",
+   "ad": "Kutu Oyunu Skor & Not Defteri (Sert Kapak)",
+   "tur": "Kırtasiye",
+   "fiyat_kurus": 21900,
+   "fiyat": "219 ₺",
+   "aciklama": "120 sayfa noktalı & hazır skor tablolu, altın varaklı zar desenli lüks sert kapak oyun defteri.",
+   "renkler": [
+    "Mor Neon"
+   ],
+   "bedenler": [
+    "A5 Sert Kapak"
+   ]
+  },
+  {
+   "id": "pbz-pens",
+   "ad": "Play ProBiz Özel Kalem Seti (3'lü)",
+   "tur": "Kırtasiye",
+   "fiyat_kurus": 17900,
+   "fiyat": "179 ₺",
+   "aciklama": "Mat siyah, metalik mor ve fırçalanmış altın gövdeli, klipsinde mini D20 zar detaylı 0.5mm jel kalem seti.",
+   "renkler": [
+    "Siyah-Mor-Altın"
+   ],
+   "bedenler": [
+    "3'lü Set"
+   ]
+  },
+  {
+   "id": "pbz-tote",
+   "ad": "\"Masa Ücreti Yok\" Bez Tote Çanta",
+   "tur": "Aksesuar",
+   "fiyat_kurus": 24900,
+   "fiyat": "249 ₺",
+   "aciklama": "Kutu oyunlarını ve defterlerini rahatça taşıyan kalın kanvas kumaş, neon mor kurabiye-zar baskılı bez çanta.",
+   "renkler": [
+    "Antrasit Siyah"
+   ],
+   "bedenler": [
+    "40x45 cm"
+   ]
+  },
+  {
+   "id": "pbz-stickers",
+   "ad": "Play ProBiz Oyun Gecesi Sticker Paketi",
+   "tur": "Koleksiyon",
+   "fiyat_kurus": 11900,
+   "fiyat": "119 ₺",
+   "aciklama": "Laptop, telefon ve matara için suya dayanıklı holografik D20 zar, kurabiye, neon bardak ve meeple stickerları.",
+   "renkler": [
+    "Holografik"
+   ],
+   "bedenler": [
+    "10'lu Paket"
+   ]
+  }
+ ],
+ "club_odulleri": [
+  {
+   "odul": "Ücretsiz Türk Kahvesi veya Limonata",
+   "puan": 100,
+   "aciklama": "Kafemizde masanda keyifle yudumlayacağın 1 adet Türk Kahvesi veya Ev Yapımı Naneli Limonata bizden!"
+  },
+  {
+   "odul": "Konsept Tatlılarda %15 Kafe İndirimi",
+   "puan": 200,
+   "aciklama": "Konsept oyun tatlılarımızda Bandırma kafemizde geçerli %15 VIP kulüp indirimi!"
+  },
+  {
+   "odul": "Kafe Hesabında %25 İndirim",
+   "puan": 350,
+   "aciklama": "Arkadaş grubunla kafemizde geçerli %25 VIP kulüp indirimi!"
+  },
+  {
+   "odul": "Ücretsiz Fotoğraf Baskılı Hatıra Bardağı",
+   "puan": 500,
+   "aciklama": "AI Bardak Stüdyosu'nda tasarladığın 1 adet kişiye özel fotoğraf baskılı bardak kafemizde hediye!"
+  }
+ ]
+}

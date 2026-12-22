@@ -21,6 +21,8 @@ export default async function handler(req, res) {
   if (text(body.website, 200)) return send(res, 200, { ok: true, code: null });
 
   const type = oneOf(body.reservationType, ["masa", "etkinlik"], "masa");
+  // Kanal: web formu ya da Kural Kurabiyesi asistanı (site içi panel / masaüstü uygulaması).
+  const channel = oneOf(body.channel, ["web-sitesi", "ai-asistan"], "web-sitesi");
   const game = text(body.game, 80);
   const payload = {
     reservationType: type,
@@ -37,8 +39,8 @@ export default async function handler(req, res) {
     souvenirMug: type === "etkinlik" && bool(body.souvenirMug),
     kvkkConsent: bool(body.kvkkConsent),
     marketingConsent: bool(body.marketingConsent),
-    channel: "web-sitesi",
-    source: "web"
+    channel,
+    source: channel === "ai-asistan" ? "ai-app" : "web"
   };
 
   const supabase = getSupabase();
@@ -62,6 +64,7 @@ export default async function handler(req, res) {
     rows: [
       ["Kod", data.code],
       ["Tür", type === "etkinlik" ? "Etkinlik" : "Masa"],
+      ["Kanal", channel === "ai-asistan" ? "🍪 Kural Kurabiyesi asistanı" : "Web sitesi"],
       ["Ad Soyad", payload.fullName],
       ["Topluluk / grup", payload.groupName],
       ["Etkinlik türü", payload.eventType],
