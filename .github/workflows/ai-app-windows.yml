@@ -1,0 +1,61 @@
+# Kural Kurabiyesi masaüstü uygulamasının Windows kurulum dosyasını GitHub'ın Windows sunucusunda üretir
+# ve "Releases" bölümüne Kural-Kurabiyesi-Kurulum.exe olarak yükler.
+# Çalışma koşulu: ai-app/ klasöründe değişiklik push edildiğinde ya da Actions sekmesinden elle ("Run workflow").
+name: Kural Kurabiyesi · Windows kurulum dosyası
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "ai-app/**"
+      - ".github/workflows/ai-app-windows.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ai-app-windows
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: ai-app
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ai-app/package-lock.json
+
+      - name: Bağımlılıkları kur
+        run: npm ci
+
+      - name: Kurulum dosyasını üret (electron-builder)
+        run: npx electron-builder --win --x64 --publish never
+
+      - name: Çıktıyı iş kaydına ekle
+        uses: actions/upload-artifact@v5
+        with:
+          name: Kural-Kurabiyesi-Kurulum
+          path: ai-app/dist/Kural-Kurabiyesi-Kurulum.exe
+          if-no-files-found: error
+
+      - name: GitHub Release'e yükle
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: kural-kurabiyesi-v1
+          name: Kural Kurabiyesi · masaüstü uygulaması
+          make_latest: true
+          body: |
+            Play ProBiz yapay zekâ asistanı **Kural Kurabiyesi**'nin Windows kurulum dosyası.
+            İndir → çift tıkla → kurulum bitince masaüstündeki 🍪 ikonundan aç.
+            İmzasız uygulama olduğu için Windows "bilgisayarınız korundu" uyarısı verebilir: **Ek bilgi → Yine de çalıştır**.
+            Derleme: ${{ github.sha }}
+          files: ai-app/dist/Kural-Kurabiyesi-Kurulum.exe
+          fail_on_unmatched_files: true
