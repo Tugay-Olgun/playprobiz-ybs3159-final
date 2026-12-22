@@ -544,11 +544,6 @@
       ambientTick: 0,
       ambientRaf: null
     },
-    kural: {
-      selectedGame: "Genel",
-      asking: false,
-      messages: []
-    },
     magaza: {
       category: "all"
     }
@@ -3086,216 +3081,55 @@
   }
 
   /* ------------------------------------------------------------------------
-     11. KURAL KURABİYESİ — GERÇEK SUNUCU TABANLI YAPAY ZEKÂ SOHBETİ
+     11. KURAL KURABİYESİ — YAPAY ZEKÂ ASİSTANI (site paneli)
+     Asistan arayüzü /asistan/ adresinde çalışır (kaynak: ai-app/src/renderer, Vercel derlemesinde kopyalanır).
+     Her sayfanın sağ altındaki "🍪 Asistan" düğmesi onu bir panel içinde açar. Arka uç: /api/asistan.
      ------------------------------------------------------------------------ */
-  function formatChatText(raw) {
-    const safe = escapeHtml(raw);
-    const lines = safe.split(/\n/);
-    let html = "";
-    let inList = false;
+  function initAsistanWidget() {
+    if (state.currentPage === "kural-kurabiyesi") return; // bu sayfada asistan zaten gömülü
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "kk-fab";
+    btn.setAttribute("aria-haspopup", "dialog");
+    btn.setAttribute("aria-expanded", "false");
+    btn.innerHTML = '<span aria-hidden="true">🍪</span> Asistan';
+    btn.title = "Kural Kurabiyesi yapay zekâ asistanını aç";
 
-    for (const line of lines) {
-      const trimmed = line.trim();
-      if (/^[-*•]\s+/.test(trimmed)) {
-        if (!inList) {
-          html += "<ul>";
-          inList = true;
-        }
-        const item = trimmed.replace(/^[-*•]\s+/, "").replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
-        html += `<li>${item}</li>`;
-      } else {
-        if (inList) {
-          html += "</ul>";
-          inList = false;
-        }
-        if (trimmed) {
-          html += `<p>${trimmed.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")}</p>`;
-        }
+    const panel = document.createElement("div");
+    panel.className = "kk-panel";
+    panel.setAttribute("role", "dialog");
+    panel.setAttribute("aria-label", "Kural Kurabiyesi asistanı");
+    panel.hidden = true;
+    document.body.append(btn, panel);
+
+    let frame = null;
+    const open = (sekme) => {
+      if (!frame) {
+        frame = document.createElement("iframe");
+        frame.title = "Kural Kurabiyesi asistanı";
+        frame.src = `asistan/index.html?embed=1${sekme ? `&sekme=${encodeURIComponent(sekme)}` : ""}`;
+        panel.appendChild(frame);
       }
-    }
-    if (inList) html += "</ul>";
-    return html || `<p>${safe}</p>`;
-  }
-
-  function currentClockLabel() {
-    const d = new Date();
-    return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
-  }
-
-  function renderKuralChat() {
-    const box = document.getElementById("kuralChatMessages");
-    if (!box) return;
-
-    box.innerHTML = state.kural.messages
-      .map((m) => {
-        const isUser = m.role === "user";
-        const avatar = isUser
-          ? ""
-          : `<div class="kural-avatar-badge" style="width:32px;height:32px;font-size:1rem;" aria-hidden="true">🍪</div>`;
-        return `
-          <div class="chat-row ${isUser ? "user" : "assistant"}${m.isError ? " error" : ""}">
-            ${avatar}
-            <div class="chat-bubble">
-              ${formatChatText(m.content)}
-              <span class="chat-meta-time">${isUser ? "Sen" : "Kural Kurabiyesi"} • ${escapeHtml(m.time || "")}</span>
-            </div>
-          </div>
-        `;
-      })
-      .join("");
-
-    if (state.kural.asking) {
-      box.innerHTML += `
-        <div class="chat-row assistant" id="kuralTypingRow">
-          <div class="kural-avatar-badge" style="width:32px;height:32px;font-size:1rem;" aria-hidden="true">🍪</div>
-          <div class="chat-bubble">
-            <div class="typing-dots" aria-label="Kural Kurabiyesi yanıt hazırlıyor">
-              <span></span><span></span><span></span>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    box.scrollTop = box.scrollHeight;
-  }
-
-  function resetKuralChat() {
-    state.kural.messages = [
-      {
-        role: "assistant",
-        content: KURAL_WELCOME_MESSAGE,
-        time: currentClockLabel()
-      }
-    ];
-    renderKuralChat();
-    const mood = document.getElementById("kuralMascotMood");
-    if (mood) mood.textContent = "Yeni sohbet başlatıldı — sorunu bekliyorum!";
-  }
-
-  async function sendKuralMessage(overrideText, overrideGame) {
-    if (state.kural.asking) return;
-    const input = document.getElementById("kuralChatInput");
-    const rawText = (overrideText !== undefined ? overrideText : input?.value || "").trim();
-
-    if (!rawText) {
-      showToast("🍪 Lütfen boş olmayan bir soru yazın.");
-      if (input) input.focus();
-      return;
-    }
-
-    if (overrideGame) {
-      state.kural.selectedGame = overrideGame;
-      document.querySelectorAll("#refereeGameGroup .filter-pill").forEach((b) => {
-        b.classList.toggle("active", b.dataset.refGame === overrideGame);
-      });
-    }
-
-    if (input) {
-      input.value = "";
-      input.style.height = "auto";
-    }
-
-    state.kural.messages.push({
-      role: "user",
-      content: rawText,
-      time: currentClockLabel()
+      panel.hidden = false;
+      btn.setAttribute("aria-expanded", "true");
+      btn.classList.add("is-open");
+      setTimeout(() => frame.focus(), 50);
+    };
+    const close = () => {
+      panel.hidden = true;
+      btn.setAttribute("aria-expanded", "false");
+      btn.classList.remove("is-open");
+      btn.focus();
+    };
+    btn.addEventListener("click", () => (panel.hidden ? open() : close()));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) close(); });
+    window.addEventListener("message", (e) => {
+      if (e.origin === window.location.origin && e.data && e.data.type === "kurabiye:kapat") close();
     });
-    state.kural.asking = true;
-    renderKuralChat();
-
-    const mascot = document.getElementById("cookieMascotWrap");
-    const mood = document.getElementById("kuralMascotMood");
-    const sendBtn = document.getElementById("kuralSendBtn");
-    if (mascot) mascot.classList.add("thinking");
-    if (mood) mood.textContent = "Kuralları inceliyorum...";
-    if (sendBtn) sendBtn.disabled = true;
-
-    // Yalnızca gerçek mesaj geçmişini gönder (hata balonları hariç)
-    const apiMessages = state.kural.messages
-      .filter((m) => !m.isError)
-      .slice(-14)
-      .map((m) => ({ role: m.role, content: m.content }));
-
-    try {
-      const resp = await fetch("/api/kural-kurabiyesi", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          selectedGame: state.kural.selectedGame,
-          messages: apiMessages
-        })
-      });
-
-      let data = null;
-      try {
-        data = await resp.json();
-      } catch (_) {}
-
-      if (resp.ok && data && data.ok && data.reply) {
-        state.kural.messages.push({
-          role: "assistant",
-          content: data.reply,
-          time: currentClockLabel()
-        });
-        if (mood) mood.textContent = "Yanıt hazır! Takip sorun varsa sorabilirsin 🍪";
-      } else {
-        const errMsg =
-          (data && data.message) ||
-          "Kural Kurabiyesi yapay zekâ servisine şu anda bağlanılamadı. Gerçek yapay zekâ yanıtları için sunucunun (server.py) çalıştırılması ve sunucu ortam değişkeninde GEMINI_API_KEY veya OPENAI_API_KEY tanımlanması gerekir.";
-        state.kural.messages.push({
-          role: "assistant",
-          content: `⚠️ ${errMsg}`,
-          time: currentClockLabel(),
-          isError: true
-        });
-        if (mood) mood.textContent = "Yapay zekâ bağlantısı bekleniyor";
-      }
-    } catch (_) {
-      state.kural.messages.push({
-        role: "assistant",
-        content:
-          "⚠️ Kural Kurabiyesi gerçek yapay zekâ endpoint'ine (/api/kural-kurabiyesi) ulaşılamadı. Şu an statik dosya önizlemesindesiniz veya sunucu çalışmıyor. Gerçek yapay zekâ sohbeti için sunucu tarafında GEMINI_API_KEY (veya OPENAI_API_KEY) tanımlayıp sunucuyu başlatın — sahte/hazır yanıt gösterilmemektedir.",
-        time: currentClockLabel(),
-        isError: true
-      });
-      if (mood) mood.textContent = "Sunucu bağlantısı gerekli";
-    } finally {
-      state.kural.asking = false;
-      if (mascot) mascot.classList.remove("thinking");
-      if (sendBtn) sendBtn.disabled = false;
-      renderKuralChat();
-    }
-  }
-
-  async function checkBackendHealth() {
-    const statusLine = document.getElementById("kuralAiStatusLine");
-    try {
-      const resp = await fetch("/api/health", { cache: "no-store" });
-      if (!resp.ok) throw new Error("not ok");
-      const data = await resp.json();
-      state.backend.available = true;
-      state.backend.aiConfigured = Boolean(data.ai_configured);
-      state.backend.provider = data.provider || null;
-      state.backend.model = data.model || null;
-
-      if (statusLine) {
-        if (state.backend.aiConfigured) {
-          statusLine.textContent = `● Canlı Yapay Zekâ Aktif (${data.model || data.provider})`;
-          statusLine.style.color = "#6EE7B7";
-        } else {
-          statusLine.textContent = "● Sunucu aktif — API anahtarı (GEMINI_API_KEY / OPENAI_API_KEY) tanımlı değil";
-          statusLine.style.color = "#FDE68A";
-        }
-      }
-    } catch (_) {
-      state.backend.available = false;
-      state.backend.aiConfigured = false;
-      if (statusLine) {
-        statusLine.textContent = "● Statik önizleme modu — Canlı AI için backend sunucu gerekli";
-        statusLine.style.color = "#FDE68A";
-      }
-    }
+    // Sayfadaki [data-asistan] bağlantıları paneli ilgili sekmede açar (ör. data-asistan="rezervasyon").
+    document.querySelectorAll("[data-asistan]").forEach((el) => {
+      el.addEventListener("click", (e) => { e.preventDefault(); open(el.dataset.asistan); });
+    });
   }
 
   /* ------------------------------------------------------------------------
@@ -3879,45 +3713,6 @@
     document.getElementById("transformUniverseBtn")?.addEventListener("click", applyUniversePreview);
     document.getElementById("analyzeMugBtn")?.addEventListener("click", runMugAnalysis);
 
-    // Kural Kurabiyesi Sohbet Olayları
-    document.querySelectorAll("#refereeGameGroup .filter-pill").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.kural.selectedGame = btn.dataset.refGame || "Genel";
-        document.querySelectorAll("#refereeGameGroup .filter-pill").forEach((b) => b.classList.toggle("active", b === btn));
-        const mood = document.getElementById("kuralMascotMood");
-        if (mood) mood.textContent = `${state.kural.selectedGame} seçildi — sorunu yazabilirsin!`;
-      });
-    });
-
-    document.querySelectorAll("#refereeQuickChips .quick-chip-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        sendKuralMessage(btn.dataset.chipQ, btn.dataset.chipGame || "Genel");
-      });
-    });
-
-    document.getElementById("kuralNewChatBtn")?.addEventListener("click", resetKuralChat);
-
-    const kuralForm = document.getElementById("kuralChatForm");
-    const kuralInput = document.getElementById("kuralChatInput");
-    if (kuralForm) {
-      kuralForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        sendKuralMessage();
-      });
-    }
-    if (kuralInput) {
-      kuralInput.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" && !e.shiftKey) {
-          e.preventDefault();
-          sendKuralMessage();
-        }
-      });
-      kuralInput.addEventListener("input", () => {
-        kuralInput.style.height = "auto";
-        kuralInput.style.height = `${Math.min(120, kuralInput.scrollHeight)}px`;
-      });
-    }
-
     // Rezervasyon Formları
     document.querySelectorAll(".res-tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => switchReservationTab(btn.dataset.resTab));
@@ -4265,10 +4060,9 @@
     updateCanvasStatusTag();
     drawMugCanvas();
     drawLuckyWheel();
-    resetKuralChat();
     bindEvents();
     refreshRecentReservations();
-    checkBackendHealth();
+    initAsistanWidget();
 
     // Eski tek sayfa bağlantıları (ör. index.html#menu) yeni sayfalara yönlendirilir.
     const initialHash = window.location.hash.replace(/^#/, "");

@@ -1,0 +1,51 @@
+{
+  "name": "kural-kurabiyesi",
+  "productName": "Kural Kurabiyesi",
+  "version": "1.0.0",
+  "description": "Play ProBiz yapay zekâ asistanı: menü ve kural soruları, oyun + tatlı önerisi, CRM'e düşen masa rezervasyonu",
+  "author": "Team ProBiz (Tugay Olgun, Ayça Bekçi, Buse Naz Yürek)",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.playprobiz.kuralkurabiyesi",
+    "productName": "Kural Kurabiyesi",
+    "copyright": "© 2026 Team ProBiz",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json",
+      "build/icon.ico",
+      "build/icon.png",
+      "src/renderer/**/*"
+    ],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "build/icon.ico",
+      "artifactName": "Kural-Kurabiyesi-Kurulum.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "Kural Kurabiyesi",
+      "uninstallDisplayName": "Kural Kurabiyesi",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico"
+    }
+  }
+}

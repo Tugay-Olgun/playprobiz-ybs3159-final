@@ -38,6 +38,8 @@ Kitapçığın dürüst ve izlenebilir olması için her istem şu etiketlerden 
 | 13 | CRM paneli 1: giriş, yönetici paneli, rezervasyonlar, gelen mesajlar | CRM | Claude | [ORİJİNAL] |
 | 14 | CRM paneli 2: müşteri listesi, 360° profil, kampanyalar, analitik | CRM | Claude | [ORİJİNAL] |
 | 15 | Canlıda bulunan zaman aşımı: RLS ve kampanya sorgusu performansı | Veritabanı / CRM | Claude | [ORİJİNAL] |
+| 16 | Yapay zekâ asistanı "Kural Kurabiyesi": bilgi dosyası, üç LLM görevi, sunucu fonksiyonu | Yapay zekâ uygulaması | Claude | [ORİJİNAL] |
+| 17 | Kural Kurabiyesi arayüzü, Windows masaüstü uygulaması ve web sitesi entegrasyonu | Yapay zekâ uygulaması / Web | Claude | [ORİJİNAL] |
 
 > Aşama 1 istemlerinin tam metinleri ve CO-STAR karşılıkları sonraki güncellemede bu dosyaya eklenecektir. Şimdilik kaynak dosyalar: `istem-arsivi-antigravity/01_…05_*.md`.
 
@@ -403,3 +405,77 @@ CRM'i her gün kullanacak ekip; yavaş/çalışmayan ekranı fark edecek ders ho
 - Ders: yerel testler canlı ortamın sınırlarıyla (süre sınırı, gerçekçi yetki fonksiyonu) çalıştırılmadığında performans sorunları ancak canlıda görülüyor.
 
 **Canlı test (22.12.2026):** `07_performans.sql` Supabase SQL Editor'da çalıştırıldı ("Success. No rows returned"). Daha önce zaman aşımına uğrayan Kampanyalar sayfası sayfa yenilenince 8 kampanya ve özet kartlarıyla açıldı.
+
+---
+
+## İSTEM 16 · Yapay zekâ asistanı "Kural Kurabiyesi": bilgi dosyası, üç LLM görevi, sunucu fonksiyonu
+Parça: Yapay zekâ uygulaması   Araç: Claude   Tarih: 23.12.2026   Etiket: [ORİJİNAL]
+
+**C — Context (Bağlam):**
+Play ProBiz'in web sitesi ve CRM'i canlıda (İstem 08–15). Final yönergesinin 3. parçası (20 puan) start-up'a özel, LLM kullanan, masaüstüne kurulan ve siteden ulaşılan bir uygulama istiyor. Şartlar: en az iki farklı LLM görevi; menüyü, fiyatları, saatleri, kuralları ve marka dilini bilmesi; bilgiyi sistem isteminden ya da bir bilgi dosyasından okuması; **bilmediğini uydurmaması** ("bunu bilmiyorum, bize ulaşın"); API anahtarının kodda ve GitHub'da görünmemesi; istemlerin `ai-app/src/prompts/` klasöründe durması. Tam puan için asistanın bir rezervasyonu CRM'e yazması. Antigravity'nin eski Python sunucusunda bir "Kural Kurabiyesi" sohbeti vardı, ama oyun kurallarını modelin genel bilgisinden yanıtlıyordu ve rezervasyonla bağlantısı yoktu. Sitenin "Kural Kurabiyesi" sayfası bu eski sunucuya bağlı olduğu için canlıda çalışmıyor. LLM olarak Google Gemini API kullanılacak (anahtar Vercel ortam değişkeninde).
+
+**O — Objective (Amaç):**
+1. `ai-app/src/knowledge/` klasöründe asistanın tek bilgi kaynağını oluştur: `playprobiz-bilgi.md` (adres, saatler, rezervasyon kuralları, Club, kafeye özel deneyimler, bilinmeyenler listesi, marka dili), `katalog.json` (menü, oyunlar, mağaza, Club ödülleri; sitenin verisinden ve veritabanı kataloğundan üretilmiş, fiyatlar kuruş cinsinden), `oyun-kurallari.md` (9 oyun + satranç; resmî kural / ev kuralı ayrımı; emin olunmayan oyunda "bilgi dosyamda yok").
+2. `ai-app/src/prompts/` klasörüne sistem istemini ve üç görev talimatını yaz: **soru yanıtlama + sınıflandırma** (`cevap`, `biliniyor`, `konu`, `yonlendirme`), **oyun + tatlı + içecek önerisi** (yalnızca katalogdan; toplamı model değil sunucu hesaplar), **doğal dilden rezervasyon taslağı** (tarih/saat/kişi çıkarma, eksikleri sorma, kişisel veri istememe).
+3. `api/asistan.js` Vercel fonksiyonunu yaz: görev seçimi, mesaj geçmişi sınırı, IP başına hız sınırı, Gemini'yi JSON şemasıyla (yapılandırılmış çıktı) çağırma, model çıktısını **sunucuda doğrulama** (katalogda olmayan ürün/oyun atılır, kişi sayısına uymayan oyun düzeltilir, fiyat ve toplam katalogdan hesaplanır, rezervasyon tarih/saat/kişi kuralları kontrol edilir), anahtar yoksa ya da Gemini hata verirse anlaşılır mesaj.
+4. Rezervasyon taslağı kullanıcı tarafından onaylanınca mevcut `/api/reservation` uç noktası kullanılsın; kanal `ai-asistan` olarak CRM'e düşsün.
+
+**S — Style (Biçim):**
+Node.js ES modülleri, bağımlılık eklenmeden (`fetch`). Bilgi ve istem dosyaları Vercel fonksiyonuna `includeFiles` ile eklenir. Gemini'ye `x-goog-api-key` başlığıyla, düşük sıcaklıkla (0,3) ve `responseMimeType: application/json` + `responseSchema` ile istek atılır. Model adı `GEMINI_MODEL` ortam değişkeninden okunur, varsayılan `gemini-3.5-flash-lite`; model bulunamazsa `gemini-3.8-flash` denenir. Yanıt biçimi: `{ ok, gorev, cevap, biliniyor, ... }`.
+
+**T — Tone (Üslup):**
+Asistan samimi, enerjik ve kısa konuşur, "sen" diye hitap eder, en fazla 1–2 emoji kullanır; kural anlaşmazlığında tarafsızdır. Kod tarafında güvenliği ve doğrulanabilirliği öne alan bir geliştirici gibi davran.
+
+**A — Audience (Kitle):**
+Kafeye gelen ya da gelmeyi düşünen üniversite öğrencileri (sitede ve masaüstü uygulamasında); asistanı "bilmediği bir şey sorarak" deneyecek ders hocası.
+
+**R — Response (Çıktı):**
+`ai-app/src/knowledge/{playprobiz-bilgi.md, katalog.json, oyun-kurallari.md}`, `ai-app/src/prompts/{sistem-istemi.md, gorev-sohbet.md, gorev-oneri.md, gorev-rezervasyon.md}`, `api/asistan.js`, `api/_lib/{gemini.js, bilgi.js}`, `api/reservation.js` güncellemesi (`ai-asistan` kanalı), `vercel.json` güncellemesi, `.env.example` güncellemesi.
+
+**Kabul kriterleri:**
+- Bilgi dosyasındaki bütün fiyatlar sitedeki fiyatlarla ve veritabanı kataloğuyla aynı.
+- Modelin önerdiği katalog dışı bir ürün ya da oyun yanıttan atılıyor; kişi sayısına uymayan oyun uygun bir oyunla değiştiriliyor; toplam tutar katalogdan hesaplanıyor.
+- Rezervasyon taslağında geçmiş tarih, çalışma saati dışı saat ve kişi aralığı dışı değerler sunucuda yakalanıp kullanıcıya bildiriliyor; onaylanan taslak `ai-asistan` kanalıyla `RZV-` kodu alıyor.
+- API anahtarı yokken `503`, Gemini hata verirken `502` ve anlaşılır Türkçe mesaj; yanıtta anahtar ya da iç hata ayrıntısı yok.
+- Canlıda: menüdeki bir fiyat doğru söyleniyor; bilgi dosyasında olmayan bir şey (ör. Wi-Fi şifresi, glutensiz tatlı) sorulunca "bilmiyorum" deniyor; asistan üzerinden yapılan rezervasyon CRM'de görünüyor.
+
+**Sonuç notu:** Claude bilgi dosyasını sitenin kendi veri dizilerinden ve veritabanı kataloğundan otomatik üretti; böylece asistanın söylediği fiyatlarla menü sayfası ve CRM aynı kaynağa dayanıyor. En önemli tasarım kararı, **toplam tutarı ve katalog kontrolünü modele bırakmamak** oldu: model yalnızca ürün kimliği ve adet öneriyor, fiyatı ve toplamı sunucu hesaplıyor. Kural dışı bir rezervasyon (gece 02:00, geçmiş tarih, 30 kişilik masa) sunucuda yakalanıp kullanıcıya bildiriliyor. Ek olarak Gemini'nin JSON'u kod bloğu içinde döndürdüğü durum için toleranslı okuma, model bulunamazsa yedek modele geçiş ve anahtar yokken 503 eklendi. Eski Antigravity sürümü kuralları modelin genel bilgisinden yanıtlıyordu ve canlıda çalışmıyordu; yeni sürüm bilmediğini açıkça söylüyor. Testler sahte bir Gemini sunucusu ve gerçek PostgreSQL üzerinde yapıldı: 31/31 (fiyat yanıtı, bilinmeyen soru, katalog dışı ürünün atılması, toplam doğruluğu, saat/tarih/kişi kuralları, yedek model, kota ve anahtar hataları, hız sınırı, `ai-asistan` kanalıyla CRM'e yazılan rezervasyon).
+
+**Canlı test:** _(Gemini anahtarı Vercel'e eklendikten sonra doldurulacak)_
+
+---
+
+## İSTEM 17 · Kural Kurabiyesi arayüzü, Windows masaüstü uygulaması ve web sitesi entegrasyonu
+Parça: Yapay zekâ uygulaması / Web   Araç: Claude   Tarih: 23.12.2026   Etiket: [ORİJİNAL]
+
+**C — Context (Bağlam):**
+İstem 16'daki `/api/asistan` hazır. Yönerge, yapay zekâ uygulamasının **masaüstüne kurulup kendi ikonundan açılmasını** (README'de ikon ve açık uygulama ekran görüntüsüyle) ve **web sitesinden ulaşılabilmesini** istiyor. Hocanın test senaryosu: "Sitedeki asistan butonuna basıyoruz → asistan açılıyor". Tam puan için asistanın CRM ile konuşması gerekiyor. Ekipte kimsenin derleme aracı kurma deneyimi yok ve geliştirme Windows'ta yapılıyor; kurulum dosyasının her bilgisayarda aynı biçimde üretilmesi gerekiyor. Sitedeki eski "Kural Kurabiyesi" sohbeti, canlıda olmayan eski Python sunucusuna bağlı.
+
+**O — Objective (Amaç):**
+1. Site ve masaüstü için **tek bir arayüz** yaz (`ai-app/src/renderer/`): üç sekme (Soru sor / Bana öner / Masa ayırt), öneri kartında oyun + ürün tablosu ve toplam, rezervasyonda düzenlenebilir taslak formu (ad, telefon/e-posta, KVKK onayı, kampanya izni, honeypot) ve sonuçta `RZV-` kodu. Sohbetteki yönlendirme ("masa ayırtmak istiyorum") ilgili sekmeye geçiş düğmesi olsun.
+2. **Electron masaüstü uygulaması**: güvenli pencere ayarları, yalnızca iki izinli uç noktaya istek atan dar bir köprü (`preload.js`), dış bağlantıların sistem tarayıcısında açılması, uygulama ikonu, NSIS kurulum dosyası ve masaüstü kısayolu.
+3. **GitHub Actions** iş akışı: `ai-app/` değiştiğinde Windows sunucusunda kurulum dosyasını üretip Releases'e sabit adla (`Kural-Kurabiyesi-Kurulum.exe`) yüklesin; sitede bu dosyaya kalıcı bir indirme bağlantısı olsun.
+4. **Site entegrasyonu**: 11 sayfanın hepsinde sağ altta "🍪 Asistan" düğmesi (panel içinde asistan, Esc ve kapat düğmesiyle kapanır, mobilde ekrana sığar, Şans Çarkı düğmesiyle çakışmaz). `kural-kurabiyesi.html` sayfası asistanı gömülü göstersin ve masaüstü indirme kartı içersin. Eski `/api/kural-kurabiyesi` sohbet kodu kaldırılsın. Arayüz Vercel derlemesinde `website/asistan/` altına kopyalansın (tek kaynak).
+
+**S — Style (Biçim):**
+Vanilla HTML/CSS/JS, framework yok; sitenin renk ve yazı tipleri (Baloo 2, Plus Jakarta Sans) yerel dosyalarla. Arayüzde sıkı bir CSP (satır içi script/stil yok); model metni önce HTML kaçışından geçirilip sonra biçimlendirilsin. Electron 45, electron-builder 26, Node 22.
+
+**T — Tone (Üslup):**
+Arayüz metinleri marka diliyle: samimi, "sen" hitabı, kısa. Kullanıcıya rezervasyonun **onaylandığını değil, talebin alındığını** söyle.
+
+**A — Audience (Kitle):**
+Siteyi telefondan ve bilgisayardan kullanan öğrenciler; uygulamayı indirip kuracak ve siteden asistanı açacak ders hocası; kurulum dosyasını GitHub'dan indirecek ekip üyeleri.
+
+**R — Response (Çıktı):**
+`ai-app/src/renderer/{index.html, asistan.css, asistan.js, assets/}`, `ai-app/{main.js, preload.js, package.json, package-lock.json, build/icon.ico, build/icon.png, scripts/site-kopyala.mjs, README.md}`, `.github/workflows/ai-app-windows.yml`, `website/js/app.js` (asistan düğmesi, eski sohbetin kaldırılması), `website/css/style.css`, `website/kural-kurabiyesi.html`, `website/assets/kural-kurabiyesi-ikon.webp`, `vercel.json`, `.gitignore`.
+
+**Kabul kriterleri:**
+- Sitedeki her sayfada "🍪 Asistan" düğmesine basınca asistan açılıyor; 390 px genişlikte panel ekrana sığıyor ve düğme çarkla çakışmıyor; konsolda hata yok.
+- Öneri kartındaki toplam, satırların toplamına eşit; "Bu kombin için masa ayırt" rezervasyon sekmesine geçiyor.
+- Sohbetle doldurulan taslak, eksik ad/iletişim/KVKK durumunda gönderilmiyor; gönderilen talep `RZV-` kodu alıyor ve CRM'de "AI asistan" kanalıyla görünüyor.
+- Masaüstü uygulamasında Node.js erişimi yok (`require` tanımsız) ve izinsiz bir uç noktaya istek reddediliyor.
+- GitHub Actions'ta iş akışı başarılı; Releases'te `Kural-Kurabiyesi-Kurulum.exe` var; kurulumdan sonra masaüstünde ikon çıkıyor.
+
+**Sonuç notu:** Arayüzü site ve masaüstü için tek kodda tutmak, aynı hatayı iki yerde düzeltme riskini ortadan kaldırdı: masaüstünde istekler Electron köprüsünden, sitede `fetch` ile gidiyor; arayüz hangisinde çalıştığını kendisi algılıyor. Tarayıcı testlerinde (Playwright) iki sorun çıktı ve düzeltildi: `<meta>` CSP'sindeki `frame-ancestors` yönergesi tarayıcı tarafından yok sayılıp konsola hata yazıyordu, başarı kartındaki satır içi stil de CSP'ye takılıyordu. Ayrıca Kural Kurabiyesi sayfasında gömülü asistan açılışta giriş kutusuna odaklanınca sayfa aşağı kayıyordu; odaklama yalnızca uygulama kendi penceresindeyken yapılacak biçimde değiştirildi. Masaüstü uygulaması sanal ekranda gerçekten çalıştırılıp uzaktan sürüldü: soru yanıtı geldi, `require` tanımsızdı, izinsiz `/api/admin` isteği 400 ile reddedildi, rezervasyon RZV-001964 koduyla `ai-asistan` kanalından veritabanına yazıldı. Paket içeriği electron-builder ile doğrulandı; kurulum dosyasının son adımı Windows'a özgü olduğu için GitHub Actions'ın Windows sunucusunda üretiliyor. Tarayıcı testleri: 18/18.
+
+**Canlı test:** _(push ve Vercel dağıtımından sonra doldurulacak)_

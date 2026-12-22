@@ -17,7 +17,7 @@ YBS3159 Üretici Yapay Zekâ dersi final projesi · Team ProBiz
 | Eski sunucu (arşiv) | `backend/legacy-python/` | Antigravity'nin ürettiği Python sunucusu; yalnızca karşılaştırma için saklanıyor |
 | Veritabanı | `database/` | Supabase (PostgreSQL) şeması: 13 tablo, RLS, web formu fonksiyonları, ürün ve oyun kataloğu (İstem 10); sabit seed'li sentetik veri (`seed/`) ve CRM analiz katmanı (İstem 12) |
 | 2. CRM paneli | `crm/` | 8 sayfa: giriş, yönetici paneli, rezervasyonlar, gelen mesajlar (İstem 13); müşteriler, 360° profil, kampanyalar, analitik — RFM ve kohort (İstem 14). Canlı: https://playprobiz-crm.vercel.app. Ayrıntı: `crm/README.md`, KPI tanımları: `docs/kpi-tanimlari.md` |
-| 3. Yapay zekâ uygulaması | `ai-app/` | Kural Kurabiyesi masaüstü uygulamasına dönüştürülecek |
+| 3. Yapay zekâ uygulaması | `ai-app/` + `api/asistan.js` | **Kural Kurabiyesi**: Gemini tabanlı asistan; soru yanıtlama, oyun + tatlı önerisi ve CRM'e düşen rezervasyon. Sitede her sayfada "🍪 Asistan" düğmesi, Windows masaüstü uygulaması (Electron). Bilgi dosyası: `ai-app/src/knowledge/`, istemler: `ai-app/src/prompts/` (İstem 16–17). Ayrıntı: `ai-app/README.md` |
 | Mobil prototip | `mobil-prototip/` | Tek dosyalık mobil uygulama prototipi |
 | Belgeler | `docs/` | İstem kitapçığı ve istem arşivi |
 
@@ -25,6 +25,7 @@ YBS3159 Üretici Yapay Zekâ dersi final projesi · Team ProBiz
 
 - Canlı site: https://playprobiz.vercel.app
 - CRM paneli: https://playprobiz-crm.vercel.app (yalnızca yönetici girişiyle; test hesabı bilgisi aşağıda verilecek)
+- Kural Kurabiyesi masaüstü uygulaması (Windows): https://github.com/Tugay-Olgun/playprobiz-ybs3159-final/releases/latest/download/Kural-Kurabiyesi-Kurulum.exe
 - Tanıtım videosu: _eklenecek_
 
 ## Ekip

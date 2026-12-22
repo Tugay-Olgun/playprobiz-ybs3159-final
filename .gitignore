@@ -19,9 +19,13 @@ venv/
 # --- Derleme çıktıları (masaüstü uygulaması paketleri vb.) ---
 dist/
 build/
+!ai-app/build/
 out/
 release/
 *.exe
+
+# --- Asistan arayüzü: Vercel derlemesinde ai-app/src/renderer'dan kopyalanır ---
+website/asistan/
 *.dmg
 
 # --- Yerel veritabanı dosyaları ---

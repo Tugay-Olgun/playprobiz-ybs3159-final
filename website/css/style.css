@@ -4411,3 +4411,63 @@ body.dialog-open { overflow: hidden; }
 
 /* Genel "* { margin:0 }" sıfırlaması yerel <dialog>'un ortalanmasını bozuyordu */
 .gallery-dialog { margin: auto; }
+
+/* --------------------------------------------------------------------------
+   KURAL KURABİYESİ ASİSTANI — sağ alt "🍪 Asistan" düğmesi + panel (iframe: /asistan/)
+   -------------------------------------------------------------------------- */
+.kk-fab {
+  position: fixed;
+  right: 100px;
+  bottom: 32px;
+  z-index: 960;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-pink));
+  color: #fff;
+  font: 700 0.95rem/1 var(--font-body);
+  box-shadow: 0 12px 30px rgba(7, 2, 20, 0.6), 0 0 22px rgba(224, 64, 251, 0.35);
+  cursor: pointer;
+}
+.kk-fab span { font-size: 1.2rem; }
+.kk-fab:hover { filter: brightness(1.08); }
+.kk-fab:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.kk-fab.is-open { background: var(--bg-surface); border: 1px solid var(--border-strong); }
+.kk-panel {
+  position: fixed;
+  right: 24px;
+  bottom: 100px;
+  z-index: 1900;
+  width: min(420px, calc(100vw - 24px));
+  height: min(680px, calc(100vh - 130px));
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-deep);
+  box-shadow: 0 24px 60px rgba(7, 2, 20, 0.75), var(--shadow-neon);
+}
+.kk-panel iframe { width: 100%; height: 100%; border: 0; display: block; }
+@media (max-width: 600px) {
+  .kk-fab { right: 88px; bottom: 22px; padding: 11px 15px; }
+  .kk-panel { right: 12px; left: 12px; width: auto; bottom: 84px; height: calc(100vh - 110px); height: calc(100dvh - 110px); }
+}
+
+/* Kural Kurabiyesi sayfası: gömülü asistan + masaüstü indirme kartı */
+.kk-page { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+.kk-embed { height: min(760px, calc(100vh - 140px)); min-height: 560px; padding: 0; overflow: hidden; }
+.kk-embed iframe { width: 100%; height: 100%; border: 0; display: block; }
+.kk-side { display: flex; flex-direction: column; gap: var(--space-4); }
+.kk-side .glass-card { padding: var(--space-5); }
+.kk-side h2 { margin: 0 0 6px; font-size: 1.25rem; }
+.kk-side p { margin: 0; color: var(--text-muted); }
+.kk-feat { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.kk-feat li { display: flex; gap: 10px; align-items: flex-start; color: var(--text-muted); font-size: 0.92rem; }
+.kk-feat li strong { color: var(--text-main); display: block; }
+.kk-feat li > span:first-child { font-size: 1.3rem; line-height: 1.2; }
+.kk-download { display: flex; gap: 14px; align-items: center; }
+.kk-download img { width: 64px; height: 64px; border-radius: 16px; flex: none; }
+.kk-small { font-size: 0.78rem !important; color: var(--text-dim) !important; }
+@media (max-width: 980px) { .kk-page { grid-template-columns: 1fr; } .kk-embed { height: 640px; } }

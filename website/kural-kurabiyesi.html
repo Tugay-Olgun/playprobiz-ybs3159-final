@@ -46,124 +46,44 @@
          ==================================================================== -->
     <section class="page-section active" id="page-kural-kurabiyesi" data-page-index="4" aria-label="Kural Kurabiyesi">
       <div class="page-hero-banner">
-        <h1>🍪 Kural Kurabiyesi — Yapay Zekâ Oyun Asistanı</h1>
+        <h1>🍪 Kural Kurabiyesi — Yapay Zekâ Asistanı</h1>
         <p>
-          Oyun kuralları mı karıştı? Kimin haklı olduğunu mu merak ediyorsunuz? Kural Kurabiyesi ile doğal bir
-          sohbet başlat; resmî kuralları, ev kurallarını, oyun önerilerini ve örnek senaryoları anında öğren!
+          Menüyü, fiyatları, çalışma saatlerini ve oyun kurallarını bilen asistanımıza sor; masanıza uygun oyun + tatlı
+          kombinini öğren, hatta masanı doğrudan ayırt. Bilmediği bir şeyi uydurmaz, seni ekibe yönlendirir.
         </p>
       </div>
 
-      <div class="kural-chat-layout">
-        <!-- Sol Panel: Maskot + Oyun Bağlamı + Başlangıç Önerileri -->
-        <aside class="glass-card kural-sidebar">
-          <div class="kural-mascot-header" id="cookieMascotWrap">
-            <svg class="cookie-mascot-svg" viewBox="0 0 220 220" role="img" aria-label="Kural Kurabiyesi Maskotu">
-              <defs>
-                <radialGradient id="cookieGrad" cx="38%" cy="34%" r="68%">
-                  <stop offset="0%" stop-color="#F6C27D"/>
-                  <stop offset="55%" stop-color="#D98B3B"/>
-                  <stop offset="100%" stop-color="#8C4A19"/>
-                </radialGradient>
-                <linearGradient id="capGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#9D4EDD"/>
-                  <stop offset="100%" stop-color="#4C1D95"/>
-                </linearGradient>
-                <filter id="neonCookieGlow" x="-20%" y="-20%" width="140%" height="140%">
-                  <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#9D4EDD" flood-opacity="0.45"/>
-                </filter>
-              </defs>
-              <ellipse cx="110" cy="202" rx="58" ry="10" fill="rgba(0,0,0,0.45)" class="cookie-shadow"/>
-              <g class="cookie-body-anim" filter="url(#neonCookieGlow)">
-                <path d="M110,42 C142,42 162,56 171,78 C159,82 153,93 158,104 C163,114 174,115 178,122 C175,160 146,186 110,186 C68,186 38,154 38,114 C38,74 68,42 110,42 Z" fill="url(#cookieGrad)" stroke="#5E2D0C" stroke-width="3"/>
-                <circle cx="68" cy="84" r="7" fill="#3B1D0A"/>
-                <circle cx="140" cy="74" r="6" fill="#3B1D0A"/>
-                <circle cx="62" cy="140" r="8" fill="#3B1D0A"/>
-                <circle cx="148" cy="152" r="7.5" fill="#3B1D0A"/>
-                <circle cx="108" cy="166" r="6" fill="#3B1D0A"/>
-                <circle cx="134" cy="126" r="5" fill="#3B1D0A"/>
-                <path d="M62,56 C70,24 146,24 156,54 Z" fill="url(#capGrad)" stroke="#E0AAFF" stroke-width="2.5"/>
-                <path d="M52,54 Q110,46 176,58 Q140,68 52,54 Z" fill="#1F1147" stroke="#C77DFF" stroke-width="2"/>
-                <circle cx="109" cy="40" r="6" fill="#FBBF24"/>
-                <g class="cookie-eyes">
-                  <circle cx="88" cy="108" r="14" fill="rgba(255,255,255,0.16)" stroke="#FDE68A" stroke-width="3"/>
-                  <circle cx="128" cy="108" r="14" fill="rgba(255,255,255,0.16)" stroke="#FDE68A" stroke-width="3"/>
-                  <line x1="102" y1="108" x2="114" y2="108" stroke="#FDE68A" stroke-width="3"/>
-                  <circle cx="88" cy="108" r="5.5" fill="#120826" class="cookie-pupil"/>
-                  <circle cx="128" cy="108" r="5.5" fill="#120826" class="cookie-pupil"/>
-                  <circle cx="90" cy="106" r="2" fill="#FFFFFF"/>
-                  <circle cx="130" cy="106" r="2" fill="#FFFFFF"/>
-                </g>
-                <circle cx="72" cy="123" r="6" fill="#F472B6" opacity="0.45"/>
-                <circle cx="144" cy="123" r="6" fill="#F472B6" opacity="0.45"/>
-                <path d="M92,130 Q108,146 125,130" fill="none" stroke="#3B1D0A" stroke-width="4" stroke-linecap="round"/>
-                <path d="M84,174 Q110,188 136,174" fill="none" stroke="#C77DFF" stroke-width="3" stroke-dasharray="4 3"/>
-                <g transform="translate(104,172)" class="cookie-whistle">
-                  <rect x="0" y="0" width="22" height="12" rx="6" fill="#FBBF24" stroke="#78350F" stroke-width="1.8"/>
-                  <rect x="18" y="3" width="9" height="5" rx="2" fill="#F59E0B" stroke="#78350F" stroke-width="1.5"/>
-                  <circle cx="7" cy="6" r="2.2" fill="#78350F"/>
-                </g>
-              </g>
-            </svg>
-            <div>
-              <strong style="font-size:1.05rem; display:block;">Kural Kurabiyesi</strong>
-              <span id="kuralMascotMood" style="font-size:0.8rem; color:var(--text-muted);">Oyun kuralları ve öneri asistanı</span>
-            </div>
+      <div class="kk-page">
+        <div class="glass-card kk-embed">
+          <iframe src="asistan/index.html" title="Kural Kurabiyesi yapay zekâ asistanı" loading="eager"></iframe>
+        </div>
+
+        <aside class="kk-side">
+          <div class="glass-card">
+            <h2>Asistan neler yapar?</h2>
+            <ul class="kk-feat">
+              <li><span aria-hidden="true">💬</span><span><strong>Soru sor</strong>Menü, fiyat, saat, Club ve oyun kuralları. Yanıtlar yalnızca Play ProBiz bilgi dosyasına dayanır.</span></li>
+              <li><span aria-hidden="true">🎲</span><span><strong>Bana öner</strong>Kişi sayısına, keyfine ve bütçene göre oyun + tatlı + içecek kombini; toplam tutar menüden hesaplanır.</span></li>
+              <li><span aria-hidden="true">📅</span><span><strong>Masa ayırt</strong>“Cumartesi 20:00, 5 kişi” yazman yeterli. Talebin doğrudan ekibimizin CRM'ine düşer.</span></li>
+            </ul>
           </div>
 
-          <div>
-            <div style="font-size:0.78rem; font-weight:800; color:var(--accent-soft); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:8px;">
-              🎲 Odak Oyun (İsteğe Bağlı)
-            </div>
-            <div class="referee-game-pills" id="refereeGameGroup" role="group" aria-label="Odak oyun seçici">
-              <button type="button" class="filter-pill active" data-ref-game="Genel">✨ Genel</button>
-              <button type="button" class="filter-pill" data-ref-game="UNO">🃏 UNO</button>
-              <button type="button" class="filter-pill" data-ref-game="Monopoly">🎩 Monopoly</button>
-              <button type="button" class="filter-pill" data-ref-game="Catan">🌾 Catan</button>
-              <button type="button" class="filter-pill" data-ref-game="Paramanya">🌍 Paramanya</button>
-              <button type="button" class="filter-pill" data-ref-game="Tabu">📣 Tabu</button>
-              <button type="button" class="filter-pill" data-ref-game="Jenga">🪵 Jenga</button>
-              <button type="button" class="filter-pill" data-ref-game="Dixit">🌙 Dixit</button>
-              <button type="button" class="filter-pill" data-ref-game="Codenames">🕵️ Codenames</button>
-              <button type="button" class="filter-pill" data-ref-game="Scrabble">🔤 Scrabble</button>
-              <button type="button" class="filter-pill" data-ref-game="Satranç">♟️ Satranç</button>
-            </div>
-          </div>
-
-          <div>
-            <div style="font-size:0.78rem; font-weight:800; color:var(--accent-soft); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:8px;">
-              💡 Örnek Başlangıç Soruları
-            </div>
-            <div class="quick-chips-row" id="refereeQuickChips">
-              <button type="button" class="quick-chip-btn" data-chip-game="UNO" data-chip-q="UNO'da +4 üzerine +2 atılır mı?">UNO'da +4 üzerine +2 atılır mı?</button>
-              <button type="button" class="quick-chip-btn" data-chip-game="Monopoly" data-chip-q="Monopoly'de hapisteyken kira alabilir miyim?">Monopoly'de hapisteyken kira alınır mı?</button>
-              <button type="button" class="quick-chip-btn" data-chip-game="Catan" data-chip-q="Catan'da iki kişi oynayabilir miyiz?">Catan'da iki kişi oynanır mı?</button>
-              <button type="button" class="quick-chip-btn" data-chip-game="Satranç" data-chip-q="Satrançta rok hangi durumlarda yapılamaz?">Satrançta rok ne zaman yapılamaz?</button>
-              <button type="button" class="quick-chip-btn" data-chip-game="Genel" data-chip-q="Dört kişiyiz, ilk defa kutu oyunu oynayacağız. Hangi oyunu önerirsin?">4 kişiyiz, hangi oyunu önerirsin?</button>
-            </div>
-          </div>
-        </aside>
-
-        <!-- Sağ Panel: Gerçek Yapay Zekâ Sohbet Penceresi -->
-        <div class="glass-card kural-chat-window">
-          <div class="kural-chat-topbar">
-            <div class="kural-chat-identity">
-              <div class="kural-avatar-badge" aria-hidden="true">🍪</div>
+          <div class="glass-card">
+            <div class="kk-download">
+              <img src="assets/kural-kurabiyesi-ikon.webp" alt="" width="64" height="64">
               <div>
-                <strong style="display:block; font-size:0.98rem;">Kural Kurabiyesi Sohbet</strong>
-                <span id="kuralAiStatusLine" style="font-size:0.76rem; color:var(--text-muted);">Yapay zekâ bağlantısı kontrol ediliyor...</span>
+                <h2>Masaüstü uygulaması</h2>
+                <p>Kural Kurabiyesi'ni Windows bilgisayarına kur; masaüstündeki ikonundan tek tıkla aç.</p>
               </div>
             </div>
-            <button type="button" class="btn btn-ghost btn-sm" id="kuralNewChatBtn">🔄 Yeni Sohbet</button>
+            <p style="margin-top:14px;">
+              <a class="btn btn-primary" href="https://github.com/Tugay-Olgun/playprobiz-ybs3159-final/releases/latest/download/Kural-Kurabiyesi-Kurulum.exe" rel="noopener">⬇️ Windows için indir</a>
+            </p>
+            <p class="kk-small" style="margin-top:10px;">İmzasız bir öğrenci projesi olduğu için Windows “bilgisayarınız korundu” uyarısı gösterebilir: <strong>Ek bilgi → Yine de çalıştır</strong>. Uygulamanın içinde API anahtarı yoktur; yanıtlar Play ProBiz sunucusundan gelir.</p>
           </div>
 
-          <div class="kural-chat-messages" id="kuralChatMessages" role="log" aria-live="polite" aria-label="Kural Kurabiyesi sohbet geçmişi"></div>
-
-          <form class="kural-composer" id="kuralChatForm" novalidate>
-            <label for="kuralChatInput" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Kural Kurabiyesi sorunuz</label>
-            <textarea id="kuralChatInput" rows="1" maxlength="1000" placeholder="Oyunlarla ilgili sorunuzu yazınız"></textarea>
-            <button type="submit" class="btn btn-primary kural-send-btn" id="kuralSendBtn">Gönder</button>
-          </form>
-        </div>
+          <p class="kk-small">Yapay zekâ yanıtları hata içerebilir. Kesin bilgi için <a href="iletisim.html">bize ulaş</a> ya da +90 (266) 714 00 42'yi ara.</p>
+        </aside>
       </div>
     </section>
   </main>
