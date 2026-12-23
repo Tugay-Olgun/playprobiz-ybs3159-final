@@ -40,6 +40,7 @@ Kitapçığın dürüst ve izlenebilir olması için her istem şu etiketlerden 
 | 15 | Canlıda bulunan zaman aşımı: RLS ve kampanya sorgusu performansı | Veritabanı / CRM | Claude | [ORİJİNAL] |
 | 16 | Yapay zekâ asistanı "Kural Kurabiyesi": bilgi dosyası, üç LLM görevi, sunucu fonksiyonu | Yapay zekâ uygulaması | Claude | [ORİJİNAL] |
 | 17 | Kural Kurabiyesi arayüzü, Windows masaüstü uygulaması ve web sitesi entegrasyonu | Yapay zekâ uygulaması / Web | Claude | [ORİJİNAL] |
+| 18 | Canlıda bulunan engel: Akıllı Uygulama Denetimi → yüklenebilir web uygulaması (PWA) | Yapay zekâ uygulaması | Claude | [ORİJİNAL] |
 
 > Aşama 1 istemlerinin tam metinleri ve CO-STAR karşılıkları sonraki güncellemede bu dosyaya eklenecektir. Şimdilik kaynak dosyalar: `istem-arsivi-antigravity/01_…05_*.md`.
 
@@ -441,7 +442,7 @@ Kafeye gelen ya da gelmeyi düşünen üniversite öğrencileri (sitede ve masa�
 
 **Sonuç notu:** Claude bilgi dosyasını sitenin kendi veri dizilerinden ve veritabanı kataloğundan otomatik üretti; böylece asistanın söylediği fiyatlarla menü sayfası ve CRM aynı kaynağa dayanıyor. En önemli tasarım kararı, **toplam tutarı ve katalog kontrolünü modele bırakmamak** oldu: model yalnızca ürün kimliği ve adet öneriyor, fiyatı ve toplamı sunucu hesaplıyor. Kural dışı bir rezervasyon (gece 02:00, geçmiş tarih, 30 kişilik masa) sunucuda yakalanıp kullanıcıya bildiriliyor. Ek olarak Gemini'nin JSON'u kod bloğu içinde döndürdüğü durum için toleranslı okuma, model bulunamazsa yedek modele geçiş ve anahtar yokken 503 eklendi. Eski Antigravity sürümü kuralları modelin genel bilgisinden yanıtlıyordu ve canlıda çalışmıyordu; yeni sürüm bilmediğini açıkça söylüyor. Testler sahte bir Gemini sunucusu ve gerçek PostgreSQL üzerinde yapıldı: 31/31 (fiyat yanıtı, bilinmeyen soru, katalog dışı ürünün atılması, toplam doğruluğu, saat/tarih/kişi kuralları, yedek model, kota ve anahtar hataları, hız sınırı, `ai-asistan` kanalıyla CRM'e yazılan rezervasyon).
 
-**Canlı test:** _(Gemini anahtarı Vercel'e eklendikten sonra doldurulacak)_
+**Canlı test (23.12.2026, https://playprobiz.vercel.app):** Google AI Studio'dan alınan anahtar (yeni `AQ.` biçimi) Vercel'e `GEMINI_API_KEY` olarak (Secret, Production + Preview) eklendi ve site yeniden yayınlandı. Menü sayfasındaki "🍪 Asistan" düğmesiyle açılan panelde: "Hafta sonu kaça kadar açıksınız?" → "11:00 – 00:30" (bilgi dosyasıyla aynı); "UNO Cheesecake ne kadar?" → "175 ₺" (menü ve veritabanıyla aynı); "Wi-Fi şifreniz ne?" → "Bunu bilmiyorum" + telefon ve Bize Ulaşın formu + "Bilgi dosyamda yok" etiketi. **Kendi hatamızı da asistan yakaladı:** Claude'un hazır soru düğmesine koyduğu "Lotus Cheesecake" menüde olmayan bir üründü; asistan fiyat uydurmadı, "bilmiyorum" dedi. Hazır soru menüdeki UNO Cheesecake ile değiştirildi. Öneri: 6 kişi, "Kahkaha / parti", 1.500 ₺ bütçe → Tabu (4–10+ kişi) + D&D Lava Cake ×2, Hogwarts Brownie, Mor Neon Berry Milkshake ×3, Latte ×3; toplam 1.235 ₺ (satırların toplamına eşit, kişi başı 206 ₺). Rezervasyon: "6 kişi Tabu oynamaya geleceğiz. Cumartesi akşam 8'de" → taslak 26.12.2026 20:00, 6 kişi, Tabu; gönderilince **RZV-001961** kodu alındı ve CRM'in Rezervasyonlar ekranında "AI asistan" kanalı, "Beklemede" durumu ve "Gerçek" rozetiyle göründü.
 
 ---
 
@@ -478,4 +479,37 @@ Siteyi telefondan ve bilgisayardan kullanan öğrenciler; uygulamayı indirip ku
 
 **Sonuç notu:** Arayüzü site ve masaüstü için tek kodda tutmak, aynı hatayı iki yerde düzeltme riskini ortadan kaldırdı: masaüstünde istekler Electron köprüsünden, sitede `fetch` ile gidiyor; arayüz hangisinde çalıştığını kendisi algılıyor. Tarayıcı testlerinde (Playwright) iki sorun çıktı ve düzeltildi: `<meta>` CSP'sindeki `frame-ancestors` yönergesi tarayıcı tarafından yok sayılıp konsola hata yazıyordu, başarı kartındaki satır içi stil de CSP'ye takılıyordu. Ayrıca Kural Kurabiyesi sayfasında gömülü asistan açılışta giriş kutusuna odaklanınca sayfa aşağı kayıyordu; odaklama yalnızca uygulama kendi penceresindeyken yapılacak biçimde değiştirildi. Masaüstü uygulaması sanal ekranda gerçekten çalıştırılıp uzaktan sürüldü: soru yanıtı geldi, `require` tanımsızdı, izinsiz `/api/admin` isteği 400 ile reddedildi, rezervasyon RZV-001964 koduyla `ai-asistan` kanalından veritabanına yazıldı. Paket içeriği electron-builder ile doğrulandı; kurulum dosyasının son adımı Windows'a özgü olduğu için GitHub Actions'ın Windows sunucusunda üretiliyor. Tarayıcı testleri: 18/18.
 
-**Canlı test:** _(push ve Vercel dağıtımından sonra doldurulacak)_
+**Canlı test (23.12.2026):** Sitedeki her sayfada "🍪 Asistan" düğmesi canlıda göründü ve panel açıldı (testler yukarıda, İstem 16). GitHub Actions iş akışı (Windows sunucusu) ilk çalışmada 1 dk 46 sn'de başarıyla bitti ve `Kural-Kurabiyesi-Kurulum.exe` Releases'e yüklendi. **Ancak Tugay'ın Windows 11 bilgisayarında kurulum dosyası "Akıllı Uygulama Denetimi, güvenli olmayabilecek bir uygulamayı engelledi" uyarısıyla açılamadı** (uygulama imzasız; bu denetim "yine de çalıştır" seçeneği sunmuyor) → İstem 18.
+
+---
+
+## İSTEM 18 · Canlıda bulunan engel: Akıllı Uygulama Denetimi → yüklenebilir web uygulaması (PWA)
+Parça: Yapay zekâ uygulaması   Araç: Claude   Tarih: 23.12.2026   Etiket: [ORİJİNAL]
+
+**C — Context (Bağlam):**
+Kural Kurabiyesi'nin Electron kurulum dosyası GitHub Actions'ta sorunsuz üretiliyor, fakat Windows 11'in **Akıllı Uygulama Denetimi** (Smart App Control) açık olan bilgisayarlarda imzasız uygulamaları doğrudan engelliyor. Kod imzalama sertifikası ücretli ve öğrenci projesinde yok. Denetimi kapatmak da çözüm değil: Windows'ta bu ayar bir kez kapatılınca bilgisayar sıfırlanmadan geri açılamıyor. Hocanın bilgisayarında da bu denetim açık olabilir; o durumda "masaüstüne kurulup kendi ikonundan açılıyor" maddesi test edilemez.
+
+**O — Objective (Amaç):**
+Asistanı, imzasız bir `.exe` gerektirmeden **masaüstüne kendi ikonuyla kurulabilen** bir uygulama haline getir: web uygulaması tanım dosyası (manifest: ad, kısa ad, `standalone` görünüm, 192/512 px ve "maskable" ikonlar, tema renkleri), `/asistan/` kapsamında bir service worker (arayüzü önbelleğe alsın, her zaman önce ağı denesin, `/api/` isteklerini asla önbelleğe almasın, çevrimdışıyken arayüz açılsın ve anlaşılır bir hata versin), tarayıcının yükleme penceresini açan **"📲 Yükle"** düğmesi (site panelinde, yani çerçeve içinde yükleme yapılamadığı için asistanı yeni sekmede açsın; düğme desteklenmezse menüden yükleme ipucu göstersin; uygulama zaten kuruluysa gizlensin). Kural Kurabiyesi sayfası "Uygulama olarak yükle" yolunu önerilen yol olarak göstersin, Electron kurulum dosyası ikinci seçenek olarak kalsın ve Akıllı Uygulama Denetimi açıkça anlatılsın. Electron sürümü bundan etkilenmesin.
+
+**S — Style (Biçim):**
+Bağımlılık yok; mevcut `ai-app/src/renderer/` dosyalarına ek. Service worker yalnızca güvenli bağlamda (`https` / yerel geliştirme) ve masaüstü uygulamasının dışında kaydedilsin. Vercel'de `sw.js` için `Cache-Control: no-cache`, manifest için doğru içerik türü.
+
+**T — Tone (Üslup):**
+Kullanıcıya sade ve yönlendirici: hangi tarayıcıda, hangi düğmeye basılacağı tek cümlede.
+
+**A — Audience (Kitle):**
+Asistanı bilgisayarına kurmak isteyen öğrenciler ve uygulamayı kendi bilgisayarında kurup açacak ders hocası.
+
+**R — Response (Çıktı):**
+`ai-app/src/renderer/{manifest.webmanifest, sw.js, icons/icon-192.png, icons/icon-512.png, icons/maskable-512.png}`, `index.html`, `asistan.js`, `asistan.css` güncellemeleri, `website/kural-kurabiyesi.html`, `vercel.json`, `ai-app/README.md`, `README.md`.
+
+**Kabul kriterleri:**
+- Chrome'un geliştirici araçlarına göre manifest hatasız ve sayfa "yüklenebilir" (yükleme engeli yok); service worker `/asistan/` kapsamında etkin.
+- Çevrimdışıyken arayüz açılıyor, soru gönderilince "Sunucuya ulaşılamadı" deniyor; önbellekte `/api/` isteği yok.
+- Site panelindeki "📲 Yükle" düğmesi asistanı yeni sekmede açıyor; orada tarayıcının yükleme penceresi açılıyor.
+- Kurulumdan sonra masaüstünde 🍪 ikonu oluşuyor ve uygulama kendi penceresinde, adres çubuğu olmadan açılıyor.
+
+**Sonuç notu:** Claude kullanıcıya Akıllı Uygulama Denetimi'ni kapatmayı önermedi, çünkü kapatma geri alınamıyor; bunun yerine engeli hiç tetiklemeyen bir kurulum yolu ekledi. Böylece asistan artık üç biçimde kullanılabiliyor: sitedeki panel, tarayıcıdan "uygulama olarak yükle" (önerilen) ve Electron kurulum dosyası (denetimin kapalı ya da değerlendirme modunda olduğu bilgisayarlar için). Otomatik tarayıcı testinde (Chrome'un geliştirici protokolü) manifest hatasız okundu, sayfa için yükleme engeli raporlanmadı, service worker etkinleşti, çevrimdışı açılış ve hata mesajı çalıştı, `/api/` önbelleğe alınmadı; site panelindeki düğme asistanı yeni sekmede açtı: 12/12. Önceki testler de yeniden geçti (arayüz 18/18, sunucu 31/31).
+
+**Canlı test:** _(push ve kurulumdan sonra doldurulacak)_

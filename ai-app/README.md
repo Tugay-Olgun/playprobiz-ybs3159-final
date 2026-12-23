@@ -3,8 +3,10 @@
 Final yönergesinin **3. parçası**. Play ProBiz'e özel bilgiyle çalışan, iki yerden açılan bir asistan:
 
 - **Web sitesi:** Her sayfanın sağ altındaki **"🍪 Asistan"** düğmesi paneli açar; `kural-kurabiyesi.html` sayfasında asistan gömülüdür.
-- **Masaüstü:** Windows'a kurulan **Kural Kurabiyesi** uygulaması (Electron), masaüstündeki kendi ikonundan açılır.
-  İndir: https://github.com/Tugay-Olgun/playprobiz-ybs3159-final/releases/latest/download/Kural-Kurabiyesi-Kurulum.exe
+- **Masaüstü uygulaması**, iki yolla kurulabilir. İkisi de masaüstünde kendi 🍪 ikonuyla, ayrı bir pencerede açılır:
+  1. **Uygulama olarak yükle (önerilen):** Chrome, Edge ya da Brave'de https://playprobiz.vercel.app/asistan/index.html?yukle=1 adresini aç ve **📲 Yükle** düğmesine bas (ya da adres çubuğundaki "Uygulamayı yükle" simgesine). Yüklenebilir web uygulaması (PWA); ek dosya indirmek gerekmez.
+  2. **Windows kurulum dosyası (Electron):** https://github.com/Tugay-Olgun/playprobiz-ybs3159-final/releases/latest/download/Kural-Kurabiyesi-Kurulum.exe
+     İmzasız olduğu için Windows uyarı verebilir (**Ek bilgi → Yine de çalıştır**). Windows 11'de **Akıllı Uygulama Denetimi** açıksa kurulum engellenir; o bilgisayarda 1. yolu kullan. Denetimi kapatmayı önermiyoruz, çünkü kapatma geri alınamıyor.
 
 İki arayüz de aynı kaynak koddan (`src/renderer/`) ve aynı sunucu fonksiyonundan (`/api/asistan`) beslenir.
 
@@ -47,6 +49,7 @@ ai-app/
     ├── knowledge/             bilgi dosyaları
     ├── prompts/               sistem istemi + 3 görev istemi
     └── renderer/              arayüz (HTML/CSS/JS), site ve masaüstü ortak
+        ├── manifest.webmanifest, sw.js, icons/   yüklenebilir web uygulaması (PWA)
 api/asistan.js, api/_lib/gemini.js, api/_lib/bilgi.js   sunucu tarafı
 .github/workflows/ai-app-windows.yml                    Windows kurulum dosyasını üretip Releases'e yükler
 ```

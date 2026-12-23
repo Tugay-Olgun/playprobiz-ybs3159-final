@@ -6,6 +6,10 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="robots" content="noindex">
   <title>Kural Kurabiyesi · Play ProBiz Asistanı</title>
+  <meta name="theme-color" content="#1F1147">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="stylesheet" href="asistan.css">
 </head>
 <body>
@@ -16,8 +20,11 @@
         <h1>Kural Kurabiyesi <span aria-hidden="true">🍪</span></h1>
         <p>Play ProBiz'in yapay zekâ asistanı</p>
       </div>
+      <button class="install" id="yukle" type="button" hidden title="Kural Kurabiyesi'ni bilgisayarına uygulama olarak yükle">📲 Yükle</button>
       <button class="close" id="kapat" type="button" aria-label="Asistanı kapat" hidden>✕</button>
     </header>
+
+    <p class="install-hint" id="yukle-ipucu" hidden></p>
 
     <nav class="tabs" role="tablist" aria-label="Asistan görevleri">
       <button role="tab" id="tab-sohbet" aria-controls="panel-sohbet" aria-selected="true" class="tab" data-tab="sohbet">💬 Soru sor</button>

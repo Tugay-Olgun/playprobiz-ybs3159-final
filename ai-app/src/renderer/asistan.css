@@ -115,3 +115,9 @@ body.embed .top { padding-top: 10px; }
 body.embed .logo { width: 46px; }
 body.embed .brand h1 { font-size: 1.15rem; }
 .success .big { font-size: 2rem; }
+
+/* Yüklenebilir uygulama (PWA) */
+.install { flex: none; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(157, 78, 221, .16); color: var(--text); font-weight: 600; font-size: .82rem; cursor: pointer; white-space: nowrap; }
+.install:hover { background: rgba(157, 78, 221, .3); }
+.install-hint { margin: 0 14px 8px; padding: 8px 12px; border-radius: 10px; background: rgba(251, 191, 36, .1); border: 1px solid rgba(251, 191, 36, .4); color: var(--muted); font-size: .8rem; }
+@media (display-mode: standalone) { .install { display: none !important; } }

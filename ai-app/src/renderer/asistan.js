@@ -340,6 +340,49 @@
     });
   });
 
+  // ------------------------------------------------------------ yüklenebilir uygulama (PWA)
+  // Masaüstü .exe'si Windows Akıllı Uygulama Denetimi'ne takılabildiği için asistan, Chrome/Edge/Brave'de
+  // "Uygulamayı yükle" ile kendi ikonu ve penceresiyle de kurulabilir. Electron'da (file://) bu bölüm çalışmaz.
+  const yukleBtn = $("#yukle");
+  const ipucu = $("#yukle-ipucu");
+  const webde = !isDesktop && /^https?:$/.test(location.protocol);
+  const kurulu = window.matchMedia?.("(display-mode: standalone)").matches || navigator.standalone === true;
+  if (webde && window.isSecureContext && "serviceWorker" in navigator) {
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => { /* yükleme isteğe bağlı */ }));
+  }
+  if (webde && !kurulu) {
+    if (isEmbed || window.parent !== window) {
+      // Çerçeve içinde tarayıcı yükleme penceresi açılamaz: asistanı kendi sekmesinde açıp orada yükletiriz.
+      yukleBtn.hidden = false;
+      yukleBtn.title = "Asistanı yeni sekmede aç ve bilgisayarına uygulama olarak yükle";
+      yukleBtn.addEventListener("click", () => window.open(new URL("index.html?yukle=1", location.href).href, "_blank", "noopener"));
+    } else {
+      let deferred = null;
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferred = e;
+        yukleBtn.hidden = false;
+        ipucu.hidden = true;
+      });
+      yukleBtn.addEventListener("click", async () => {
+        if (!deferred) return;
+        deferred.prompt();
+        const { outcome } = await deferred.userChoice.catch(() => ({ outcome: "dismissed" }));
+        deferred = null;
+        yukleBtn.hidden = true;
+        if (outcome === "accepted") { ipucu.textContent = "🎉 Kural Kurabiyesi yüklendi! Masaüstündeki ya da Başlat menüsündeki 🍪 ikonundan açabilirsin."; ipucu.hidden = false; }
+      });
+      window.addEventListener("appinstalled", () => { yukleBtn.hidden = true; });
+      if (params.get("yukle") === "1") {
+        setTimeout(() => {
+          if (deferred || !yukleBtn.hidden) return;
+          ipucu.textContent = "Yüklemek için: adres çubuğunun sağındaki 🖥️⬇ “Uygulamayı yükle” simgesine bas ya da tarayıcı menüsünden (⋮ / ☰) “Uygulamalar → Bu siteyi uygulama olarak yükle” seçeneğini kullan. (Chrome, Edge ve Brave destekler.)";
+          ipucu.hidden = false;
+        }, 2500);
+      }
+    }
+  }
+
   // ------------------------------------------------------------ başlangıç
   const ilk = params.get("sekme");
   if (["sohbet", "oneri", "rezervasyon"].includes(ilk)) showTab(ilk); else if (window.parent === window) inS.focus();
