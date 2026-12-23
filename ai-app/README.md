@@ -62,6 +62,8 @@ Yerelde denemek için (Node 22+): `cd ai-app && npm ci && npm start`.
 
 ## Ekran görüntüleri
 
-| Masaüstü ikonu | Açık uygulama |
+Masaüstüne kurulan uygulama (23.12.2026, "Uygulama olarak yükle" yoluyla, Windows 11):
+
+| Masaüstü ikonu | Açık uygulama (kendi penceresinde) |
 |---|---|
-| _(eklenecek: `docs/ekran-goruntuleri/kural-kurabiyesi-ikon.png`)_ | _(eklenecek: `docs/ekran-goruntuleri/kural-kurabiyesi-uygulama.png`)_ |
+| ![Masaüstündeki Kural Kurabiyesi ikonu](../docs/ekran-goruntuleri/kural-kurabiyesi-masaustu-ikon.png) | ![Açık Kural Kurabiyesi uygulaması: "UNO Cheesecake ne kadar?" → "175 ₺"](../docs/ekran-goruntuleri/kural-kurabiyesi-uygulama.png) |
