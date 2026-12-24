@@ -2599,7 +2599,7 @@
     if (state.currentUser) {
       footerBtn.textContent = `👑 ${state.currentUser.nickname || state.currentUser.full_name.split(" ")[0]} (${state.currentUser.points} P)`;
     } else {
-      footerBtn.textContent = "👑 Play ProBiz Club";
+      footerBtn.textContent = "👑 Üye Ol";
     }
   }
 
