@@ -2985,13 +2985,13 @@
         }
       }
 
-      // Sunucu AI anahtarı yoksa kullanıcıya açıkça bildir, yerel önizleme kılavuzunu dürüstçe göster
+      // Tarayıcıda hazırlanan yerel öneri (eski /api/mug-analyze uç noktası canlı sitede yok)
       const u = GAME_UNIVERSES[state.mug.gameUniverse] || GAME_UNIVERSES.original;
       renderMugAiResult(
         {
           bardak_slogani: state.mug.slogan || u.slogan,
           fotograf_yorumu:
-            "Canlı yapay zekâ görsel yorumlama için sunucuda GEMINI_API_KEY tanımlanmalıdır. Seçtiğiniz bardak rengi, kapak ve evren filtresi önizlemenizde canlı olarak uygulanmaya devam etmektedir.",
+            "Fotoğrafın seçtiğin bardak rengi, kapak ve evren filtresiyle önizlemede canlı olarak uygulanıyor. Baskıdan önce ekibimiz görseli kontrol edip en iyi yerleşimi birlikte ayarlar.",
           baski_kalite_ve_yerlesim_onerisi:
             `${STYLE_LABELS[state.mug.printStyle]} baskı stili ve ${COLOR_LABELS[state.mug.cupColor]} gövde ile fotoğrafınızı 3D kaydırıcılarla hizalayabilirsiniz.`,
           uyumlu_icecek_onerisi: u.drink,

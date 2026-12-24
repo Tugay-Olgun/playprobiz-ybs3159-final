@@ -59,7 +59,7 @@ playprobiz-ybs3159-final/
 │   ├── src/renderer/       arayüz (site paneli, PWA ve masaüstü ortak)
 │   └── main.js, preload.js Electron masaüstü uygulaması
 ├── docs/               Belgeler
-│   ├── istem-kitapcigi.md  bütün CO-STAR istemleri, sırasıyla (İstem 01–18)
+│   ├── istem-kitapcigi.md  bütün CO-STAR istemleri, sırasıyla (İstem 01–19) + PDF hâli
 │   ├── kpi-tanimlari.md    her metriğin tanımı ve formülü
 │   ├── mimari.md           parçalar birbirine nasıl bağlı?
 │   ├── er-diyagrami.md     varlık-ilişki diyagramı
@@ -125,7 +125,7 @@ Canlı yayın kurulumu adım adım: [`docs/kurulum-vercel-resend.md`](docs/kurul
 | **Tugay Olgun** | Kurucu ortak · Operasyon & Teknoloji | Teknik altyapı: veritabanı (Supabase), CRM paneli, sunucu fonksiyonları, yapay zekâ asistanının yayını, GitHub ve Vercel kurulumu |
 | **Buse Naz Yürek** | Kurucu ortak · Marka & Deneyim Tasarımı | Web sitesinin arayüzü ve genel tasarımı |
 
-Bütün istemler, sonuç notları ve canlı test sonuçları: [`docs/istem-kitapcigi.md`](docs/istem-kitapcigi.md)
+Bütün istemler (İstem 01–19, CO-STAR), sonuç notları ve canlı test sonuçları: [`docs/istem-kitapcigi.md`](docs/istem-kitapcigi.md) · PDF hâli: [`docs/istem-kitapcigi.pdf`](docs/istem-kitapcigi.pdf)
 
 ---
 

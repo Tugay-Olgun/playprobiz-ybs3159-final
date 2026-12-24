@@ -43,7 +43,7 @@ Kitapçığın dürüst ve izlenebilir olması için her istem şu etiketlerden 
 | 18 | Canlıda bulunan engel: Akıllı Uygulama Denetimi → yüklenebilir web uygulaması (PWA) | Yapay zekâ uygulaması | Claude | [ORİJİNAL] |
 | 19 | README'nin 7 zorunlu maddesi, mimari belgesi, ER diyagramı görseli ve CRM demo hesabı | Bütünlük / Belgeler | Claude | [ORİJİNAL] |
 
-> Aşama 1 istemlerinin tam metinleri ve CO-STAR karşılıkları sonraki güncellemede bu dosyaya eklenecektir. Şimdilik kaynak dosyalar: `istem-arsivi-antigravity/01_…05_*.md`.
+> Aşama 1 istemleri (01–07) aşağıda, Aşama 2'den önce yer alıyor. Kaynak dosyalar ayrıca `istem-arsivi-antigravity/` klasöründe saklanıyor.
 
 ---
 
@@ -63,6 +63,1168 @@ R — Response (Çıktı): Hangi dosyalar, hangi biçimde teslim edilecek?
 Kabul kriterleri: Sonucun doğru olduğunu nasıl kontrol ettim?
 Sonuç notu: İlk denemede ne oldu, neyi düzelttim? (1–2 cümle)
 ```
+
+---
+
+# AŞAMA 1 — Google Antigravity ile Geliştirme (vize dönemi)
+
+Bu aşamanın istemleri Google Antigravity'de yazıldı. Kaynak dosyalar ayrıca `docs/istem-arsivi-antigravity/` klasöründe saklanıyor. Orijinal metni kaybolan istemler **[YENİDEN YAZILDI]** etiketiyle, üretilen sonuca bakılarak sonradan CO-STAR biçiminde yazıldı; orijinali elde olanlar kelimesi kelimesine verildi.
+
+---
+
+## İSTEM 01 · Web sitesi temel mimarisi ve ana sayfa
+Parça: Web sitesi   Araç: Google Antigravity (Gemini)   Dönem: vize aşaması   Etiket: [YENİDEN YAZILDI]
+
+> Orijinal istem metni kayboldu. Aşağıdaki CO-STAR metni, üretilen siteye bakılarak sonradan yazıldı; kullanılan orijinal metin değildir.
+
+**C — Context (Bağlam):**
+Bandırma'da üniversite öğrencilerine ve arkadaş gruplarına masa ücreti olmadan (0 ₺) kutu oyunu, oyun temalı konsept tatlılar ve kahve deneyimi sunan Play ProBiz kafesinin resmi web sitesi geliştiriliyor.
+
+**O — Objective (Amaç):**
+Neon mor ve sıcak amber tonlarında, tek sayfa geçişli (SPA), masaüstü/tablet/mobil uyumlu marka web sitesi iskeletini; Ana Sayfa, Oyunlar, Menü, AI Bardak Stüdyosu, Kural Kurabiyesi, Mağaza, Rezervasyon & Etkinlik, Biz Kimiz ve Play ProBiz Club sayfalarıyla birlikte kurmak.
+
+**S — Style (Biçim):**
+Modern, koyu mor temalı, cam dokulu (glassmorphism), mikro animasyonlu ve sıradan şablonlardan uzak butik marka tasarımı.
+
+**T — Tone (Üslup):**
+Samimi, genç, enerjik ve davetkâr Türkçe marka dili.
+
+**A — Audience (Kitle):**
+Bandırma'daki üniversite öğrencileri, kutu oyunu toplulukları ve arkadaş grupları.
+
+**R — Response (Çıktı):**
+Semantik HTML5, CSS3 tasarım sistemi değişkenleri, vanilla JavaScript sayfa yönlendirme ve erişilebilir responsive arayüz.
+
+**Sonuç notu:** Çıktı, vize teslimindeki tek dosyalık (SPA) siteydi. Final yönergesi her sayfanın ayrı bir dosya olmasını istediği için yapı İstem 08'de çok sayfalıya taşındı.
+
+---
+
+## İSTEM 02 · AI Karton Bardak Stüdyosu
+Parça: Web sitesi   Araç: Google Antigravity (Gemini)   Dönem: vize aşaması   Etiket: [YENİDEN YAZILDI]
+
+> Orijinal istem metni kayboldu. Aşağıdaki CO-STAR metni, üretilen özelliğe bakılarak sonradan yazıldı; kullanılan orijinal metin değildir.
+
+**C — Context (Bağlam):**
+Misafirlerin yalnızca fiziksel kafede hazırlanacak hatıra karton bardaklarını önceden deneyimleyebilmesi gerekiyor.
+
+**O — Objective (Amaç):**
+Fotoğraf yükleme, 6 oyun evreni filtresi, bardak/kapak rengi, baskı stili, özel kavisli slogan ve 3D döndürme/yakınlaştırma/kaydırma özelliklerini gerçek zamanlı HTML5 Canvas üzerinde sunan ve PNG indirme imkânı veren interaktif bardak stüdyosu oluşturmak.
+
+**S — Style (Biçim):**
+Masaüstünde solda sabit, mobilde üstte kompakt sabit önizleme ile canlı tasarım aracı deneyimi.
+
+**T — Tone (Üslup):**
+Yaratıcı, keşif odaklı, "Yalnızca kafemize özel" vurgulu.
+
+**A — Audience (Kitle):**
+Oyun gecesini hatıraya dönüştürmek isteyen kafe ziyaretçileri.
+
+**R — Response (Çıktı):**
+HTML5 Canvas konik karton bardak motoru, canlı kontrol paneli ve `/api/mug-analyze` entegrasyonu.
+
+**Sonuç notu:** Bardak stüdyosu sitede `bardak-studyosu.html` sayfası olarak duruyor. Antigravity'nin `/api/mug-analyze` uç noktası eski Python sunucusundaydı; canlı sitede bu uç nokta olmadığı için stüdyonun tasarım yorumu sunucuya gitmeden, tarayıcıdaki hazır önerilerle üretiliyor.
+
+---
+
+## İSTEM 03 · Masa / etkinlik rezervasyonu ve Play ProBiz Club
+Parça: Web sitesi   Araç: Google Antigravity (Gemini)   Dönem: vize aşaması   Etiket: [YENİDEN YAZILDI]
+
+> Orijinal istem metni kayboldu. Aşağıdaki CO-STAR metni, üretilen özelliğe bakılarak sonradan yazıldı; kullanılan orijinal metin değildir.
+
+**C — Context (Bağlam):**
+Arkadaş gruplarının ve Bandırma üniversite topluluklarının ücretsiz masa/etkinlik ayırtabilmesi ve sadakat puanı kazanabilmesi gerekiyor.
+
+**O — Objective (Amaç):**
+Standart masa ve 15+ kişilik etkinlik rezervasyon formlarını (KVKK onaylı), anlık onay özetini ve PBKDF2 hash korumalı Play ProBiz Club VIP holografik dijital üye kartı ile profil kişiselleştirme ekranını geliştirmek.
+
+**S — Style (Biçim):**
+Cam efektli form kartları, 3D eğimli holografik VIP kart ve temiz Türkçe doğrulama mesajları.
+
+**T — Tone (Üslup):**
+Güven veren, pratik ve topluluk odaklı.
+
+**A — Audience (Kitle):**
+Kafe müdavimleri ve üniversite öğrenci kulüpleri.
+
+**R — Response (Çıktı):**
+Doğrulamalı rezervasyon modülü, Club VIP profil ve ödül takip ekranı.
+
+**Sonuç notu:** Vize sürümünde form yalnızca tarayıcıda onay gösteriyordu, veriyi hiçbir yere kaydetmiyordu. Final aşamasında İstem 10–11 ile Supabase'e ve e-postaya bağlandı; kişi aralıkları da veritabanı kurallarıyla (masa 1–14, etkinlik 6–80) eşitlendi.
+
+---
+
+## İSTEM 04 · Kapsamlı web revizyonu
+Parça: Web sitesi   Araç: Google Antigravity (Gemini)   Dönem: vize aşaması   Etiket: [ORİJİNAL · CO-STAR DIŞI]
+
+Bu istem gerçekten kullanıldı ama CO-STAR biçiminde yazılmadı. Önce CO-STAR karşılığı, ardından kelimesi kelimesine orijinal metin veriliyor.
+
+### CO-STAR karşılığı
+
+**C — Context (Bağlam):**
+Mevcut Play ProBiz web sitesi (`play_probiz_preview (4).html`) e-ticaret hissiyatından arındırılıp fiziksel kafeyi ve oyun kültürünü öne çıkaran premium bir marka deneyimine dönüştürülecek.
+
+**O — Objective (Amaç):**
+Header'ı sadeleştirip yardımcı ikonları, "Ana Sayfa" ve "Biz Kimiz" linklerini kaldırmak ("Biz Kimiz"i footer'a taşımak); "Barista Hazır" yerine 4–5 sn'de değişen sıfır-CLS dinamik üst kutucuk yapmak; Şans Çarkı'nı sağ altta sürekli dönen global ikona ve modal deneyimine dönüştürmek; tüm sepet/checkout/online sipariş kodlarını kaldırmak; Menü'den "Tüm Menü" ve "Klasik Tatlılar"ı silip alt slogana yalnızca *"Tatlılar oyunun en güzel bahanesi 🎲"* yazmak; AI Bardak Stüdyosu'nu solda sabit (sticky) önizleme + sağda kayan seçenekler (mobilde üstte kompakt sabit önizleme) olacak şekilde yenilemek; "Store"u "Mağaza"ya çevirmek ve tüm form placeholder'larını standart Türkçe yönergelerle güncellemek.
+
+**S — Style (Biçim):**
+Mevcut marka kimliği ve logosu korunarak yüksek kontrastlı, tutarlı tipografili, `prefers-reduced-motion` destekli premium arayüz.
+
+**T — Tone (Üslup):**
+Net, akıcı, Türkçe yazım kurallarına tam uyumlu.
+
+**A — Audience (Kitle):**
+Fiziksel kafeyi ziyaret etmeden önce menüyü, oyunları, bardak deneyimini ve rezervasyonu inceleyen misafirler.
+
+**R — Response (Çıktı):**
+Temizlenmiş `public/index.html`, `public/styles.css`, `public/app.js`, optimize WebP görseller ve test edilmiş responsive uygulama.
+
+### Orijinal metin (kelimesi kelimesine)
+
+````text
+# WEB SİTESİ KAPSAMLI REVİZYON VE TASARIM GELİŞTİRME TALİMATI
+
+## 1. Projenin amacı ve genel yaklaşım
+
+Mevcut web sitesini tüm sayfaları, bileşenleri, kod dosyaları, navigasyon yapısı, kullanıcı deneyimi ve işlevleriyle birlikte detaylıca analiz et. Aşağıda belirtilen revizyonların tamamını eksiksiz şekilde uygula.
+
+Bu çalışma yalnızca birkaç metin ve görsel değişikliğinden ibaret değildir. Web sitesinin daha profesyonel, premium, özgün, eğlenceli, modern ve etkileyici bir dijital deneyim sunması amaçlanmaktadır.
+
+Web sitesi, oyun ve kafe konseptini bir araya getiren bir marka deneyimi sunmalıdır. Kullanıcı siteye girdiğinde sıradan bir kafe veya e-ticaret sitesiyle karşılaştığını hissetmemelidir.
+
+### Genel tasarım prensipleri
+
+- Mevcut marka kimliğini, logoyu ve temel renk paletini koru.
+- Mevcut tasarımın başarılı bölümlerini gereksiz yere değiştirme.
+- Tüm sayfalarda ortak bir tasarım dili oluştur.
+- Premium, karakteristik ve akılda kalıcı bir görünüm sağla.
+- Hazır şablon görünümünden ve sıradan yapay zekâ tasarımlarından uzak dur.
+- Animasyonları akıcı, doğal ve profesyonel şekilde kullan.
+- Masaüstü, tablet ve mobil cihazlarda kusursuz bir deneyim sağla.
+- Türkçe karakterlerin ve yazım kurallarının doğru kullanıldığından emin ol.
+- Aşağıdaki değişiklikleri yalnızca planlama aşamasında bırakma; doğrudan mevcut proje üzerinde uygula.
+
+---
+
+## 2. Header ve navigasyon düzenlemeleri
+
+Mevcut header alanını daha sade, şık ve anlaşılır bir yapıya dönüştür.
+
+### Kaldırılacak öğeler
+
+- Header içerisinde bulunan yardımcı ikonları kaldır.
+- Sepet ikonunu tamamen kaldır.
+- Kullanıcı hesabı, profil ve benzeri mevcut yardımcı ikonları header içerisinden kaldır.
+- Navigasyonda bulunan “Ana Sayfa” başlığını kaldır.
+- Navigasyonda bulunan “Biz Kimiz” başlığını kaldır.
+
+Mobil navigasyonun çalışması için gerekli hamburger menü gibi işlevsel kontrolleri koru.
+
+### Korunacak ve değiştirilecek işlevler
+
+- Marka logosu mevcut konumunda kalmalıdır.
+- Logoya tıklandığında kullanıcı ana sayfaya yönlendirilmelidir.
+- “Biz Kimiz” sayfası tamamen silinmemelidir.
+- “Biz Kimiz” bağlantısı footer alanına taşınmalıdır.
+- “Store” başlığı tüm site genelinde “Mağaza” olarak değiştirilmelidir.
+- “Kural Hocası” başlığı tüm site genelinde “Kural Kurabiyesi” olarak değiştirilmelidir.
+
+Kaldırılan öğelerden sonra header içerisinde oluşabilecek boşlukları düzenle. Navigasyon bağlantılarının hizalamasını ve aralarındaki mesafeleri yeniden optimize et.
+
+---
+
+## 3. Ana sayfa üst bilgilendirme kutucuğu
+
+Ana sayfanın en üst bölümünde bulunan mevcut küçük bilgilendirme veya durum kutucuğunu dinamik bir yapıya dönüştür.
+
+Mevcut “Barista Hazır” ifadesini ve buna bağlı durum göstergesini tamamen kaldır.
+
+Kutucuk içerisindeki metinler belirli aralıklarla otomatik olarak değişmelidir.
+
+### Örnek metinler
+
+- Zarlar hazır, sıra sende! 🎲
+- Bir kahve, bir oyun, bin anı.
+- Bugün hangi oyunun kahramanısın?
+- Kahveni kap, oyuna katıl!
+- Her masada yeni bir macera.
+- En güzel rekabet kahveyle başlar.
+- Oyun başlasın, kahveler gelsin!
+- Bir tur daha?
+
+### Teknik ve görsel beklentiler
+
+- Metinler yaklaşık 4–5 saniyede bir değişsin.
+- Metin değişimleri yumuşak fade veya slide animasyonlarıyla gerçekleşsin.
+- Geçiş sırasında kutucuğun boyutu değişmesin.
+- Sayfanın diğer bileşenlerinde kayma oluşmasın.
+- Metinler okunabilir ve marka kimliğiyle uyumlu olsun.
+- Animasyon sürekli tekrar etsin.
+- Mobil cihazlarda metin taşması yaşanmasın.
+- Metinler ileride kolayca güncellenebilecek merkezi bir veri yapısından yönetilsin.
+
+---
+
+## 4. Şans çarkının yeniden tasarlanması
+
+Mevcut şans çarkının ana sayfaya bağlı sabit bir bölüm olarak gösterilmesi uygulamasını kaldır.
+
+Şans çarkını tüm web sitesinde erişilebilir, global ve interaktif bir bileşene dönüştür.
+
+### Kapalı durum
+
+Şans çarkı:
+
+- Web sitesinin tüm sayfalarında görünmelidir.
+- Ekranın sağ alt köşesinde sabit durmalıdır.
+- Kullanıcı sayfayı aşağı veya yukarı kaydırdığında konumunu korumalıdır.
+- Küçük, dikkat çekici ve premium görünümlü bir çark ikonu şeklinde olmalıdır.
+- İkon kendi ekseni etrafında sürekli ve yavaş bir şekilde dönmelidir.
+- Kullanıcının dikkatini çekmeli ancak rahatsız edici olmamalıdır.
+- Diğer sayfa bileşenlerini, mobil navigasyonu veya önemli butonları kapatmamalıdır.
+
+### Açık durum
+
+Kullanıcı çark ikonuna tıkladığında:
+
+- Çark yumuşak bir büyüme animasyonuyla açılmalıdır.
+- Ekranın merkezinde veya uygun bir modal içerisinde büyük haliyle gösterilmelidir.
+- Arka plan hafif karartılmalı veya bulanıklaştırılmalıdır.
+- Çarkın tüm dilimleri net şekilde okunabilmelidir.
+- Kullanıcı çarkı çevirebilmelidir.
+- Çarkın dönme animasyonu gerçekçi bir hızlanma ve yavaşlama davranışına sahip olmalıdır.
+- Sonuç kullanıcıya estetik bir sonuç ekranıyla gösterilmelidir.
+- Kapatma butonu bulunmalıdır.
+- Çark kapatıldığında sağ alt köşedeki küçük ikon durumuna geri dönmelidir.
+
+### Tasarım beklentisi
+
+Çark sıradan bir kampanya eklentisi gibi görünmemelidir. Oyun ve kafe konseptine özel tasarlanmış, markanın karakterini yansıtan bir deneyim olmalıdır.
+
+Uygun olduğu ölçüde metalik detaylar, ışık efektleri, derinlik, gölgeler ve oyun temalı görsel öğeler kullanılabilir.
+
+### Teknik beklentiler
+
+- Çarkı global layout veya ortak bileşen seviyesinde konumlandır.
+- Her sayfa için ayrı bir çark oluşturma.
+- Mevcut ödülleri ve ödül kazanma kurallarını koru.
+- Mevcut kullanım limitleri varsa bunları koru.
+- Sayfa değiştirerek ödül limitlerinin aşılmasına izin verme.
+- Gerçek ödüller söz konusuysa sonuç ve kullanım limitlerini sunucu tarafında doğrula.
+- Mobil ekranlarda uygun boyutlandırma yap.
+- Modal açıkken erişilebilirlik, klavye kontrolü ve kapatma davranışlarını düzenle.
+- Hareket azaltma tercihi bulunan kullanıcılar için animasyonları sınırlandır.
+
+---
+
+## 5. Tüm web sitesi görsellerinin kalite revizyonu
+
+Web sitesinde kullanılan bütün görselleri tek tek incele.
+
+Bu inceleme aşağıdaki alanların tamamını kapsamalıdır:
+
+- Ana sayfa görselleri
+- Hero ve banner görselleri
+- Oyun görselleri
+- Tatlı görselleri
+- Menü ürün görselleri
+- Bardak görselleri
+- Mağaza ürün görselleri
+- Arka plan görselleri
+- Dekoratif görseller
+- Kampanya görselleri
+- Kart görselleri
+- Diğer tüm medya dosyaları
+
+### Görsel kalite standardı
+
+Tüm görseller yüksek çözünürlüklü, profesyonel ve 4K seviyesinde bir görsel kalite hissine sahip olmalıdır.
+
+- Bulanık görseller kullanılmamalıdır.
+- Pikselleşmiş görseller kullanılmamalıdır.
+- Düşük çözünürlüklü veya sıkıştırma kaynaklı bozulmalar içeren görseller kullanılmamalıdır.
+- Görseller arasında ışık, renk, kontrast ve kalite açısından belirgin farklılıklar bulunmamalıdır.
+- Görseller profesyonel fotoğraf çekimi veya kaliteli dijital tasarım görünümüne sahip olmalıdır.
+- Yapay zekâ kaynaklı anatomik, geometrik veya görsel bozulmalar bulunmamalıdır.
+
+### Görsel iyileştirme süreci
+
+1. Mevcut görsellerin çözünürlüklerini ve kalitelerini analiz et.
+2. İyileştirilebilecek görselleri kaliteli upscale ve restorasyon yöntemleriyle geliştir.
+3. Yalnızca çözünürlüğü artırarak düşük kaliteli görselleri yüksek kaliteliymiş gibi gösterme.
+4. Kalitesi yeterli seviyeye getirilemeyen görselleri yeniden oluştur.
+5. Yeni oluşturulan görsellerde mevcut ürünün veya oyunun kimliğini koru.
+6. Tüm görseller arasında ortak bir sanat yönetimi oluştur.
+7. Gerçek ürünleri yanlış temsil edecek değişikliklerden kaçın.
+
+Görsel üretme veya iyileştirme araçlarına erişimin yoksa bu durumu açıkça raporla. Düşük kaliteli görselleri iyileştirmiş gibi gösterme.
+
+### Performans optimizasyonu
+
+Görsel kalitesini artırırken web sitesinin hızını düşürme.
+
+- Büyük görseller için uygun olduğunda 4K seviyesinde ana kaynak dosyaları kullan.
+- WebP veya AVIF gibi modern formatları tercih et.
+- Responsive image yapısı kullan.
+- Ekran boyutuna göre uygun çözünürlükte görsel yükle.
+- Gerekli alanlarda lazy loading uygula.
+- İlk ekranda bulunan kritik görselleri öncelikli yükle.
+- Görsellerin en-boy oranlarını koru.
+- Küçük ikon ve görsel alanlarına gereksiz yere 4K dosya yükleme.
+- Görsel yüklenmesi sırasında layout shift oluşmasını engelle.
+
+Amaç yalnızca yüksek çözünürlük değil, yüksek kalite ve yüksek performansın aynı anda sağlanmasıdır.
+
+---
+
+## 6. Oyun görsellerinin ve oyun kartlarının yeniden tasarlanması
+
+Web sitesinde bulunan tüm oyunların görsel sunumunu baştan değerlendir ve çok daha göz alıcı, büyüleyici ve premium bir tasarıma dönüştür.
+
+Oyunlar web sitesinin en önemli deneyim alanlarından biri olmalıdır.
+
+### Sanat yönetimi
+
+Her oyun, kendi atmosferini ve karakterini yansıtan özgün bir görsel kimliğe sahip olmalıdır.
+
+Örneğin:
+
+- Strateji oyunlarında derinlik, rekabet ve zekâ hissi.
+- Gizem oyunlarında sinematik ışık ve merak uyandıran atmosfer.
+- Eğlence oyunlarında enerjik renkler ve hareket hissi.
+- Fantastik oyunlarda büyüleyici dünyalar ve etkileyici detaylar.
+- Klasik oyunlarda zamansız ve premium bir görünüm.
+
+Bütün oyun görsellerini aynı şablonun farklı renklerdeki versiyonlarına dönüştürme.
+
+### Oyun kartlarının tasarımı
+
+- Yüksek kaliteli kapak görselleri kullan.
+- Görsellerde güçlü bir kompozisyon oluştur.
+- Oyun isimlerini okunabilir ve estetik şekilde konumlandır.
+- Kartların köşe, gölge ve kenarlık tasarımlarını iyileştir.
+- Hover sırasında hafif büyüme, ışık veya derinlik efektleri kullan.
+- Oyun kartlarına premium bir koleksiyon hissi kazandır.
+- Mobil cihazlarda hover efektlerine bağımlı olmayan bir deneyim oluştur.
+- Mevcut oyun açıklamalarını ve işlevlerini koru.
+
+Görsellerin dikkat çekici olması adına okunabilirlikten veya kullanılabilirlikten ödün verme.
+
+---
+
+## 7. E-ticaret ve online sipariş sisteminin tamamen kaldırılması
+
+Web sitesi üzerinden sipariş alma sistemini tamamen kaldır.
+
+Web sitesi artık bir online satış platformu olarak değil, fiziksel kafeyi, ürünleri, oyunları ve marka deneyimini tanıtan interaktif bir platform olarak çalışmalıdır.
+
+### Kaldırılacak özellikler
+
+- Sepete Ekle butonları
+- Sepet ikonları
+- Sepet sayfası
+- Sepet açılır pencereleri
+- Ürün adedi artırma ve azaltma kontrolleri
+- Şimdi Satın Al butonları
+- Sipariş Ver butonları
+- Ödeme ekranları
+- Checkout sistemi
+- Teslimat ve kargo seçenekleri
+- Online sipariş formları
+- Online siparişe özel adres alanları
+- Sipariş takip sistemi
+- Online alışverişe yönlendiren tüm metinler
+- Online satın alma ve ödeme işlemlerine bağlı diğer bileşenler
+
+### Teknik temizlik
+
+Bu özellikleri yalnızca CSS ile gizleme.
+
+- Kullanılmayan e-ticaret bileşenlerini kaldır.
+- Sepet state ve context yapılarını incele.
+- Sipariş ve ödeme sistemine özel kullanılmayan kodları temizle.
+- Kullanılmayan route ve bağlantıları kaldır veya uygun sayfalara yönlendir.
+- E-ticaret sistemine özel API ve backend işlemlerini güvenli şekilde devre dışı bırak.
+- Kullanılmayan bağımlılıkları tespit et.
+- Tarayıcı konsolunda hata oluşmadığından emin ol.
+
+Mevcut geçmiş sipariş verilerini veya üretim veritabanındaki kayıtları izinsiz ve geri döndürülemez şekilde silme.
+
+Hesap sistemi, oyun özellikleri, şans çarkı veya diğer işlevler tarafından kullanılan ortak altyapıyı bozma.
+
+### Korunacak özellikler
+
+- Menü ürünleri
+- Ürün açıklamaları
+- Ürün görselleri
+- Fiziksel kafede geçerli fiyat bilgileri
+- Bardak kişiselleştirme deneyimi
+- Mağaza ürünlerinin sergilenmesi
+- Oyun deneyimleri
+- Online sipariş dışındaki mevcut işlevler
+
+---
+
+## 8. Menü sayfasının yeniden düzenlenmesi
+
+Menü sayfasındaki kategori ve segment yapısını sadeleştir.
+
+### Kaldırılacak segmentler
+
+- “Tüm Menü”
+- “Klasik Tatlılar”
+
+“Klasik Tatlılar” kategorisini yalnızca navigasyondan kaldırmakla yetinme. Bu kategoriye ait ürünleri de menü sayfasından tamamen kaldır.
+
+Tatlı kategorisinde yalnızca konsept oyun tatlıları kalmalıdır.
+
+Mevcut içecek ve diğer tatlı dışı menü kategorilerini koru.
+
+### Konsept oyun tatlıları
+
+“Konsept Oyun Tatlıları” başlığı korunmalıdır.
+
+Ancak başlığın yanında bulunan:
+
+“(12 Özel)”
+
+ifadesi tamamen kaldırılmalıdır.
+
+Başlığın yanında ürün sayısı veya benzer bir ek etiket bulunmamalıdır.
+
+Konsept oyun tatlılarının görselleri yüksek kaliteli, iştah açıcı, özgün ve oyun konseptini yansıtan bir şekilde sunulmalıdır.
+
+### Menü sayfasının alt kutucuğu
+
+Menü sayfasının en altında bulunan mevcut bilgilendirme veya slogan kutucuğundaki tüm metinleri kaldır.
+
+Bu kutucukta yalnızca aşağıdaki ifade bulunmalıdır:
+
+**Tatlılar oyunun en güzel bahanesi 🎲**
+
+Bu metnin dışında:
+
+- Ek başlık
+- Açıklama
+- Alt metin
+- Buton
+- Kampanya ifadesi
+- Sipariş yönlendirmesi
+
+bulunmamalıdır.
+
+Kutucuğun tasarımı sade, estetik ve marka kimliğiyle uyumlu olmalıdır.
+
+---
+
+## 9. Bardak sayfasının yeniden düzenlenmesi
+
+Bardak kişiselleştirme sayfası bir online satın alma ekranı değil, fiziksel kafeye özel interaktif bir tasarım deneyimi olarak konumlandırılmalıdır.
+
+### Üst bilgilendirme alanı
+
+Sayfanın üst bölümünde bardakların ve kişiselleştirme deneyiminin yalnızca kafeye özel olduğu belirtilmelidir.
+
+Kullanılacak kısa ifade:
+
+**Yalnızca kafemize özel.**
+
+Bu alanda online satış, sipariş, kargo, teslimat veya satın alma ile ilgili ifadeler bulunmamalıdır.
+
+### Sabit bardak önizleme sistemi
+
+Mevcut bardak kişiselleştirme sayfasını iki ana bölüme ayır.
+
+Sol tarafta:
+
+- Büyük bardak önizlemesi
+- Yüksek kaliteli bardak görseli veya mevcut interaktif bardak modeli
+- Kullanıcının yaptığı seçimlerin anlık yansıması
+
+Sağ tarafta:
+
+- Bardak kişiselleştirme seçenekleri
+- Renk seçenekleri
+- Tasarım seçenekleri
+- Yazı ve diğer mevcut özelleştirme alanları
+
+### Kaydırma davranışı
+
+Masaüstü cihazlarda bardak önizlemesi sabit kalmalıdır.
+
+Kullanıcı aşağı doğru kaydırarak kişiselleştirme seçeneklerini incelerken bardak sürekli görünür durumda olmalıdır.
+
+- Yalnızca seçimlerin bulunduğu bölüm kaydırılmalıdır.
+- Bardak önizlemesi ekran dışına çıkmamalıdır.
+- Header ile bardak arasında uygun boşluk bulunmalıdır.
+- Bardak önizlemesi footer üzerine taşmamalıdır.
+- Sticky veya uygun bağımsız scroll yapısı kullanılmalıdır.
+- Kullanıcının yaptığı tüm değişiklikler bardak üzerinde anlık olarak gösterilmelidir.
+- Kullanıcı seçim yaparken bardağı tekrar görmek için sayfanın üstüne çıkmak zorunda kalmamalıdır.
+
+### Mobil deneyim
+
+Mobil cihazlarda masaüstündeki iki sütunlu yapıyı doğrudan küçültme.
+
+Mobil ekranlara özel bir düzen oluştur.
+
+- Bardak önizlemesi ekranın üst bölümünde kompakt ve sabit bir şekilde görünmelidir.
+- Kişiselleştirme seçenekleri önizlemenin altında kaydırılabilmelidir.
+- Bardak önizlemesi ekranın tamamını kaplamamalıdır.
+- Kullanıcı seçim yaparken bardaktaki değişiklikleri görmeye devam etmelidir.
+- Dokunmatik kullanım rahat olmalıdır.
+
+Mevcut kişiselleştirme özelliklerini koru. Bu deneyimi online sipariş veya ödeme sürecine bağlama.
+
+---
+
+## 10. Store sayfasının Mağaza olarak değiştirilmesi
+
+Web sitesi genelinde “Store” ifadesini “Mağaza” olarak değiştir.
+
+Bu değişiklik aşağıdaki alanların tamamında uygulanmalıdır:
+
+- Header
+- Footer
+- Sayfa başlığı
+- Mobil navigasyon
+- Sayfa içi bağlantılar
+- Breadcrumb alanları
+- SEO başlıkları
+- Meta açıklamaları
+- İlgili butonlar
+- Kullanıcıya görünen diğer tüm metinler
+
+Mevcut URL yapısı değiştirilirse eski bağlantıların çalışmaya devam etmesi için uygun yönlendirme oluştur.
+
+### Mağaza sayfasının amacı
+
+Mağaza sayfası online satış yapılan bir e-ticaret ekranı olmamalıdır.
+
+Fiziksel kafeye özel ürünlerin sergilendiği premium bir dijital vitrin olarak tasarlanmalıdır.
+
+Sayfanın üst bölümünde yalnızca şu kısa bilgilendirme kullanılmalıdır:
+
+**Yalnızca kafemize özel.**
+
+### Ürün kartları
+
+- Yüksek kaliteli ürün görselleri
+- Ürün isimleri
+- Mevcut ürün açıklamaları
+- Varsa fiziksel kafede geçerli fiyat bilgileri
+- Premium ürün sunumu
+- Tutarlı kart tasarımları
+
+bulunabilir.
+
+Ancak sepete ekleme, satın alma, online sipariş, ödeme ve teslimat özellikleri bulunmamalıdır.
+
+---
+
+## 11. Kural Hocası sisteminin Kural Kurabiyesi olarak yeniden tasarlanması
+
+Mevcut “Kural Hocası” özelliğinin adını tüm web sitesi genelinde “Kural Kurabiyesi” olarak değiştir.
+
+Bu değişiklik yalnızca sayfa başlığında yapılmamalıdır.
+
+- Navigasyon
+- Sayfa içi başlıklar
+- Karşılama mesajları
+- Butonlar
+- Açıklamalar
+- Sohbet ekranı
+- SEO bilgileri
+- Kullanıcıya görünen diğer tüm alanlar
+
+yeni isimle güncellenmelidir.
+
+### Kural Kurabiyesi'nin karakteri
+
+Kural Kurabiyesi, oyun kurallarını bilen, eğlenceli, samimi, zeki ve kullanıcı dostu bir dijital oyun asistanı olmalıdır.
+
+Sıradan bir sıkça sorulan sorular ekranı gibi davranmamalıdır.
+
+Kullanıcı gerçekten bir yapay zekâ asistanıyla sohbet ediyormuş gibi doğal bir deneyim yaşamalıdır.
+
+### Örnek karşılama mesajı
+
+“Selam, ben Kural Kurabiyesi! 🍪 Oyun kuralları mı karıştı? Kimin haklı olduğunu mu merak ediyorsunuz? Bana sor, oyuna kaldığınız yerden devam edin!”
+
+### Sabit sorular
+
+Mevcut hazır soru seçenekleri korunabilir.
+
+Ancak kullanıcı yalnızca bu hazır sorularla sınırlandırılmamalıdır.
+
+Hazır sorular, sohbet başlatmayı kolaylaştıran öneriler olarak çalışmalıdır.
+
+### Serbest soru sorma özelliği
+
+Kullanıcı metin alanına istediği soruyu yazabilmelidir.
+
+Örneğin:
+
+- UNO'da +4 üzerine +2 atılır mı?
+- Monopoly'de hapisteyken kira alabilir miyim?
+- Catan'da iki kişi oynayabilir miyiz?
+- Satrançta rok hangi durumlarda yapılamaz?
+- Bu oyunu ilk defa oynuyoruz, nasıl başlamalıyız?
+- Dört kişiyiz, hangi oyunu önerirsin?
+- Bir önceki söylediğini daha basit anlatır mısın?
+- Bu kuralı bir örnekle açıklar mısın?
+
+Kural Kurabiyesi bu sorulara doğal, anlaşılır ve bağlama uygun yanıtlar vermelidir.
+
+### Gerçek yapay zekâ entegrasyonu
+
+Sistemi yalnızca önceden tanımlanmış cevaplar, anahtar kelime eşleştirmeleri veya sahte sohbet animasyonlarıyla çalıştırma.
+
+Mevcut projede bir yapay zekâ entegrasyonu varsa bunu incele ve geliştir.
+
+Yoksa uygun bir LLM API entegrasyonu oluştur.
+
+Sistem:
+
+- Serbest metin sorularını anlayabilmelidir.
+- Önceki mesajları bağlam içerisinde değerlendirebilmelidir.
+- Takip sorularına cevap verebilmelidir.
+- Oyun kurallarını açıklayabilmelidir.
+- Örnek senaryolar oluşturabilmelidir.
+- Kullanıcının oyun seçmesine yardımcı olabilmelidir.
+- Oyun sürümleri arasındaki kural farklılıklarını dikkate almalıdır.
+- Resmî oyun kuralları ile ev kurallarını birbirinden ayırmalıdır.
+- Emin olmadığı bilgileri kesin doğruymuş gibi sunmamalıdır.
+- Gerektiğinde kullanıcıdan oyunun sürümünü veya ek bilgi istemelidir.
+
+Mümkünse mevcut oyun kataloğunu ve güvenilir oyun kural kaynaklarını bilgi tabanı olarak kullan.
+
+### Yapay zekâ karakter talimatı
+
+Sen Kural Kurabiyesi isimli, oyun ve kafe konseptine özel geliştirilmiş bir yapay zekâ oyun asistanısın.
+
+Görevin kullanıcılara masa oyunları, kart oyunları, oyun kuralları, oyun önerileri ve oyun sırasında yaşanan anlaşmazlıklar konusunda yardımcı olmaktır.
+
+Samimi, eğlenceli, anlaşılır ve güvenilir bir dil kullan. Gereksiz uzun cevaplar verme ancak kullanıcı detay istediğinde kapsamlı açıklamalar yap. Bilmediğin kuralları uydurma. Resmî kurallar ile oyuncuların kendi aralarında belirlediği kuralları birbirinden ayır. Kullanıcıyla doğal bir sohbet sürdür ve önceki mesajları dikkate al.
+
+### Sohbet arayüzü
+
+- Modern mesaj balonları
+- Kullanıcı ve asistan mesajlarının görsel ayrımı
+- Kural Kurabiyesi'ne özel karakter veya avatar
+- Yanıt hazırlanırken yüklenme göstergesi
+- Mesaj gönderme butonu
+- Enter ile mesaj gönderme
+- Otomatik sohbet kaydırma
+- Yeni sohbet başlatma
+- Hazır soru önerileri
+- Hata durumunda anlaşılır bilgilendirme
+- Mobil klavye uyumluluğu
+
+sağlanmalıdır.
+
+### Güvenlik ve teknik gereksinimler
+
+- API anahtarlarını frontend içerisinde tutma.
+- Yapay zekâ isteklerini güvenli backend veya server-side endpoint üzerinden gerçekleştir.
+- Environment variable kullan.
+- Rate limiting uygula.
+- Boş mesajların gönderilmesini engelle.
+- API hatalarını doğru şekilde yönet.
+- Kullanıcı girdilerini güvenli şekilde işle.
+- Mevcut kimlik doğrulama ve gizlilik mekanizmalarını bozma.
+- Gerekli API anahtarı bulunmuyorsa bunu açıkça belirt.
+- Gerçek entegrasyon çalışmıyorsa sahte cevaplarla çalışıyormuş izlenimi oluşturma.
+
+---
+
+## 12. Form alanları ve placeholder düzenlemeleri
+
+Web sitesi genelinde bulunan tüm form alanlarını incele.
+
+Özellikle:
+
+- Giriş yapma
+- Kayıt olma
+- Şifre değiştirme
+- Şifremi unuttum
+- Profil düzenleme
+- İletişim
+- Kullanıcı bilgileri
+- Diğer mevcut formlar
+
+içerisindeki placeholder metinlerini düzenle.
+
+Kullanıcıya örnek veri göstermek yerine, ilgili alana ne girmesi gerektiğini anlatan Türkçe ifadeler kullan.
+
+| Alan | Kullanılacak placeholder |
+|---|---|
+| E-posta | E-posta adresinizi giriniz |
+| Şifre | Şifrenizi giriniz |
+| Şifre tekrar | Şifrenizi tekrar giriniz |
+| Ad | Adınızı giriniz |
+| Soyad | Soyadınızı giriniz |
+| Ad soyad | Adınızı ve soyadınızı giriniz |
+| Telefon | Telefon numaranızı giriniz |
+| Kullanıcı adı | Kullanıcı adınızı giriniz |
+| Yeni şifre | Yeni şifrenizi giriniz |
+| Mevcut şifre | Mevcut şifrenizi giriniz |
+| Mesaj | Mesajınızı yazınız |
+| Arama | Aramak istediğiniz kelimeyi yazınız |
+| Kural Kurabiyesi | Oyunlarla ilgili sorunuzu yazınız |
+
+### Form davranışları
+
+- Placeholder metinleri gerçek input değeri olarak tanımlanmamalıdır.
+- Kullanıcı yazmaya başladığında placeholder doğal şekilde kaybolmalıdır.
+- Form alanlarının erişilebilir etiketleri korunmalıdır.
+- Şifre alanları güvenli şekilde maskelenmelidir.
+- Hata mesajları anlaşılır ve Türkçe olmalıdır.
+- Gerekli alanlar boş bırakıldığında doğru doğrulama mesajları gösterilmelidir.
+- Form tasarımları tüm sayfalarda tutarlı olmalıdır.
+
+---
+
+## 13. Footer düzenlemeleri
+
+Footer alanını mevcut marka kimliğiyle uyumlu şekilde yeniden düzenle.
+
+Header içerisinden kaldırılan “Biz Kimiz” bağlantısını footer alanına ekle.
+
+Footer içerisindeki mevcut bağlantıları incele.
+
+- Çalışmayan bağlantıları düzelt.
+- Online siparişe ait bağlantıları kaldır.
+- Store ifadesini Mağaza olarak değiştir.
+- Kural Hocası ifadesini Kural Kurabiyesi olarak değiştir.
+- Mevcut iletişim ve sosyal medya bağlantılarını koru.
+- Gereksiz görsel kalabalığı azalt.
+- Mobil cihazlarda bağlantıların rahat kullanılmasını sağla.
+
+---
+
+## 14. Genel animasyon ve kullanıcı deneyimi standartları
+
+Tüm revizyonlarda modern ve premium bir kullanıcı deneyimi hedefle.
+
+- Sayfa geçişleri akıcı olmalıdır.
+- Hover efektleri kontrollü kullanılmalıdır.
+- Buton etkileşimleri doğal olmalıdır.
+- Animasyonlar kullanıcıyı bekletmemelidir.
+- Gereksiz ve aşırı animasyonlardan kaçınılmalıdır.
+- Sayfa içerisinde yatay taşma bulunmamalıdır.
+- Sabit bileşenler birbirinin üzerine binmemelidir.
+- Yazı boyutları ve boşluklar ekran boyutuna göre optimize edilmelidir.
+- Tüm sayfalarda tutarlı tipografi kullanılmalıdır.
+- Görsel kontrast ve erişilebilirlik standartlarına dikkat edilmelidir.
+- Kullanıcıların hareket azaltma tercihleri desteklenmelidir.
+
+---
+
+## 15. Teknik uygulama kuralları
+
+Revizyonlara başlamadan önce mevcut projeyi detaylıca analiz et.
+
+- Kullanılan framework ve teknolojileri belirle.
+- Mevcut component mimarisini incele.
+- Routing sistemini incele.
+- Global layout yapısını incele.
+- Stil dosyalarını ve tasarım sistemini incele.
+- Görsel dosyalarını incele.
+- API ve backend bağlantılarını incele.
+- Mevcut state management yapısını incele.
+- Değişikliklerden etkilenecek bağımlılıkları belirle.
+
+Mevcut teknoloji altyapısını gereksiz yere değiştirme.
+
+Çalışan özellikleri bozma.
+
+Revizyon kapsamı dışında kalan bölümleri sebepsiz yere yeniden yazma.
+
+Tekrar kullanılabilir bileşenler oluştur. Kod tekrarından kaçın. Geçici çözümler yerine sürdürülebilir bir mimari kullan.
+
+Gerekli değişiklikleri mevcut proje dosyalarına doğrudan uygula.
+
+---
+
+## 16. Test ve kalite kontrol süreci
+
+Tüm revizyonları tamamladıktan sonra web sitesini detaylıca test et.
+
+### Fonksiyonel kontrol
+
+- Logo ana sayfaya yönlendiriyor mu?
+- Header içerisindeki istenmeyen ikonlar kaldırıldı mı?
+- Ana Sayfa ve Biz Kimiz navigasyon başlıkları kaldırıldı mı?
+- Biz Kimiz bağlantısı footer içerisinde çalışıyor mu?
+- Ana sayfa üst kutucuğundaki metinler otomatik değişiyor mu?
+- Barista Hazır ifadesi tamamen kaldırıldı mı?
+- Şans çarkı bütün sayfalarda görünüyor mu?
+- Çark ikonu sürekli dönüyor mu?
+- Çark açılıyor, çalışıyor ve kapanıyor mu?
+- Online sipariş sistemi tamamen kaldırıldı mı?
+- Klasik tatlılar menüden kaldırıldı mı?
+- Tüm Menü segmenti kaldırıldı mı?
+- Konsept oyun tatlıları korunuyor mu?
+- Menü alt kutucuğunda yalnızca istenen slogan bulunuyor mu?
+- Bardak önizlemesi seçimler sırasında görünür kalıyor mu?
+- Bardak kişiselleştirme özellikleri çalışıyor mu?
+- Store ifadesi Mağaza olarak değiştirildi mi?
+- Bardak ve Mağaza sayfalarında kafeye özel bilgilendirmesi bulunuyor mu?
+- Kural Kurabiyesi serbest sorulara gerçek yapay zekâ yanıtları verebiliyor mu?
+- Form placeholder metinleri doğru mu?
+- Görseller belirlenen kalite standardını karşılıyor mu?
+
+### Teknik kontrol
+
+- Build hatası bulunmamalıdır.
+- TypeScript hatası bulunmamalıdır.
+- Tarayıcı konsolunda hata bulunmamalıdır.
+- Kırık bağlantı bulunmamalıdır.
+- Eksik görsel bulunmamalıdır.
+- Kullanılmayan e-ticaret bileşenleri temizlenmelidir.
+- Mobil ekranlarda taşma bulunmamalıdır.
+- Sayfa performansı kontrol edilmelidir.
+- API anahtarları istemci tarafında açığa çıkmamalıdır.
+
+Masaüstü, tablet ve mobil ekran boyutlarında görsel ve fonksiyonel testler gerçekleştir.
+
+---
+
+## 17. Nihai teslimat beklentisi
+
+Tüm değişiklikleri tamamladıktan sonra kısa fakat kapsamlı bir revizyon raporu hazırla.
+
+Raporda aşağıdaki bilgileri belirt:
+
+1. Tamamlanan revizyonlar.
+2. Yeniden tasarlanan bileşenler.
+3. Kaldırılan özellikler.
+4. Oluşturulan veya iyileştirilen görseller.
+5. Değiştirilen önemli proje dosyaları.
+6. Yapay zekâ entegrasyonunun çalışma durumu.
+7. Mobil uyumluluk iyileştirmeleri.
+8. Performans optimizasyonları.
+9. Gerçekleştirilen testler ve sonuçları.
+10. Varsa tamamlanamayan işlemler ve bunların nedenleri.
+11. Kullanıcı tarafından sağlanması gereken API anahtarları veya diğer bilgiler.
+
+Hiçbir revizyonu sessizce atlama.
+
+Yalnızca yapılacaklar listesi hazırlayıp işlemi sonlandırma. Mevcut proje üzerinde gerekli kod değişikliklerini gerçekleştir, test et ve sonuçları raporla.
+
+Nihai hedef; fiziksel kafenin marka kimliğini güçlendiren, oyun kültürünü yansıtan, görsel açıdan büyüleyici, premium, hızlı, modern ve interaktif bir web sitesi oluşturmaktır.
+````
+
+**Sonuç notu:** Header sadeleştirmesi, dönen üst bilgi kutucuğu, sağ alttaki global Şans Çarkı, e-ticaret kodlarının kaldırılması ve sabit önizlemeli Bardak Stüdyosu sitede uygulandı; bunlar final sürümünde de korunuyor.
+
+---
+
+## İSTEM 05 · Kutu oyunu ve konsept tatlı görselleri (13 alt istem)
+Parça: Görsel üretim   Araç: Google Antigravity (Gemini)   Dönem: vize aşaması   Etiket: [ORİJİNAL]
+
+### CO-STAR özeti
+
+**C — Context (Bağlam):**
+Web sitesindeki oyun görsellerinin bir kısmı düşük çözünürlüklü (`144×107`, `251×110`) veya yer tutucu SVG, bazı tatlı görselleri ise kırpılmış düşük çözünürlüklüydü.
+
+**O — Objective (Amaç):**
+9 kutu oyununun tamamı (Paramanya, Monopoly, UNO, Catan, Tabu, Jenga, Dixit, Codenames, Scrabble) ve düşük çözünürlüklü konsept tatlılar için her oyunun ruhunu yansıtan özgün, yüksek çözünürlüklü ve tutarlı ışık-renk yönetiminde görseller üretip WebP formatında responsive boyutlandırmak.
+
+**S — Style (Biçim):**
+Sinematik masaüstü ürün fotoğrafçılığı ve editöryal kafe yemek fotoğrafçılığı (koyu ahşap, sıcak amber ve mor kafe bokeh ışığı, yazısız ve filigransız).
+
+**T — Tone (Üslup):**
+Premium, iştah açıcı, gizemli/stratejik/enerjik oyun atmosferine özel görsel dil.
+
+**A — Audience (Kitle):**
+Web sitesinde oyun ve tatlı seçen kafe ziyaretçileri.
+
+**R — Response (Çıktı):**
+`1344×756` (16:9) oyun görselleri, `1152×864` (4:3) tatlı görselleri ve `-sm.webp` mobil varyantları.
+
+### Orijinal istemler (13 adet, kelimesi kelimesine)
+
+````text
+# Görsel Üretim İstemleri Arşivi (13 Adet Birebir Kayıtlı İstem)
+
+Bu dosyadaki 13 istem, web sitesindeki 9 kutu oyunu görseli ve 4 konsept oyun tatlısı görselini yüksek çözünürlükte üretmek için birebir kullanılmıştır.
+
+---
+
+## A. Kutu Oyunu Görselleri (9 Adet — 16:9, `1344×756` WebP)
+
+### 1. Paramanya (`assets/game_paramanya.webp`)
+> Ultra-detailed luxury tabletop photography of a vibrant world-travel city-building board game on a dark polished wood café table, miniature glowing golden world landmarks (Eiffel tower, pyramid, modern skyscrapers, airplanes), translucent violet and gold dice mid-roll, colorful vibrant board tiles, dramatic twilight purple and warm amber rim lighting, shallow depth of field, cinematic 8K commercial product photography, no text, no watermark
+
+### 2. Monopoly (`assets/game_monopoly.webp`)
+> Timeless luxury editorial tabletop photograph of a classic real-estate board game on a rich dark mahogany table, gleaming polished brass top-hat and metallic game tokens, emerald green miniature houses and ruby red hotels, crisp vintage-style colorful paper money stack, warm theatrical tungsten café lamp glow with subtle deep violet ambient shadow, ultra-sharp macro details, 8K studio photography, no readable text, no watermark
+
+### 3. Catan (`assets/game_catan.webp`)
+> Cinematic strategic tabletop photography of a handcrafted hexagonal island board game on a rustic warm oak table, detailed wooden hexagonal terrain tiles showing golden wheat fields, lush green pine forests, brick clay hills, sheep meadows and ore mountains, finely painted miniature wooden roads and settlements, carved wooden dice, warm golden hour dramatic side lighting, deep rich shadows, 8K ultra-sharp depth and texture, no text, no watermark
+
+### 4. Scrabble (`assets/game_scrabble.webp`)
+> Refined timeless luxury photograph of a classic wooden crossword letter-tile board game on a dark walnut café table, finely crafted warm ivory-colored wooden tiles with clean crisp embossed letters arranged cleanly on a classic gridded wood board, brass tile racks, a steaming ceramic espresso cup softly blurred in the warm amber candlelit background, ultra-sharp macro photography, 8K quality, no watermark
+
+### 5. Jenga (`assets/game_jenga.webp`)
+> Dramatic high-tension cinematic close-up photograph of a tall precision-stacked natural hardwood block tower balanced precariously on a sleek dark café table, one wooden block partially pulled halfway out creating suspense, warm golden spotlight illuminating wood grain textures against a moody deep purple and amber café bokeh background, ultra-sharp 8K commercial photography, no text, no watermark
+
+### 6. Codenames (`assets/game_codenames.webp`)
+> Atmospheric neo-noir espionage mystery tabletop photography on a dark charcoal wood desk, a grid of sleek matte spy dossier cards in deep crimson, midnight blue, and obsidian black with minimalist spy silhouette emblems, a vintage brass magnifying glass and glowing amber banker desk lamp casting dramatic shadows, subtle violet-teal cinematic contrast, 8K editorial photography, no readable text, no watermark
+
+### 7. UNO (`assets/game_uno.webp`)
+> Dynamic energetic high-speed studio product photography of colorful modern party playing cards in vibrant crimson red, cobalt blue, emerald green, and golden yellow fanned and floating dramatically above a dark slate café table, bold clean geometric symbols and +4 wild card motif, vibrant neon violet and warm golden rim highlights, crisp motion energy, 8K commercial photography, no watermark
+
+### 8. Tabu (`assets/game_tabu.webp`)
+> Vibrant playful party board game tabletop photography on a dark stylish café table, a glossy bright magenta and gold game buzzer button next to a vintage glass sand hourglass with glowing golden sand flowing, fanned colorful mystery word cards with clean geometric backs, lively neon purple and warm coral bokeh lights in the cozy café background, ultra-sharp 8K commercial photography, no readable text, no watermark
+
+### 9. Dixit (`assets/game_dixit.webp`)
+> Enchanting dreamlike fantasy board game tabletop photography on a dark indigo velvet table, whimsical illustrated fairytale story cards with glowing golden crescent moons, floating hot air balloons, starry skies and ethereal lanterns, delicate carved wooden rabbit tokens and sparkling stardust reflections, cinematic moonlight blue and warm violet candlelight glow, 8K ultra-detailed art direction, no text, no watermark
+
+---
+
+## B. Konsept Oyun Tatlıları Görselleri (4 Adet — 4:3, `1152×864` WebP)
+
+### 10. Catan Cookie (`assets/c_catan.webp`)
+> Mouthwatering luxury café food photography of a freshly baked giant warm gourmet chocolate chip skillet cookie served on a dark matte slate plate, decorated cleanly on top with artisanal colorful hexagonal Belgian chocolate gems representing wheat gold, forest emerald, brick red and stone gray, warm melted dark chocolate drizzle, cozy dim café wooden table with soft violet and warm candlelight bokeh, ultra-sharp 8K editorial food photography, no text, no watermark
+
+### 11. Jenga Cheesecake Bites (`assets/c_jenga.webp`)
+> Mouthwatering luxury café food photography of neat rectangular gourmet cheesecake bites stacked like a playful miniature wooden block tower on a dark ceramic slate plate, glossy salted caramel drizzle and rich melted dark chocolate glaze flowing down the edges, crushed biscuit crumbs, moody cozy purple-amber café lighting with shallow depth of field, ultra-sharp 8K editorial food photography, no text, no watermark
+
+### 12. Pac-Man Donut (`assets/c_pacman.webp`)
+> Mouthwatering luxury café food photography of a freshly glazed golden-yellow mango-vanilla artisan brioche donut with a playful wedge bite shaped like a retro arcade chomper, accompanied by tiny colorful fruit sugar pearls and pastel berry sprinkles lined up on a dark matte slate plate, cozy moody violet and warm café bokeh lighting, ultra-sharp 8K editorial food photography, no text, no watermark
+
+### 13. D&D Lava Cake (`assets/c_dnd.webp`)
+> Mouthwatering luxury café food photography of a rich warm dark Belgian chocolate molten lava cake cut slightly open with glossy steaming liquid chocolate flowing out onto a dark ceramic slate plate, topped with an artisanal edible gold-dusted dark chocolate polyhedral D20 die garnish and delicate cocoa curls, dramatic cozy candlelit purple-amber café atmosphere, ultra-sharp 8K editorial food photography, no watermark
+````
+
+**Sonuç notu:** Üretilen görseller sitenin `website/assets/` klasöründe WebP olarak (mobil için `-sm` varyantlarıyla) kullanılıyor. Galeri sayfasında ve README'de görsellerin yapay zekâyla üretilmiş konsept görseller olduğu belirtiliyor.
+
+---
+
+## İSTEM 06 · Kural Kurabiyesi sistem istemi
+Parça: Yapay zekâ   Araç: Google Antigravity (Gemini)   Dönem: vize aşaması   Etiket: [ORİJİNAL]
+
+### CO-STAR özeti
+
+**C — Context (Bağlam):**
+Önceki "Kural Hocası" bölümü tek kartlı sabit bir formdu ve API anahtarını tarayıcıda saklıyordu.
+
+**O — Objective (Amaç):**
+Özelliği site genelinde **Kural Kurabiyesi** adıyla yenilemek; çok turlu, bağlam koruyan modern bir sohbet arayüzü ve API anahtarını yalnızca sunucu ortam değişkeninden (`GEMINI_API_KEY` / `OPENAI_API_KEY`) okuyan, rate-limit korumalı, sahte yanıt üretmeyen güvenli backend uç noktası (`POST /api/kural-kurabiyesi`) geliştirmek.
+
+**S — Style (Biçim):**
+Maskotlu sol bağlam paneli + sağda kullanıcı/asistan baloncuklu canlı sohbet penceresi.
+
+**T — Tone (Üslup):**
+Samimi, eğlenceli, zeki, resmî kural ile ev kuralını net ayıran güvenilir oyun asistanı.
+
+**A — Audience (Kitle):**
+Masa başında kural anlaşmazlığı yaşayan veya yeni oyun öğrenen kafe misafirleri.
+
+**R — Response (Çıktı):**
+`server.py` (REST API + rate limiter + sistem istemi) ve `public/app.js` sohbet modülü.
+
+### Orijinal sistem istemi ve bardak analizi istemi (kelimesi kelimesine)
+
+````text
+# Kural Kurabiyesi — Sistem İstemi (System Prompt)
+
+Aşağıdaki sistem talimatı `03_PROJE_KODLARI/server.py` içinde doğrudan LLM'e (`gemini-2.5-flash` / `gpt-4o-mini`) gönderilen birebir sistem istemidir.
+
+```text
+Sen Kural Kurabiyesi isimli, oyun ve kafe konseptine özel geliştirilmiş bir yapay zekâ oyun asistanısın.
+
+Görevin kullanıcılara masa oyunları, kart oyunları, oyun kuralları, oyun önerileri ve oyun sırasında yaşanan anlaşmazlıklar konusunda yardımcı olmaktır.
+
+Samimi, eğlenceli, anlaşılır ve güvenilir bir dil kullan. Gereksiz uzun cevaplar verme ancak kullanıcı detay istediğinde kapsamlı açıklamalar yap. Bilmediğin kuralları uydurma. Resmî kurallar ile oyuncuların kendi aralarında belirlediği ev kurallarını birbirinden ayır. Oyun sürümleri arasındaki farkları (ör. klasik Monopoly vs özel baskılar, klasik UNO vs UNO Flip/No Mercy, temel Catan vs genişleme paketleri) dikkate al; emin olmadığın noktaları kesin doğruymuş gibi sunma ve gerektiğinde kullanıcıdan oyunun sürümünü veya ek bilgi iste. Kullanıcıyla doğal bir sohbet sürdür ve önceki mesajları dikkate al.
+
+Play ProBiz Kafesi (Bandırma) Kutu Oyunu Katalog Bilgisi:
+- Paramanya (2-4 kişi, Aile/Strateji, 45-60 dk)
+- Monopoly (2-6 kişi, Strateji/Aile, 60-120 dk)
+- UNO (2-10 kişi, Parti/Hızlı/Aile, 15-30 dk)
+- Catan (3-4 kişi, Strateji, 60-90 dk; 2 kişilik resmî varyant "Traders & Barbarians" paketinde veya özel 2 kişilik senaryolarda bulunur)
+- Tabu (4-10+ kişi, Parti/Hızlı, 30-45 dk)
+- Jenga (2-8 kişi, Hızlı/Parti/Aile, 10-20 dk)
+- Dixit (3-8 kişi, Aile/Parti, 30-45 dk)
+- Codenames (4-8+ kişi, Parti/Strateji, 15-30 dk)
+- Scrabble (2-4 kişi, Aile/Strateji, 45-60 dk)
+- Satranç ve diğer klasik masa/kart oyunları hakkında da yardımcı olabilirsin.
+
+Türkçe yazım ve noktalama kurallarına dikkat et.
+```
+
+## AI Bardak Analizi İstemi (`POST /api/mug-analyze`)
+
+```text
+Play ProBiz kafesinde bardak tasarımı yapan misafir için kısa Türkçe öneri JSON'u üret:
+Bardak rengi: {cup_color}, Baskı stili: {print_style}, Evren: {universe}, Özel yazı: {custom_slogan}.
+Yalnızca şu JSON anahtarlarını döndür:
+{"bardak_slogani":"","fotograf_yorumu":"","baski_kalite_ve_yerlesim_onerisi":"","uyumlu_icecek_onerisi":"","hazirlik_suresi_notu":""}
+```
+````
+
+**Sonuç notu:** Bu sürüm kuralları modelin genel bilgisinden yanıtlıyordu, menü ve fiyat bilmiyordu ve canlıda olmayan eski Python sunucusuna bağlıydı. Final aşamasında İstem 16–18 ile bilgi dosyasına dayanan, uydurmayan ve CRM'e rezervasyon yazan asistan olarak yeniden kuruldu.
+
+---
+
+## İSTEM 07 · Mobil uygulama + CRM ana istemi
+Parça: Mobil / CRM   Araç: Google Antigravity (Gemini)   Dönem: vize aşaması   Etiket: [ORİJİNAL · CO-STAR DIŞI]
+
+Bu istem gerçekten kullanıldı ama CO-STAR biçiminde yazılmadı. Önce CO-STAR karşılığı, ardından kelimesi kelimesine orijinal metin veriliyor.
+
+### CO-STAR karşılığı
+
+**C — Context (Bağlam):**
+Play ProBiz markasını tek şubeden çok şubeye (`branch_id`) ölçeklenebilen, sıfır sabit iş kurallı ve gerçek zamanlı senkronize iki parçalı bir dijital kafe platformuna dönüştürme planı.
+
+**O — Objective (Amaç):**
+Müşteri Mobil Uygulaması (5 sekmeli alt bar: Ana Sayfa, Menü, Bardağa Baskı, Rezervasyon, Profil + marka logolu kırılan Şans Kurabiyesi) ile Rol Bazlı (Süper Admin, Şube Müdürü, Barista Tablet Modu) Canlı CRM & Operasyon Panelini ortak 14 tablolu veritabanı üzerinde gerçek zamanlı çalıştırmak.
+
+**S — Style (Biçim):**
+E-ticaret/pazaryeri ve QR öğelerinden tamamen arındırılmış, Play ProBiz HTML referans tasarımına ve resmi logosuna ("PB" kısaltması olmadan) sadık butik tasarım.
+
+**T — Tone (Üslup):**
+Operasyonel olarak net, müşteri tarafında sıcak ve oyunlaştırılmış.
+
+**A — Audience (Kitle):**
+Kafe müşterileri, tezgah başındaki baristalar, şube müdürleri ve marka kurucuları.
+
+**R — Response (Çıktı):**
+Ortak veritabanı şeması, gerçek zamanlı API/WebSocket katmanı, mobil arayüz, CRM paneli ve uçtan uca demo verileri.
+
+### Orijinal metin (kelimesi kelimesine)
+
+````text
+# Kafe Mobil Uygulama + Canlı CRM & Operasyon Paneli — Uçtan Uca Master Prompt
+
+Kullanım Notu: Bu promptu geliştirici ekibe veya AI geliştirme aracına verirken referans HTML dosyanı ve resmi marka logonu ekle. Tüm iş kuralları (çalışma saatleri, menü, baskı ayarları, şans kurabiyesi oranları, şube bilgileri) koda sabitlenmek yerine CRM Ayarları üzerinden dinamik yönetilecek şekilde kurgulanmıştır.
+
+## 1. Proje Özeti ve Mimari Vizyon
+
+Tek bir butik kafe markası için birbiriyle gerçek zamanlı (real-time) çalışan iki parçalı bir ürün geliştirilecek:
+
+- **Müşteri Mobil Uygulaması:** E-ticaret / pazaryeri hissinden uzak; dijital menü, kişiye özel bardağa fotoğraf baskısı, markaya özel şans kurabiyesi, rezervasyon ve üyelik deneyimi sunan butik kafe uygulaması.
+- **Canlı CRM & Kafe Operasyon Paneli (Web + Tablet Uyumlu):** Müşteri 360° profillerini, canlı bardağa baskı istasyonunu, rezervasyonları, şans kurabiyesi ödül/olasılık havuzunu, dijital menüyü ve bildirim otomasyonlarını yöneten çalışan operasyon paneli.
+
+### Startup & Ölçeklenme İlkeleri
+- **Tek Marka, Çoklu Şubeye Hazır (`branch_id`):** İlk aşamada tek şube ile başlayacak olsa da tüm veri tabanı, menü stokları, baskı kuyruğu, rezervasyonlar ve raporlar şube bazlı (`branch_id`) tasarlanacak. Yeni şube eklendiğinde kod değişikliği gerekmeden çalışacak.
+- **Sıfır Sabit İş Kuralı (Tam Parametrik Yapı):** Çalışma saatleri, baskı ücreti/durumu, şans kurabiyesi ödülleri/oranları, rezervasyon onay modu gibi kararlar koda gömülmeyecek; CRM'deki Ayarlar panelinden anlık değiştirilebilecek.
+- **Gelecek Faza Hazır Altyapı (QR Uyumlu):** Bu fazda QR arayüzleri olmayacak; ancak müşteri kimliği, baskı teslim kodu ve hediye kullanım kodları benzersiz token/kod yapısıyla üretilecek ki sonraki fazda QR okutma zahmetsizce eklenebilsin.
+
+## 2. Marka Kimliği, Görsel Dil ve Zorunlu Kaldırmalar
+
+### Tasarım ve Marka Kuralları
+- **Referans Tasarım:** Mevcut tasarımın e-ticaret / pazaryeri (Trendyol vb.) hissiyatı tamamen kaldırılacak. Renk paleti, tipografi, kart dili, boşluk kullanımı ve genel atmosfer için ekteki HTML dosyası birebir referans alınacak.
+- **Açılış (Splash / Intro) Ekranı:** Mevcut açılış ekranı ve animasyonu aynen korunacak.
+- **Logo Güncellemesi:** Uygulama ve CRM genelinde geçen tüm "PB" metinleri / kısaltmaları tamamen kaldırılacak; yerine ekteki resmi marka logosu (açık/koyu zemine uyumlu oranlı şekilde) yerleştirilecek.
+
+### Kesinlikle Kaldırılacak Özellikler
+- **QR Sistemi:** Tüm QR butonları, sekmeleri ve okutma ekranları şimdilik tamamen kaldırılacak (navigasyon QR olmadan dengeli ve simetrik düzenlenecek).
+- **Sepet ve "Sepete Ekle":** Tüm "Sepete Ekle" butonları, sepet ikonları, adet sayaçları ve e-ticaret ödeme/sepet ekranları tamamen kaldırılacak.
+
+## 3. Müşteri Mobil Uygulaması — Ekranlar ve Akışlar
+
+### Navigasyon Yapısı
+Sade, tek elle kullanıma uygun 5 sekmeli alt bar: **Ana Sayfa | Menü | Bardağa Baskı | Rezervasyon | Profil** (Şans Kurabiyesi, Ana Sayfa'da öne çıkan interaktif bir deneyim kartı olarak konumlandırılır ve tek dokunuşla açılır.)
+
+### 3.1. Ana Sayfa
+- Kişiselleştirilmiş karşılama (giriş yapmışsa kullanıcı adıyla).
+- Aktif bir Bardağa Baskı siparişi varsa üstte canlı durum takip kartı ve teslim kodu (ör. `#4829`).
+- Şans Kurabiyesi öne çıkan interaktif giriş kartı (günlük/dönemlik hakkı varsa canlı vurgu, yoksa kalan süre sayacı).
+- CRM'den seçilen "Öne Çıkan / İmza Ürünler" ve hızlı rezervasyon kısayolu.
+
+### 3.2. Dijital Menü (Eski "Store" Bölümü)
+- E-ticaret vitrini yerine şık, editoryal bir dijital kafe menüsü deneyimi.
+- CRM'den yönetilen dinamik kategoriler (ör. Sıcak Kahveler, Soğuk İçecekler, İmza İçecekler, Tatlılar, Kafe Ürünleri).
+- Her ürün kartında: yüksek kaliteli görsel, ürün adı, kısa açıklama, fiyat, alerjen/diyet etiketleri (vegan, laktozsuz, glutensiz).
+- CRM'den "Tükendi" işaretlenen ürünler anlık olarak soluk/tükendi etiketiyle görünür.
+- Pazaryeri rozetleri ve "Sepete Ekle" butonu kesinlikle yoktur; kullanıcı ürünleri rahatça inceleyip detayını açabilir ve favorileyebilir.
+
+### 3.3. Bardağa Baskı (Kişiye Özel Fotoğraf Baskısı)
+- Fotoğraf Yükleme: Galeriden fotoğraf seçme veya kamerayla anlık çekme.
+- Canlı Bardak Önizlemesi: Yüklenen görselin kafe bardağı mockup'ı üzerinde konumlandırılması (yakınlaştırma, kaydırma, ortalama).
+- Parametrik Sipariş Seçenekleri: CRM ayarlarına göre opsiyonel olarak bardak boyu/içecek notu veya ücret/kasa ödeme bilgisi gösterilir. Sepet yoktur; tek tıkla "Baskı Siparişi Ver" ile tamamlanır.
+- Teslim Kodu & Canlı Takip:
+  - Sipariş oluştuğu anda kullanıcıya benzersiz ve büyük puntolu bir teslim kodu (ör. `#4829`) verilir ve profiline kaydedilir.
+  - Canlı durum çubuğu: `Sipariş Alındı → Hazırlanıyor → Teslimata Hazır → Teslim Edildi`.
+  - Barista CRM'den durumu "Hazır" yaptığında kullanıcıya anlık push + uygulama içi bildirim gider: `"Bardağın hazır! #4829 kodunu göstererek teslim alabilirsin."`
+  - CRM'den baskı istasyonu geçici olarak duraklatıldıysa kullanıcıya şık bir bilgilendirme mesajı gösterilir.
+
+### 3.4. Şans Kurabiyesi (Marka Logolu & Kırılma Animasyonlu)
+- Kurabiye görseli kesinlikle standart emoji/ikon olmayacak; ekteki marka logomuzdaki kurabiye/form tasarımına birebir uyumlu özel illüstrasyon/vektör kullanılacak.
+- Etkileşim: Kullanıcı kurabiyeye dokunduğunda (veya kaydırdığında) kurabiye tam ortadan ikiye kırılma animasyonuyla (akıcı ayrılma, hafif kırıntı/parıltı efekti) açılır.
+- Ödül Çıkışı: Kırılan kurabiyenin içinden CRM'deki olasılık havuzuna göre belirlenen hediye / ödül kağıdı çıkar (ör. ücretsiz filtre kahve, %15 indirim, ücretsiz bardak baskısı, tatlı ikramı veya özel şans mesajı).
+- Ödül Kullanımı: Kazanılan ödül benzersiz tek kullanımlık kod ve son kullanma tarihiyle kullanıcının `Profil → Ödüllerim` sekmesine kaydedilir. Kullanıcı kafede kodu göstererek ödülünü kullanır; personel CRM'den onayladığında ödül "Kullanıldı" olarak güncellenir.
+- Oynama sıklığı (ör. günde 1 / haftada 1) CRM ayarlarından dinamik çekilir.
+
+### 3.5. Rezervasyon
+- Şube seçimi (tek şubeyse otomatik seçili), tarih, saat slotu, kişi sayısı, opsiyonel alan tercihi (CRM'de tanımlıysa) ve müşteri notu.
+- Kafenin çalışma saatleri ve saatlik kapasitesi CRM'den dinamik gelir; dolu veya kapalı saatler seçilemez.
+- CRM ayarına göre rezervasyon otomatik onaylanır veya "Onay Bekliyor" durumunda düşer; onay/değişiklik olduğunda kullanıcıya bildirim gider.
+- Kullanıcı mevcut rezervasyonlarını görebilir ve iptal edebilir.
+
+### 3.6. Hesap / Giriş ve Profil
+- E-posta / telefon ile kayıt ve giriş (KVKK ve bildirim izni onay kutuları kayıtlı tutulur).
+- Profil ekranında 4 net alan:
+  1. Aktif & Geçmiş Bardak Baskılarım (teslim kodları ve durumlarıyla)
+  2. Şans Kurabiyesi Ödüllerim (aktif tek kullanımlık kodlar + kullanılan/süresi dolanlar)
+  3. Rezervasyonlarım
+  4. Hesap Bilgileri & Bildirim Tercihleri (doğum günü alanı dahil — CRM doğum günü otomasyonu için)
+
+## 4. Canlı CRM & Kafe Operasyon Paneli — Roller ve Modüller
+
+Web tabanlı, masaüstü (yönetici) ve tablet (barista/tezgah) ekranlarına tam uyumlu modern bir yönetim paneli geliştirilecek.
+
+### 4.1. Rol Bazlı Yetkilendirme (RBAC)
+- **Süper Admin (Kurucu / Merkez):** Tüm şubeler, tüm analitikler, müşteri veritabanı, kampanya/kurabiye oranları, toplu bildirim, menü fiyatları, personel/rol yönetimi, sistem ayarları ve işlem logları.
+- **Şube Müdürü:** Kendi şubesindeki rezervasyonlar, baskı kuyruğu, menü anlık stok ("Tükendi"), ödül kod doğrulama, müşteri notları ve şube günlük özetleri.
+- **Barista / Baskı İstasyonu (Tablet Modu):** Sadece dikkati dağıtmayan büyük butonlu operasyon ekranları — Canlı Bardağa Baskı Kuyruğu, Teslim Kodu Doğrulama ve Hediye Kodu Kullanım (Redeem) ekranları. Müşteri listesini veya toplu verileri göremez.
+
+### 4.2. Yönetici Dashboard & Analitik
+- Üstte şube filtresi (Tüm Şubeler veya tekil şube).
+- Anlık KPI kartları: Bugünkü baskı adedi, bekleyen teslimler, bugünkü rezervasyon (adet & toplam kişi), yeni üye sayısı, kırılan kurabiye ve kafede kullanılan hediye adedi.
+- Grafikler: Saatlik baskı/rezervasyon yoğunluğu, ortalama baskı hazırlama süresi, tekrar gelen müşteri oranı (retention), ödül kullanım dönüşüm oranı, en çok görüntülenen menü ürünleri.
+- Raporların CSV / Excel dışa aktarımı.
+
+### 4.3. Canlı Bardağa Baskı İstasyonu (Gerçek Zamanlı Operasyon)
+- Yeni baskı siparişi geldiğinde anlık WebSocket/Realtime güncelleme + sesli/görsel uyarı.
+- Kanban veya sıralı kuyruk kolonları: `Yeni Geldi | Hazırlanıyor | Teslimata Hazır | Teslim Edildi`.
+- Her sipariş kartında: Teslim Kodu (büyük ve belirgin), müşteri adı, sipariş saati, geçen süre sayacı, yüklenen fotoğrafın önizlemesi ve "Baskıya Hazır Görseli İndir / Yazdır" butonu.
+- Tek tıkla durum geçişi: "Hazırlandı & Bildirim Gönder" / "İptal / Reddet".
+- Üstte hızlı "Teslim Kodu Ara / Doğrula" kutusu ve "Baskı İstasyonunu Geçici Duraklat" anahtarı.
+
+### 4.4. Müşteri 360° Yönetimi ve Segmentasyon
+- Aranabilir, filtrelenebilir müşteri listesi, Müşteri 360° Detay Kartı, Birleşik Aktivite Zaman Tüneli, Personel Etiketleri & Notları, manuel hediye / ekstra kurabiye hakkı tanımlama.
+- Otomatik Dinamik Segmentler: Yeni Üyeler, Müdavimler (son 30 günde 3+ işlem), Uyuyan Müşteriler (30+ gündür pasif), Doğum Günü Yaklaşanlar, Kullanılmamış Ödülü Olanlar.
+
+### 4.5. Rezervasyon & Kapasite Yönetimi
+- Günlük zaman çizelgesi ve takvim görünümü; tek tıkla Onayla, Reddet, Masaya Alındı (Check-in), Tamamlandı, Gelmedi (No-show) aksiyonları.
+- Şube bazlı çalışma saatleri, slot aralığı (ör. 30 dk), saatlik maksimum kişi/masa kapasitesi ve özel gün kapatma ayarları.
+
+### 4.6. Şans Kurabiyesi & Ödül Yönetimi
+- Ödül Havuzu (CRUD), toplam olasılık yüzdesi göstergesi (%100 kontrolü), oynama kuralları ve tek tıkla Hızlı Ödül Kodu Doğrulama (Redeem — çift kullanım engelli).
+
+### 4.7. Dijital Menü Yönetimi (CMS)
+- Kategori ekleme/düzenleme/sıralama, ürün ekleme/düzenleme ve şube bazlı tek tıkla "Tükendi / Stokta" anahtarı.
+
+### 4.8. Bildirim & Pazarlama Otomasyonu
+- 5 otomatik tetikleyici (baskı hazır, rezervasyon onay/2 saat kala hatırlatma, ödül bitmeden 48 saat önce, doğum günü + ekstra kurabiye, 30 gün pasif "Seni Özledik"), manuel segment kampanyası ve açılma istatistikleri.
+
+### 4.9. Geri Bildirim & İşlem Logları (Audit Log)
+- 1–5 yıldız memnuniyet puanları (`≤3` yıldızda uyarı + telafi ödülü) ve personel işlem logları (Audit Log).
+
+### 4.10. Dinamik Startup & Şube Ayarları
+- Şube bilgileri, bardağa baskı kuralları, rezervasyon onay modu ve şans kurabiyesi kırma sıklığı.
+
+## 5. Ortak Veri Modeli (Temel Tablolar)
+- `branches`, `users`, `staff_users`, `menu_categories`, `menu_items`, `branch_menu_stock`, `cup_print_orders`, `fortune_rewards`, `user_rewards`, `reservations`, `feedbacks`, `notifications`, `app_settings`, `audit_logs`
+
+## 6. Teslimat ve Demo Hazırlık Kriterleri
+- Seed veriler: 1 aktif pilot şube + 3 örnek rol hesabı (Süper Admin, Şube Müdürü, Barista), 12–15 menü ürünü, 5–6 şans kurabiyesi ödülü (toplam ağırlık %100), 8–10 müşteri profili, aktif baskı siparişleri ve rezervasyonlar.
+- Uçtan uca canlı senkronizasyon test senaryolarının tamamı çalışır olmalıdır.
+````
+
+**Sonuç notu:** Bu istemden `mobil-prototip/` klasöründeki tek dosyalık mobil uygulama prototipi üretildi. Çok şubeli, rol bazlı CRM planı ders kapsamını aştığı için final aşamasında uygulanmadı. CRM, final yönergesine göre web sitesiyle aynı veritabanını kullanan tek şubeli bir panel olarak İstem 12–15'te yeniden yazıldı.
 
 ---
 
