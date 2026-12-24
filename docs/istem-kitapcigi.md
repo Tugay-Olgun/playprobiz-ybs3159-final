@@ -41,6 +41,7 @@ Kitapçığın dürüst ve izlenebilir olması için her istem şu etiketlerden 
 | 16 | Yapay zekâ asistanı "Kural Kurabiyesi": bilgi dosyası, üç LLM görevi, sunucu fonksiyonu | Yapay zekâ uygulaması | Claude | [ORİJİNAL] |
 | 17 | Kural Kurabiyesi arayüzü, Windows masaüstü uygulaması ve web sitesi entegrasyonu | Yapay zekâ uygulaması / Web | Claude | [ORİJİNAL] |
 | 18 | Canlıda bulunan engel: Akıllı Uygulama Denetimi → yüklenebilir web uygulaması (PWA) | Yapay zekâ uygulaması | Claude | [ORİJİNAL] |
+| 19 | README'nin 7 zorunlu maddesi, mimari belgesi, ER diyagramı görseli ve CRM demo hesabı | Bütünlük / Belgeler | Claude | [ORİJİNAL] |
 
 > Aşama 1 istemlerinin tam metinleri ve CO-STAR karşılıkları sonraki güncellemede bu dosyaya eklenecektir. Şimdilik kaynak dosyalar: `istem-arsivi-antigravity/01_…05_*.md`.
 
@@ -513,3 +514,40 @@ Asistanı bilgisayarına kurmak isteyen öğrenciler ve uygulamayı kendi bilgis
 **Sonuç notu:** Claude kullanıcıya Akıllı Uygulama Denetimi'ni kapatmayı önermedi, çünkü kapatma geri alınamıyor; bunun yerine engeli hiç tetiklemeyen bir kurulum yolu ekledi. Böylece asistan artık üç biçimde kullanılabiliyor: sitedeki panel, tarayıcıdan "uygulama olarak yükle" (önerilen) ve Electron kurulum dosyası (denetimin kapalı ya da değerlendirme modunda olduğu bilgisayarlar için). Otomatik tarayıcı testinde (Chrome'un geliştirici protokolü) manifest hatasız okundu, sayfa için yükleme engeli raporlanmadı, service worker etkinleşti, çevrimdışı açılış ve hata mesajı çalıştı, `/api/` önbelleğe alınmadı; site panelindeki düğme asistanı yeni sekmede açtı: 12/12. Önceki testler de yeniden geçti (arayüz 18/18, sunucu 31/31).
 
 **Canlı test (23.12.2026):** Push sonrası Vercel yeniden yayınladı. Tugay, Akıllı Uygulama Denetimi açık olan Windows 11 bilgisayarında Brave ile `https://playprobiz.vercel.app/asistan/index.html?yukle=1` adresini açıp uygulamayı yükledi: masaüstünde "Kural Kurabiyesi · Play ProBiz Asistanı" kısayolu 🍪 ikonuyla oluştu, görev çubuğunda da kendi ikonuyla göründü. Uygulama kendi penceresinde (adres çubuğu olmadan) açıldı; "UNO Cheesecake ne kadar?" → "175 ₺". Ekran görüntüleri: `docs/ekran-goruntuleri/kural-kurabiyesi-masaustu-ikon.png`, `docs/ekran-goruntuleri/kural-kurabiyesi-uygulama.png` (README'de `ai-app/README.md`).
+
+---
+
+## İSTEM 19 · README'nin 7 zorunlu maddesi, mimari belgesi, ER diyagramı görseli ve CRM demo hesabı
+Parça: Bütünlük / Belgeler   Araç: Claude   Tarih: 24.12.2026   Etiket: [ORİJİNAL]
+
+**C — Context (Bağlam):**
+Üç parça da canlıda çalışıyor (site, CRM, Kural Kurabiyesi). Yönergenin "Repo düzeni ve README" satırı (4 puan) README'de 7 madde istiyor: start-up adı, logosu ve tek cümlelik tanımı; canlı site, CRM ve video linki; ana sayfa (masaüstü + mobil), CRM ve yapay zekâ uygulaması ekran görüntüleri; kullanılan teknolojiler ve neden seçildikleri; çalıştırma adımları; test için CRM giriş bilgisi (gerçek şifre değil, demo hesap); ekip üyeleri ve kimin neyi yaptığı. Örnek klasör yapısında ayrıca `docs/mimari.md` ve `database/er-diagram.png` var. README şu an geliştirme aşaması notu taşıyor ve bu maddelerin çoğu eksik. Yönerge gerçek kişilerin adının, telefonunun ve e-postasının repoda olmamasını istiyor.
+
+**O — Objective (Amaç):**
+1. README'yi 7 maddeyi sırayla karşılayacak biçimde baştan yaz: logo ve tek cümlelik tanım, bağlantılar tablosu (site, CRM, asistan, iki masaüstü kurulum yolu, video), ekran görüntüleri, klasör yapısı ve kayıt akışı, teknoloji tablosu (her biri için bir cümlelik gerekçe), 1-2-3 diye çalıştırma adımları, demo CRM hesabı, ekip tablosu.
+2. Ana sayfanın masaüstü (1440 px) ve mobil (390 px) görüntülerini, CRM'in yönetici paneli, rezervasyonlar ve RFM analizi görüntülerini al. Görüntülerde gerçek kişi adı ya da telefonu olmasın.
+3. `docs/mimari.md`: parçaların bağlantısını gösteren bir Mermaid akış diyagramı, veri akışları tablosu ve tasarım gerekçeleri.
+4. `docs/er-diyagrami.md` içindeki Mermaid koduyla `database/er-diagram.png` görselini üret.
+5. Hoca için yalnızca bu projeye ait bir CRM demo hesabının nasıl açılacağını adım adım anlat; şifre ekip üyelerinin gerçek şifrelerinden farklı olsun.
+
+**S — Style (Biçim):**
+Markdown; GitHub'da düzgün görünen tablolar ve göreli bağlantılar. Görseller `docs/ekran-goruntuleri/` klasöründe; fotoğraf benzeri görseller JPEG, arayüz görüntüleri PNG.
+
+**T — Tone (Üslup):**
+Kısa, açık, hocanın hızlıca tarayabileceği biçimde; abartısız.
+
+**A — Audience (Kitle):**
+Projeyi değerlendirecek ders hocası ve repoyu ilk kez açan biri.
+
+**R — Response (Çıktı):**
+`README.md`, `docs/mimari.md`, `docs/er-diyagrami.md` (PNG bağlantısı), `database/er-diagram.png`, `docs/ekran-goruntuleri/{ana-sayfa-masaustu.jpg, ana-sayfa-mobil.jpg, crm-yonetici-paneli.png, crm-rezervasyonlar.png, crm-analitik.png}`.
+
+**Kabul kriterleri:**
+- README'de 7 maddenin her biri ayrı bir bölüm olarak var ve bütün bağlantılar çalışıyor.
+- Ekran görüntülerinde gerçek kişi adı, telefonu ya da e-postası yok.
+- Mermaid diyagramları hatasız çiziliyor.
+- Demo hesapla CRM'e girilebiliyor; demo hesap olmayan bir kullanıcı veri göremiyor.
+
+**Sonuç notu:** Ekran görüntüleri canlı siteyle aynı kodu ve aynı sabit seed'li sentetik veriyi kullanan yerel test ortamında alındı. Test veritabanında ekip üyesinin adıyla açılmış eski bir test kaydı ekranda görünüyordu; görüntüden önce bu kayıt "Web Test Kaydı" olarak yeniden adlandırıldı. İki Mermaid diyagramı da `mermaid-cli` ile çizdirilerek sözdizimi doğrulandı; ER diyagramı aynı yolla PNG'ye çevrildi. "Kimin neyi yaptığı" bölümü ekipten alınan bilgiyle doldurulacak.
+
+**Canlı test:** _(demo hesap açıldıktan sonra doldurulacak)_

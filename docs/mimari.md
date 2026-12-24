@@ -1,0 +1,63 @@
+# Mimari · Parçalar birbirine nasıl bağlı?
+
+Play ProBiz üç parçadan oluşur: **web sitesi**, **CRM** ve **yapay zekâ uygulaması**. Üçü de **tek bir veritabanını** (Supabase / PostgreSQL) kullanır. Gizli anahtarlar yalnızca sunucuda, Vercel ortam değişkenlerinde durur.
+
+```mermaid
+flowchart LR
+    subgraph Ziyaretçi
+        S["🌐 Web sitesi<br/>playprobiz.vercel.app<br/>(website/)"]
+        A["🍪 Kural Kurabiyesi<br/>site paneli · PWA · Electron<br/>(ai-app/src/renderer)"]
+    end
+    subgraph Vercel["Vercel sunucu fonksiyonları (api/)"]
+        R["/api/reservation"]
+        C["/api/contact"]
+        K["/api/asistan"]
+    end
+    subgraph Dış servisler
+        G["Google Gemini API"]
+        M["Resend (e-posta)"]
+    end
+    DB[("Supabase PostgreSQL<br/>13 tablo · RLS")]
+    CRM["📊 CRM paneli<br/>playprobiz-crm.vercel.app<br/>(crm/)"]
+    Y["👩‍💼 Yönetici"]
+
+    S -- "rezervasyon formu" --> R
+    S -- "Bize Ulaşın formu" --> C
+    A -- "soru · öneri · taslak" --> K
+    A -- "onaylanan taslak<br/>channel: ai-asistan" --> R
+    K -- "bilgi dosyası + istem<br/>JSON şemalı yanıt" --> G
+    R -- "service role · RPC" --> DB
+    C -- "service role · RPC" --> DB
+    R -- "bildirim" --> M
+    C -- "bildirim" --> M
+    M -- "e-posta" --> Y
+    Y -- "giriş (Supabase Auth)" --> CRM
+    CRM -- "publishable key + oturum<br/>RLS: yalnızca crm_admins" --> DB
+```
+
+## Veri akışları
+
+| Akış | Yol | Güvenlik |
+|---|---|---|
+| **Rezervasyon (site)** | `rezervasyon.html` → `POST /api/reservation` → `create_web_reservation()` → `customers` + `reservations` (+ `consents`) → Resend ile ekibe e-posta | Sunucuda alan temizleme, honeypot, IP başına hız sınırı; veritabanı fonksiyonu saat, kişi ve tarih kurallarını tekrar kontrol eder. Kayıt `is_synthetic = false` |
+| **Rezervasyon (asistan)** | Asistanın "Masa ayırt" sekmesi → kullanıcı taslağı onaylar → `POST /api/reservation` (`channel: "ai-asistan"`) | Aynı kurallar; ad, telefon ve e-posta sohbetten değil, formdan gelir |
+| **Bize Ulaşın** | `iletisim.html` → `POST /api/contact` → `create_web_contact()` → `customers` + `tickets` → Resend ile ekibe e-posta (`reply_to` müşteri) | Aynı koruma katmanları |
+| **Asistan yanıtı** | Arayüz → `POST /api/asistan` → sistem istemi (`ai-app/src/prompts/`) + bilgi dosyası (`ai-app/src/knowledge/`) → Gemini (JSON şeması) → **sunucuda doğrulama** → arayüz | Anahtar yalnızca Vercel'de. Katalog dışı ürün ve oyun atılır, fiyat ve toplam katalogdan hesaplanır, rezervasyon kuralları kontrol edilir, bilinmeyen soruda iletişim bilgisi eklenir |
+| **CRM okuma / yazma** | Tarayıcı → Supabase (publishable key + kullanıcı oturumu) → görünümler (`v_*`) ve fonksiyonlar (`crm_*`) | RLS: yalnızca `crm_admins` tablosundaki kullanıcı veri görür; destek kaydı değişiklikleri tetikleyiciyle günlüklenir |
+
+## Neden böyle?
+
+- **Tek veritabanı:** Sitede yapılan kayıt, CRM sayfası yenilenince görünür. Gerçek ve sentetik kayıtlar `is_synthetic` sütunuyla ayrılır.
+- **Yazma yalnızca sunucudan:** Ziyaretçi tarayıcısı veritabanına doğrudan yazamaz. Formlar sunucu fonksiyonlarından geçer; secret key tarayıcıya hiç inmez.
+- **Yapay zekâ çıktısına güvenmemek:** Model yalnızca öneri üretir; fiyat, toplam ve kurallar sunucuda katalogdan ve veritabanı kurallarından kontrol edilir.
+- **Tek arayüz, üç kanal:** Asistan arayüzü tek bir kaynak koddan (`ai-app/src/renderer`) site paneline, yüklenebilir web uygulamasına (PWA) ve Electron masaüstü uygulamasına dağıtılır.
+
+## Yayın
+
+| Proje | Vercel ayarı | Ortam değişkenleri |
+|---|---|---|
+| Web sitesi + API | Kök dizin, `outputDirectory: website`, derlemede `ai-app/scripts/site-kopyala.mjs` | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `GEMINI_API_KEY` (isteğe bağlı `GEMINI_MODEL`) |
+| CRM | Root Directory = `crm` | Yok (publishable key `crm/src/config.js` içinde; gizli değildir) |
+| Windows kurulum dosyası | GitHub Actions (`.github/workflows/ai-app-windows.yml`) → Releases | Yok |
+
+Veritabanı ayrıntıları: [`database/README.md`](../database/README.md) · ER diyagramı: [`er-diyagrami.md`](er-diyagrami.md) · KPI tanımları: [`kpi-tanimlari.md`](kpi-tanimlari.md)

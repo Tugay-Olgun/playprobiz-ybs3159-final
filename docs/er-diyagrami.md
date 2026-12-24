@@ -1,5 +1,7 @@
 # Play ProBiz — Varlık-İlişki (ER) Diyagramı
 
+> Görsel (PNG) hâli: [`database/er-diagram.png`](../database/er-diagram.png). Aşağıdaki Mermaid kodundan üretilmiştir; GitHub bu kodu sayfada da çizer.
+
 Kaynak: `database/01_schema.sql` (İstem 10). GitHub bu diyagramı otomatik olarak çizer.
 
 ```mermaid
