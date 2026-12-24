@@ -548,6 +548,6 @@ Projeyi değerlendirecek ders hocası ve repoyu ilk kez açan biri.
 - Mermaid diyagramları hatasız çiziliyor.
 - Demo hesapla CRM'e girilebiliyor; demo hesap olmayan bir kullanıcı veri göremiyor.
 
-**Sonuç notu:** Ekran görüntüleri canlı siteyle aynı kodu ve aynı sabit seed'li sentetik veriyi kullanan yerel test ortamında alındı. Test veritabanında ekip üyesinin adıyla açılmış eski bir test kaydı ekranda görünüyordu; görüntüden önce bu kayıt "Web Test Kaydı" olarak yeniden adlandırıldı. İki Mermaid diyagramı da `mermaid-cli` ile çizdirilerek sözdizimi doğrulandı; ER diyagramı aynı yolla PNG'ye çevrildi. "Kimin neyi yaptığı" bölümü ekipten alınan bilgiyle doldurulacak.
+**Sonuç notu:** Ekran görüntüleri canlı siteyle aynı kodu ve aynı sabit seed'li sentetik veriyi kullanan yerel test ortamında alındı. Test veritabanında ekip üyesinin adıyla açılmış eski bir test kaydı ekranda görünüyordu; görüntüden önce bu kayıt "Web Test Kaydı" olarak yeniden adlandırıldı. İki Mermaid diyagramı da `mermaid-cli` ile çizdirilerek sözdizimi doğrulandı; ER diyagramı aynı yolla PNG'ye çevrildi. "Kimin neyi yaptığı" bölümü ekipten alınan bilgiyle dolduruldu. Repo GitHub'da herkese açık (Public).
 
-**Canlı test:** _(demo hesap açıldıktan sonra doldurulacak)_
+**Canlı test (24.12.2026):** Supabase Authentication'da `demo@playprobiz.com` kullanıcısı "Auto Confirm User" ile açıldı ve `crm_admins` tablosuna "Demo Hesap (Değerlendirme)" adıyla, `personel` rolüyle eklendi; tabloda yalnızca iki satır var (ekibin yönetici hesabı ve demo hesap). Gizli pencerede demo bilgileriyle https://playprobiz-crm.vercel.app adresine giriş yapıldı; yönetici paneli açıldı ve oturum "Demo Hesap (Değerlendirme)" olarak göründü. README GitHub'da herkese açık repoda 7 maddesiyle yayında.

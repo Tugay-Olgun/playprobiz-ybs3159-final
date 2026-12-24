@@ -121,9 +121,9 @@ Canlı yayın kurulumu adım adım: [`docs/kurulum-vercel-resend.md`](docs/kurul
 
 | Üye | Rol | Projede yaptıkları |
 |---|---|---|
-| **Ayça Bekçi** | Kurucu ortak · Menü, Etkinlik & Topluluk | _doldurulacak_ |
-| **Tugay Olgun** | Kurucu ortak · Operasyon & Teknoloji | _doldurulacak_ |
-| **Buse Naz Yürek** | Kurucu ortak · Marka & Deneyim Tasarımı | _doldurulacak_ |
+| **Ayça Bekçi** | Kurucu ortak · Menü, Etkinlik & Topluluk | Genel görsel iyileştirmeler; yapay zekâ araçlarına verilen istemlerin (CO-STAR) hazırlanması |
+| **Tugay Olgun** | Kurucu ortak · Operasyon & Teknoloji | Teknik altyapı: veritabanı (Supabase), CRM paneli, sunucu fonksiyonları, yapay zekâ asistanının yayını, GitHub ve Vercel kurulumu |
+| **Buse Naz Yürek** | Kurucu ortak · Marka & Deneyim Tasarımı | Web sitesinin arayüzü ve genel tasarımı |
 
 Bütün istemler, sonuç notları ve canlı test sonuçları: [`docs/istem-kitapcigi.md`](docs/istem-kitapcigi.md)
 
