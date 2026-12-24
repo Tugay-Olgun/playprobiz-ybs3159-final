@@ -2596,11 +2596,20 @@
   function updateClubNavUI() {
     const footerBtn = document.getElementById("footerClubBtn");
     if (!footerBtn) return;
-    if (state.currentUser) {
-      footerBtn.textContent = `👑 ${state.currentUser.nickname || state.currentUser.full_name.split(" ")[0]} (${state.currentUser.points} P)`;
-    } else {
-      footerBtn.textContent = "👑 Üye Ol";
-    }
+    // Üst menünün en sağındaki Club düğmesi: giriş yapılmamışsa "Giriş Yap / Kaydol", yapılmışsa "Profilim".
+    // Düğmedeki profil ikonu (SVG) korunur; yalnızca .nav-club-label metni değişir.
+    const user = state.currentUser;
+    const text = user ? "Profilim" : "Giriş Yap / Kaydol";
+    const label = footerBtn.querySelector(".nav-club-label");
+    if (label) label.textContent = text;
+    else footerBtn.textContent = text;
+    const name = user ? user.nickname || String(user.full_name || "").split(" ")[0] : "";
+    footerBtn.setAttribute(
+      "aria-label",
+      user ? `Play ProBiz Club: ${name} profilim, ${user.points} puan` : "Play ProBiz Club: giriş yap veya kaydol"
+    );
+    footerBtn.title = user ? `${name} · ${user.points} Club puanı` : "Play ProBiz Club'a giriş yap ya da kaydol";
+    footerBtn.classList.toggle("is-member", Boolean(user));
   }
 
   async function redeemReward(rewardId) {

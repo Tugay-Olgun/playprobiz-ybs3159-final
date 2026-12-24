@@ -3,12 +3,17 @@ import { escapeHtml } from "./clean.js";
 
 const RESEND_URL = "https://api.resend.com/emails";
 
-export async function sendTeamEmail({ subject, rows, message, replyTo }) {
+export async function sendTeamEmail({ subject, rows, message, replyTo, senderName }) {
   const apiKey = process.env.RESEND_API_KEY;
   const to = process.env.CONTACT_TO_EMAIL;
   if (!apiKey || !to) return false;
 
-  const from = process.env.RESEND_FROM || "Play ProBiz <onboarding@resend.dev>";
+  // Gelen kutusunda kimin yazdığı ilk bakışta görünsün: "Play ProBiz · Ad Soyad <onboarding@resend.dev>".
+  // Adres değişmez (yalnızca görünen ad); müşterinin adresi reply_to olarak eklenir.
+  const baseFrom = process.env.RESEND_FROM || "Play ProBiz <onboarding@resend.dev>";
+  const safeName = String(senderName || "").replace(/[<>"\r\n,;:\\]/g, " ").replace(/\s+/g, " ").trim().slice(0, 60);
+  const m = baseFrom.match(/^\s*(.*?)\s*<([^>]+)>\s*$/);
+  const from = safeName && m ? `${m[1] || "Play ProBiz"} · ${safeName} <${m[2]}>` : baseFrom;
   const tableRows = rows
     .filter(([, v]) => v !== undefined && v !== null && v !== "")
     .map(

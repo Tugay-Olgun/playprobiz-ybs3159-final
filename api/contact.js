@@ -64,7 +64,8 @@ export default async function handler(req, res) {
       ["Kampanya izni", payload.marketingConsent ? "Var" : "Yok"]
     ],
     message: payload.message,
-    replyTo: payload.email
+    replyTo: payload.email,
+    senderName: payload.name
   });
 
   return send(res, 200, { ok: true, ticketNo: data.code, emailSent });

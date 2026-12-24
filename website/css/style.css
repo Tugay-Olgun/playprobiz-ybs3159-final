@@ -4473,32 +4473,32 @@ body.dialog-open { overflow: hidden; }
 @media (max-width: 980px) { .kk-page { grid-template-columns: 1fr; } .kk-embed { height: 640px; } }
 
 /* --------------------------------------------------------------------------
-   ÜST MENÜ DÜZENLEMESİ — Mağaza bağlantısı ve ikincil "Üye Ol" düğmesi
+   ÜST MENÜ DÜZENLEMESİ — Sadeleştirilmiş menü ve sağda ikincil Club düğmesi
    -------------------------------------------------------------------------- */
 .navbar-inner {
   max-width: 1400px;
-  padding: 0 var(--space-4);
-  gap: var(--space-3);
+  padding: 0 var(--space-5);
+  gap: var(--space-4);
 }
 .navbar nav {
   min-width: 0;
 }
 .nav-links {
-  gap: var(--space-1);
+  gap: var(--space-2);
 }
 .nav-link {
-  padding: 8px 10px;
-  font-size: 0.83rem;
+  padding: 8px 13px;
+  font-size: 0.86rem;
 }
 .nav-cta-item {
   margin-left: var(--space-2);
 }
 .nav-cta-item + .nav-cta-item {
-  margin-left: var(--space-1);
+  margin-left: var(--space-2);
 }
 .nav-cta.btn {
-  padding: 9px 15px;
-  font-size: 0.85rem;
+  padding: 9px 16px;
+  font-size: 0.86rem;
   white-space: nowrap;
 }
 .nav-cta.btn:focus-visible {
@@ -4509,6 +4509,7 @@ body.dialog-open { overflow: hidden; }
   background: transparent;
   color: var(--text-main);
   border: 1px solid var(--border-strong);
+  gap: 7px;
 }
 .nav-club-btn.btn-ghost:hover:not(:disabled) {
   background: var(--bg-surface);
@@ -4516,26 +4517,35 @@ body.dialog-open { overflow: hidden; }
   color: var(--text-main);
   transform: translateY(-1px);
 }
+.nav-club-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  display: inline-block;
+}
+.nav-club-label {
+  line-height: 1.1;
+}
 
 @media (max-width: 1360px) {
   .navbar-inner {
-    padding: 0 var(--space-3);
-    gap: var(--space-2);
+    padding: 0 var(--space-4);
+    gap: var(--space-3);
   }
   .nav-links {
-    gap: 2px;
+    gap: var(--space-1);
   }
   .nav-link {
-    padding: 7px 8px;
-    font-size: 0.80rem;
-    gap: 4px;
+    padding: 8px 11px;
+    font-size: 0.84rem;
   }
-  .nav-cta-item {
+  .nav-cta-item,
+  .nav-cta-item + .nav-cta-item {
     margin-left: var(--space-1);
   }
   .nav-cta.btn {
-    padding: 8px 12px;
-    font-size: 0.82rem;
+    padding: 8px 14px;
+    font-size: 0.84rem;
   }
 }
 

@@ -83,7 +83,8 @@ export default async function handler(req, res) {
       ["Durum", "Beklemede — CRM'den onaylayın"]
     ],
     message: payload.notes,
-    replyTo: payload.email || undefined
+    replyTo: payload.email || undefined,
+    senderName: payload.fullName
   });
 
   return send(res, 200, { ok: true, code: data.code, reservationAt: data.reservationAt, emailSent });
