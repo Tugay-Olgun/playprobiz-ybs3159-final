@@ -10,7 +10,7 @@ import { generateJson, LlmError } from "./_lib/gemini.js";
 const GOREVLER = ["sohbet", "oneri", "rezervasyon"];
 const KONULAR = ["menu", "saat", "rezervasyon", "oyun-kurali", "oyun-onerisi", "etkinlik", "club", "magaza", "iletisim", "bardak", "diger"];
 const YONLENDIRME = ["yok", "rezervasyon", "oneri", "iletisim", "menu", "oyunlar"];
-const ILETISIM = "Bize +90 (266) 714 00 42 numarasından ya da https://playprobiz.vercel.app/iletisim.html adresindeki Bize Ulaşın formundan ulaşabilirsin.";
+const ILETISIM = "Bize merhaba@playprobiz.com adresinden ya da https://playprobiz.vercel.app/iletisim.html adresindeki Bize Ulaşın formundan ulaşabilirsin.";
 const MAX_MESAJ = 10;
 const MAX_UZUNLUK = 600;
 
@@ -190,7 +190,6 @@ export default async function handler(req, res) {
     const odak = text(body.odakOyun, 30).toLowerCase();
     const o = k.oyunBySlug.get(odak);
     if (o) ek = `Kullanıcının seçtiği odak oyun: ${o.ad}. Soru belirsizse bu oyunla ilgili olduğunu varsay.`;
-    else if (odak === "satranc") ek = "Kullanıcının seçtiği odak oyun: Satranç.";
   }
   if (gorev === "rezervasyon" && body.taslak && typeof body.taslak === "object") {
     ek = `Şu ana kadarki taslak (kullanıcı formda düzenlemiş olabilir): ${JSON.stringify({
@@ -214,13 +213,13 @@ export default async function handler(req, res) {
 
   if (gorev === "sohbet") {
     const biliniyor = raw.biliniyor !== false;
-    if (!biliniyor && !/714 00 42|iletisim\.html|Bize Ulaşın/i.test(cevap)) cevap += " " + ILETISIM;
+    if (!biliniyor && !/merhaba@playprobiz\.com|iletisim\.html|Bize Ulaşın/i.test(cevap)) cevap += " " + ILETISIM;
     const odak = text(raw.odak_oyun, 30).toLowerCase();
     return send(res, 200, {
       ok: true, gorev, cevap, biliniyor,
       konu: KONULAR.includes(raw.konu) ? raw.konu : "diger",
       yonlendirme: YONLENDIRME.includes(raw.yonlendirme) ? raw.yonlendirme : "yok",
-      odakOyun: k.oyunBySlug.has(odak) || odak === "satranc" ? odak : ""
+      odakOyun: k.oyunBySlug.has(odak) ? odak : ""
     });
   }
   if (gorev === "oneri") {

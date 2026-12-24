@@ -79,16 +79,16 @@
   // 6. Kutu Oyunları Kataloğu (Özgün Sanat Yönetimli 1344x756 WebP Görseller)
   const GAMES_DATA = [
     {
-      id: "paramanya",
-      name: "Paramanya",
-      mood: "Küresel Rekabet",
-      players: ["2", "3-4"],
-      playerLabel: "2-4 Kişi",
-      categories: ["Aile", "Strateji"],
-      duration: "45-60 dk",
-      image: "assets/game_paramanya.webp",
-      imageSm: "assets/game_paramanya-sm.webp",
-      desc: "Dünyanın ikonik şehirlerini fethet, simge yapılar kur ve rakiplerini kira stratejisiyle şaşırt!"
+      id: "entrika",
+      name: "Entrika",
+      mood: "Kalabalık Masa Partisi",
+      players: ["5+"],
+      playerLabel: "5-10 Kişi",
+      categories: ["Parti"],
+      duration: "15-30 dk",
+      image: "assets/game_entrika.webp",
+      imageSm: "assets/game_entrika-sm.webp",
+      desc: "5–10 kişilik kalabalık masalar için tempolu bir parti oyunu: kim kiminle, kim kime karşı? Sohbet, tahmin ve bol kahkaha!"
     },
     {
       id: "monopoly",
@@ -196,7 +196,7 @@
       ribbon: "Dışı çıtır, içi yumuşak",
       price: "155 ₺",
       hot: true,
-      pairing: "Tabu veya Paramanya",
+      pairing: "Tabu veya Entrika",
       image: "assets/c_chimney.webp",
       desc: "Sıcak, çıtır dışı ve yumuşacık içiyle klasikleşmiş bir lezzet; taze tarçın, vanilyalı krema ve akışkan çikolata sosla."
     },
@@ -269,7 +269,7 @@
       ribbon: "Critical hit!",
       price: "175 ₺",
       hot: true,
-      pairing: "Paramanya veya Catan",
+      pairing: "Entrika veya Catan",
       image: "assets/c_dnd.webp",
       imageSm: "assets/c_dnd-sm.webp",
       desc: "Zorlu bir macera, tatlı bir ödül; kaşığı daldırdığında akan sıcak akışkan bitter çikolata volkanı."
@@ -317,19 +317,19 @@
   ];
 
   const HOT_DRINKS = [
-    { id: "hd_turk", name: "Türk Kahvesi", desc: "Orta kavrum geleneksel bakır cezvede, lokum eşliğinde", price: "75 ₺", pairing: "Scrabble veya Monopoly" },
-    { id: "hd_latte", name: "Latte / Cappuccino", desc: "3. nesil espresso ve kadifemsi taze süt köpüğü", price: "105 ₺", pairing: "Catan veya Dixit" },
-    { id: "hd_filtre", name: "Filtre Kahve", desc: "Günlük taze demlenen aromatik single-origin çekirdek", price: "90 ₺", pairing: "Strateji Oyunları" },
-    { id: "hd_sicakcik", name: "Sıcak Çikolata", desc: "Gerçek Belçika bitter çikolatası ve krem şanti", price: "115 ₺", pairing: "Hogwarts Brownie ile" },
-    { id: "hd_cay", name: "Demleme Rize Çayı", desc: "Taze dem, ince belli bardakta sınırsız sohbet eşlikçisi", price: "45 ₺", pairing: "Tüm Kutu Oyunları" }
+    { id: "hd_cay", name: "Çay", desc: "Taze demlenmiş çay, ince belli bardakta sohbetin eşlikçisi", price: "45 ₺", pairing: "Tüm Kutu Oyunları" },
+    { id: "hd_turk", name: "Türk Kahvesi", desc: "Geleneksel cezvede pişirilir, lokum eşliğinde servis edilir", price: "110 ₺", pairing: "Scrabble veya Monopoly" },
+    { id: "hd_filtre", name: "Filtre Kahve", desc: "Günlük taze demlenen aromatik kahve", price: "130 ₺", pairing: "Strateji Oyunları" },
+    { id: "hd_latte", name: "Latte", desc: "Espresso ve kadifemsi taze süt köpüğü", price: "145 ₺", pairing: "Catan veya Dixit" },
+    { id: "hd_sicakcik", name: "Sıcak Çikolata", desc: "Yoğun bitter çikolata ve krem şanti", price: "145 ₺", pairing: "Hogwarts Brownie ile" }
   ];
 
   const COLD_DRINKS = [
-    { id: "cd_icelatte", name: "Buzlu Karamel Latte", desc: "Çift shot espresso, soğuk süt ve el yapımı karamel sos", price: "120 ₺", pairing: "Monopoly veya Paramanya" },
-    { id: "cd_berry", name: "Mor Neon Berry Milkshake", desc: "Yaban mersini, böğürtlen ve vanilyalı dondurma — kafe imzası!", price: "135 ₺", pairing: "UNO veya Tabu" },
-    { id: "cd_limonata", name: "Ev Yapımı Naneli Limonata", desc: "Taze sıkılmış limon, bahçe nanesi ve kırık buz", price: "95 ₺", pairing: "Jenga veya Codenames" },
-    { id: "cd_hibiscus", name: "Soğuk Hibiskus Çayı", desc: "Ferahlatıcı kırmızı meyve ve hibiskus demlemesi", price: "100 ₺", pairing: "Dixit" },
-    { id: "cd_mocha", name: "Iced White Mocha", desc: "Beyaz çikolata soslu ferahlatıcı soğuk espresso", price: "125 ₺", pairing: "Catan" }
+    { id: "cd_icelatte", name: "Ice Latte", desc: "Espresso, soğuk süt ve buz", price: "150 ₺", pairing: "Monopoly veya Entrika" },
+    { id: "cd_americano", name: "Ice Americano", desc: "Espresso, soğuk su ve buz; sade ve ferahlatıcı", price: "135 ₺", pairing: "Codenames veya Catan" },
+    { id: "cd_berry", name: "Milkshake", desc: "Dondurma ve süt ile hazırlanan yoğun kıvamlı milkshake", price: "175 ₺", pairing: "UNO veya Tabu" },
+    { id: "cd_kutu", name: "Kutu İçecekler", desc: "Gazlı içecekler, meyve suları ve soğuk çay seçenekleri", price: "75 ₺", pairing: "Tüm Kutu Oyunları" },
+    { id: "cd_su", name: "Su (500 ml)", desc: "Soğuk içme suyu", price: "25 ₺", pairing: "Tüm Kutu Oyunları" }
   ];
 
   // 10. Mağaza Ürünleri (Yalnızca Kafeye Özel Fiziksel Vitrin — Online Satış Yok)
@@ -410,7 +410,7 @@
     { label: "Tabu", sub: "Chimney Cake", game: "Tabu", dessert: "Chimney Cake", color: "#6D28D9", desc: "Süre daralırken çıtır sıcak baca tatlısıyla enerji topla!" },
     { label: "Jenga", sub: "Jenga Bites", game: "Jenga", dessert: "Jenga Cheesecake Bites", color: "#86198F", desc: "Dikkat! Hem kule hem tatlı lokmaları yıkılabilir!" },
     { label: "Dixit", sub: "Hogwarts Brownie", game: "Dixit", dessert: "Hogwarts Brownie", color: "#4C1D95", desc: "Masalsı kartlar ve sıcak altın kanatlı çikolata büyüsü!" },
-    { label: "Paramanya", sub: "D&D Lava Cake", game: "Paramanya", dessert: "D&D Lava Cake", color: "#A21CAF", desc: "Dünyayı yönetirken sıcak akan lava cake ile Critical Hit!" },
+    { label: "Entrika", sub: "D&D Lava Cake", game: "Entrika", dessert: "D&D Lava Cake", color: "#A21CAF", desc: "Masadaki entrikayı çözerken sıcak akan lava cake ile Critical Hit!" },
     { label: "Scrabble", sub: "Chess Cake", game: "Scrabble", dessert: "Chess Cake", color: "#3B0764", desc: "Zihin açıcı kelimeler ve dama desenli kusursuz çikolata!" }
   ];
 
@@ -3212,7 +3212,7 @@
     const e = {};
     if (p.fullName.length < 2) e.fullName = "Lütfen adınızı ve soyadınızı yazın.";
     if (p.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(p.email)) e.email = "E-posta adresi geçerli görünmüyor (ör. ad@ornek.com).";
-    if (!p.email && !p.phone) e.email = "Size ulaşabilmemiz için e-posta veya telefondan en az birini yazın.";
+    if (!p.email) e.email = "Size e-posta ile dönüş yapacağımız için e-posta adresinizi yazın.";
     if (p.phone && !/^[0-9+()\s-]{10,20}$/.test(p.phone)) e.phone = "Telefon numarası geçerli görünmüyor (ör. 0532 123 45 67).";
     const [min, max] = prefix === "evt" ? [6, 80] : [1, 14];
     if (!Number.isInteger(p.guests) || p.guests < min || p.guests > max) {
@@ -3375,7 +3375,7 @@
         showReservationStatus(
           prefix,
           "success",
-          `✅ Talebiniz alındı. Kayıt numaranız: <strong>${escapeHtml(record.code)}</strong>. ${isEvent ? "Etkinliğinizi" : "Masanızı"} onayladığımızda size telefon veya e-posta ile dönüş yapacağız.`
+          `✅ Talebiniz alındı. Kayıt numaranız: <strong>${escapeHtml(record.code)}</strong>. ${isEvent ? "Etkinliğinizi" : "Masanızı"} onayladığımızda size e-posta ile dönüş yapacağız.`
         );
         launchNeonConfetti(90);
         showToast(`🎉 Rezervasyon talebiniz alındı! Kod: ${record.code}`);
@@ -3395,7 +3395,7 @@
       showReservationStatus(
         prefix,
         "error",
-        `⚠️ Talebiniz şu anda gönderilemedi; sunucuya ulaşılamıyor. Lütfen biraz sonra tekrar deneyin ya da bizi <strong>+90 (266) 714 00 42</strong> numarasından arayın.`
+        `⚠️ Talebiniz şu anda gönderilemedi; sunucuya ulaşılamıyor. Lütfen biraz sonra tekrar deneyin ya da <a href="iletisim.html">Bize Ulaşın</a> formundan e-posta ile yazın.`
       );
     } finally {
       if (btn) {

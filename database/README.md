@@ -13,6 +13,7 @@ Web sitesi, CRM paneli ve yapay zekâ uygulaması **aynı veritabanını** kulla
 | `05_crm_ekranlar.sql` | CRM rezervasyon ve mesaj listelerinin görünümleri: `v_reservation_list`, `v_ticket_list` (İstem 13) |
 | `06_crm_musteri.sql` | Müşteri 360° fonksiyonu `crm_customer_360`, RFM özeti ve R × F ızgarası, kampanya hedef kitlesi (İstem 14) |
 | `07_performans.sql` | RLS yetki kontrolünü sorgu başına bire indirir, kampanya istatistiklerini hızlandırır, indeks ekler (İstem 15) |
+| `08_menu_oyun_guncelleme.sql` | Yeni içecek menüsü (5 sıcak + 5 soğuk), Paramanya → Entrika; menüden çıkan ürünler silinmez, pasif yapılır (İstem 21) |
 
 Betikler tekrar çalıştırılabilir: var olan veriyi silmez, kopya kayıt oluşturmaz. Sentetik veri betiği, sentetik veri zaten yüklüyse hiçbir şey yapmaz.
 
@@ -27,6 +28,7 @@ SQL Editor → **New query** → dosyanın tamamını yapıştır → **Run**. S
 5. `05_crm_ekranlar.sql`
 6. `06_crm_musteri.sql`
 7. `07_performans.sql`
+8. `08_menu_oyun_guncelleme.sql`
 
 Kontrol: Table Editor'da 13 tablo; `products` 28, `games` 9 satır; `customers` tablosunda 420 sentetik + siteden gelen gerçek müşteriler.
 

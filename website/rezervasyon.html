@@ -77,12 +77,12 @@
                 <p class="field-error" id="stdFullNameErr" hidden></p>
               </div>
               <div class="form-field">
-                <label for="stdEmail">E-posta Adresi <span class="field-optional">(e-posta veya telefondan biri zorunlu)</span></label>
+                <label for="stdEmail">E-posta Adresi *</label>
                 <input type="email" id="stdEmail" class="form-input" placeholder="E-posta adresinizi giriniz" autocomplete="email" maxlength="120" aria-describedby="stdEmailErr" />
                 <p class="field-error" id="stdEmailErr" hidden></p>
               </div>
               <div class="form-field">
-                <label for="stdPhone">Telefon Numarası</label>
+                <label for="stdPhone">Telefon Numarası <span class="field-optional">(isteğe bağlı)</span></label>
                 <input type="tel" id="stdPhone" class="form-input" placeholder="Telefon numaranızı giriniz" autocomplete="tel" maxlength="20" aria-describedby="stdPhoneErr" />
                 <p class="field-error" id="stdPhoneErr" hidden></p>
               </div>
@@ -161,7 +161,7 @@
                 <p class="field-error" id="evtFullNameErr" hidden></p>
               </div>
               <div class="form-field">
-                <label for="evtEmail">Yetkili E-posta Adresi <span class="field-optional">(e-posta veya telefondan biri zorunlu)</span></label>
+                <label for="evtEmail">Yetkili E-posta Adresi *</label>
                 <input type="email" id="evtEmail" class="form-input" placeholder="E-posta adresinizi giriniz" autocomplete="email" maxlength="120" aria-describedby="evtEmailErr" />
                 <p class="field-error" id="evtEmailErr" hidden></p>
               </div>
@@ -171,7 +171,7 @@
                 <p class="field-error" id="evtGuestsErr" hidden></p>
               </div>
               <div class="form-field">
-                <label for="evtPhone">İletişim Telefonu</label>
+                <label for="evtPhone">İletişim Telefonu <span class="field-optional">(isteğe bağlı)</span></label>
                 <input type="tel" id="evtPhone" class="form-input" placeholder="Telefon numaranızı giriniz" autocomplete="tel" maxlength="20" aria-describedby="evtPhoneErr" />
                 <p class="field-error" id="evtPhoneErr" hidden></p>
               </div>
@@ -237,7 +237,7 @@
               <ul style="padding-left:18px; color:var(--text-muted); font-size:0.9rem; display:flex; flex-direction:column; gap:8px;">
                 <li><strong>Masa ücreti kesinlikle yoktur.</strong> Kafemizde dilediğiniz kadar kutu oyunu oynayabilirsiniz.</li>
                 <li>Rezervasyon saatleri: hafta içi <strong>11:00–22:30</strong>, hafta sonu <strong>11:00–23:30</strong>. Talepler en az 1 saat önceden, en fazla 90 gün sonrası için alınır.</li>
-                <li>Talebiniz kayıt numarasıyla ekibimize ulaşır; masanızı onayladığımızda size telefon veya e-posta ile dönüş yaparız.</li>
+                <li>Talebiniz kayıt numarasıyla ekibimize ulaşır; masanızı onayladığımızda size e-posta ile dönüş yaparız.</li>
                 <li>Play ProBiz Club üyesiyseniz her rezervasyon talebinde hesabınıza <strong>+100 Club puanı</strong> eklenir.</li>
               </ul>
             </div>
@@ -292,7 +292,7 @@
         <div class="footer-col-title">İletişim &amp; Yasal</div>
         <ul class="footer-nav-list">
           <li style="font-size:0.84rem; color:var(--text-muted);">📍 Atatürk Cd. No: 42/B, Bandırma</li>
-          <li style="font-size:0.84rem; color:var(--text-muted);">📞 +90 (266) 714 00 42</li>
+          <li style="font-size:0.84rem;"><a class="footer-nav-link" href="iletisim.html">✉️ E-posta ile bize ulaşın</a></li>
           <li style="font-size:0.84rem; color:var(--text-muted);">📸 Instagram: <strong>@playprobiz</strong></li>
           <li><button type="button" class="footer-nav-link" data-legal="kvkk">KVKK Aydınlatma Metni</button></li>
           <li><button type="button" class="footer-nav-link" data-legal="privacy">Gizlilik Politikası</button></li>

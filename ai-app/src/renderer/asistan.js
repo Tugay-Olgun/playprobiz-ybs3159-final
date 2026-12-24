@@ -6,9 +6,9 @@
 
   const OYUNLAR = [
     ["catan", "Catan"], ["codenames", "Codenames"], ["dixit", "Dixit"], ["jenga", "Jenga"], ["monopoly", "Monopoly"],
-    ["paramanya", "Paramanya"], ["scrabble", "Scrabble"], ["tabu", "Tabu"], ["uno", "UNO"], ["satranc", "Satranç"]
+    ["entrika", "Entrika"], ["scrabble", "Scrabble"], ["tabu", "Tabu"], ["uno", "UNO"]
   ];
-  const OYUN_IKON = { catan: "🌾", codenames: "🕵️", dixit: "🎨", jenga: "🧱", monopoly: "🏦", paramanya: "💰", scrabble: "🔤", tabu: "🤐", uno: "🃏" };
+  const OYUN_IKON = { catan: "🌾", codenames: "🕵️", dixit: "🎨", jenga: "🧱", monopoly: "🏦", entrika: "🎭", scrabble: "🔤", tabu: "🤐", uno: "🃏" };
   const ILETISIM_URL = "https://playprobiz.vercel.app/iletisim.html";
   const MAX_GECMIS = 10;
 
@@ -49,7 +49,7 @@
       else { if (inList) { html += "</ul>"; inList = false; } html += `<p>${l}</p>`; }
     }
     if (inList) html += "</ul>";
-    return html.replace(/(\+90 \(266\) 714 00 42)/g, '<a href="tel:+902667140042">$1</a>');
+    return html.replace(/(merhaba@playprobiz\.com)/g, '<a href="mailto:$1">$1</a>');
   }
   function addMsg(log, who, html, extraClass = "") {
     const d = document.createElement("div");
@@ -224,7 +224,7 @@
   autoGrow(inR);
 
   const dOyun = $("#d-oyun");
-  for (const [, ad] of OYUNLAR.filter(([s]) => s !== "satranc")) dOyun.add(new Option(ad, ad));
+  for (const [, ad] of OYUNLAR) dOyun.add(new Option(ad, ad));
 
   function setTur(tur) {
     $("#d-tur").value = tur;
@@ -300,7 +300,7 @@
     };
     const yerel = [];
     if (!body.fullName) yerel.push(["fullName", "Ad soyad gerekli."]);
-    if (!body.phone && !body.email) yerel.push(["email", "Telefon ya da e-postadan en az biri gerekli."]);
+    if (!body.email) yerel.push(["email", "Sana e-posta ile dönüş yapacağımız için e-posta adresi gerekli."]);
     if (!body.date || !body.time || !body.guests) yerel.push(["date", "Tarih, saat ve kişi sayısını doldur."]);
     if (!body.kvkkConsent) yerel.push(["kvkkConsent", "Devam etmek için KVKK onayı gerekli."]);
     if (yerel.length) {
@@ -328,7 +328,7 @@
         <div class="big" aria-hidden="true">🎉</div>
         <strong>Talebin alındı!</strong>
         ${code ? `<div class="code">${esc(code)}</div>` : ""}
-        <p>Durum: <strong>onay bekliyor</strong>. Ekibimiz talebini kontrol edip sana dönecek. Rezervasyon kodunu not almayı unutma.</p>
+        <p>Durum: <strong>onay bekliyor</strong>. Ekibimiz talebini kontrol edip sana e-posta ile dönecek. Rezervasyon kodunu not almayı unutma.</p>
         <p>Club üyesiysen bu rezervasyon talebiyle hesabına +100 Club puanı eklenir. 💜</p>
         <button type="button" class="btn ghost" id="yeni-rez">Yeni rezervasyon</button>
       </div>`;

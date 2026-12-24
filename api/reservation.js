@@ -43,10 +43,15 @@ export default async function handler(req, res) {
     source: channel === "ai-asistan" ? "ai-app" : "web"
   };
 
+  // Dönüşler yalnızca e-posta ile yapıldığı için e-posta zorunludur (telefon isteğe bağlı).
+  if (!payload.email) {
+    return send(res, 422, { ok: false, errors: { email: "Size e-posta ile dönüş yapacağımız için e-posta adresinizi yazın." } });
+  }
+
   const supabase = getSupabase();
   if (!supabase) {
     console.error("SUPABASE_URL veya SUPABASE_SERVICE_ROLE_KEY tanımlı değil.");
-    return send(res, 500, { ok: false, message: "Sunucu yapılandırması eksik. Lütfen bizi telefonla arayın." });
+    return send(res, 500, { ok: false, message: "Sunucu yapılandırması eksik. Lütfen merhaba@playprobiz.com adresine e-posta ile yazın." });
   }
 
   const { data, error } = await supabase.rpc("create_web_reservation", { payload });

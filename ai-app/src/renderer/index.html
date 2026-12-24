@@ -103,7 +103,7 @@
 
       <form class="card form draft" id="draft" hidden novalidate>
         <h2>Rezervasyon taslağı</h2>
-        <p class="hint">Asistanın çıkardığı bilgileri kontrol et, iletişim bilgini ekle ve gönder. Talep ekibe <strong>beklemede</strong> olarak gider; ekip onaylayınca sana dönülür.</p>
+        <p class="hint">Asistanın çıkardığı bilgileri kontrol et, iletişim bilgini ekle ve gönder. Talep ekibe <strong>beklemede</strong> olarak gider; ekip onaylayınca sana <strong>e-posta</strong> ile dönülür.</p>
         <div class="grid2">
           <label>Tür
             <select name="reservationType" id="d-tur">
@@ -124,9 +124,9 @@
         </div>
         <div class="grid2">
           <label>Ad Soyad <input name="fullName" id="d-ad" maxlength="80" autocomplete="name" required></label>
-          <label>Telefon <input name="phone" id="d-tel" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx"></label>
+          <label>Telefon (isteğe bağlı) <input name="phone" id="d-tel" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx"></label>
         </div>
-        <label>E-posta <input type="email" name="email" id="d-eposta" maxlength="120" autocomplete="email"></label>
+        <label>E-posta * <input type="email" name="email" id="d-eposta" maxlength="120" autocomplete="email" required></label>
         <label>Not <textarea name="notes" id="d-not" rows="2" maxlength="500"></textarea></label>
         <label class="check"><input type="checkbox" name="kvkkConsent" id="d-kvkk" required> Rezervasyonumun işlenmesi için kişisel verilerimin kullanılmasını kabul ediyorum (KVKK).</label>
         <label class="check"><input type="checkbox" name="marketingConsent" id="d-izin"> Kampanya ve etkinliklerden e-postayla haberdar olmak istiyorum.</label>
@@ -137,7 +137,7 @@
       <div id="rez-sonuc" aria-live="polite"></div>
     </section>
 
-    <footer class="foot">Yanıtlar yapay zekâyla üretilir ve yalnızca Play ProBiz bilgi dosyasına dayanır. Emin olmadığın konularda <a href="https://playprobiz.vercel.app/iletisim.html" target="_blank" rel="noopener">bize ulaş</a> · +90 (266) 714 00 42</footer>
+    <footer class="foot">Yanıtlar yapay zekâyla üretilir ve yalnızca Play ProBiz bilgi dosyasına dayanır. Emin olmadığın konularda <a href="https://playprobiz.vercel.app/iletisim.html" target="_blank" rel="noopener">bize ulaş</a> · merhaba@playprobiz.com</footer>
   </div>
   <script src="asistan.js"></script>
 </body>

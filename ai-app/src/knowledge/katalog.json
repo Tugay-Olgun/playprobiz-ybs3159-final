@@ -9,7 +9,7 @@
    "fiyat": "155 ₺",
    "slogan": "Dışı çıtır, içi yumuşak",
    "aciklama": "Sıcak, çıtır dışı ve yumuşacık içiyle klasikleşmiş bir lezzet; taze tarçın, vanilyalı krema ve akışkan çikolata sosla.",
-   "oyun_eslesmesi": "Tabu veya Paramanya",
+   "oyun_eslesmesi": "Tabu veya Entrika",
    "sicak_servis": true
   },
   {
@@ -86,7 +86,7 @@
    "fiyat": "175 ₺",
    "slogan": "Critical hit!",
    "aciklama": "Zorlu bir macera, tatlı bir ödül; kaşığı daldırdığında akan sıcak akışkan bitter çikolata volkanı.",
-   "oyun_eslesmesi": "Paramanya veya Catan",
+   "oyun_eslesmesi": "Entrika veya Catan",
    "sicak_servis": true
   },
   {
@@ -134,109 +134,108 @@
    "sicak_servis": false
   },
   {
+   "id": "hd_cay",
+   "ad": "Çay",
+   "kategori": "sicak-icecek",
+   "fiyat_kurus": 4500,
+   "fiyat": "45 ₺",
+   "aciklama": "Taze demlenmiş çay, ince belli bardakta sohbetin eşlikçisi",
+   "oyun_eslesmesi": "Tüm Kutu Oyunları"
+  },
+  {
    "id": "hd_turk",
    "ad": "Türk Kahvesi",
    "kategori": "sicak-icecek",
-   "fiyat_kurus": 7500,
-   "fiyat": "75 ₺",
-   "aciklama": "Orta kavrum geleneksel bakır cezvede, lokum eşliğinde",
+   "fiyat_kurus": 11000,
+   "fiyat": "110 ₺",
+   "aciklama": "Geleneksel cezvede pişirilir, lokum eşliğinde servis edilir",
    "oyun_eslesmesi": "Scrabble veya Monopoly"
-  },
-  {
-   "id": "hd_latte",
-   "ad": "Latte / Cappuccino",
-   "kategori": "sicak-icecek",
-   "fiyat_kurus": 10500,
-   "fiyat": "105 ₺",
-   "aciklama": "3. nesil espresso ve kadifemsi taze süt köpüğü",
-   "oyun_eslesmesi": "Catan veya Dixit"
   },
   {
    "id": "hd_filtre",
    "ad": "Filtre Kahve",
    "kategori": "sicak-icecek",
-   "fiyat_kurus": 9000,
-   "fiyat": "90 ₺",
-   "aciklama": "Günlük taze demlenen aromatik single-origin çekirdek",
+   "fiyat_kurus": 13000,
+   "fiyat": "130 ₺",
+   "aciklama": "Günlük taze demlenen aromatik kahve",
    "oyun_eslesmesi": "Strateji Oyunları"
+  },
+  {
+   "id": "hd_latte",
+   "ad": "Latte",
+   "kategori": "sicak-icecek",
+   "fiyat_kurus": 14500,
+   "fiyat": "145 ₺",
+   "aciklama": "Espresso ve kadifemsi taze süt köpüğü",
+   "oyun_eslesmesi": "Catan veya Dixit"
   },
   {
    "id": "hd_sicakcik",
    "ad": "Sıcak Çikolata",
    "kategori": "sicak-icecek",
-   "fiyat_kurus": 11500,
-   "fiyat": "115 ₺",
-   "aciklama": "Gerçek Belçika bitter çikolatası ve krem şanti",
+   "fiyat_kurus": 14500,
+   "fiyat": "145 ₺",
+   "aciklama": "Yoğun bitter çikolata ve krem şanti",
    "oyun_eslesmesi": "Hogwarts Brownie ile"
   },
   {
-   "id": "hd_cay",
-   "ad": "Demleme Rize Çayı",
-   "kategori": "sicak-icecek",
-   "fiyat_kurus": 4500,
-   "fiyat": "45 ₺",
-   "aciklama": "Taze dem, ince belli bardakta sınırsız sohbet eşlikçisi",
-   "oyun_eslesmesi": "Tüm Kutu Oyunları"
-  },
-  {
    "id": "cd_icelatte",
-   "ad": "Buzlu Karamel Latte",
+   "ad": "Ice Latte",
    "kategori": "soguk-icecek",
-   "fiyat_kurus": 12000,
-   "fiyat": "120 ₺",
-   "aciklama": "Çift shot espresso, soğuk süt ve el yapımı karamel sos",
-   "oyun_eslesmesi": "Monopoly veya Paramanya"
+   "fiyat_kurus": 15000,
+   "fiyat": "150 ₺",
+   "aciklama": "Espresso, soğuk süt ve buz",
+   "oyun_eslesmesi": "Monopoly veya Entrika"
   },
   {
-   "id": "cd_berry",
-   "ad": "Mor Neon Berry Milkshake",
+   "id": "cd_americano",
+   "ad": "Ice Americano",
    "kategori": "soguk-icecek",
    "fiyat_kurus": 13500,
    "fiyat": "135 ₺",
-   "aciklama": "Yaban mersini, böğürtlen ve vanilyalı dondurma — kafe imzası!",
+   "aciklama": "Espresso, soğuk su ve buz; sade ve ferahlatıcı",
+   "oyun_eslesmesi": "Codenames veya Catan"
+  },
+  {
+   "id": "cd_berry",
+   "ad": "Milkshake",
+   "kategori": "soguk-icecek",
+   "fiyat_kurus": 17500,
+   "fiyat": "175 ₺",
+   "aciklama": "Dondurma ve süt ile hazırlanan yoğun kıvamlı milkshake",
    "oyun_eslesmesi": "UNO veya Tabu"
   },
   {
-   "id": "cd_limonata",
-   "ad": "Ev Yapımı Naneli Limonata",
+   "id": "cd_kutu",
+   "ad": "Kutu İçecekler",
    "kategori": "soguk-icecek",
-   "fiyat_kurus": 9500,
-   "fiyat": "95 ₺",
-   "aciklama": "Taze sıkılmış limon, bahçe nanesi ve kırık buz",
-   "oyun_eslesmesi": "Jenga veya Codenames"
+   "fiyat_kurus": 7500,
+   "fiyat": "75 ₺",
+   "aciklama": "Gazlı içecekler, meyve suları ve soğuk çay seçenekleri",
+   "oyun_eslesmesi": "Tüm Kutu Oyunları"
   },
   {
-   "id": "cd_hibiscus",
-   "ad": "Soğuk Hibiskus Çayı",
+   "id": "cd_su",
+   "ad": "Su (500 ml)",
    "kategori": "soguk-icecek",
-   "fiyat_kurus": 10000,
-   "fiyat": "100 ₺",
-   "aciklama": "Ferahlatıcı kırmızı meyve ve hibiskus demlemesi",
-   "oyun_eslesmesi": "Dixit"
-  },
-  {
-   "id": "cd_mocha",
-   "ad": "Iced White Mocha",
-   "kategori": "soguk-icecek",
-   "fiyat_kurus": 12500,
-   "fiyat": "125 ₺",
-   "aciklama": "Beyaz çikolata soslu ferahlatıcı soğuk espresso",
-   "oyun_eslesmesi": "Catan"
+   "fiyat_kurus": 2500,
+   "fiyat": "25 ₺",
+   "aciklama": "Soğuk içme suyu",
+   "oyun_eslesmesi": "Tüm Kutu Oyunları"
   }
  ],
  "oyunlar": [
   {
-   "slug": "paramanya",
-   "ad": "Paramanya",
-   "min_oyuncu": 2,
-   "max_oyuncu": 4,
-   "oyuncu": "2-4 Kişi",
+   "slug": "entrika",
+   "ad": "Entrika",
+   "min_oyuncu": 5,
+   "max_oyuncu": 10,
+   "oyuncu": "5-10 Kişi",
    "tur": [
-    "Aile",
-    "Strateji"
+    "Parti"
    ],
-   "sure": "45-60 dk",
-   "aciklama": "Dünyanın ikonik şehirlerini fethet, simge yapılar kur ve rakiplerini kira stratejisiyle şaşırt!"
+   "sure": "15-30 dk",
+   "aciklama": "5–10 kişilik kalabalık masalar için tempolu bir parti oyunu: kim kiminle, kim kime karşı? Sohbet, tahmin ve bol kahkaha!"
   },
   {
    "slug": "monopoly",

@@ -35,8 +35,8 @@
 - **İki kişi:** Temel oyun 3–4 kişiliktir. Resmî 2 kişilik varyant "Traders & Barbarians" genişlemesinde yer alır; kafedeki kutuda bu genişlemenin olup olmadığını bilmiyorsun.
 - **5–6 kişi:** Ayrı bir genişleme kutusu gerekir; kafede olup olmadığını bilmiyorsun.
 
-## Paramanya (2–4 kişi, 45–60 dk)
-- Sitedeki tanım: "Kendi imparatorluğunu kur, dünyayı yönet ve arkadaşlarınla kıyasıya rekabet et!" Aile ve strateji oyunu; Haftanın Favorisi.
+## Entrika (5–10 kişi, 15–30 dk)
+- Sitedeki tanım: kalabalık masalar için tempolu bir **parti oyunu**; Haftanın Favorisi.
 - **Ayrıntılı kurallar bu dosyada yok.** Kural sorulursa kutudaki kural kitapçığına bakılmasını ya da personelden yardım istenmesini söyle; uydurma.
 
 ## Tabu (4–10+ kişi, 30–45 dk)
@@ -70,10 +70,3 @@
 - Bir hamlede **7 taşın hepsini** kullanan **50 bonus puan** alır.
 - Sırada oyuncu harf değiştirebilir (o tur kelime yazmaz) ya da pas geçebilir.
 - Oyun sonunda elde kalan harflerin puanı oyuncunun skorundan düşülür.
-
-## Satranç (2 kişi)
-- Kafede satranç takımı olup olmadığını bilmiyorsun; kural sorularını yanıtlayabilirsin.
-- **Rok:** Şah ve rok yapılacak kale daha önce hiç oynamamışsa, aralarında taş yoksa, şah o anda **şah çekilmiş durumda değilse** ve şahın geçeceği ya da varacağı kare **tehdit altında değilse** yapılabilir.
-- **Geçerken alma (en passant):** İki kare ilerleyen piyon, rakip piyonun hemen yanına gelirse rakip onu **yalnızca bir sonraki hamlede** çapraz ilerleyerek alabilir.
-- **Terfi:** Son sıraya ulaşan piyon vezir, kale, fil ya da ata dönüştürülür.
-- **Pat:** Sırası gelen oyuncunun yasal hamlesi yoksa ve şahı tehdit altında değilse oyun berabere biter.

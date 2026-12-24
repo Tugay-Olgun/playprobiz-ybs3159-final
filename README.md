@@ -50,7 +50,7 @@ playprobiz-ybs3159-final/
 │   ├── contact.js          Bize Ulaşın formu → Supabase + ekibe e-posta
 │   └── asistan.js          yapay zekâ asistanı (Gemini) → bilgi dosyası + sunucuda doğrulama
 ├── database/           Ortak veritabanı (Supabase / PostgreSQL)
-│   ├── 01_schema.sql … 07_performans.sql   tablolar, ilişkiler, RLS, CRM görünümleri
+│   ├── 01_schema.sql … 08_menu_oyun_guncelleme.sql   tablolar, ilişkiler, RLS, CRM görünümleri, menü güncellemesi
 │   └── seed/03_sentetik_veri.sql            sabit seed'li sentetik veri
 ├── crm/                PARÇA 2 · CRM paneli (8 sayfa, ayrı Vercel projesi)
 ├── ai-app/             PARÇA 3 · Yapay zekâ uygulaması "Kural Kurabiyesi"
@@ -107,7 +107,7 @@ Bu hesap **yalnızca bu proje için oluşturulmuş bir demo hesabıdır**; ekip 
 Gerekenler: [Node.js 24](https://nodejs.org) ve ücretsiz [Supabase](https://supabase.com), [Vercel](https://vercel.com), [Resend](https://resend.com), [Google AI Studio](https://aistudio.google.com/apikey) hesapları.
 
 1. **Repoyu indirin:** GitHub'da **Code → Open with GitHub Desktop** (ya da `git clone https://github.com/Tugay-Olgun/playprobiz-ybs3159-final.git`).
-2. **Veritabanını kurun:** Supabase'de yeni bir proje açın. **SQL Editor**'da `database/` klasöründeki dosyaları sırayla çalıştırın: `01_schema.sql`, `02_katalog.sql`, `seed/03_sentetik_veri.sql`, `04_crm_analitik.sql`, `05_crm_ekranlar.sql`, `06_crm_musteri.sql`, `07_performans.sql`. Yönetici hesabı açma adımları: [`database/README.md`](database/README.md).
+2. **Veritabanını kurun:** Supabase'de yeni bir proje açın. **SQL Editor**'da `database/` klasöründeki dosyaları sırayla çalıştırın: `01_schema.sql`, `02_katalog.sql`, `seed/03_sentetik_veri.sql`, `04_crm_analitik.sql`, `05_crm_ekranlar.sql`, `06_crm_musteri.sql`, `07_performans.sql`, `08_menu_oyun_guncelleme.sql`. Yönetici hesabı açma adımları: [`database/README.md`](database/README.md).
 3. **Gizli bilgileri ekleyin:** `.env.example` dosyasının bir kopyasını `.env` adıyla oluşturun ve değerleri doldurun (Supabase URL ve secret key, Resend anahtarı, ekip e-postası, Gemini anahtarı). `.env` GitHub'a **yüklenmez**.
 4. **Paketleri kurun:** Proje klasöründe terminal açıp `npm install` yazın.
 5. **Asistan arayüzünü siteye kopyalayın:** `node ai-app/scripts/site-kopyala.mjs` (Vercel bunu yayında kendisi yapar).
