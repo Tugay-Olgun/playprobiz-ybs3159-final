@@ -329,7 +329,7 @@
         <strong>Talebin alındı!</strong>
         ${code ? `<div class="code">${esc(code)}</div>` : ""}
         <p>Durum: <strong>onay bekliyor</strong>. Ekibimiz talebini kontrol edip sana dönecek. Rezervasyon kodunu not almayı unutma.</p>
-        <p>Club üyesiysen bu rezervasyon onaylanınca +100 puan kazanırsın. 💜</p>
+        <p>Club üyesiysen bu rezervasyon talebiyle hesabına +100 Club puanı eklenir. 💜</p>
         <button type="button" class="btn ghost" id="yeni-rez">Yeni rezervasyon</button>
       </div>`;
     addMsg(logR, "bot", rich(`Talebin ekibe iletildi${code ? `: **${code}**` : ""}. Onaylanınca sana dönülecek. 🎲`));
