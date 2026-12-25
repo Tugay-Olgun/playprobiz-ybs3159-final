@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Bardak Stüdyosu — Play ProBiz</title>
+  <title>ProBiz Atölye — Play ProBiz</title>
   <meta name="description" content="Fotoğrafını yükle, oyun evrenini seç ve kafemizde basılacak hatıra karton bardağını canlı 3D önizlemeyle tasarla." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231B0B3B'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-size='36'%3E%F0%9F%8E%B2%3C/text%3E%3C/svg%3E" />
   <link rel="preload" href="assets/fonts/baloo-2-latin-ext-800-normal.woff2" as="font" type="font/woff2" crossorigin />
@@ -27,7 +27,7 @@
         <ul class="nav-links" id="navLinks">
           <li><a class="nav-link" href="oyunlar.html" data-nav="games">🎲 Oyunlar</a></li>
           <li><a class="nav-link" href="menu.html" data-nav="menu">🍰 Menü</a></li>
-          <li><a class="nav-link" href="bardak-studyosu.html" data-nav="mug-studio" aria-current="page">🥤 AI Bardak</a></li>
+          <li><a class="nav-link" href="bardak-studyosu.html" data-nav="mug-studio" aria-current="page">🥤 ProBiz Atölye</a></li>
           <li><a class="nav-link" href="magaza.html" data-nav="magaza">🛍️ Mağaza</a></li>
           <li><a class="nav-link" href="galeri.html" data-nav="gallery">📸 Galeri</a></li>
           <li class="nav-cta-item"><a class="btn btn-primary nav-cta" href="rezervasyon.html" data-nav="reservation">📅 Masa Ayırt</a></li>
@@ -43,48 +43,36 @@
 
   <main class="main-wrapper" id="ana-icerik" tabindex="-1">
     <!-- ====================================================================
-         4. SAYFA: AI BARDAK TASARLA (SOL SABİT ÖNİZLEME + SAĞ KAYAN SEÇENEKLER)
+         4. SAYFA: PROBİZ ATÖLYE (SOL SABİT ÖNİZLEME + SAĞ KAYAN SEÇENEKLER)
          ==================================================================== -->
-    <section class="page-section active" id="page-mug-studio" data-page-index="3" aria-label="AI Bardak Tasarla">
+    <section class="page-section active" id="page-mug-studio" data-page-index="3" aria-label="ProBiz Atölye">
       <div class="page-hero-banner hero--bardak">
         <div class="page-hero-main">
-          <span class="page-hero-icon" aria-hidden="true">🥤</span>
+          <span class="page-hero-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 7h14" />
+              <path d="M6.5 7 8 20a1 1 0 0 0 1 .9h6a1 1 0 0 0 1-.9L17.5 7" />
+              <path d="M7 7 8.2 4h7.6L17 7" />
+              <path d="M7.3 12.5h9.4" />
+            </svg>
+          </span>
           <div class="page-hero-copy">
             <span class="page-hero-eyebrow">Canlı 3D tasarım</span>
-            <h1>AI Karton Bardak Stüdyosu</h1>
+            <h1>ProBiz Atölye</h1>
           </div>
         </div>
         <div class="page-hero-actions">
-          <div class="cafe-exclusive-pill">✨ Yalnızca kafemize özel.</div>
+          <div class="cafe-exclusive-pill">Yalnızca kafemize özel.</div>
         </div>
       </div>
 
       <div class="studio-grid">
-        <!-- SOL SÜTUN (SABİT / STICKY): Canlı 3D Konik Karton Bardak Önizleme -->
+        <!-- SOL SÜTUN (SABİT / STICKY): Yalın Bardak Önizlemesi -->
         <div class="mug-preview-col">
-          <div class="glass-card studio-panel" style="gap:14px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-              <strong style="font-size:0.98rem;">🥤 Canlı Konik Karton Bardak Önizleme</strong>
-              <span class="tag" id="canvasStatusTag">Mor Neon • Siyah Kapak • Çerçeveli • 0°</span>
-            </div>
-
-            <div class="canvas-stage">
+          <div class="glass-card studio-panel studio-preview-panel">
+            <h2 class="studio-preview-title">Bardağınız böyle görünecek:</h2>
+            <div class="canvas-stage studio-canvas-stage">
               <canvas id="mugCanvas" width="560" height="460" aria-label="Kişiye özel fotoğraf baskılı kapaklı karton kahve bardağı önizlemesi"></canvas>
-
-              <div class="before-after-bar">
-                <button type="button" class="compare-toggle-btn" id="beforeAfterToggleBtn">
-                  🔄 Orijinal ↔ Evren Dönüşümü
-                </button>
-                <span class="source-badge source-cache" id="universeSourceBadge">📷 Orijinal Görünüm</span>
-              </div>
-
-              <div class="canvas-toolbar">
-                <label class="toggle-inline">
-                  <input type="checkbox" id="showSloganOnMug" checked />
-                  <span>Sloganı Kavisli Yazdır</span>
-                </label>
-                <button type="button" class="btn btn-primary btn-sm" id="downloadMugBtn">💾 Tasarımı PNG İndir</button>
-              </div>
             </div>
           </div>
         </div>
@@ -95,15 +83,21 @@
             <div>
               <div class="studio-step-title"><span class="step-num">1</span> Fotoğraf Yükle (JPG / PNG) veya Hazır Örnek Seç</div>
               <div class="upload-dropzone" id="uploadDropzone" tabindex="0" role="button" aria-label="Fotoğraf yüklemek için tıklayın veya sürükleyin">
-                <div style="font-size:1.85rem;">📸</div>
+                <div class="studio-upload-icon" aria-hidden="true">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="17 8 12 3 7 8" />
+                    <line x1="12" y1="3" x2="12" y2="15" />
+                  </svg>
+                </div>
                 <strong>Fotoğrafını buraya sürükle veya tıkla</strong>
                 <span>JPG / PNG / WebP desteklenir • Anlık bardak önizlemesi için kullanılır</span>
                 <input type="file" id="mugPhotoInput" accept="image/jpeg,image/png,image/webp" hidden />
               </div>
 
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px;">
-                <span style="font-size:0.82rem; color:var(--accent-soft); font-weight:700;">🎯 Hızlı Deneme Fotoğrafları:</span>
-                <button type="button" class="btn btn-ghost btn-sm" id="clearPhotoBtn" style="padding:5px 11px; font-size:0.78rem;">Fotoğrafı Kaldır</button>
+              <div class="studio-demo-header">
+                <span class="studio-demo-label">Hızlı Deneme Fotoğrafları</span>
+                <button type="button" class="btn btn-ghost btn-sm studio-inline-btn" id="clearPhotoBtn">Fotoğrafı Kaldır</button>
               </div>
               <div class="demo-photos-row" id="demoPhotosRow">
                 <button type="button" class="demo-photo-btn" data-demo="friends" data-src="assets/demo_friends.webp">
@@ -123,34 +117,48 @@
 
             <!-- ADIM 2: OYUN EVRENİ SEÇİCİ -->
             <div>
-              <div class="studio-step-title"><span class="step-num">2</span> 🌌 Oyun Evreni Stili Seç</div>
+              <div class="studio-step-title"><span class="step-num">2</span> Oyun Evreni Stili Seç</div>
               <div class="universe-grid" id="gameUniverseGroup" role="group" aria-label="Oyun evreni seçici">
                 <button type="button" class="universe-pill full-span active" data-universe="original">
-                  <span class="universe-icon">📷</span>
+                  <span class="universe-icon" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2" /><circle cx="12" cy="12" r="3.2" /></svg>
+                  </span>
                   <div><strong>Orijinal (Temasız)</strong><small>Fotoğrafını doğal haliyle konik karton bardağa yerleştir</small></div>
                 </button>
                 <button type="button" class="universe-pill" data-universe="hogwarts">
-                  <span class="universe-icon">🪄</span>
+                  <span class="universe-icon" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.1 5.9L20 11l-5.9 2.1L12 19l-2.1-5.9L4 11l5.9-2.1L12 3z" /></svg>
+                  </span>
                   <div><strong>Büyücü Okulu (Hogwarts)</strong><small>Büyülü ışıklar, altın parıltı ve şato atmosferi</small></div>
                 </button>
                 <button type="button" class="universe-pill" data-universe="monopoly">
-                  <span class="universe-icon">🎩</span>
+                  <span class="universe-icon" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18" /><path d="M5 20V8l7-4 7 4v12" /><path d="M9 12h2M13 12h2M9 16h2M13 16h2" /></svg>
+                  </span>
                   <div><strong>Monopoly Emlak Kralı</strong><small>Altın detaylar, klasik emlak ve lüks şehir stili</small></div>
                 </button>
                 <button type="button" class="universe-pill" data-universe="uno">
-                  <span class="universe-icon">⚡</span>
+                  <span class="universe-icon" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 4 14 12 14 11 22 20 10 12 10 13 2" /></svg>
+                  </span>
                   <div><strong>UNO Neon Aksiyon</strong><small>Neon sokak stili ve canlı renk geçişleri</small></div>
                 </button>
                 <button type="button" class="universe-pill" data-universe="catan">
-                  <span class="universe-icon">🌾</span>
+                  <span class="universe-icon" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2.5 20 7 20 17 12 21.5 4 17 4 7 12 2.5" /><path d="M12 2.5v19M4 7l16 10M20 7L4 17" opacity="0.45" /></svg>
+                  </span>
                   <div><strong>Catan Ada Kaşifi</strong><small>Gün batımı altın buğday ve altıgen ada tonları</small></div>
                 </button>
                 <button type="button" class="universe-pill" data-universe="space">
-                  <span class="universe-icon">🚀</span>
+                  <span class="universe-icon" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5" /><ellipse cx="12" cy="12" rx="10" ry="3.8" transform="rotate(-24 12 12)" /></svg>
+                  </span>
                   <div><strong>Uzay / Among Us Evreni</strong><small>Mor neon galaksi yıldızları ve kozmik derinlik</small></div>
                 </button>
                 <button type="button" class="universe-pill" data-universe="dnd">
-                  <span class="universe-icon">🐉</span>
+                  <span class="universe-icon" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 21 7.5 19 18 12 22 5 18 3 7.5 12 2" /><polygon points="12 6.5 17 15.5 7 15.5 12 6.5" /></svg>
+                  </span>
                   <div><strong>D&amp;D Fantastik Macera</strong><small>Parlayan D20 zar ve destansı fantezi atmosferi</small></div>
                 </button>
               </div>
@@ -159,7 +167,7 @@
             <!-- ADIM 3: KARTON BARDAK GÖVDE, KAPAK RENGİ & BASKI STİLİ -->
             <div>
               <div class="studio-step-title"><span class="step-num">3</span> Bardak Rengi, Kapak, Slogan &amp; Baskı Stili</div>
-              <div class="swatch-row" id="cupColorGroup" style="margin-bottom:8px;">
+              <div class="swatch-row studio-swatch-row" id="cupColorGroup">
                 <button type="button" class="swatch-btn" data-color="matte-black">
                   <span class="swatch-dot swatch-black"></span> Siyah Mat
                 </button>
@@ -170,7 +178,7 @@
                   <span class="swatch-dot swatch-purple"></span> Mor Neon
                 </button>
               </div>
-              <div class="swatch-row" id="lidColorGroup" style="margin-bottom:8px;">
+              <div class="swatch-row studio-swatch-row" id="lidColorGroup">
                 <button type="button" class="swatch-btn active" data-lid="black">
                   <span class="swatch-dot swatch-black"></span> Siyah Kapak
                 </button>
@@ -178,27 +186,34 @@
                   <span class="swatch-dot swatch-white"></span> Beyaz Kapak
                 </button>
               </div>
-              <div class="swatch-row" id="printStyleGroup" style="margin-bottom:12px;">
+              <div class="swatch-row studio-swatch-row studio-swatch-row--last" id="printStyleGroup">
                 <button type="button" class="swatch-btn" data-style="classic">Klasik</button>
                 <button type="button" class="swatch-btn active" data-style="framed">Çerçeveli</button>
                 <button type="button" class="swatch-btn" data-style="minimal">Minimal</button>
               </div>
-              <div class="form-field">
+              <div class="form-field studio-slogan-group">
                 <label for="mugCustomSloganInput">Bardak Üstü Özel Yazı (İsteğe Bağlı)</label>
                 <input type="text" id="mugCustomSloganInput" class="form-input" maxlength="38" placeholder="Bardağa yazılacak kısa metni giriniz" />
+                <label class="toggle-inline studio-slogan-toggle">
+                  <input type="checkbox" id="showSloganOnMug" checked />
+                  <span>Sloganı Kavisli Yazdır</span>
+                </label>
               </div>
             </div>
 
             <!-- ADIM 4: 3D AÇI, YAKINLAŞTIRMA & KONUM -->
             <div>
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                <div class="studio-step-title" style="margin-bottom:0;"><span class="step-num">4</span> 3D Açı, Yakınlaştırma &amp; Konum</div>
-                <button type="button" class="btn btn-ghost btn-sm" id="resetMugTransformBtn" style="padding:4px 10px; font-size:0.76rem;">Açıyı Sıfırla</button>
+              <div class="studio-step-header-row">
+                <div class="studio-step-title studio-step-title--flush"><span class="step-num">4</span> 3D Açı, Yakınlaştırma &amp; Konum</div>
+                <button type="button" class="btn btn-ghost btn-sm studio-inline-btn" id="resetMugTransformBtn">Açıyı Sıfırla</button>
               </div>
               <div class="mug-controls-box">
                 <div class="slider-row">
                   <div class="slider-header">
-                    <span>🔄 Bardağı Sağa / Sola Döndür</span>
+                    <span class="studio-slider-label">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8" /><polyline points="21 3 21 8 16 8" /></svg>
+                      Bardağı Sağa / Sola Döndür
+                    </span>
                     <span id="mugRotateVal">0°</span>
                   </div>
                   <input type="range" id="mugRotateSlider" class="neon-range" min="-35" max="35" value="0" step="1" />
@@ -206,7 +221,10 @@
 
                 <div class="slider-row">
                   <div class="slider-header">
-                    <span>🔍 Fotoğraf Yakınlaştırma</span>
+                    <span class="studio-slider-label">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><line x1="21" y1="21" x2="16.65" y2="16.65" /><line x1="11" y1="8" x2="11" y2="14" /><line x1="8" y1="11" x2="14" y2="11" /></svg>
+                      Fotoğraf Yakınlaştırma
+                    </span>
                     <span id="mugZoomVal">100%</span>
                   </div>
                   <input type="range" id="mugZoomSlider" class="neon-range" min="80" max="180" value="100" step="2" />
@@ -215,14 +233,20 @@
                 <div class="slider-dual-grid">
                   <div class="slider-row">
                     <div class="slider-header">
-                      <span>↔️ Yatay Konum</span>
+                      <span class="studio-slider-label">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="7 8 3 12 7 16" /><polyline points="17 8 21 12 17 16" /><line x1="3" y1="12" x2="21" y2="12" /></svg>
+                        Yatay Konum
+                      </span>
                       <span id="mugPanXVal">0</span>
                     </div>
                     <input type="range" id="mugPanXSlider" class="neon-range" min="-60" max="60" value="0" step="2" />
                   </div>
                   <div class="slider-row">
                     <div class="slider-header">
-                      <span>↕️ Dikey Konum</span>
+                      <span class="studio-slider-label">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="8 7 12 3 16 7" /><polyline points="8 17 12 21 16 17" /><line x1="12" y1="3" x2="12" y2="21" /></svg>
+                        Dikey Konum
+                      </span>
                       <span id="mugPanYVal">0</span>
                     </div>
                     <input type="range" id="mugPanYSlider" class="neon-range" min="-60" max="60" value="0" step="2" />
@@ -232,7 +256,9 @@
             </div>
 
             <div class="prep-warning-box" role="note">
-              <span style="font-size:1.3rem;">⏱️</span>
+              <span class="studio-prep-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><polyline points="12 7 12 12 15.5 14" /></svg>
+              </span>
               <div>
                 <strong>Kafe İçi Hazırlık Bilgisi:</strong> Kişiye özel fotoğraf baskılı hatıra bardakları yalnızca
                 Bandırma kafemizde hazırlanır ve baskı süreci nedeniyle ortalama +20–30 dakika gerektirir.
@@ -241,53 +267,66 @@
 
             <div class="studio-alert" id="studioAlert" role="status"></div>
 
-            <div style="display:flex; flex-direction:column; gap:10px;">
-              <button type="button" class="btn btn-universe-cta" id="transformUniverseBtn" style="width:100%; padding:15px 20px; font-size:0.95rem;">
-                <span id="transformBtnIcon">🌌</span>
+            <div class="studio-actions-stack">
+              <button type="button" class="btn btn-universe-cta studio-action-primary" id="transformUniverseBtn">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3z" /></svg>
                 <span id="transformBtnText">Evren Stiliyle Canlı Önizlemeyi Uygula</span>
               </button>
-              <button type="button" class="btn btn-secondary" id="analyzeMugBtn" style="width:100%; padding:12px 18px; font-size:0.89rem;">
-                <span id="analyzeBtnIcon">✨</span>
+              <button type="button" class="btn btn-secondary studio-action-secondary" id="analyzeMugBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
                 <span id="analyzeBtnText">Tasarım Yorumu &amp; Slogan Önerisi Al</span>
               </button>
+              <div class="studio-actions-utility">
+                <button type="button" class="compare-toggle-btn studio-utility-btn" id="beforeAfterToggleBtn">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9" /><path d="M3 11V9a4 4 0 0 1 4-4h14" /><polyline points="7 23 3 19 7 15" /><path d="M21 13v2a4 4 0 0 1-4 4H3" /></svg>
+                  <span>Orijinal / Evren Karşılaştır</span>
+                </button>
+                <button type="button" class="btn btn-primary btn-sm studio-utility-btn" id="downloadMugBtn">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
+                  <span>Tasarımı PNG İndir</span>
+                </button>
+              </div>
             </div>
           </div>
 
           <!-- Tasarım & Slogan Sonuç Kartı -->
           <div class="ai-result-card" id="aiResultCard">
             <div class="ai-result-header">
-              <strong style="font-size:1.02rem;">🤖 Bardak Tasarım Asistanı</strong>
+              <strong class="ai-result-title">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" /><path d="M9 9h6M9 13h6M9 17h4" /></svg>
+                Bardak Tasarım Asistanı
+              </strong>
               <span class="source-badge source-fallback" id="aiSourceBadge">Hazır</span>
             </div>
 
-            <div id="aiPlaceholderState" style="color:var(--text-muted); font-size:0.89rem; padding:6px 0;">
+            <div id="aiPlaceholderState" class="ai-placeholder-state">
               Fotoğrafını yükleyip renk, stil ve evren seçimlerini yaptıktan sonra tasarımını PNG olarak indirebilir
               veya kafemize geldiğinde barista ekibimizle birlikte hatıra bardağını bastırabilirsin.
             </div>
 
-            <div id="aiResultContent" style="display:none; flex-direction:column; gap:14px;">
-              <div id="aiNoticeLine" style="font-size:0.83rem; color:#E9D5FF; opacity:0.92;"></div>
+            <div id="aiResultContent" class="ai-result-content" style="display:none;">
+              <div id="aiNoticeLine" class="ai-notice-line"></div>
 
               <div class="slogan-highlight">
-                <small>✨ Önerilen Bardak Sloganı (Bardağa Kavisli Uygulandı)</small>
+                <small>Önerilen Bardak Sloganı (Bardağa Kavisli Uygulandı)</small>
                 <strong id="resSlogan"></strong>
               </div>
 
               <div class="ai-fields-grid">
                 <div class="ai-field-box">
-                  <h4>🖼️ Tasarım Yorumu</h4>
+                  <h4>Tasarım Yorumu</h4>
                   <p id="resComment"></p>
                 </div>
                 <div class="ai-field-box">
-                  <h4>📐 Yerleşim Önerisi</h4>
+                  <h4>Yerleşim Önerisi</h4>
                   <p id="resPlacement"></p>
                 </div>
                 <div class="ai-field-box">
-                  <h4>🥤 Uyumlu İçecek Önerisi</h4>
+                  <h4>Uyumlu İçecek Önerisi</h4>
                   <p id="resDrink"></p>
                 </div>
                 <div class="ai-field-box">
-                  <h4>⏱️ Hazırlık Süresi Notu</h4>
+                  <h4>Hazırlık Süresi Notu</h4>
                   <p id="resPrep"></p>
                 </div>
               </div>
@@ -314,7 +353,7 @@
         <ul class="footer-nav-list">
           <li><a class="footer-nav-link" href="oyunlar.html" data-nav="games">🎲 Oyunlar</a></li>
           <li><a class="footer-nav-link" href="menu.html" data-nav="menu">🍰 Menü</a></li>
-          <li><a class="footer-nav-link" href="bardak-studyosu.html" data-nav="mug-studio">🥤 AI Bardak</a></li>
+          <li><a class="footer-nav-link" href="bardak-studyosu.html" data-nav="mug-studio">🥤 ProBiz Atölye</a></li>
           <li><a class="footer-nav-link" href="galeri.html" data-nav="gallery">📸 Galeri</a></li>
           <li><a class="footer-nav-link" href="hakkimizda.html" data-nav="about">💜 Hakkımızda</a></li>
           <li><a class="footer-nav-link" href="iletisim.html" data-nav="contact">✉️ İletişim</a></li>

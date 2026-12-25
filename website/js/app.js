@@ -38,7 +38,7 @@
     home: "Play ProBiz — Oyun ve Eğlencenin Yeni Adresi!",
     games: "Oyunlar — Play ProBiz Kutu Oyunu Kütüphanesi",
     menu: "Menü — Play ProBiz Konsept Oyun Tatlıları & İçecekler",
-    "mug-studio": "AI Bardak Stüdyosu — Play ProBiz (Yalnızca Kafemize Özel)",
+    "mug-studio": "ProBiz Atölye — Play ProBiz (Yalnızca Kafemize Özel)",
     "kural-kurabiyesi": "Kural Kurabiyesi — Play ProBiz Yapay Zekâ Oyun Asistanı",
     magaza: "Mağaza — Play ProBiz (Yalnızca Kafemize Özel)",
     reservation: "Rezervasyon & Etkinlikler — Play ProBiz",
@@ -489,7 +489,7 @@
         <ul>
           <li><strong>Güvenli Mimari:</strong> Yapay zekâ API anahtarları hiçbir zaman tarayıcı koduna gömülmez veya istemci tarafında saklanmaz.</li>
           <li><strong>Şifre Koruması:</strong> Üyelik parolaları rastgele 16-byte tuz (salt) ve 200.000 tekrarlı <code>PBKDF2-HMAC-SHA256</code> ile şifrelenir.</li>
-          <li><strong>Bardak Önizleme Gizliliği:</strong> AI Bardak Stüdyosu'na yüklediğiniz fotoğraflar önizleme için yalnızca tarayıcınızda işlenir.</li>
+          <li><strong>Bardak Önizleme Gizliliği:</strong> ProBiz Atölye'ye yüklediğiniz fotoğraflar önizleme için yalnızca tarayıcınızda işlenir.</li>
         </ul>
       `
     },
@@ -539,7 +539,7 @@
       cost_points: 500,
       discount_type: "gift",
       discount_value: 0,
-      desc: "AI Bardak Stüdyosu'nda tasarladığın 1 adet kişiye özel fotoğraf baskılı bardak kafemizde hediye!"
+      desc: "ProBiz Atölye'de tasarladığın 1 adet kişiye özel fotoğraf baskılı bardak kafemizde hediye!"
     }
   ];
 
@@ -1619,14 +1619,14 @@
     if (toggleBtn) {
       toggleBtn.classList.toggle("showing-original", state.mug.showBeforeOriginal);
       toggleBtn.textContent = state.mug.showBeforeOriginal
-        ? "🔄 Şu an: Orijinal (Öncesi) — Evreni Göster"
-        : "🔄 Orijinal ↔ Evren Dönüşümü (Öncesi/Sonrası)";
+        ? "Şu an: Orijinal — Evren stilini göster"
+        : "Orijinal ile karşılaştır";
     }
 
     if (!badge) return;
     if (state.mug.showBeforeOriginal || state.mug.gameUniverse === "original") {
       badge.className = "source-badge source-cache";
-      badge.textContent = state.mug.showBeforeOriginal ? "📷 Orijinal (Öncesi)" : "📷 Orijinal Görünüm";
+      badge.textContent = state.mug.showBeforeOriginal ? "Orijinal (öncesi)" : "Orijinal görünüm";
       return;
     }
 
@@ -1634,13 +1634,13 @@
       state.mug.aiTransformedImg && state.mug.aiTransformedUniverse === state.mug.gameUniverse;
     if (hasLive) {
       badge.className = "source-badge source-live";
-      badge.textContent = `🌌 Gerçek Gemini AI Evren (${uni.short})`;
+      badge.textContent = `Gemini AI evren stili (${uni.short})`;
     } else if (state.mug.imageSource === "canvas_fallback") {
       badge.className = "source-badge source-fallback";
-      badge.textContent = `🎨 Stilize Evren Önizleme (${uni.short})`;
+      badge.textContent = `Stilize evren önizlemesi (${uni.short})`;
     } else {
       badge.className = "source-badge source-cache";
-      badge.textContent = `✨ Evren Hazır — AI Dönüşümü Bekliyor (${uni.short})`;
+      badge.textContent = `Evren hazır — AI dönüşümü bekliyor (${uni.short})`;
     }
   }
 
@@ -2459,19 +2459,16 @@
     ctx.stroke();
     ctx.restore();
 
-    // 8. Alt durum şeridi
-    ctx.save();
-    ctx.fillStyle = "rgba(255, 255, 255, 0.62)";
-    ctx.font = "600 11px 'Segoe UI', sans-serif";
-    ctx.textAlign = "left";
-    ctx.fillText("Play ProBiz AI Karton Bardak Stüdyosu", 18, H - 14);
-    ctx.textAlign = "right";
-    ctx.fillText(
-      `${COLOR_LABELS[state.mug.cupColor] || "Mor Neon"} | ${LID_LABELS[state.mug.lidColor] || "Siyah Kapak"} | ${rotDeg > 0 ? "+" : ""}${rotDeg}°`,
-      W - 18,
-      H - 14
-    );
-    ctx.restore();
+    // 8. Marka imzası — sayfadaki önizlemede gösterilmez (yalnızca bardak kalsın),
+    //    yalnızca indirilen PNG'nin sol altına yazılır.
+    if (state.mug.exportMode) {
+      ctx.save();
+      ctx.fillStyle = "rgba(255, 255, 255, 0.62)";
+      ctx.font = "600 11px 'Segoe UI', sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText("Play ProBiz Atölye", 18, H - 14);
+      ctx.restore();
+    }
   }
 
   function captureMugThumbnail() {
@@ -2537,7 +2534,7 @@
     const reader = new FileReader();
     reader.onload = (ev) => {
       loadImageIntoStudio(ev.target.result, "").then(() => {
-        showToast("📸 Fotoğraf 3D kupa önizlemesine yerleştirildi!");
+        showToast("Fotoğraf bardak önizlemesine yerleştirildi.");
       });
     };
     reader.readAsDataURL(file);
@@ -2740,7 +2737,7 @@
          <div style="font-size:22px;font-weight:900;color:#fff;letter-spacing:2px;margin:4px 0;">${memberCode}</div>
          <div style="color:#6ee7b7;font-weight:700;">✨ Hoş Geldin Hediyesi: +50 Club Puanı Yüklendi!</div>
        </div>
-       <p>Masa rezervasyonlarında <strong>+100 puan</strong>, AI Bardak tasarımlarında <strong>+75 puan</strong> kazanabilirsin.</p>`,
+       <p>Masa rezervasyonlarında <strong>+100 puan</strong>, ProBiz Atölye tasarımlarında <strong>+75 puan</strong> kazanabilirsin.</p>`,
       "PLAY PROBİZ CLUB VIP"
     );
     pushInboxNotification(
@@ -3105,7 +3102,7 @@
           .join("")
       : `<p style="color:var(--text-muted); font-size:0.9rem;">Henüz profiline bağlı rezervasyon yok. İlk rezervasyonunda <strong>+100 puan</strong> kazan!</p>`;
 
-    // AI Bardak Tasarımlarım
+    // ProBiz Atölye tasarımlarım
     const mugsEl = document.getElementById("clubTabMugs");
     const mugList = u.mug_designs || [];
     mugsEl.innerHTML = mugList.length
@@ -3123,7 +3120,7 @@
         `
           )
           .join("")}</div>`
-      : `<p style="color:var(--text-muted); font-size:0.9rem;">Henüz kayıtlı AI Bardak tasarımın yok. AI Bardak Stüdyosu'nu kullan ve <strong>+75 puan</strong> kazan!</p>`;
+      : `<p style="color:var(--text-muted); font-size:0.9rem;">Henüz kayıtlı Atölye tasarımın yok. ProBiz Atölye'yi kullan ve <strong>+75 puan</strong> kazan!</p>`;
 
     // Puan Hareketlerim
     const ptsEl = document.getElementById("clubTabPoints");
@@ -3178,8 +3175,8 @@
     updateUniverseBadgeUI();
     updateCanvasStatusTag();
     drawMugCanvas();
-    showStudioAlert(`✨ ${u.name} önizlemesi bardağınıza uygulandı! Tasarımınızı PNG olarak indirebilir, kafemize geldiğinizde bastırabilirsiniz.`, "info");
-    showToast(`🥤 ${u.short} bardak önizlemesi hazır!`);
+    showStudioAlert(`${u.name} önizlemesi bardağınıza uygulandı. Tasarımınızı PNG olarak indirebilir, kafemize geldiğinizde bastırabilirsiniz.`, "info");
+    showToast(`${u.short} bardak önizlemesi hazır.`);
   }
 
   async function runMugAnalysis() {
@@ -3777,7 +3774,7 @@
       });
     });
 
-    // AI Bardak Stüdyosu Kontrolleri (Anlık Canlı Güncelleme)
+    // ProBiz Atölye kontrolleri (anlık canlı güncelleme)
     const dropzone = document.getElementById("uploadDropzone");
     const fileInput = document.getElementById("mugPhotoInput");
     if (dropzone && fileInput) {
@@ -3933,9 +3930,13 @@
       if (!canvas) return;
       const link = document.createElement("a");
       link.download = `play-probiz-${state.mug.gameUniverse}-${state.mug.cupColor}-${state.mug.printStyle}.png`;
+      state.mug.exportMode = true;
+      drawMugCanvas();
       link.href = canvas.toDataURL("image/png");
+      state.mug.exportMode = false;
+      drawMugCanvas();
       link.click();
-      showToast("💾 Bardak tasarımınız PNG olarak indirildi!");
+      showToast("Bardak tasarımınız PNG olarak indirildi.");
     });
 
     document.getElementById("transformUniverseBtn")?.addEventListener("click", applyUniversePreview);
