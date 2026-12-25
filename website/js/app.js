@@ -325,13 +325,13 @@
     { id: "hd_turk", image: "assets/drink_hd_turk.webp", imageSm: "assets/drink_hd_turk-sm.webp", name: "Türk Kahvesi", desc: "Geleneksel cezvede pişirilir, lokum eşliğinde servis edilir", price: "110 ₺", pairing: "Scrabble veya Monopoly" },
     { id: "hd_filtre", image: "assets/drink_hd_filtre.webp", imageSm: "assets/drink_hd_filtre-sm.webp", name: "Filtre Kahve", desc: "Günlük taze demlenen aromatik kahve", price: "130 ₺", pairing: "Strateji Oyunları" },
     { id: "hd_latte", image: "assets/drink_hd_latte.webp", imageSm: "assets/drink_hd_latte-sm.webp", name: "Latte", desc: "Espresso ve kadifemsi taze süt köpüğü", price: "145 ₺", pairing: "Catan veya Dixit" },
-    { id: "hd_sicakcik", name: "Sıcak Çikolata", desc: "Yoğun bitter çikolata ve krem şanti", price: "145 ₺", pairing: "Hogwarts Brownie ile" }
+    { id: "hd_sicakcik", image: "assets/drink_hd_sicakcik.webp", imageSm: "assets/drink_hd_sicakcik-sm.webp", name: "Sıcak Çikolata", desc: "Yoğun bitter çikolata ve krem şanti", price: "145 ₺", pairing: "Hogwarts Brownie ile" }
   ];
 
   const COLD_DRINKS = [
     { id: "cd_icelatte", image: "assets/drink_cd_icelatte.webp", imageSm: "assets/drink_cd_icelatte-sm.webp", name: "Ice Latte", desc: "Espresso, soğuk süt ve buz", price: "150 ₺", pairing: "Monopoly veya Entrika" },
     { id: "cd_americano", image: "assets/drink_cd_americano.webp", imageSm: "assets/drink_cd_americano-sm.webp", name: "Ice Americano", desc: "Espresso, soğuk su ve buz; sade ve ferahlatıcı", price: "135 ₺", pairing: "Codenames veya Catan" },
-    { id: "cd_berry", name: "Milkshake", desc: "Dondurma ve süt ile hazırlanan yoğun kıvamlı milkshake", price: "175 ₺", pairing: "UNO veya Tabu" },
+    { id: "cd_berry", image: "assets/drink_cd_berry.webp", imageSm: "assets/drink_cd_berry-sm.webp", name: "Milkshake", desc: "Dondurma ve süt ile hazırlanan yoğun kıvamlı milkshake", price: "175 ₺", pairing: "UNO veya Tabu" },
     { id: "cd_kutu", image: "assets/drink_cd_kutu.webp", imageSm: "assets/drink_cd_kutu-sm.webp", name: "Kutu İçecekler", desc: "Gazlı içecekler, meyve suları ve soğuk çay seçenekleri", price: "75 ₺", pairing: "Tüm Kutu Oyunları" },
     { id: "cd_su", image: "assets/drink_cd_su.webp", imageSm: "assets/drink_cd_su-sm.webp", name: "Su (500 ml)", desc: "Soğuk içme suyu", price: "25 ₺", pairing: "Tüm Kutu Oyunları" }
   ];
