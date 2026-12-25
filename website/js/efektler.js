@@ -9,6 +9,7 @@
    2) Giriş / kayıt sonrası: aynı kurabiye kırılır, yağmur yok,
       logonun altında "Hoş geldin, Ad!" yazar. app.js başarılı girişte
       window.ppGirisAnimasyonu(ad) çağırır; Club sayfası açılınca oynar.
+   3) İletişim sayfasındaki "Bizi Bulun" videosu: görünür olunca bir kez oynar.
    Site kodundan (app.js) bağımsızdır; bu dosya silinirse site aynen çalışır.
    ========================================================================== */
 (function () {
@@ -201,6 +202,44 @@
     if (document.body && document.body.getAttribute("data-page") === "club") girisOyna(temiz);
     else yaz(GIRIS_ANAHTARI, temiz || " ");
   };
+
+  // --- 3) İletişim: "Bizi Bulun" videosu ------------------------------------
+  // Görünür olunca bir kez oynar ve kafenin cephesinde durur; "tekrar oynat"
+  // düğmesi çıkar. "Hareketi azalt" açıksa oynamaz, cephe karesi gösterilir.
+  function biziBulunVideosu() {
+    var v = document.getElementById("biziBulunVideo");
+    if (!v) return;
+    var btn = document.getElementById("biziBulunReplay");
+    var sonKare = v.getAttribute("data-poster-end");
+    function dugmeyiGoster(yazi) {
+      if (!btn) return;
+      btn.querySelector("span").textContent = yazi;
+      btn.hidden = false;
+    }
+    function oynat() {
+      if (btn) btn.hidden = true;
+      try { v.currentTime = 0; } catch (e) { /* önemli değil */ }
+      var p = v.play();
+      if (p && p.catch) p.catch(function () { dugmeyiGoster("Videoyu oynat"); });
+    }
+    v.addEventListener("ended", function () { dugmeyiGoster("Videoyu tekrar oynat"); });
+    if (btn) btn.addEventListener("click", function () { v.removeAttribute("poster"); oynat(); });
+    if (hareketAzalt) {
+      if (sonKare) v.setAttribute("poster", sonKare);
+      dugmeyiGoster("Videoyu oynat");
+      return;
+    }
+    if ("IntersectionObserver" in window) {
+      var gozcu = new IntersectionObserver(function (girdiler) {
+        if (girdiler[0].isIntersecting) { gozcu.disconnect(); oynat(); }
+      }, { threshold: 0.5 });
+      gozcu.observe(v);
+    } else {
+      oynat();
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", biziBulunVideosu);
+  else biziBulunVideosu();
 
   var bekleyenGiris = oku(GIRIS_ANAHTARI);
   if (bekleyenGiris !== null) {

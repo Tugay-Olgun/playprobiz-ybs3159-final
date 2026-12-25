@@ -1897,19 +1897,159 @@ a {
   color: var(--text-muted);
 }
 
-.map-card {
-  padding: 20px;
+.find-us-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 28px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  justify-content: space-between;
+  gap: var(--space-5);
+  background:
+    radial-gradient(120% 95% at 100% 0%, color-mix(in srgb, var(--accent-bright) 28%, transparent) 0%, transparent 56%),
+    radial-gradient(90% 80% at 0% 100%, color-mix(in srgb, var(--accent-pink) 16%, transparent) 0%, transparent 54%),
+    linear-gradient(155deg, var(--bg-surface) 0%, color-mix(in srgb, var(--bg-deep) 92%, var(--accent-primary)) 100%);
+  border: 1px solid var(--border-strong);
 }
 
-.stylized-map {
-  width: 100%;
-  border-radius: 16px;
-  overflow: hidden;
-  border: 1px solid var(--border-strong);
-  background: #14082b;
+.find-us-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(color-mix(in srgb, var(--accent-soft) 18%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(circle at 85% 18%, #000 0%, transparent 68%);
+  -webkit-mask-image: radial-gradient(circle at 85% 18%, #000 0%, transparent 68%);
+}
+
+.find-us-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.find-us-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.find-us-eyebrow {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
+  margin-bottom: var(--space-1);
+}
+
+.find-us-title {
+  margin: 0;
+  font-size: 1.6rem;
+  line-height: 1.15;
+}
+
+.find-us-badge {
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--bg-deep) 74%, var(--accent-primary));
+  border: 1px solid var(--border-subtle);
+  color: var(--accent-soft);
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.find-us-block {
+  padding: var(--space-4) 18px;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--bg-deep) 72%, transparent);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.find-us-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
+}
+
+.find-us-address {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.5;
+}
+
+.find-us-transit {
+  margin: 2px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.find-us-hours {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.find-us-hours li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.find-us-hours li:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.find-us-hours strong {
+  color: var(--text-main);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.find-us-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: auto;
+}
+
+.find-us-actions .btn {
+  flex: 1 1 180px;
+  justify-content: center;
+}
+
+@media (max-width: 640px) {
+  .find-us-card {
+    padding: 20px;
+    gap: var(--space-4);
+  }
+  .find-us-actions .btn {
+    flex: 1 1 100%;
+  }
 }
 
 /* ==========================================================================
@@ -4272,14 +4412,17 @@ textarea:focus-visible,
   min-width: 0;
   min-height: 0;
 }
-/* 12 öğeli boşluksuz (4x5 = 20 hücre) bento yerleşimi */
+/* 14 öğeli boşluksuz (4x6 = 24 hücre) bento yerleşimi
+   1 dış cephe 2x2 · 4 Catan Cookie 2x1 · 5 Jenga 1x2 · 6 kafe atmosferi 2x1
+   11 iç mekân 2x2 · 12 Catan oyunu 2x1 — büyük kutularda yüksek çözünürlüklü görseller */
+.gallery-grid { grid-auto-flow: dense; }
 .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
 .gallery-item:nth-child(4) { grid-column: span 2; }
-.gallery-item:nth-child(4) img { object-position: center 22%; }
 .gallery-item:nth-child(5) { grid-row: span 2; }
 .gallery-item:nth-child(6) { grid-column: span 2; }
-.gallery-item:nth-child(9) { grid-column: span 2; }
-.gallery-item:nth-child(11) { grid-column: span 2; }
+.gallery-item:nth-child(11) { grid-column: span 2; grid-row: span 2; }
+.gallery-item:nth-child(12) { grid-column: span 2; }
+.gallery-item:nth-child(7) img { object-position: center 22%; }
 
 .gallery-trigger {
   position: relative;
@@ -4452,10 +4595,13 @@ body.dialog-open { overflow: hidden; }
     grid-row: span 1;
   }
   .gallery-item:nth-child(1),
-  .gallery-item:nth-child(6) {
+  .gallery-item:nth-child(4),
+  .gallery-item:nth-child(6),
+  .gallery-item:nth-child(11) {
     grid-column: span 2;
   }
-  .gallery-item:nth-child(1) {
+  .gallery-item:nth-child(1),
+  .gallery-item:nth-child(11) {
     grid-row: span 2;
   }
 }
@@ -4466,10 +4612,12 @@ body.dialog-open { overflow: hidden; }
     grid-auto-rows: 148px;
     gap: var(--space-3);
   }
-  .gallery-item:nth-child(1) {
+  .gallery-item:nth-child(1),
+  .gallery-item:nth-child(11) {
     grid-column: span 2;
     grid-row: span 1;
   }
+  .gallery-item:nth-child(4),
   .gallery-item:nth-child(6) {
     grid-column: span 2;
   }
@@ -5769,3 +5917,47 @@ html.drink-drawer-lock { overflow: hidden; }
 
 /* Hakkımızda — "Play ProBiz Club" kutucuğu: uzun başlık tek kutuya sığsın */
 .stat-tile--club strong { font-size: 1.35rem; }
+
+/* İletişim — "Bizi Bulun" tanıtım videosu (oynatma mantığı: js/efektler.js) */
+.find-us-video {
+  position: relative;
+  margin: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-deep);
+  aspect-ratio: 16 / 9;
+  box-shadow: var(--shadow-card);
+}
+.find-us-video video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.find-us-video-replay {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: rgba(18, 8, 38, 0.78);
+  backdrop-filter: blur(6px);
+  color: var(--text-main);
+  font: 600 0.84rem var(--font-body);
+  cursor: pointer;
+}
+.find-us-video-replay[hidden] { display: none; }
+.find-us-video-replay:hover { background: var(--accent-primary); }
+.find-us-video-replay:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0);
+  white-space: nowrap; border: 0;
+}
