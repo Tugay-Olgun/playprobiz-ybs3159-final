@@ -4625,16 +4625,16 @@ textarea:focus-visible,
   min-width: 0;
   min-height: 0;
 }
-/* 14 öğeli boşluksuz (4x6 = 24 hücre) bento yerleşimi
-   1 dış cephe 2x2 · 4 Catan Cookie 2x1 · 5 Jenga 1x2 · 6 kafe atmosferi 2x1
-   11 iç mekân 2x2 · 12 Catan oyunu 2x1 — büyük kutularda yüksek çözünürlüklü görseller */
+/* Lezzet & Oyun Anları: 12 öğeli boşluksuz (4x5 = 20 hücre) bento
+   1 hero 2x2 · 4 Catan Cookie 2x1 · 5 Jenga 1x2 · 6 Catan oyunu 2x1 · 9 D&D 2x1 · 11 Lost in Space 2x1
+   Mekânımız ızgarası (#mekanGrid) kendi düzenini aşağıda tanımlar. */
 .gallery-grid { grid-auto-flow: dense; }
 .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
 .gallery-item:nth-child(4) { grid-column: span 2; }
 .gallery-item:nth-child(5) { grid-row: span 2; }
 .gallery-item:nth-child(6) { grid-column: span 2; }
-.gallery-item:nth-child(11) { grid-column: span 2; grid-row: span 2; }
-.gallery-item:nth-child(12) { grid-column: span 2; }
+.gallery-item:nth-child(9) { grid-column: span 2; }
+.gallery-item:nth-child(11) { grid-column: span 2; }
 .gallery-item:nth-child(7) img { object-position: center 22%; }
 
 .gallery-trigger {
@@ -4808,13 +4808,11 @@ body.dialog-open { overflow: hidden; }
     grid-row: span 1;
   }
   .gallery-item:nth-child(1),
-  .gallery-item:nth-child(4),
   .gallery-item:nth-child(6),
-  .gallery-item:nth-child(11) {
+  .gallery-item:nth-child(9) {
     grid-column: span 2;
   }
-  .gallery-item:nth-child(1),
-  .gallery-item:nth-child(11) {
+  .gallery-item:nth-child(1) {
     grid-row: span 2;
   }
 }
@@ -4825,13 +4823,12 @@ body.dialog-open { overflow: hidden; }
     grid-auto-rows: 148px;
     gap: var(--space-3);
   }
-  .gallery-item:nth-child(1),
-  .gallery-item:nth-child(11) {
+  .gallery-item:nth-child(1) {
     grid-column: span 2;
     grid-row: span 1;
   }
-  .gallery-item:nth-child(4),
-  .gallery-item:nth-child(6) {
+  .gallery-item:nth-child(6),
+  .gallery-item:nth-child(9) {
     grid-column: span 2;
   }
   .gallery-caption,
@@ -6537,4 +6534,174 @@ html.kurucu-lock { overflow: hidden; }
 .sans-carki-fab:focus-visible .global-wheel-fab-tooltip { transform: translateY(-50%) translateX(0); }
 @media (max-width: 600px) {
   .global-wheel-fab.sans-carki-fab { left: 20px; bottom: 96px; }
+}
+
+
+/* ==========================================================================
+   GALERİ: İKİ SEKME + "MEKÂNIMIZ" SANAL KROKİ TURU
+   ========================================================================== */
+.galeri-sekmeler {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  padding: 6px;
+  margin: 0 0 var(--space-6);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(199, 125, 255, 0.18);
+}
+.galeri-sekme {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 14px 20px;
+  border: 0;
+  border-radius: 15px;
+  background: transparent;
+  color: var(--text-secondary, #cbbfe0);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+.galeri-sekme:hover { background: rgba(199, 125, 255, 0.08); color: var(--text-primary, #fff); }
+.galeri-sekme.is-active {
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-bright));
+  color: #fff;
+  box-shadow: 0 10px 28px rgba(157, 78, 221, 0.35);
+}
+.galeri-sekme:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: 2px; }
+.galeri-sekme-baslik { font-weight: 800; font-size: 1.08rem; display: inline-flex; align-items: center; gap: 8px; }
+.galeri-sekme-alt { font-size: 0.86rem; opacity: 0.85; }
+.galeri-sekme-rozet {
+  font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 3px 8px; border-radius: 999px;
+  background: rgba(255, 209, 102, 0.95); color: #2a1240;
+}
+.galeri-panel[hidden] { display: none; }
+.galeri-panel:not([hidden]) { animation: galeriPanelGiris 0.45s ease both; }
+@keyframes galeriPanelGiris { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* --- Tur düzeni: solda kroki, sağda sahne --- */
+.mekan-tur {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: stretch;
+  margin-bottom: var(--space-8, 48px);
+}
+.mekan-kroki-kart,
+.mekan-sahne {
+  border-radius: 24px;
+  background: rgba(20, 10, 34, 0.55);
+  border: 1px solid rgba(199, 125, 255, 0.2);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+}
+.mekan-kroki-kart { padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-3); }
+.mekan-kroki-ust { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+.mekan-kroki-etiket { font-weight: 800; color: var(--accent-soft); letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.8rem; }
+.mekan-kroki-ipucu { font-size: 0.86rem; color: var(--text-secondary, #cbbfe0); }
+.mekan-kroki {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #f4f1f8;
+}
+.mekan-kroki img { display: block; width: 100%; height: auto; }
+.mekan-pin {
+  position: absolute;
+  left: var(--x); top: var(--y);
+  width: 34px; height: 34px;
+  margin: -17px 0 0 -17px;
+  padding: 0;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  background: var(--accent-primary, #9d4edd);
+  color: #fff;
+  font: 800 0.95rem/1 inherit;
+  display: grid; place-items: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(42, 18, 64, 0.45);
+  transition: transform 0.2s ease, background 0.2s ease;
+  z-index: 1;
+}
+.mekan-pin::before {
+  content: "";
+  position: absolute; inset: -3px;
+  border-radius: 50%;
+  border: 2px solid var(--accent-bright, #c77dff);
+  animation: mekanPinNabiz 2.2s ease-out infinite;
+  pointer-events: none;
+}
+.mekan-pin::after { content: ""; position: absolute; inset: -12px; border-radius: 50%; } /* geniş dokunma alanı */
+.mekan-pin:hover, .mekan-pin:focus-visible { transform: scale(1.15); }
+.mekan-pin:focus-visible { outline: 3px solid #ffd166; outline-offset: 3px; }
+.mekan-pin.is-active { background: #ffd166; color: #2a1240; transform: scale(1.2); z-index: 2; }
+.mekan-pin.is-active::before { border-color: #ffd166; }
+@keyframes mekanPinNabiz {
+  0% { transform: scale(1); opacity: 0.9; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+
+/* --- Sahne --- */
+.mekan-sahne { padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-3); }
+.mekan-sahne-gorsel {
+  position: relative; display: block; padding: 0; border: 0;
+  border-radius: 16px; overflow: hidden; cursor: zoom-in;
+  aspect-ratio: 16 / 10; background: #1a0d2b;
+}
+.mekan-sahne-gorsel img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: opacity 0.18s ease, transform 0.6s ease;
+}
+.mekan-sahne-gorsel img.is-changing { opacity: 0; transform: scale(1.03); }
+.mekan-sahne-gorsel:hover img { transform: scale(1.03); }
+.mekan-sahne-gorsel:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: 3px; }
+.mekan-sahne-buyut {
+  position: absolute; right: 12px; bottom: 12px;
+  padding: 6px 12px; border-radius: 999px;
+  background: rgba(20, 10, 34, 0.75); color: #fff; font-size: 0.8rem; font-weight: 700;
+  backdrop-filter: blur(6px);
+}
+.mekan-sahne-durak { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #ffd166; }
+.mekan-sahne-baslik { margin: 4px 0 6px; font-size: 1.45rem; }
+.mekan-sahne-metin { margin: 0; color: var(--text-secondary, #cbbfe0); line-height: 1.55; min-height: 3.1em; }
+.mekan-sahne-kontrol { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-top: auto; }
+.mekan-ilerleme { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.mekan-ilerleme span { width: 8px; height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.22); transition: width 0.3s ease, background 0.3s ease; }
+.mekan-ilerleme span.is-active { width: 22px; background: var(--accent-bright, #c77dff); }
+.mekan-oynat { align-self: stretch; }
+
+.mekan-alt-baslik { margin: 0 0 var(--space-4); font-size: 1.35rem; }
+
+/* --- Mekânımız mozaiği: 11 öğe, 4x5 = 20 hücre --- */
+#mekanGrid .gallery-item:nth-child(n) { grid-column: span 1; grid-row: span 1; }
+#mekanGrid .gallery-item:nth-child(1),
+#mekanGrid .gallery-item:nth-child(8) { grid-column: span 2; grid-row: span 2; }
+#mekanGrid .gallery-item:nth-child(4),
+#mekanGrid .gallery-item:nth-child(5),
+#mekanGrid .gallery-item:nth-child(11) { grid-column: span 2; }
+
+@media (max-width: 980px) {
+  .mekan-tur { grid-template-columns: 1fr; }
+  #mekanGrid .gallery-item:nth-child(n) { grid-column: span 1; grid-row: span 1; }
+  #mekanGrid .gallery-item:nth-child(1),
+  #mekanGrid .gallery-item:nth-child(8) { grid-column: span 2; grid-row: span 2; }
+  #mekanGrid .gallery-item:nth-child(11) { grid-column: span 2; }
+}
+@media (max-width: 600px) {
+  .galeri-sekme { padding: 12px 12px; }
+  .galeri-sekme-baslik { font-size: 0.95rem; flex-wrap: wrap; }
+  .galeri-sekme-alt { display: none; }
+  .mekan-kroki-kart, .mekan-sahne { padding: var(--space-3); border-radius: 18px; }
+  .mekan-pin { width: 26px; height: 26px; margin: -13px 0 0 -13px; font-size: 0.8rem; border-width: 2px; }
+  .mekan-sahne-baslik { font-size: 1.2rem; }
+  #mekanGrid .gallery-item:nth-child(1),
+  #mekanGrid .gallery-item:nth-child(8) { grid-row: span 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mekan-pin::before { animation: none; opacity: 0; }
+  .galeri-panel:not([hidden]) { animation: none; }
+  .mekan-sahne-gorsel img, .mekan-ilerleme span { transition: none; }
 }

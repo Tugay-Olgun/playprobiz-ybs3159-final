@@ -4406,11 +4406,109 @@
   /* ------------------------------------------------------------------------
      İSTEM 09 · GALERİ (yerel <dialog> ile büyük görüntüleme)
      ------------------------------------------------------------------------ */
+  /* ------------------------------------------------------------------------
+     GALERİ SEKMELERİ + "MEKÂNIMIZ" SANAL TURU
+     Krokideki numaralı noktalara tıklayınca o köşenin fotoğrafı sahnede açılır.
+     ------------------------------------------------------------------------ */
+  function initGaleriSekmeleri() {
+    const tabs = [...document.querySelectorAll(".galeri-sekme")];
+    if (!tabs.length) return;
+    const select = (tab, focus) => {
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.classList.toggle("is-active", on);
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+      });
+      if (focus) tab.focus();
+      const hash = tab.id === "sekmeMekan" ? "#mekan" : "";
+      if (location.hash !== hash) history.replaceState(null, "", location.pathname + location.search + hash);
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => select(t));
+      t.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          select(tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length], true);
+        }
+      });
+    });
+    if (location.hash === "#mekan") select(document.getElementById("sekmeMekan"));
+
+    // --- Sanal tur ---
+    const dataEl = document.getElementById("mekanTurVerisi");
+    if (!dataEl) return;
+    let duraklar = [];
+    try { duraklar = JSON.parse(dataEl.textContent); } catch { return; }
+    const pins = [...document.querySelectorAll(".mekan-pin")];
+    const img = document.getElementById("mekanSahneImg");
+    const durakEl = document.getElementById("mekanSahneDurak");
+    const baslikEl = document.getElementById("mekanSahneBaslik");
+    const metinEl = document.getElementById("mekanSahneMetin");
+    const ilerleme = document.getElementById("mekanIlerleme");
+    const oynatBtn = document.getElementById("mekanOynat");
+    const reduce = prefersReducedMotion();
+    ilerleme.innerHTML = duraklar.map(() => "<span></span>").join("");
+    const noktalar = [...ilerleme.children];
+    let aktif = 0, zamanlayici = null;
+
+    const goster = (i) => {
+      aktif = (i + duraklar.length) % duraklar.length;
+      const d = duraklar[aktif];
+      const yaz = () => {
+        img.srcset = `${d.sm} 800w, ${d.img} 1600w`;
+        img.src = d.sm;
+        img.alt = d.alt;
+        durakEl.textContent = `Durak ${aktif + 1} / ${duraklar.length}`;
+        baslikEl.textContent = d.title;
+        metinEl.textContent = d.text;
+      };
+      if (reduce) yaz();
+      else {
+        img.classList.add("is-changing");
+        setTimeout(() => { yaz(); img.onload = () => img.classList.remove("is-changing"); if (img.complete) img.classList.remove("is-changing"); }, 180);
+      }
+      pins.forEach((p, n) => { p.classList.toggle("is-active", n === aktif); p.setAttribute("aria-pressed", n === aktif ? "true" : "false"); });
+      noktalar.forEach((n, k) => n.classList.toggle("is-active", k === aktif));
+    };
+    const durdur = () => {
+      if (!zamanlayici) return;
+      clearInterval(zamanlayici);
+      zamanlayici = null;
+      oynatBtn.setAttribute("aria-pressed", "false");
+      oynatBtn.textContent = "▶ Turu otomatik oynat";
+    };
+    pins.forEach((p, n) => p.addEventListener("click", () => { durdur(); goster(n); }));
+    document.getElementById("mekanOnceki").addEventListener("click", () => { durdur(); goster(aktif - 1); });
+    document.getElementById("mekanSonraki").addEventListener("click", () => { durdur(); goster(aktif + 1); });
+    oynatBtn.addEventListener("click", () => {
+      if (zamanlayici) { durdur(); return; }
+      oynatBtn.setAttribute("aria-pressed", "true");
+      oynatBtn.textContent = "❚❚ Turu durdur";
+      goster(aktif + 1);
+      zamanlayici = setInterval(() => {
+        if (document.getElementById("panelMekan").hidden) { durdur(); return; }
+        goster(aktif + 1);
+      }, 4200);
+    });
+    // Sahnedeki fotoğrafa tıklayınca büyütme penceresinde aç (Mekânımız ızgarasından)
+    document.getElementById("mekanSahneBuyut").addEventListener("click", () => {
+      const d = duraklar[aktif];
+      const t = document.querySelector(`#mekanGrid .gallery-trigger[data-full="${d.img}"]`);
+      if (t) t.click();
+    });
+    goster(0);
+  }
+
   function initGallery() {
     const grid = document.getElementById("galleryGrid");
     const dialog = document.getElementById("galleryDialog");
     if (!grid || !dialog || typeof dialog.showModal !== "function") return;
-    const triggers = Array.from(grid.querySelectorAll(".gallery-trigger"));
+    // Galeride iki ızgara var (Lezzet & Oyun Anları, Mekânımız); büyütme penceresi
+    // tıklanan görselin kendi ızgarasında ileri/geri gider.
+    const allTriggers = Array.from(document.querySelectorAll(".gallery-grid .gallery-trigger"));
+    let triggers = Array.from(grid.querySelectorAll(".gallery-trigger"));
     const img = document.getElementById("galleryDialogImg");
     const title = document.getElementById("galleryDialogTitle");
     const counter = document.getElementById("galleryCounter");
@@ -4426,10 +4524,11 @@
       title.textContent = t.querySelector(".gallery-caption")?.textContent || "Görsel";
       counter.textContent = `${current + 1} / ${triggers.length}`;
     }
-    triggers.forEach((t, i) =>
+    allTriggers.forEach((t) =>
       t.addEventListener("click", () => {
         opener = t;
-        show(i);
+        triggers = Array.from(t.closest(".gallery-grid").querySelectorAll(".gallery-trigger"));
+        show(triggers.indexOf(t));
         dialog.showModal();
         document.body.classList.add("dialog-open");
       })
@@ -4595,6 +4694,7 @@
 
     // Sayfaya özel başlatma
     initGallery();
+    initGaleriSekmeleri();
     initContactForm();
     if (state.currentPage === "mug-studio") startMugAmbientLoop();
     if (state.currentPage === "reservation") applyReservationPrefill(readReservationPrefillFromUrl());
