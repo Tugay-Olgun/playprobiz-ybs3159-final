@@ -4434,7 +4434,30 @@
         }
       });
     });
-    if (location.hash === "#mekan") select(document.getElementById("sekmeMekan"));
+    const turIstendi = location.hash === "#sanal-tur";
+    if (turIstendi || location.hash === "#mekan") select(document.getElementById("sekmeMekan"));
+
+    // --- 3B sanal tur: dosyaları yalnızca düğmeye basılınca indirilir ---
+    const turKapak = document.getElementById("turKapak");
+    if (turKapak) {
+      const turAc = async () => {
+        if (turKapak.getAttribute("aria-busy") === "true") return;
+        const durum = document.getElementById("turDurum");
+        durum.textContent = "";
+        turKapak.setAttribute("aria-busy", "true");
+        try {
+          const modul = await import(new URL("js/sanal-tur.js", document.baseURI).href);
+          await modul.ac();
+        } catch (err) {
+          console.error("Sanal tur açılamadı:", err);
+          durum.textContent = "Sanal tur yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.";
+        } finally {
+          turKapak.removeAttribute("aria-busy");
+        }
+      };
+      turKapak.addEventListener("click", turAc);
+      if (turIstendi) turAc();
+    }
 
     // --- Sanal tur ---
     const dataEl = document.getElementById("mekanTurVerisi");
