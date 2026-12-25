@@ -4,6 +4,7 @@
    - "Hareketi azalt" ayarı açık olan ziyaretçilerde hiç oynamaz.
    - "Geç" düğmesi, Esc tuşu ya da ekrana tıklama ile anında atlanır.
    - Video/sunum için zorla göstermek: index.html?intro=1
+     (bilgisayarda "animasyon efektleri" kapalı olsa bile oynar)
    Site kodundan (app.js) bağımsızdır; bu dosya silinirse site aynen çalışır.
    ========================================================================== */
 (function () {
@@ -52,7 +53,7 @@
     "@keyframes ppCrumb{0%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(200deg)}}",
     "@keyframes ppFall{to{transform:translate3d(var(--sx),calc(100vh + 160px),0)}}",
     "@keyframes ppSpin{to{transform:rotate(var(--r))}}",
-    "@media (prefers-reduced-motion:reduce){.pp-intro{display:none!important}}"
+    "@media (prefers-reduced-motion:reduce){.pp-intro:not(.is-forced){display:none!important}}"
   ].join("\n");
 
   // --- Kurabiye çizimi ------------------------------------------------------
@@ -115,7 +116,7 @@
     }
 
     var kok = document.createElement("div");
-    kok.className = "pp-intro";
+    kok.className = zorla ? "pp-intro is-forced" : "pp-intro";
     kok.innerHTML =
       '<div class="pp-intro-bg" aria-hidden="true"></div>' +
       '<div class="pp-intro-stage" aria-hidden="true">' + anaKurabiye + kirintilar +
