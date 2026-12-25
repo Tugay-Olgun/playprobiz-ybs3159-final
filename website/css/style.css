@@ -2465,49 +2465,70 @@ a {
    ========================================================================== */
 .club-grid {
   display: grid;
-  grid-template-columns: 440px 1fr;
-  gap: 28px;
+  grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+  gap: var(--space-5);
   align-items: start;
 }
 
+.club-side-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.club-main-card {
+  padding: var(--space-5);
+  min-width: 0;
+}
+
+.club-section-heading {
+  font-size: 1.04rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 0 0 12px;
+}
+
 .vip-card-stage {
-  perspective: 1100px;
+  perspective: 1400px;
 }
 
 .vip-holo-card {
+  --card-accent: var(--accent-soft);
   position: relative;
-  border-radius: 24px;
-  padding: 26px 26px 22px;
-  min-height: 268px;
+  width: 100%;
+  aspect-ratio: 1.6 / 1;
+  min-height: 248px;
+  border-radius: var(--radius-lg);
+  padding: 22px 24px 20px;
   overflow: hidden;
-  background: linear-gradient(135deg, #270e5e 0%, #5b189a 40%, #1b0a3d 75%, #8b2fc9 100%);
-  border: 1.5px solid rgba(233, 213, 255, 0.65);
+  background:
+    radial-gradient(95% 95% at 100% 0%, color-mix(in srgb, var(--accent-bright) 34%, transparent) 0%, transparent 58%),
+    linear-gradient(142deg, var(--bg-deep) 0%, var(--bg-surface) 52%, color-mix(in srgb, var(--accent-primary) 54%, var(--bg-deep)) 100%);
+  border: 1px solid color-mix(in srgb, var(--accent-soft) 48%, transparent);
   box-shadow:
-    0 20px 50px rgba(8, 2, 22, 0.72),
-    0 0 36px rgba(157, 78, 221, 0.5);
+    var(--shadow-card),
+    inset 0 1px 0 color-mix(in srgb, var(--text-main) 18%, transparent);
   transform-style: preserve-3d;
-  transition: transform 0.16s ease-out;
+  transition: transform 0.22s ease-out, border-color 0.25s ease;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 18px;
+  gap: var(--space-3);
 }
 
-.vip-holo-foil {
+.vip-holo-card::after {
+  content: "";
   position: absolute;
-  inset: -40%;
+  inset: 0;
   pointer-events: none;
-  background: conic-gradient(
-    from 110deg at var(--hx, 50%) var(--hy, 50%),
-    rgba(255, 0, 200, 0.24),
-    rgba(0, 234, 255, 0.22),
-    rgba(255, 220, 90, 0.24),
-    rgba(157, 78, 221, 0.32),
-    rgba(255, 0, 200, 0.24)
+  background: linear-gradient(
+    118deg,
+    color-mix(in srgb, var(--text-main) 9%, transparent) 0%,
+    transparent 38%,
+    transparent 68%,
+    color-mix(in srgb, var(--card-accent) 10%, transparent) 100%
   );
-  mix-blend-mode: color-dodge;
-  opacity: 0.78;
-  filter: blur(14px);
 }
 
 .vip-holo-glare {
@@ -2515,8 +2536,8 @@ a {
   inset: 0;
   pointer-events: none;
   background: radial-gradient(
-    320px circle at var(--hx, 50%) var(--hy, 50%),
-    rgba(255, 255, 255, 0.34),
+    280px circle at var(--hx, 82%) var(--hy, 18%),
+    color-mix(in srgb, var(--text-main) 10%, transparent),
     transparent 62%
   );
 }
@@ -2530,63 +2551,212 @@ a {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2);
+}
+
+.vip-card-logo {
+  height: 32px;
+  width: auto;
+  display: block;
 }
 
 .vip-tier-chip {
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: rgba(18, 8, 38, 0.68);
-  border: 1px solid rgba(251, 191, 36, 0.65);
-  color: #FDE68A;
-  font-size: 0.76rem;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--bg-deep) 74%, transparent);
+  border: 1px solid color-mix(in srgb, var(--card-accent) 44%, transparent);
+  color: var(--text-main);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.vip-card-mid {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.vip-card-identity {
+  min-width: 0;
+  flex: 1;
+}
+
+.vip-card-kicker {
+  font-size: 0.65rem;
   font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--card-accent);
+  text-transform: uppercase;
+  margin-bottom: 2px;
 }
 
 .vip-code-text {
   font-family: var(--font-mono);
-  font-size: 1.32rem;
-  font-weight: 900;
-  letter-spacing: 0.14em;
-  color: #fff;
-  text-shadow: 0 2px 14px rgba(199, 125, 255, 0.8);
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--text-main);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.vip-card-meta {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .vip-card-bottom {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 12px;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid color-mix(in srgb, var(--text-main) 12%, transparent);
+}
+
+.vip-card-holder {
+  min-width: 0;
+  flex: 1;
+}
+
+.vip-holder-label {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.vip-holder-name {
+  display: block;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vip-holder-email {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vip-holder-bio {
+  font-size: 0.72rem;
+  color: var(--card-accent);
+  font-style: italic;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vip-card-points {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.vip-points-label {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 2px;
 }
 
 .vip-points-big {
-  font-size: 1.85rem;
-  font-weight: 900;
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 800;
   line-height: 1;
-  color: #6EE7B7;
-  text-shadow: 0 0 16px rgba(16, 185, 129, 0.6);
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-emerald);
+}
+
+.club-progress-card {
+  padding: 20px;
+}
+
+.club-progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.club-progress-pct {
+  color: var(--accent-soft);
+  font-variant-numeric: tabular-nums;
 }
 
 .tier-progress-track {
-  height: 10px;
-  border-radius: 999px;
-  background: rgba(18, 8, 38, 0.85);
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--bg-deep) 88%, transparent);
   border: 1px solid var(--border-subtle);
   overflow: hidden;
-  margin-top: 8px;
+  margin-top: 10px;
 }
 
 .tier-progress-fill {
   height: 100%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #7B2CBF, #E040FB, #FBBF24);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-bright), var(--accent-soft));
   transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.club-earn-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.club-earn-tile {
+  padding: 12px 8px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--bg-deep) 78%, transparent);
+  border: 1px solid var(--border-subtle);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.club-earn-tile strong {
+  color: var(--accent-emerald);
+  font-size: 0.96rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.club-earn-tile small {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  line-height: 1.25;
 }
 
 .club-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space-2);
   margin-bottom: 18px;
 }
 
@@ -2709,19 +2879,18 @@ a {
 }
 
 .vip-avatar-box {
-  width: 58px;
-  height: 58px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
-  background: rgba(18, 8, 38, 0.72);
-  border: 2px solid rgba(255, 255, 255, 0.65);
-  box-shadow: 0 0 18px rgba(224, 170, 255, 0.65);
+  background: color-mix(in srgb, var(--bg-deep) 78%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--card-accent, var(--accent-soft)) 58%, transparent);
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.6rem;
-  font-weight: 900;
-  color: #fff;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--text-main);
   flex-shrink: 0;
 }
 
@@ -2731,21 +2900,64 @@ a {
   object-fit: cover;
 }
 
-/* 4 Farklı Holografik VIP Kart Teması */
+/* 4 Farklı Club Üye Kartı Teması */
 .vip-holo-card.theme-purple {
-  background: linear-gradient(135deg, #270e5e 0%, #5b189a 42%, #1b0a3d 76%, #8b2fc9 100%);
+  --card-accent: var(--accent-soft);
+  background:
+    radial-gradient(95% 95% at 100% 0%, color-mix(in srgb, var(--accent-bright) 34%, transparent) 0%, transparent 58%),
+    linear-gradient(142deg, var(--bg-deep) 0%, var(--bg-surface) 52%, color-mix(in srgb, var(--accent-primary) 54%, var(--bg-deep)) 100%);
+  border-color: color-mix(in srgb, var(--accent-soft) 50%, transparent);
 }
 .vip-holo-card.theme-gold {
-  background: linear-gradient(135deg, #2a1804 0%, #92400e 38%, #1e1038 72%, #d97706 100%);
-  border-color: rgba(253, 230, 138, 0.78);
+  --card-accent: var(--accent-gold);
+  background:
+    radial-gradient(95% 95% at 100% 0%, color-mix(in srgb, var(--accent-gold) 30%, transparent) 0%, transparent 58%),
+    linear-gradient(142deg, var(--bg-deep) 0%, color-mix(in srgb, var(--accent-amber) 34%, var(--bg-deep)) 54%, color-mix(in srgb, var(--accent-gold) 38%, var(--bg-deep)) 100%);
+  border-color: color-mix(in srgb, var(--accent-gold) 54%, transparent);
 }
 .vip-holo-card.theme-cosmic {
-  background: linear-gradient(135deg, #3b0764 0%, #be185d 44%, #1e1b4b 76%, #ec4899 100%);
-  border-color: rgba(249, 168, 212, 0.75);
+  --card-accent: var(--accent-rose);
+  background:
+    radial-gradient(95% 95% at 100% 0%, color-mix(in srgb, var(--accent-pink) 30%, transparent) 0%, transparent 58%),
+    linear-gradient(142deg, var(--bg-deep) 0%, color-mix(in srgb, var(--accent-primary) 42%, var(--bg-surface)) 50%, color-mix(in srgb, var(--accent-rose) 44%, var(--bg-deep)) 100%);
+  border-color: color-mix(in srgb, var(--accent-rose) 52%, transparent);
 }
 .vip-holo-card.theme-cyber {
-  background: linear-gradient(135deg, #064e3b 0%, #0f766e 40%, #1e1b4b 74%, #7c3aed 100%);
-  border-color: rgba(110, 231, 183, 0.75);
+  --card-accent: var(--accent-emerald);
+  background:
+    radial-gradient(95% 95% at 100% 0%, color-mix(in srgb, var(--accent-emerald) 30%, transparent) 0%, transparent 58%),
+    linear-gradient(142deg, var(--bg-deep) 0%, color-mix(in srgb, var(--accent-emerald) 28%, var(--bg-surface)) 54%, color-mix(in srgb, var(--accent-primary) 40%, var(--bg-deep)) 100%);
+  border-color: color-mix(in srgb, var(--accent-emerald) 52%, transparent);
+}
+
+@media (max-width: 640px) {
+  .vip-holo-card {
+    aspect-ratio: auto;
+    min-height: 214px;
+    padding: 18px 18px 16px;
+    gap: var(--space-3);
+  }
+  .vip-card-logo {
+    height: 28px;
+  }
+  .vip-avatar-box {
+    width: 44px;
+    height: 44px;
+    font-size: 1.25rem;
+  }
+  .vip-code-text {
+    font-size: 0.98rem;
+    letter-spacing: 0.08em;
+  }
+  .vip-points-big {
+    font-size: 1.4rem;
+  }
+  .club-main-card {
+    padding: var(--space-4);
+  }
+  .club-progress-card {
+    padding: var(--space-4);
+  }
 }
 
 /* Ödül Mağazası & Dijital Kupon Kartları */
@@ -2882,25 +3094,26 @@ a {
 
 .theme-swatches {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
 }
 
 .theme-swatch-btn {
   padding: 9px 10px;
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border-subtle);
-  background: rgba(18, 8, 38, 0.8);
+  background: color-mix(in srgb, var(--bg-deep) 82%, transparent);
+  color: var(--text-main);
   font-size: 0.8rem;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
 
 .theme-swatch-btn.active {
-  border-color: #FDE68A;
-  background: rgba(123, 44, 191, 0.42);
-  box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.35);
+  border-color: var(--accent-soft);
+  background: color-mix(in srgb, var(--accent-primary) 42%, var(--bg-deep));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-soft) 32%, transparent);
 }
 
 .smtp-guide-box {

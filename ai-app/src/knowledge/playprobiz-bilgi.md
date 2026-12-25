@@ -31,9 +31,9 @@
 - Play ProBiz Club üyelerine her rezervasyon talebinde **+100 Club puanı**.
 
 ## Play ProBiz Club
-- Ücretsiz dijital üyelik; holografik dijital VIP kart.
+- Ücretsiz dijital üyelik; dijital Club üye kartı.
 - Puan kazanma: **+50 P** üyelik, **+100 P** rezervasyon, **+75 P** AI Bardak tasarımı.
-- Ödüller `katalog.json` → `club_odulleri` bölümünde (ör. 100 puana ücretsiz Türk kahvesi veya limonata).
+- Ödüller `katalog.json` → `club_odulleri` bölümünde (ör. 100 puana ücretsiz Türk kahvesi veya latte).
 - Club şu an web sitesinde bu cihazda tutulan bir demo hesabıdır; puanların kasada nasıl kullanılacağının ayrıntıları bu dosyada yok → personele sorulmasını öner.
 
 ## Kafeye özel deneyimler

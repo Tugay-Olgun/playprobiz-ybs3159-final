@@ -43,7 +43,7 @@
 
   <main class="main-wrapper" id="ana-icerik" tabindex="-1">
     <!-- ====================================================================
-         9. SAYFA: HESABIM — PLAY PROBİZ CLUB VIP (KORUNAN HESAP ALTYAPISI)
+         9. SAYFA: HESABIM — PLAY PROBİZ CLUB (KORUNAN HESAP ALTYAPISI)
          ==================================================================== -->
     <section class="page-section active" id="page-club" data-page-index="8" aria-label="Hesabım — Play ProBiz Club">
       <div class="page-hero-banner hero--club">
@@ -61,64 +61,63 @@
       </div>
 
       <div class="club-grid">
-        <div style="display:flex; flex-direction:column; gap:18px;">
+        <div class="club-side-col">
           <div class="vip-card-stage">
             <div class="vip-holo-card theme-purple" id="vipHoloCard">
-              <div class="vip-holo-foil"></div>
-              <div class="vip-holo-glare"></div>
+              <div class="vip-holo-glare" aria-hidden="true"></div>
               <div class="vip-card-top">
-                <img src="assets/logo.webp" alt="Play ProBiz" style="height:38px; width:auto;" />
+                <img src="assets/logo.webp" alt="Play ProBiz" class="vip-card-logo" width="180" height="104" />
                 <span class="vip-tier-chip" id="vipTierChip">🎲 Mor Başlangıç</span>
               </div>
-              <div class="vip-card-mid" style="display:flex; align-items:center; gap:14px;">
+              <div class="vip-card-mid">
                 <div class="vip-avatar-box" id="vipCardAvatar">👑</div>
-                <div style="min-width:0;">
-                  <div style="font-size:0.7rem; letter-spacing:0.14em; color:#E0AAFF; text-transform:uppercase;">DİJİTAL VIP ÜYE KARTI</div>
-                  <div class="vip-code-text" id="vipCardCode">PBZ-VIP-0000</div>
-                  <div id="vipCardMetaLine" style="font-size:0.76rem; color:#F3E8FF; opacity:0.9;">🎲 Favori Oyun: Catan</div>
+                <div class="vip-card-identity">
+                  <div class="vip-card-kicker">CLUB ÜYE KARTI</div>
+                  <div class="vip-code-text" id="vipCardCode">PBZ-CLUB-0000</div>
+                  <div class="vip-card-meta" id="vipCardMetaLine">🎲 Favori Oyun: Catan</div>
                 </div>
               </div>
               <div class="vip-card-bottom">
-                <div style="min-width:0;">
-                  <div style="font-size:0.72rem; color:#D8B4FE;" id="vipNicknameLine">ÜYE ADI</div>
-                  <strong id="vipMemberName" style="font-size:1.1rem;">Misafir</strong>
-                  <div id="vipMemberEmail" style="font-size:0.76rem; color:#C4B5FD;"></div>
-                  <div id="vipMemberBio" style="font-size:0.75rem; color:#FDE68A; font-style:italic; margin-top:2px;"></div>
+                <div class="vip-card-holder">
+                  <div class="vip-holder-label" id="vipNicknameLine">ÜYE ADI</div>
+                  <strong class="vip-holder-name" id="vipMemberName">Misafir</strong>
+                  <div class="vip-holder-email" id="vipMemberEmail"></div>
+                  <div class="vip-holder-bio" id="vipMemberBio"></div>
                 </div>
-                <div style="text-align:right; flex-shrink:0;">
-                  <div style="font-size:0.72rem; color:#A7F3D0;">CLUB PUANI</div>
+                <div class="vip-card-points">
+                  <div class="vip-points-label">CLUB PUANI</div>
                   <div class="vip-points-big" id="vipPointsValue">0 P</div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="glass-card" style="padding:20px;">
-            <div style="display:flex; justify-content:space-between; font-size:0.86rem; font-weight:700;">
+          <div class="glass-card club-progress-card">
+            <div class="club-progress-header">
               <span id="vipTierProgressLabel">Seviye İlerlemesi</span>
-              <span id="vipTierProgressPct" style="color:var(--accent-soft);">0%</span>
+              <span class="club-progress-pct" id="vipTierProgressPct">0%</span>
             </div>
             <div class="tier-progress-track">
               <div class="tier-progress-fill" id="vipTierProgressFill" style="width:0%;"></div>
             </div>
-            <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-top:16px; text-align:center;">
-              <div style="padding:10px 6px; border-radius:12px; background:rgba(18,8,38,0.75); border:1px solid var(--border-subtle);">
-                <strong style="color:#6EE7B7; display:block;">+50 P</strong>
-                <small style="font-size:0.74rem; color:var(--text-muted);">Üyelik</small>
+            <div class="club-earn-grid">
+              <div class="club-earn-tile">
+                <strong>+50 P</strong>
+                <small>Üyelik</small>
               </div>
-              <div style="padding:10px 6px; border-radius:12px; background:rgba(18,8,38,0.75); border:1px solid var(--border-subtle);">
-                <strong style="color:#6EE7B7; display:block;">+100 P</strong>
-                <small style="font-size:0.74rem; color:var(--text-muted);">Rezervasyon</small>
+              <div class="club-earn-tile">
+                <strong>+100 P</strong>
+                <small>Rezervasyon</small>
               </div>
-              <div style="padding:10px 6px; border-radius:12px; background:rgba(18,8,38,0.75); border:1px solid var(--border-subtle);">
-                <strong style="color:#6EE7B7; display:block;">+75 P</strong>
-                <small style="font-size:0.74rem; color:var(--text-muted);">ProBiz Atölye</small>
+              <div class="club-earn-tile">
+                <strong>+75 P</strong>
+                <small>ProBiz Atölye</small>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="glass-card" style="padding:24px;">
+        <div class="glass-card club-main-card">
           <div class="club-tabs" id="clubHistoryTabs">
             <button type="button" class="menu-tab active" data-club-tab="rewards">🎁 Ödül &amp; Kuponlarım</button>
             <button type="button" class="menu-tab" data-club-tab="customize">🎨 Profili Kişiselleştir</button>
@@ -128,9 +127,9 @@
           </div>
 
           <div id="clubTabRewards">
-            <h3 style="font-size:1.05rem; font-weight:800; margin-bottom:10px;">🎁 Kafe İçi VIP Ödüller &amp; Kuponlar</h3>
+            <h3 class="club-section-heading">Kafe İçi Club Ödülleri &amp; Kuponlar</h3>
             <div class="rewards-grid" id="vipRewardsStoreGrid"></div>
-            <h3 style="font-size:1.02rem; font-weight:800; margin-bottom:10px;">🎟️ Kazanılmış Dijital Kuponlarım</h3>
+            <h3 class="club-section-heading">🎟️ Kazanılmış Dijital Kuponlarım</h3>
             <div id="vipMyCouponsList"></div>
           </div>
 
@@ -146,7 +145,7 @@
                     <input type="file" id="ppFileInput" accept="image/jpeg,image/png,image/webp" hidden />
                   </div>
                   <div class="preset-avatars-row" id="presetAvatarsRow">
-                    <button type="button" class="preset-avatar-btn" data-emoji="👑" title="VIP Taç">👑</button>
+                    <button type="button" class="preset-avatar-btn" data-emoji="👑" title="Taç">👑</button>
                     <button type="button" class="preset-avatar-btn" data-emoji="🎲" title="Zar Ustası">🎲</button>
                     <button type="button" class="preset-avatar-btn" data-emoji="🍰" title="Tatlı Sever">🍰</button>
                     <button type="button" class="preset-avatar-btn" data-emoji="☕" title="Kahve Tutkunu">☕</button>
@@ -184,7 +183,7 @@
                   <input type="text" id="profBio" class="form-input" maxlength="80" placeholder="Mesajınızı yazınız" />
                 </div>
                 <div class="form-field full">
-                  <label>🎨 Holografik VIP Kart Teması</label>
+                  <label>Kart Teması</label>
                   <div class="theme-swatches" id="vipThemeSwatches">
                     <button type="button" class="theme-swatch-btn active" data-card-theme="purple">💜 Mor Neon</button>
                     <button type="button" class="theme-swatch-btn" data-card-theme="gold">👑 Altın Kraliyet</button>
@@ -193,7 +192,7 @@
                   </div>
                 </div>
               </div>
-              <button type="submit" class="btn btn-primary" style="width:100%;">💾 Profilimi ve VIP Kartımı Güncelle</button>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Profilimi ve Kartımı Güncelle</button>
             </form>
           </div>
 

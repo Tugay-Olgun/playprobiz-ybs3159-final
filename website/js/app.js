@@ -45,7 +45,7 @@
     about: "Hakkımızda — Play ProBiz",
     gallery: "Galeri — Play ProBiz",
     contact: "İletişim — Play ProBiz",
-    club: "Hesabım — Play ProBiz Club VIP"
+    club: "Hesabım — Play ProBiz Club"
   };
 
   // İSTEM 08: Çok sayfalı yapı — her bölüm kendi .html dosyasında
@@ -507,12 +507,12 @@
   const REWARD_CATALOG = [
     {
       id: "free_drink",
-      title: "Ücretsiz Türk Kahvesi veya Limonata",
+      title: "Ücretsiz Türk Kahvesi veya Latte",
       icon: "☕",
       cost_points: 100,
       discount_type: "fixed",
       discount_value: 90,
-      desc: "Kafemizde masanda keyifle yudumlayacağın 1 adet Türk Kahvesi veya Ev Yapımı Naneli Limonata bizden!"
+      desc: "Kafemizde masanda keyifle yudumlayacağın 1 adet Türk Kahvesi veya Latte bizden!"
     },
     {
       id: "dessert_15",
@@ -521,7 +521,7 @@
       cost_points: 200,
       discount_type: "percent",
       discount_value: 15,
-      desc: "Konsept oyun tatlılarımızda Bandırma kafemizde geçerli %15 VIP kulüp indirimi!"
+      desc: "Konsept oyun tatlılarımızda Bandırma kafemizde geçerli %15 Club üye indirimi!"
     },
     {
       id: "bill_25",
@@ -530,7 +530,7 @@
       cost_points: 350,
       discount_type: "percent",
       discount_value: 25,
-      desc: "Arkadaş grubunla kafemizde geçerli %25 VIP kulüp indirimi!"
+      desc: "Arkadaş grubunla kafemizde geçerli %25 Club üye indirimi!"
     },
     {
       id: "free_mug",
@@ -1513,7 +1513,7 @@
       particleType: "sparkle",
       prompt: "",
       slogan: "Play ProBiz Anıları Her Yudumda!",
-      drink: "Ev Yapımı Naneli Limonata veya Buzlu Karamel Latte"
+      drink: "Ice Latte veya Latte"
     },
     hogwarts: {
       name: "Büyücü Okulu (Hogwarts) Evreni",
@@ -1533,7 +1533,7 @@
       prompt:
         "Strictly preserve the exact facial features, identity and expression of the person/people in the uploaded photo, while COMPLETELY transforming their outfit, background, lighting, and art style into a vibrant 3D stylized animated real-estate tycoon character. Dress them in a classy tailored tuxedo jacket with a sleek vintage top hat and emerald-gold bowtie. Replace the entire background with a dazzling glowing nighttime luxury metropolis skyline featuring iconic miniature red hotels, sparkling emerald skyscrapers, golden dice, and fluttering stylized banknotes swirling in cinematic golden-emerald light. Do NOT just add a frame — fully re-render the person, costume, and environment seamlessly. No messy text or watermarks.",
       slogan: "Tüm Mülkler Senin, Kahven Bizden!",
-      drink: "Buzlu Karamel Latte & Monopoly Pastası"
+      drink: "Ice Latte & Monopoly Pastası"
     },
     uno: {
       name: "UNO Neon Aksiyon Evreni",
@@ -1543,7 +1543,7 @@
       prompt:
         "Strictly preserve the exact facial features, identity and expression of the person/people in the uploaded photo, while COMPLETELY transforming their clothing, background, lighting, and style into a hyper-energetic 3D comic-animation (Spider-Verse inspired) character portrait. Dress them in stylish futuristic neon streetwear hoodie with vibrant red, yellow, electric blue, and neon green accents. Replace the entire background with an explosive neon arcade energy vortex filled with floating glowing +4 wild action cards, electric lightning arcs, and glossy halftone comic highlights. Do NOT just add a frame — completely transform outfit, background, and stylized shading. No messy gibberish text or watermarks.",
       slogan: "+4 Enerji, Sınırsız Kahkaha!",
-      drink: "Mor Neon Berry Milkshake & UNO Cheesecake"
+      drink: "Milkshake & UNO Cheesecake"
     },
     catan: {
       name: "Catan Ada Kaşifi Evreni",
@@ -1563,7 +1563,7 @@
       prompt:
         "Strictly preserve the exact facial features, identity and expression of the person/people in the uploaded photo, while COMPLETELY transforming their outfit, background, lighting, and style into a polished 3D animated sci-fi character. Dress them in a sleek glowing purple neon space-explorer astronaut suit with an open/clear glowing glass helmet visor so their face stays completely recognizable and crisp. Replace the entire background with a colorful deep-space cosmic nebula, glowing galaxy stars, cute floating crewmate silhouettes, and a futuristic purple-lit orbital space station window. Do NOT just add a border — completely transform suit, cosmic lighting, and space station world. No text or watermarks.",
       slogan: "Galaksideki En İyi Hamle Senin!",
-      drink: "Mor Neon Berry Milkshake & Lost in Space Tart"
+      drink: "Milkshake & Lost in Space Tart"
     },
     dnd: {
       name: "D&D Fantastik Macera Evreni",
@@ -1794,7 +1794,7 @@
       ctx.fillStyle = "#67E8F9";
       ctx.font = "800 8px 'Segoe UI', sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("🎲 PARAMANYA • PASAPORT VIP", px + pw / 2, py + ph - 9.5);
+      ctx.fillText("PLAY PROBIZ • PASAPORT", px + pw / 2, py + ph - 9.5);
     } else if (uniKey === "dixit") {
       // Masalsı Galaksi Bulutları, Pastel Yıldız Tozları & Sürreal İllüstrasyon Çerçevesi
       const dream = ctx.createRadialGradient(px + pw * 0.25, py + ph * 0.2, 10, px + pw * 0.5, py + ph * 0.5, pw * 0.8);
@@ -2628,8 +2628,8 @@
      PLAY PROBİZ CLUB ÜYELİK SİSTEMİ (PYWEBVIEW SQLITE + TARAYICI PBKDF2 YEDEK)
      ------------------------------------------------------------------------ */
   function computeTierJS(points) {
-    if (points >= 450) return { name: "ProBiz Efsane VIP", badge: "👑", next_tier: "Maksimum Seviye", next_target: 450, progress_pct: 100 };
-    if (points >= 200) return { name: "Neon Stratejist", badge: "⚡", next_tier: "ProBiz Efsane VIP", next_target: 450, progress_pct: Math.min(100, Math.round(((points - 200) / 250) * 100)) };
+    if (points >= 450) return { name: "ProBiz Efsane", badge: "👑", next_tier: "Maksimum Seviye", next_target: 450, progress_pct: 100 };
+    if (points >= 200) return { name: "Neon Stratejist", badge: "⚡", next_tier: "ProBiz Efsane", next_target: 450, progress_pct: Math.min(100, Math.round(((points - 200) / 250) * 100)) };
     return { name: "Mor Başlangıç", badge: "🎲", next_tier: "Neon Stratejist", next_target: 200, progress_pct: Math.min(100, Math.round((points / 200) * 100)) };
   }
 
@@ -2706,7 +2706,7 @@
     if (users[cleanEmail]) return { ok: false, message: "Bu e-posta ile zaten bir Play ProBiz Club hesabı kayıtlı." };
 
     const { salt, hashHex } = await browserPbkdf2Hash(password);
-    const memberCode = `PBZ-VIP-${Math.floor(1000 + Math.random() * 9000)}`;
+    const memberCode = `PBZ-CLUB-${Math.floor(1000 + Math.random() * 9000)}`;
     const now = new Date().toISOString().slice(0, 19);
     const user = {
       id: Date.now(),
@@ -2729,16 +2729,16 @@
     updateClubNavUI();
 
     const html = wrapBrowserEmailHtml(
-      "Play ProBiz Club VIP Üyeliğin Aktif!",
+      "Play ProBiz Club Üyeliğin Aktif!",
       "Bandırma Kutu Oyunu & Tatlı Kafesi",
       `<p>Merhaba <strong>${escapeHtml(cleanName)}</strong>, Play ProBiz Club ailesine hoş geldin!</p>
        <div style="margin:14px 0;padding:16px;border-radius:14px;background:rgba(123,44,191,0.35);border:1px solid #c77dff;text-align:center;">
-         <div style="font-size:11px;color:#e0aaff;letter-spacing:1.5px;">DİJİTAL VIP KART KODUN</div>
+         <div style="font-size:11px;color:#e0aaff;letter-spacing:1.5px;">DİJİTAL CLUB KART KODUN</div>
          <div style="font-size:22px;font-weight:900;color:#fff;letter-spacing:2px;margin:4px 0;">${memberCode}</div>
          <div style="color:#6ee7b7;font-weight:700;">✨ Hoş Geldin Hediyesi: +50 Club Puanı Yüklendi!</div>
        </div>
        <p>Masa rezervasyonlarında <strong>+100 puan</strong>, ProBiz Atölye tasarımlarında <strong>+75 puan</strong> kazanabilirsin.</p>`,
-      "PLAY PROBİZ CLUB VIP"
+      "PLAY PROBİZ CLUB"
     );
     pushInboxNotification(
       {
@@ -2868,7 +2868,7 @@
       u.points_ledger = u.points_ledger || [];
       u.points_ledger.unshift({
         delta: -reward.cost_points,
-        reason: `VIP Ödül Kuponu: ${reward.title} (${code})`,
+        reason: `Club Ödül Kuponu: ${reward.title} (${code})`,
         created_at: coupon.created_at
       });
       users[u.email] = u;
@@ -2876,17 +2876,17 @@
       state.currentUser = u;
 
       const mailHtml = wrapBrowserEmailHtml(
-        "VIP Ödül Kuponun Tanımlandı!",
+        "Club Ödül Kuponun Tanımlandı!",
         "Play ProBiz Club Ödül Mağazası",
-        `<p>Tebrikler <strong>${escapeHtml(u.full_name)}</strong>! Biriktirdiğin <strong>${reward.cost_points} puan</strong> ile VIP ödülünü açtın:</p>
+        `<p>Tebrikler <strong>${escapeHtml(u.full_name)}</strong>! Biriktirdiğin <strong>${reward.cost_points} puan</strong> ile Club ödülünü açtın:</p>
          <div style="margin:14px 0;padding:16px;border-radius:14px;background:rgba(245,158,11,0.18);border:2px dashed #fbbf24;text-align:center;">
-           <div style="font-size:11px;color:#fde68a;letter-spacing:1.5px;">VIP İNDİRİM / HEDİYE KUPONU</div>
+           <div style="font-size:11px;color:#fde68a;letter-spacing:1.5px;">CLUB İNDİRİM / HEDİYE KUPONU</div>
            <div style="font-size:17px;font-weight:800;color:#fff;margin:5px 0;">🎁 ${escapeHtml(reward.title)}</div>
            <div style="font-size:22px;font-weight:900;color:#6ee7b7;letter-spacing:2px;margin:6px 0;">${code}</div>
            <div style="font-size:12px;color:#e9d5ff;">Son Kullanma Tarihi: ${exp}</div>
          </div>
          <p>Bu kuponu <strong>Menü → Masa Sipariş Sepeti</strong>nde anında uygulayabilirsin!</p>`,
-        "VIP ÖDÜL KUPONU"
+        "CLUB ÖDÜL KUPONU"
       );
       res = {
         ok: true,
@@ -2896,11 +2896,11 @@
         email_notification: {
           id: `MAIL-${Date.now()}`,
           recipient: u.email,
-          subject: `🎁 Play ProBiz VIP Kuponun Hazır: ${reward.title} (${code})`,
+          subject: `🎁 Play ProBiz Club Kuponun Hazır: ${reward.title} (${code})`,
           html: mailHtml,
           created_at: coupon.created_at,
           status: "preview_only",
-          notice: "VIP kupon bildirimi Gelen Kutusu'na eklendi."
+          notice: "Club kupon bildirimi Gelen Kutusu'na eklendi."
         }
       };
     }
@@ -2956,7 +2956,7 @@
       users[u.email] = u;
       saveBrowserUsers(users);
       state.currentUser = u;
-      res = { ok: true, message: "✨ Profilin (PP & VIP Kart Teması) güncellendi!" };
+      res = { ok: true, message: "✨ Profilin ve Club kartın güncellendi!" };
     }
     if (res && res.ok) {
       updateClubNavUI();
@@ -2973,14 +2973,14 @@
     const tier = u.tier || computeTierJS(u.points || 0);
     const theme = u.card_theme || "purple";
 
-    // Holografik VIP Kart (Tema + PP + Takma ad + Favori Oyun + Bio)
+    // Club üye kartı (Tema + PP + Takma ad + Favori Oyun + Bio)
     const cardEl = document.getElementById("vipHoloCard");
     if (cardEl) {
       cardEl.className = `vip-holo-card theme-${theme}`;
     }
     document.getElementById("vipCardAvatar").innerHTML = renderAvatarHtml(u.avatar_data_url, tier.badge || "👑");
     document.getElementById("vipTierChip").textContent = `${tier.badge} ${tier.name}`;
-    document.getElementById("vipCardCode").textContent = u.member_code;
+    document.getElementById("vipCardCode").textContent = String(u.member_code || "").replace("PBZ-VIP-", "PBZ-CLUB-"); // eski üyelerin kodu da yeni biçimde görünsün
     document.getElementById("vipCardMetaLine").textContent = `🎲 Favori Oyun: ${u.favorite_game || "Catan"}`;
     document.getElementById("vipNicknameLine").textContent = u.nickname ? u.nickname : "ÜYE ADI";
     document.getElementById("vipMemberName").textContent = u.full_name;
@@ -2989,7 +2989,7 @@
     document.getElementById("vipPointsValue").textContent = `${u.points} P`;
 
     document.getElementById("vipTierProgressLabel").textContent =
-      tier.progress_pct >= 100 ? "👑 En Üst VIP Seviyedesin!" : `Sonraki Seviye: ${tier.next_tier} (${u.points}/${tier.next_target} P)`;
+      tier.progress_pct >= 100 ? "👑 En üst seviyedesin!" : `Sonraki Seviye: ${tier.next_tier} (${u.points}/${tier.next_target} P)`;
     document.getElementById("vipTierProgressPct").textContent = `${tier.progress_pct}%`;
     document.getElementById("vipTierProgressFill").style.width = `${tier.progress_pct}%`;
 
@@ -3010,7 +3010,7 @@
       b.classList.toggle("active", b.dataset.cardTheme === theme);
     });
 
-    // Tab 1: VIP Ödül Mağazası & Dijital Kuponlarım
+    // Tab 1: Club Ödül Mağazası & Dijital Kuponlarım
     const storeGrid = document.getElementById("vipRewardsStoreGrid");
     const catalog = u.reward_catalog || REWARD_CATALOG;
     if (storeGrid) {
@@ -3705,7 +3705,7 @@
       });
     }
 
-    // Footer Club VIP bağlantısı
+    // Club bağlantısı (üst menü)
     document.getElementById("footerClubBtn")?.addEventListener("click", () => {
       if (state.currentUser) navigateTo("club");
       else openModal("authModal");
@@ -3957,7 +3957,7 @@
       submitReservation("evt", e.target);
     });
 
-    // Club VIP Profil & Auth Modal
+    // Club profil & giriş penceresi
     const vipCard = document.getElementById("vipHoloCard");
     if (vipCard && !prefersReducedMotion()) {
       vipCard.addEventListener("mousemove", (e) => {
