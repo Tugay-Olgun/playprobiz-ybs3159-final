@@ -2547,6 +2547,13 @@
     return { ok: true, points_awarded: 50, user, message: `Hoş geldin ${cleanName}! +50 Club puanı hesabına yüklendi.` };
   }
 
+  // Giriş/kayıt sonrası kurabiye animasyonu (js/efektler.js). Dosya yoksa sessizce geçer.
+  function girisAnimasyonuHazirla(user) {
+    const u = user || state.currentUser || {};
+    const ad = u.nickname || String(u.full_name || "").trim().split(/\s+/)[0] || "";
+    if (typeof window.ppGirisAnimasyonu === "function") window.ppGirisAnimasyonu(ad);
+  }
+
   async function loginMember(email, password) {
     if (isPyWebView()) {
       const res = await window.pywebview.api.login_member(email, password);
@@ -3795,6 +3802,7 @@
       closeModal("authModal");
       launchNeonConfetti(100);
       showToast("🎉 " + res.message);
+      girisAnimasyonuHazirla(res.user);
       navigateTo("club");
     });
 
@@ -3811,6 +3819,7 @@
       e.target.reset();
       closeModal("authModal");
       showToast("👑 " + res.message);
+      girisAnimasyonuHazirla(res.user);
       navigateTo("club");
     });
 

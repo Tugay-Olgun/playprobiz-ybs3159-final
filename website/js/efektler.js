@@ -1,23 +1,31 @@
 /* ==========================================================================
-   Play ProBiz — Açılış efekti: kurabiye kırılır, kurabiyeler yağar
+   Play ProBiz — Kurabiye efektleri
+   1) Açılış: kurabiye kırılır, kurabiyeler yağar
    - Yalnızca ana sayfada, oturum başına bir kez oynar (sessionStorage).
    - "Hareketi azalt" ayarı açık olan ziyaretçilerde hiç oynamaz.
    - "Geç" düğmesi, Esc tuşu ya da ekrana tıklama ile anında atlanır.
    - Video/sunum için zorla göstermek: index.html?intro=1
      (bilgisayarda "animasyon efektleri" kapalı olsa bile oynar)
+   2) Giriş / kayıt sonrası: aynı kurabiye kırılır, yağmur yok,
+      logonun altında "Hoş geldin, Ad!" yazar. app.js başarılı girişte
+      window.ppGirisAnimasyonu(ad) çağırır; Club sayfası açılınca oynar.
    Site kodundan (app.js) bağımsızdır; bu dosya silinirse site aynen çalışır.
    ========================================================================== */
 (function () {
   "use strict";
 
   var ANAHTAR = "pp_acilis_goruldu";
+  var GIRIS_ANAHTARI = "pp_giris_animasyonu";
   var zorla = /[?&]intro=1\b/.test(location.search);
   var hareketAzalt = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var anaSayfa = document.documentElement && /(^|\/)(index(\.html)?)?$/.test(location.pathname);
 
-  var dahaOnceGoruldu = false;
-  try { dahaOnceGoruldu = sessionStorage.getItem(ANAHTAR) === "1"; } catch (e) { /* gizli mod vb. */ }
-  if (!zorla && (hareketAzalt || dahaOnceGoruldu)) return;
-  try { sessionStorage.setItem(ANAHTAR, "1"); } catch (e) { /* önemli değil */ }
+  function oku(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+  function yaz(k, v) { try { if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) { /* gizli mod vb. */ }
+  }
+  function htmlKacis(t) {
+    return String(t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; });
+  }
 
   // --- Stiller (tek dosyada kalsın diye buradan ekleniyor) -------------------
   var css = [
@@ -100,7 +108,11 @@
   }
 
   // --- Sahneyi kur -----------------------------------------------------------
-  function baslat() {
+  var oynuyor = false;
+  function baslat(secenek) {
+    if (oynuyor) return;
+    oynuyor = true;
+    var yagmurVar = secenek.yagmur !== false;
     var stil = document.createElement("style");
     stil.id = "ppIntroStyles";
     stil.textContent = css;
@@ -116,18 +128,18 @@
     }
 
     var kok = document.createElement("div");
-    kok.className = zorla ? "pp-intro is-forced" : "pp-intro";
+    kok.className = secenek.zorla ? "pp-intro is-forced" : "pp-intro";
     kok.innerHTML =
       '<div class="pp-intro-bg" aria-hidden="true"></div>' +
       '<div class="pp-intro-stage" aria-hidden="true">' + anaKurabiye + kirintilar +
-      '<div class="pp-intro-brand"><img src="assets/logo.webp" alt="" width="180" height="104"/><span>Oyun varsa, biz varız!</span></div>' +
+      '<div class="pp-intro-brand"><img src="assets/logo.webp" alt="" width="180" height="104"/><span>' + htmlKacis(secenek.yazi) + "</span></div>" +
       "</div>" +
-      '<div class="pp-intro-rain" aria-hidden="true"></div>' +
+      (yagmurVar ? '<div class="pp-intro-rain" aria-hidden="true"></div>' : "") +
       '<button type="button" class="pp-intro-skip">Geç ›</button>';
     document.body.appendChild(kok);
 
     var yagmur = kok.querySelector(".pp-intro-rain");
-    var adet = window.innerWidth < 600 ? 14 : 24;
+    var adet = yagmurVar ? (window.innerWidth < 600 ? 14 : 24) : 0;
     var html = "";
     for (var i = 0; i < adet; i++) {
       var boy = 26 + Math.round(Math.random() * 34);
@@ -154,7 +166,8 @@
       setTimeout(function () {
         kok.remove();
         stil.remove();
-      }, hemen ? 600 : 2400);
+        oynuyor = false;
+      }, hemen ? 600 : (yagmurVar ? 2400 : 700));
     }
     function tusla(e) { if (e.key === "Escape") kapat(true); }
 
@@ -163,10 +176,41 @@
 
     sonra(950, function () { kok.classList.add("is-cracking"); });
     sonra(1200, function () { kok.classList.add("is-split"); });
-    sonra(1350, function () { yagmur.innerHTML = html; });
-    sonra(2650, function () { kapat(false); });
+    if (yagmurVar) sonra(1350, function () { yagmur.innerHTML = html; });
+    sonra(yagmurVar ? 2650 : 2400, function () { kapat(false); });
   }
 
-  if (document.body) baslat();
-  else document.addEventListener("DOMContentLoaded", baslat);
+  function bodyHazirsa(fn) {
+    if (document.body) fn();
+    else document.addEventListener("DOMContentLoaded", fn);
+  }
+
+  // --- 2) Giriş / kayıt sonrası ---------------------------------------------
+  function girisOyna(ad) {
+    yaz(GIRIS_ANAHTARI, null);
+    if (hareketAzalt) return;
+    var yazi = ad ? "Hoş geldin, " + ad + "!" : "Hoş geldin!";
+    bodyHazirsa(function () { baslat({ yagmur: false, yazi: yazi }); });
+  }
+
+  // app.js başarılı giriş/kayıttan hemen sonra çağırır. Club sayfasına geçiş
+  // sayfayı yenilediği için adı saklarız; yeni sayfa açılınca animasyon oynar.
+  // Zaten Club sayfasındaysak hemen oynatırız.
+  window.ppGirisAnimasyonu = function (ad) {
+    var temiz = String(ad || "").trim().slice(0, 40);
+    if (document.body && document.body.getAttribute("data-page") === "club") girisOyna(temiz);
+    else yaz(GIRIS_ANAHTARI, temiz || " ");
+  };
+
+  var bekleyenGiris = oku(GIRIS_ANAHTARI);
+  if (bekleyenGiris !== null) {
+    girisOyna(bekleyenGiris.trim());
+    return;
+  }
+
+  // --- 1) Açılış (yalnızca ana sayfa) ----------------------------------------
+  if (!anaSayfa) return;
+  if (!zorla && (hareketAzalt || oku(ANAHTAR) === "1")) return;
+  yaz(ANAHTAR, "1");
+  bodyHazirsa(function () { baslat({ yagmur: true, yazi: "Oyun varsa, biz varız!", zorla: zorla }); });
 })();
