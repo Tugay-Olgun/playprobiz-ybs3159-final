@@ -5187,7 +5187,7 @@ body.dialog-open { overflow: hidden; }
 .hero--oyunlar     { --hero-accent: var(--accent-bright); }
 .hero--menu        { --hero-accent: var(--accent-amber); }
 .hero--asistan     { --hero-accent: var(--accent-pink); }
-.hero--bardak      { --hero-accent: var(--accent-soft); }
+.hero--bardak      { --hero-accent: #38BDF8; } /* logodaki mavi */
 .hero--galeri      { --hero-accent: var(--accent-pink); }
 .hero--hakkimizda  { --hero-accent: var(--accent-soft); }
 .hero--iletisim    { --hero-accent: var(--accent-emerald); }
