@@ -282,6 +282,7 @@
       hot: false,
       pairing: "Dixit",
       image: "assets/c_space.webp",
+      imageSm: "assets/c_space-sm.webp",
       desc: "Galaksinin en tatlı yolculuğu; yaban mersini, böğürtlen ve parlak galaksi aynalı çıtır tart."
     },
     {
@@ -292,6 +293,7 @@
       hot: false,
       pairing: "Scrabble veya Strateji Oyunları",
       image: "assets/c_chess.webp",
+      imageSm: "assets/c_chess-sm.webp",
       desc: "Strateji, sabır ve çikolatanın mükemmel dengesi; dama desenli kakao-vanilya şöleni."
     },
     {
@@ -302,6 +304,7 @@
       hot: false,
       pairing: "Codenames veya Tabu",
       image: "assets/c_amongus.webp",
+      imageSm: "assets/c_amongus-sm.webp",
       desc: "Kimin impostor olduğunu kimse bilemez... Kırmızı kadife dokulu ve beyaz çikolatalı sürpriz pasta."
     },
     {
@@ -312,24 +315,25 @@
       hot: false,
       pairing: "Rövanş Maçı Öncesi Her Oyun",
       image: "assets/c_aglayan.webp",
+      imageSm: "assets/c_aglayan-sm.webp",
       desc: "Oyun kaybedenler için özel. Çünkü her kayıp, yeni bir oyuna ve yeni bir tatlıya başlamaktır."
     }
   ];
 
   const HOT_DRINKS = [
-    { id: "hd_cay", name: "Çay", desc: "Taze demlenmiş çay, ince belli bardakta sohbetin eşlikçisi", price: "45 ₺", pairing: "Tüm Kutu Oyunları" },
-    { id: "hd_turk", name: "Türk Kahvesi", desc: "Geleneksel cezvede pişirilir, lokum eşliğinde servis edilir", price: "110 ₺", pairing: "Scrabble veya Monopoly" },
-    { id: "hd_filtre", name: "Filtre Kahve", desc: "Günlük taze demlenen aromatik kahve", price: "130 ₺", pairing: "Strateji Oyunları" },
-    { id: "hd_latte", name: "Latte", desc: "Espresso ve kadifemsi taze süt köpüğü", price: "145 ₺", pairing: "Catan veya Dixit" },
+    { id: "hd_cay", image: "assets/drink_hd_cay.webp", imageSm: "assets/drink_hd_cay-sm.webp", name: "Çay", desc: "Taze demlenmiş çay, ince belli bardakta sohbetin eşlikçisi", price: "45 ₺", pairing: "Tüm Kutu Oyunları" },
+    { id: "hd_turk", image: "assets/drink_hd_turk.webp", imageSm: "assets/drink_hd_turk-sm.webp", name: "Türk Kahvesi", desc: "Geleneksel cezvede pişirilir, lokum eşliğinde servis edilir", price: "110 ₺", pairing: "Scrabble veya Monopoly" },
+    { id: "hd_filtre", image: "assets/drink_hd_filtre.webp", imageSm: "assets/drink_hd_filtre-sm.webp", name: "Filtre Kahve", desc: "Günlük taze demlenen aromatik kahve", price: "130 ₺", pairing: "Strateji Oyunları" },
+    { id: "hd_latte", image: "assets/drink_hd_latte.webp", imageSm: "assets/drink_hd_latte-sm.webp", name: "Latte", desc: "Espresso ve kadifemsi taze süt köpüğü", price: "145 ₺", pairing: "Catan veya Dixit" },
     { id: "hd_sicakcik", name: "Sıcak Çikolata", desc: "Yoğun bitter çikolata ve krem şanti", price: "145 ₺", pairing: "Hogwarts Brownie ile" }
   ];
 
   const COLD_DRINKS = [
-    { id: "cd_icelatte", name: "Ice Latte", desc: "Espresso, soğuk süt ve buz", price: "150 ₺", pairing: "Monopoly veya Entrika" },
-    { id: "cd_americano", name: "Ice Americano", desc: "Espresso, soğuk su ve buz; sade ve ferahlatıcı", price: "135 ₺", pairing: "Codenames veya Catan" },
+    { id: "cd_icelatte", image: "assets/drink_cd_icelatte.webp", imageSm: "assets/drink_cd_icelatte-sm.webp", name: "Ice Latte", desc: "Espresso, soğuk süt ve buz", price: "150 ₺", pairing: "Monopoly veya Entrika" },
+    { id: "cd_americano", image: "assets/drink_cd_americano.webp", imageSm: "assets/drink_cd_americano-sm.webp", name: "Ice Americano", desc: "Espresso, soğuk su ve buz; sade ve ferahlatıcı", price: "135 ₺", pairing: "Codenames veya Catan" },
     { id: "cd_berry", name: "Milkshake", desc: "Dondurma ve süt ile hazırlanan yoğun kıvamlı milkshake", price: "175 ₺", pairing: "UNO veya Tabu" },
-    { id: "cd_kutu", name: "Kutu İçecekler", desc: "Gazlı içecekler, meyve suları ve soğuk çay seçenekleri", price: "75 ₺", pairing: "Tüm Kutu Oyunları" },
-    { id: "cd_su", name: "Su (500 ml)", desc: "Soğuk içme suyu", price: "25 ₺", pairing: "Tüm Kutu Oyunları" }
+    { id: "cd_kutu", image: "assets/drink_cd_kutu.webp", imageSm: "assets/drink_cd_kutu-sm.webp", name: "Kutu İçecekler", desc: "Gazlı içecekler, meyve suları ve soğuk çay seçenekleri", price: "75 ₺", pairing: "Tüm Kutu Oyunları" },
+    { id: "cd_su", image: "assets/drink_cd_su.webp", imageSm: "assets/drink_cd_su-sm.webp", name: "Su (500 ml)", desc: "Soğuk içme suyu", price: "25 ₺", pairing: "Tüm Kutu Oyunları" }
   ];
 
   // 10. Mağaza Ürünleri (Yalnızca Kafeye Özel Fiziksel Vitrin — Online Satış Yok)
@@ -1201,6 +1205,92 @@
     openModal("dessertDetailModal");
   }
 
+  /* ------------------------------------------------------------------------
+     İÇECEK AYRINTI PANELİ — bir içeceğe tıklayınca sağdan kayarak açılır
+     (telefonda alttan). Esc, kapat düğmesi ya da karartılmış alana tıklama kapatır.
+     ------------------------------------------------------------------------ */
+  const DRINK_FALLBACK = "assets/drinks_bar.webp";
+  const DRINK_FALLBACK_SM = "assets/drinks_bar-sm.webp";
+  let drinkDrawerReturnFocus = null;
+
+  function ensureDrinkDrawer() {
+    let el = document.getElementById("drinkDrawer");
+    if (el) return el;
+    el = document.createElement("div");
+    el.id = "drinkDrawer";
+    el.className = "drink-drawer";
+    el.hidden = true;
+    el.innerHTML = `
+      <div class="drink-drawer-backdrop" data-drawer-close></div>
+      <aside class="drink-drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drinkDrawerTitle">
+        <button type="button" class="drink-drawer-close" data-drawer-close aria-label="Paneli kapat">✕</button>
+        <div class="drink-drawer-media"><img id="drinkDrawerImg" src="" width="1152" height="864" alt="" /></div>
+        <div class="drink-drawer-body">
+          <span class="drink-drawer-badge" id="drinkDrawerBadge"></span>
+          <h2 class="drink-drawer-title" id="drinkDrawerTitle"></h2>
+          <p class="drink-drawer-price" id="drinkDrawerPrice"></p>
+          <p class="drink-drawer-desc" id="drinkDrawerDesc"></p>
+          <div class="drink-drawer-pair">
+            <span aria-hidden="true">🎲</span>
+            <div><small>Önerilen eşleşme</small><strong id="drinkDrawerPairing"></strong></div>
+          </div>
+          <a class="btn btn-primary drink-drawer-cta" href="rezervasyon.html">📅 Masa Ayırt</a>
+        </div>
+      </aside>`;
+    document.body.appendChild(el);
+    el.addEventListener("click", (e) => {
+      if (e.target.closest("[data-drawer-close]")) closeDrinkDrawer();
+    });
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeDrinkDrawer();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const f = [...el.querySelectorAll("button, a[href]")].filter((n) => n.offsetParent !== null);
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    return el;
+  }
+
+  function openDrinkDrawer(drink, catLabel, trigger) {
+    const el = ensureDrinkDrawer();
+    drinkDrawerReturnFocus = trigger || document.activeElement;
+    const img = document.getElementById("drinkDrawerImg");
+    img.src = drink.image || DRINK_FALLBACK;
+    img.srcset = drink.image && drink.imageSm ? `${drink.imageSm} 540w, ${drink.image} 1152w` : "";
+    img.sizes = "(max-width: 640px) 100vw, 420px";
+    img.alt = drink.name;
+    document.getElementById("drinkDrawerBadge").textContent = catLabel;
+    document.getElementById("drinkDrawerTitle").textContent = drink.name;
+    document.getElementById("drinkDrawerPrice").textContent = drink.price;
+    document.getElementById("drinkDrawerDesc").textContent = drink.desc;
+    document.getElementById("drinkDrawerPairing").textContent = drink.pairing || "Tüm Kutu Oyunları";
+    document.querySelectorAll(".clickable-drink.is-selected").forEach((n) => n.classList.remove("is-selected"));
+    if (trigger) trigger.classList.add("is-selected");
+    el.hidden = false;
+    document.documentElement.classList.add("drink-drawer-lock");
+    requestAnimationFrame(() => {
+      el.classList.add("open");
+      el.querySelector(".drink-drawer-close").focus({ preventScroll: true });
+    });
+  }
+
+  function closeDrinkDrawer() {
+    const el = document.getElementById("drinkDrawer");
+    if (!el || el.hidden) return;
+    el.classList.remove("open");
+    document.documentElement.classList.remove("drink-drawer-lock");
+    document.querySelectorAll(".clickable-drink.is-selected").forEach((n) => n.classList.remove("is-selected"));
+    const done = () => { el.hidden = true; };
+    if (prefersReducedMotion()) done(); else setTimeout(done, 320);
+    if (drinkDrawerReturnFocus && drinkDrawerReturnFocus.focus) drinkDrawerReturnFocus.focus({ preventScroll: true });
+  }
+
   function renderMenu() {
     const conceptGrid = document.getElementById("conceptDessertsGrid");
     const hotList = document.getElementById("hotDrinksList");
@@ -1230,8 +1320,9 @@
       listEl.innerHTML = items
         .map(
           (d) => `
-          <li class="drink-item clickable-drink" data-drink-id="${escapeHtml(d.id)}" tabindex="0" role="button">
-            <div>
+          <li class="drink-item clickable-drink" data-drink-id="${escapeHtml(d.id)}" tabindex="0" role="button" aria-haspopup="dialog" aria-label="${escapeHtml(d.name)}, ${escapeHtml(d.price)}: ayrıntıları aç">
+            <img class="drink-thumb" src="${escapeHtml(d.imageSm || DRINK_FALLBACK_SM)}" width="72" height="54" loading="lazy" decoding="async" alt="" />
+            <div class="drink-item-text">
               <strong>${escapeHtml(d.name)}</strong>
               <small>${escapeHtml(d.desc)}</small>
             </div>
@@ -1244,9 +1335,7 @@
       listEl.querySelectorAll(".clickable-drink").forEach((li) => {
         const triggerOpen = () => {
           const found = items.find((x) => x.id === li.dataset.drinkId);
-          if (found) {
-            openMenuDetailModal({ ...found, image: "assets/drinks_bar.webp", ribbon: catLabel }, catLabel);
-          }
+          if (found) openDrinkDrawer(found, catLabel, li);
         };
         li.addEventListener("click", triggerOpen);
         li.addEventListener("keydown", (e) => {

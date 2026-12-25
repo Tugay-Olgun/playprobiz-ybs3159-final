@@ -5135,3 +5135,148 @@ body.dialog-open { overflow: hidden; }
     transform: none !important;
   }
 }
+
+/* ==========================================================================
+   MENÜ — İÇECEK KÜÇÜK GÖRSELLERİ + SAĞDAN AÇILAN AYRINTI PANELİ
+   (Panel öğesi js/app.js tarafından oluşturulur)
+   ========================================================================== */
+.drink-item.clickable-drink {
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  align-items: center;
+  gap: 12px;
+}
+.drink-thumb {
+  width: 72px;
+  height: 54px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card-solid);
+}
+.drink-item-text { min-width: 0; }
+.drink-item.clickable-drink:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+.drink-item.clickable-drink.is-selected {
+  background: rgba(157, 78, 221, 0.26);
+}
+
+.drink-drawer { position: fixed; inset: 0; z-index: 3500; }
+.drink-drawer[hidden] { display: none; }
+.drink-drawer-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 3, 20, 0.62);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.drink-drawer-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: min(420px, 100%);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  background: var(--bg-card-solid);
+  border-left: 1px solid var(--border-strong);
+  box-shadow: -18px 0 48px rgba(8, 3, 20, 0.55);
+  transform: translateX(104%);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.drink-drawer.open .drink-drawer-backdrop { opacity: 1; }
+.drink-drawer.open .drink-drawer-panel { transform: translateX(0); }
+.drink-drawer-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: rgba(18, 8, 38, 0.75);
+  color: var(--text-main);
+  font-size: 1rem;
+  cursor: pointer;
+}
+.drink-drawer-close:hover { background: var(--accent-primary); }
+.drink-drawer-close:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.drink-drawer-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.drink-drawer-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px 24px 28px;
+}
+.drink-drawer-badge {
+  align-self: flex-start;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  color: var(--accent-soft);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.drink-drawer-title {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  line-height: 1.1;
+  margin: 0;
+}
+.drink-drawer-price {
+  color: var(--accent-gold);
+  font-weight: 800;
+  font-size: 1.2rem;
+  margin: 0;
+}
+.drink-drawer-desc { color: var(--text-muted); margin: 0; }
+.drink-drawer-pair {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(123, 44, 191, 0.18);
+  border: 1px solid var(--border-subtle);
+}
+.drink-drawer-pair > span { font-size: 1.4rem; }
+.drink-drawer-pair small { display: block; color: var(--text-dim); font-size: 0.76rem; }
+.drink-drawer-pair strong { font-size: 0.96rem; }
+.drink-drawer-cta { margin-top: 6px; justify-content: center; }
+html.drink-drawer-lock { overflow: hidden; }
+
+@media (max-width: 640px) {
+  .drink-drawer-panel {
+    top: auto;
+    bottom: 0;
+    height: auto;
+    max-height: 88vh;
+    width: 100%;
+    border-left: none;
+    border-top: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    transform: translateY(104%);
+  }
+  .drink-drawer.open .drink-drawer-panel { transform: translateY(0); }
+  .drink-drawer-media img { aspect-ratio: 16 / 9; }
+  .drink-drawer-title { font-size: 1.6rem; }
+  .drink-item.clickable-drink { grid-template-columns: 60px 1fr auto; }
+  .drink-thumb { width: 60px; height: 45px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drink-drawer-backdrop, .drink-drawer-panel { transition: none; }
+}
