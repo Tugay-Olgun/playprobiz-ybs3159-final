@@ -72,8 +72,7 @@
           </svg>
 
           <div class="hero-kicker">Bandırma · Kutu oyunu &amp; tatlı kafe</div>
-          <h1 class="hero-title">Zarlar hazır, <span>masa ücreti yok.</span></h1>
-          <p class="hero-desc">Kutu oyunları, oyun temalı tatlılar ve kuralları anlatan yapay zekâ asistanı — hepsi tek masada.</p>
+          <h1 class="hero-title">Oyun varsa, <span>biz varız!</span></h1>
           <div class="hero-cta-group">
             <a class="btn btn-primary" href="rezervasyon.html" data-nav="reservation">📅 Masa Ayırt</a>
             <a class="btn btn-secondary" href="oyunlar.html" data-nav="games">🎲 Oyunları Keşfet</a>
@@ -82,19 +81,16 @@
         </div>
 
         <div class="hero-right">
-          <picture>
-            <source media="(max-width: 767px)" srcset="assets/hero-mobile.webp" width="670" height="670" />
-          <img
-              src="assets/hero.webp"
-              srcset="assets/hero-sm.webp 640w, assets/hero.webp 1200w"
-              sizes="(max-width: 920px) 100vw, 50vw"
-              width="1200"
-              height="670"
-              fetchpriority="high"
-              decoding="async"
-              alt="Play ProBiz Kafe İç Mekânı — Kutu Oyunu ve Tatlı Keyfi"
-          />
-          </picture>
+          <!-- Slayt: dört kare sırayla geçer (js/app.js > initHeroSlayt) -->
+          <div class="hero-slayt" id="heroSlayt" role="group" aria-label="Kafemizden kareler">
+            <img class="is-aktif" src="assets/slayt-1-giris-sm.webp" srcset="assets/slayt-1-giris-sm.webp 800w, assets/slayt-1-giris.webp 1344w" sizes="(max-width: 1180px) 100vw, 1050px" width="1344" height="756" fetchpriority="high" decoding="async" alt="Play ProBiz kurucuları kafenin köşe girişinde buluşuyor" />
+            <img data-src="assets/slayt-2-iceri-sm.webp" data-srcset="assets/slayt-2-iceri-sm.webp 800w, assets/slayt-2-iceri.webp 1344w" sizes="(max-width: 1180px) 100vw, 1050px" width="1344" height="756" decoding="async" alt="Kurucular kafenin içinde, oyun kurulu masaya doğru yürüyor" aria-hidden="true" />
+            <img data-src="assets/slayt-3-oyun-sm.webp" data-srcset="assets/slayt-3-oyun-sm.webp 800w, assets/slayt-3-oyun.webp 1344w" sizes="(max-width: 1180px) 100vw, 1050px" width="1344" height="756" decoding="async" alt="Kurucular masada kutu oyunu oynuyor; önde waffle ve Play ProBiz kupası" aria-hidden="true" />
+            <img data-src="assets/slayt-4-selam-sm.webp" data-srcset="assets/slayt-4-selam-sm.webp 800w, assets/slayt-4-selam.webp 1344w" sizes="(max-width: 1180px) 100vw, 1050px" width="1344" height="756" decoding="async" alt="Kurucular oyun masasından el sallıyor" aria-hidden="true" />
+          </div>
+          <div class="hero-slayt-kontrol" id="heroSlaytKontrol" hidden>
+            <button type="button" class="hero-slayt-durdur" aria-label="Slaytı durdur"><span aria-hidden="true">❚❚</span></button>
+          </div>
           <div class="hero-floating-badge">
             <span class="hero-badge-icon" aria-hidden="true">🎉</span>
             <div>

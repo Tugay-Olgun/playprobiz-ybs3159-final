@@ -4505,6 +4505,55 @@
     goster(0);
   }
 
+  /* ANA SAYFA SLAYDI: kapıya geliş → içeri giriş → oyun → el sallama.
+     Son üç karenin arka planı aynıdır; yumuşak geçişte karakterler canlanmış gibi görünür. */
+  function initHeroSlayt() {
+    const kutu = document.getElementById("heroSlayt");
+    const kontrol = document.getElementById("heroSlaytKontrol");
+    if (!kutu || !kontrol) return;
+    const kareler = [...kutu.querySelectorAll("img")];
+    const durdurBtn = kontrol.querySelector(".hero-slayt-durdur");
+    const SURE = 5000;
+    let aktif = 0, zaman = null, oynuyor = !prefersReducedMotion();
+    const yukle = (img) => {
+      if (!img.dataset.src) return;
+      img.srcset = img.dataset.srcset; img.src = img.dataset.src;
+      delete img.dataset.src; delete img.dataset.srcset;
+    };
+    const noktalar = kareler.map((_, i) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "hero-slayt-nokta"; b.setAttribute("aria-label", `${i + 1}. kareyi göster`);
+      b.innerHTML = "<i></i>";
+      b.addEventListener("click", () => goster(i));
+      kontrol.append(b); return b;
+    });
+    kontrol.style.setProperty("--slayt-sure", `${SURE}ms`);
+    const kur = () => {
+      clearTimeout(zaman);
+      kontrol.classList.toggle("is-duruyor", !oynuyor);
+      durdurBtn.setAttribute("aria-label", oynuyor ? "Slaytı durdur" : "Slaytı oynat");
+      durdurBtn.firstElementChild.textContent = oynuyor ? "❚❚" : "▶";
+      if (oynuyor && !document.hidden) zaman = setTimeout(() => goster((aktif + 1) % kareler.length), SURE);
+    };
+    async function goster(i) {
+      clearTimeout(zaman);
+      const img = kareler[i];
+      yukle(img);
+      try { await img.decode(); } catch { /* yüklenemeyen kare atlanır */ }
+      if (!img.naturalWidth) { if (oynuyor) zaman = setTimeout(() => goster((i + 1) % kareler.length), SURE); return; }
+      aktif = i;
+      kareler.forEach((k, n) => { k.classList.toggle("is-aktif", n === i); if (n === i) k.removeAttribute("aria-hidden"); else k.setAttribute("aria-hidden", "true"); });
+      noktalar.forEach((b, n) => { b.classList.toggle("is-aktif", n === i); if (n === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+      kur();
+    }
+    durdurBtn.addEventListener("click", () => { oynuyor = !oynuyor; kur(); });
+    document.addEventListener("visibilitychange", kur);
+    kontrol.hidden = false;
+    goster(0);
+    const kalanlar = () => kareler.forEach(yukle);      // ilk açılışı yavaşlatmadan
+    if (document.readyState === "complete") kalanlar(); else window.addEventListener("load", kalanlar, { once: true });
+  }
+
   /* 3B SANAL TUR sayfası (sanal-tur.html): sayfa açılınca tur kendiliğinden başlar,
      kapatılınca kapaktaki düğmeyle yeniden açılabilir. 3B dosyalar yalnızca bu sayfada iner. */
   function initSanalTur() {
@@ -4725,6 +4774,7 @@
     initGallery();
     initGaleriSekmeleri();
     initSanalTur();
+    initHeroSlayt();
     initContactForm();
     if (state.currentPage === "mug-studio") startMugAmbientLoop();
     if (state.currentPage === "reservation") applyReservationPrefill(readReservationPrefillFromUrl());

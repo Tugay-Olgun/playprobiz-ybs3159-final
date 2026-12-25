@@ -10,6 +10,7 @@
       logonun altında "Hoş geldin, Ad!" yazar. app.js başarılı girişte
       window.ppGirisAnimasyonu(ad) çağırır; Club sayfası açılınca oynar.
    3) İletişim sayfasındaki "Bizi Bulun" videosu: görünür olunca bir kez oynar.
+   4) Bütün sayfalarda arka planda yavaşça akan kurabiyeler.
    Site kodundan (app.js) bağımsızdır; bu dosya silinirse site aynen çalışır.
    ========================================================================== */
 (function () {
@@ -240,6 +241,105 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", biziBulunVideosu);
   else biziBulunVideosu();
+
+  // --- 4) Arka planda akan kurabiyeler (bütün sayfalar) ----------------------
+  // - Konumlar saate göre hesaplanır: sayfa değişince akış kaldığı yerden sürer.
+  // - Yazıların durduğu orta sütunda soluk, kenarlarda belirgindir.
+  // - Fare yaklaşınca kurabiyeler hafifçe kaçışır.
+  // - "Hareketi azalt" açıksa ya da ziyaretçi alttaki düğmeyle durdurursa sabit kalır.
+  function kurabiyeAkisi() {
+    var AKIS = "pp_kurabiye_akisi", tuval = document.createElement("canvas"), g = tuval.getContext("2d");
+    if (!g) return;
+    tuval.className = "kurabiye-akisi"; tuval.setAttribute("aria-hidden", "true");
+    document.body.insertBefore(tuval, document.body.firstChild);
+    var acik = !hareketAzalt;
+    try { var kayit = localStorage.getItem(AKIS); if (kayit === "0") acik = false; } catch (e) { /* gizli mod */ }
+    var W = 0, H = 0, oran = 1, liste = [], pullar = [], fare = null, sonKare = 0, donukT = 0;
+
+    function sayi(n) { var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }  // sabit rastgelelik
+    function pul(img, isirik, bulanik) {
+      var c = document.createElement("canvas"), k = c.getContext("2d"); c.width = c.height = 144;
+      if (bulanik && "filter" in k) k.filter = "blur(2.5px)";
+      k.drawImage(img, 8, 8, 128, 128);
+      if (isirik) {                                    // logodaki gibi ısırılmış
+        k.filter = "none"; k.globalCompositeOperation = "destination-out";
+        [[116, 26, 21], [95, 14, 14], [130, 48, 13]].forEach(function (d) { k.beginPath(); k.arc(d[0], d[1], d[2], 0, 7); k.fill(); });
+      }
+      return c;
+    }
+    function boyutla() {
+      W = window.innerWidth; H = window.innerHeight; oran = Math.min(window.devicePixelRatio || 1, 1.5);
+      tuval.width = Math.round(W * oran); tuval.height = Math.round(H * oran);
+      var adet = Math.max(16, Math.min(64, Math.round((W * H) / 25000)));
+      liste = [];
+      for (var i = 0; i < adet; i++) {
+        var derin = sayi(i + 1);                       // 0 uzak, 1 yakın
+        liste.push({ i: i, boy: 20 + derin * 38, hiz: 14 + derin * 26, yol: sayi(i + 50), sal: 10 + sayi(i + 90) * 26, faz: sayi(i + 130) * 6.28,
+          don: (sayi(i + 170) - 0.5) * 0.7, isik: 0.42 + derin * 0.48, tur: derin < 0.3 ? 2 : i % 3 === 0 ? 1 : 0, dx: 0, dy: 0, adet: adet });
+      }
+    }
+    function ciz(t) {
+      g.setTransform(oran, 0, 0, oran, 0, 0); g.clearRect(0, 0, W, H);
+      var icerik = Math.min(W, 1320), sol = (W - icerik) / 2, kay = (window.scrollY || 0);
+      liste.forEach(function (k) {
+        var boyu = H + 160, ham = k.yol * boyu + t * k.hiz - kay * 0.05 * (k.boy / 40), tur = Math.floor(ham / boyu);
+        var y = ham - tur * boyu - 80;
+        // sütunlara dağıt: her turda farklı yerden düşer ama üst üste yığılmaz
+        var x = (((k.i + 0.15 + sayi(k.i * 7 + tur * 13) * 0.7) / k.adet + tur * 0.381966) % 1 + 1) % 1 * W + Math.sin(t * 0.45 + k.faz) * k.sal;
+        if (fare) {
+          var ax = x + k.dx - fare.x, ay = y + k.dy - fare.y, u = Math.sqrt(ax * ax + ay * ay) || 1;
+          if (u < 130) { var it = (130 - u) * 0.05; k.dx += (ax / u) * it; k.dy += (ay / u) * it; }
+        }
+        k.dx *= 0.955; k.dy *= 0.955;
+        var kenar = Math.max(sol - x, x - (W - sol));  // >0: içerik sütununun dışında
+        var guc = kenar > 0 ? 1 : Math.max(0.66, 1 + kenar / 160);
+        g.globalAlpha = k.isik * guc;
+        g.save(); g.translate(x + k.dx, y + k.dy); g.rotate(k.faz + t * k.don);
+        g.drawImage(pullar[k.tur], -k.boy / 2, -k.boy / 2, k.boy, k.boy); g.restore();
+      });
+    }
+    function dongu(ms) {
+      if (!acik || document.hidden) return;
+      requestAnimationFrame(dongu);
+      if (ms - sonKare < 31) return;                   // yavaş akış için 30 kare yeterli, pil dostu
+      sonKare = ms;
+      if (document.documentElement.classList.contains("st-acik")) return;  // 3B tur açıkken çizme
+      donukT = (Date.now() / 1000) % 1e6; ciz(donukT);
+    }
+    function yenidenBaslat() { if (acik) requestAnimationFrame(dongu); else ciz(donukT || (donukT = (Date.now() / 1000) % 1e6)); }
+
+    var img = new Image();
+    img.onload = function () {
+      pullar = [pul(img), pul(img, true), pul(img, false, true)];
+      boyutla(); yenidenBaslat();
+      var bekle = 0;
+      window.addEventListener("resize", function () {
+        clearTimeout(bekle);
+        bekle = setTimeout(function () {
+          // telefonda adres çubuğu gizlenince akış sıçramasın
+          if (window.innerWidth === W && Math.abs(window.innerHeight - H) < 120) return;
+          boyutla(); if (!acik) ciz(donukT);
+        }, 150);
+      });
+      document.addEventListener("visibilitychange", function () { if (!document.hidden && acik) requestAnimationFrame(dongu); });
+      if (window.matchMedia && window.matchMedia("(hover: hover)").matches) {
+        window.addEventListener("pointermove", function (e) { fare = { x: e.clientX, y: e.clientY }; }, { passive: true });
+        document.documentElement.addEventListener("pointerleave", function () { fare = null; });
+      }
+    };
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 160 160"><defs>' + hamurGradyani("A") + "</defs>" + kurabiyeGovdesi("A") + "</svg>");
+
+    function dugme() {
+      var yer = document.querySelector(".footer-bottom-bar"); if (!yer) return;
+      var b = document.createElement("button"); b.type = "button"; b.className = "kurabiye-dugme";
+      function yazi() { b.textContent = acik ? "🍪 Kurabiye akışını durdur" : "🍪 Kurabiyeleri akıt"; }
+      yazi();
+      b.addEventListener("click", function () { acik = !acik; try { localStorage.setItem(AKIS, acik ? "1" : "0"); } catch (e) { /* gizli mod */ } yazi(); if (pullar.length) yenidenBaslat(); });
+      yer.appendChild(b);
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", dugme); else dugme();
+  }
+  bodyHazirsa(kurabiyeAkisi);
 
   var bekleyenGiris = oku(GIRIS_ANAHTARI);
   if (bekleyenGiris !== null) {
