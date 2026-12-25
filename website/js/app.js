@@ -3317,7 +3317,19 @@
     btn.className = "kk-fab";
     btn.setAttribute("aria-haspopup", "dialog");
     btn.setAttribute("aria-expanded", "false");
-    btn.innerHTML = '<span aria-hidden="true">🍪</span> Asistan';
+    // Hareketli kurabiye karakteri (göz kırpar, hafifçe sallanır; hareket azaltmada durur)
+    btn.innerHTML = `
+      <svg class="kk-char" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true" focusable="false">
+        <defs><radialGradient id="kkDough" cx="38%" cy="32%" r="72%"><stop offset="0" stop-color="#F3C98F"/><stop offset=".7" stop-color="#D99A58"/><stop offset="1" stop-color="#B8763C"/></radialGradient></defs>
+        <circle cx="32" cy="32" r="28" fill="url(#kkDough)" stroke="#8F5726" stroke-width="2"/>
+        <ellipse cx="16" cy="40" rx="3.6" ry="2.8" fill="#4A2A14"/><ellipse cx="47" cy="44" rx="3.2" ry="2.6" fill="#4A2A14"/>
+        <ellipse cx="44" cy="17" rx="3" ry="2.4" fill="#4A2A14"/><ellipse cx="22" cy="15" rx="2.6" ry="2.1" fill="#4A2A14"/>
+        <g class="kk-eyes"><ellipse cx="24" cy="28" rx="3.4" ry="4.2" fill="#2B1607"/><ellipse cx="40" cy="28" rx="3.4" ry="4.2" fill="#2B1607"/>
+        <circle cx="25.2" cy="26.6" r="1.2" fill="#fff"/><circle cx="41.2" cy="26.6" r="1.2" fill="#fff"/></g>
+        <ellipse cx="18" cy="35" rx="3.2" ry="2" fill="#F08A8A" opacity=".55"/><ellipse cx="46" cy="35" rx="3.2" ry="2" fill="#F08A8A" opacity=".55"/>
+        <path d="M25 37 Q32 44 39 37" fill="none" stroke="#2B1607" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+      <span class="kk-fab-label">Kural Kurabiyesi</span>`;
     btn.title = "Kural Kurabiyesi yapay zekâ asistanını aç";
 
     const panel = document.createElement("div");
@@ -3355,6 +3367,269 @@
     document.querySelectorAll("[data-asistan]").forEach((el) => {
       el.addEventListener("click", (e) => { e.preventDefault(); open(el.dataset.asistan); });
     });
+  }
+
+  /* ------------------------------------------------------------------------
+     KURUCU KARTLARI — sol alttaki çark düğmesinin içinde Ayça → Tugay → Buse
+     sırayla döner; tıklayınca 3D çevrilen kurucu kartları penceresi açılır.
+     Şans Çarkı bu pencerenin içinden açılır.
+     ------------------------------------------------------------------------ */
+  const KURUCULAR = [
+    {
+      key: "buse", no: "01", name: "Buse Naz Yürek", accent: "#FB7185",
+      role: "Web Arayüzü & Tasarım", badge: "Şifre Ustası",
+      game: "Codenames", gameIcon: "🕵️‍♀️", dessert: "Catan Cookie", dessertIcon: "🍪",
+      motto: "Tek kelimeyle 4 kartı birden bağlarım — ama Catan Cookie olmadan şifre çözülmez!",
+      bubble: "Codenames & Catan Cookie! Ekip kartlarını gör 💜",
+      stats: [["🧠 İpucu Zekâsı", 98, "#FB7185", "#E040FB"], ["🎨 Tasarım Gözü", 99, "#9D4EDD", "#C77DFF"], ["🎲 Şans Zarı", 88, "#F59E0B", "#FBBF24"]]
+    },
+    {
+      key: "tugay", no: "02", name: "Tugay Olgun", accent: "#10B981",
+      role: "Teknik Altyapı · Veritabanı, CRM & GitHub", badge: "Blöf Ustası",
+      game: "Entrika", gameIcon: "🎭", dessert: "Chess Cake", dessertIcon: "♟️",
+      motto: "Masada kimseye güvenme — özellikle Chess Cake yerken sakince gülümsüyorsam!",
+      bubble: "Entrika & Chess Cake! Kartlarımızı açmak için tıkla 🎲",
+      stats: [["🎭 Blöf & Strateji", 99, "#10B981", "#34D399"], ["⚙️ Teknoloji & AI", 96, "#7B2CBF", "#C77DFF"], ["♟️ Poker Yüzü", 94, "#F59E0B", "#FBBF24"]]
+    },
+    {
+      key: "ayca", no: "03", name: "Ayça Bekçi", accent: "#FBBF24",
+      role: "Görsel İyileştirme & İstem Tasarımı", badge: "Hayal Büyücüsü",
+      game: "Dixit", gameIcon: "🌙", dessert: "Hogwarts Brownie", dessertIcon: "⚡",
+      motto: "Dixit kartına bir hikâye, yanına sıcak bir Hogwarts Brownie — oyun gecesi şimdi başladı!",
+      bubble: "Dixit + Hogwarts Brownie! Bizi tanımak için tıkla ✨",
+      stats: [["🌙 Hayal Gücü", 100, "#F59E0B", "#FBBF24"], ["🍫 Tatlı Gurmesi", 97, "#E040FB", "#FB7185"], ["✨ Topluluk Enerjisi", 95, "#7B2CBF", "#C77DFF"]]
+    }
+  ];
+  const KURUCU_SIRA = ["ayca", "tugay", "buse"]; // düğmedeki dönüş sırası
+
+  function kurucuKartHTML(k) {
+    const n = escapeHtml(k.name);
+    const stats = k.stats
+      .map(([label, pct, c1, c2]) => `
+        <div class="kc-stat">
+          <div class="kc-stat-meta"><span>${escapeHtml(label)}</span><span>${pct}%</span></div>
+          <div class="kc-stat-track"><div class="kc-stat-fill" style="--pct:${pct}%; background:linear-gradient(90deg,${c1},${c2}); color:${c1};"></div></div>
+        </div>`)
+      .join("");
+    return `
+      <article class="kc-scene" data-kurucu="${k.key}" tabindex="0" role="button" aria-pressed="false"
+               aria-label="${n} oyuncu kartını çevir" style="--kc-accent:${k.accent};">
+        <div class="kc-tilt"><div class="kc-inner">
+          <div class="kc-face kc-front">
+            <div class="kc-art"><img src="assets/kurucu-${k.key}.webp" width="1080" height="1080" alt="${n} — karakter görseli" loading="lazy" decoding="async" /></div>
+            <div class="kc-sheen" aria-hidden="true"></div>
+            <div class="kc-vignette" aria-hidden="true"></div>
+            <div class="kc-topbar">
+              <span class="kc-tag"><span class="kc-dot" aria-hidden="true"></span>#${k.no} • KURUCU ORTAK</span>
+              <span class="kc-orb" aria-hidden="true">${k.gameIcon}</span>
+            </div>
+            <div class="kc-bottom">
+              <div class="kc-role">${escapeHtml(k.role)}</div>
+              <h3 class="kc-name">${n}</h3>
+              <div class="kc-pills">
+                <span class="kc-pill">${k.gameIcon} ${escapeHtml(k.game)}</span>
+                <span class="kc-pill">${k.dessertIcon} ${escapeHtml(k.dessert)}</span>
+              </div>
+              <span class="kc-cue">↻ Oyuncu Kartını Çevir</span>
+            </div>
+          </div>
+          <div class="kc-face kc-back">
+            <div class="kc-back-head">
+              <span class="kc-rarity">✦ KURUCU KARTI • #${k.no}</span>
+              <span class="kc-class">${k.gameIcon} ${escapeHtml(k.badge)}</span>
+            </div>
+            <div class="kc-id-row">
+              <div class="kc-id">
+                <img src="assets/kurucu-${k.key}-sm.webp" width="192" height="192" alt="" loading="lazy" decoding="async" />
+                <div><div class="kc-back-name">${n}</div><div class="kc-back-role">${escapeHtml(k.role)}</div></div>
+              </div>
+              <span class="kc-lvl">LVL 99</span>
+            </div>
+            <div class="kc-favs">
+              <div class="kc-fav"><div class="kc-fav-label">Favori Oyun</div><div class="kc-fav-value">${k.gameIcon} ${escapeHtml(k.game)}</div></div>
+              <div class="kc-fav"><div class="kc-fav-label">Favori Tatlı</div><div class="kc-fav-value">${k.dessertIcon} ${escapeHtml(k.dessert)}</div></div>
+            </div>
+            <p class="kc-motto">“${escapeHtml(k.motto)}”</p>
+            <div class="kc-stats">${stats}</div>
+            <span class="kc-cue kc-cue-bottom">↺ Ön Yüze Dön</span>
+          </div>
+        </div></div>
+      </article>`;
+  }
+
+  function initKurucular() {
+    const fab = document.getElementById("globalWheelTrigger");
+    if (!fab) return;
+    const reduce = prefersReducedMotion();
+    const byKey = Object.fromEntries(KURUCULAR.map((k) => [k.key, k]));
+
+    // 1) Düğme: çark renklerinde halka + içinde dönen kurucu yüzü + konuşma balonu
+    fab.classList.add("kurucu-fab");
+    fab.setAttribute("aria-label", "Kurucu kartlarını aç");
+    fab.setAttribute("aria-controls", "kurucuModal");
+    fab.innerHTML = `
+      <span class="kurucu-fab-pointer" aria-hidden="true"></span>
+      <span class="kurucu-fab-ring" aria-hidden="true"><span class="kurucu-fab-inner">
+        <img class="kurucu-fab-img" src="assets/kurucu-ayca-sm.webp" width="192" height="192" alt="" />
+      </span></span>
+      <span class="kurucu-fab-badge" aria-hidden="true">🌙</span>`;
+    const bubble = document.createElement("button");
+    bubble.type = "button";
+    bubble.className = "kurucu-bubble";
+    bubble.setAttribute("aria-hidden", "true");
+    bubble.tabIndex = -1;
+    bubble.innerHTML = `<span class="kurucu-bubble-name"></span><span class="kurucu-bubble-text"></span>`;
+    fab.after(bubble);
+    // Görselleri önceden yükle (değişirken boşluk olmasın)
+    KURUCU_SIRA.forEach((key) => { const im = new Image(); im.src = `assets/kurucu-${key}-sm.webp`; });
+
+    const img = fab.querySelector(".kurucu-fab-img");
+    const badge = fab.querySelector(".kurucu-fab-badge");
+    let idx = 0;
+    const firstName = (k) => k.name.split(" ")[0];
+    const paint = (k) => {
+      fab.style.setProperty("--kurucu-renk", k.accent);
+      bubble.style.setProperty("--kurucu-renk", k.accent);
+      img.src = `assets/kurucu-${k.key}-sm.webp`;
+      badge.textContent = k.gameIcon;
+      bubble.querySelector(".kurucu-bubble-name").textContent = `${firstName(k)} • Kurucu Kartları`;
+      bubble.querySelector(".kurucu-bubble-text").textContent = k.bubble;
+    };
+    paint(byKey[KURUCU_SIRA[0]]);
+    const next = () => {
+      if (document.hidden || modal.classList.contains("open")) return;
+      idx = (idx + 1) % KURUCU_SIRA.length;
+      const k = byKey[KURUCU_SIRA[idx]];
+      if (reduce) { paint(k); return; }
+      img.classList.add("is-swapping");
+      bubble.classList.add("is-swapping");
+      setTimeout(() => {
+        paint(k);
+        img.classList.remove("is-swapping");
+        bubble.classList.remove("is-swapping");
+      }, 220);
+    };
+
+    // 2) Pencere
+    const modal = document.createElement("div");
+    modal.className = "modal-backdrop kurucu-modal-backdrop";
+    modal.id = "kurucuModal";
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.setAttribute("aria-labelledby", "kurucuModalTitle");
+    modal.innerHTML = `
+      <div class="modal-dialog kurucu-modal-dialog">
+        <div class="kurucu-modal-head">
+          <div>
+            <span class="kurucu-modal-eyebrow">PLAY PROBİZ • KURUCU EKİP KARTLARI</span>
+            <h2 id="kurucuModalTitle">Ekibimizi yakından tanı!</h2>
+            <p>Kartlara tıklayıp çevir; favori oyunlarımızı, tatlılarımızı ve oyuncu istatistiklerimizi gör.</p>
+          </div>
+          <div class="kurucu-modal-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="kurucuCarkBtn">🎡 Şans Çarkını Çevir</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="kurucuCevirBtn">↻ Tümünü Çevir</button>
+            <button type="button" class="modal-close" aria-label="Kurucu kartlarını kapat">✕</button>
+          </div>
+        </div>
+        <div class="kurucu-grid">${KURUCULAR.map(kurucuKartHTML).join("")}</div>
+      </div>`;
+    document.body.appendChild(modal);
+    const cards = [...modal.querySelectorAll(".kc-scene")];
+    let returnFocus = null;
+
+    const open = () => {
+      returnFocus = document.activeElement;
+      const aktif = KURUCU_SIRA[idx];
+      cards.forEach((c) => c.classList.toggle("is-spotlight", c.dataset.kurucu === aktif));
+      openModal("kurucuModal");
+      document.documentElement.classList.add("kurucu-lock");
+    };
+    const close = () => closeModal("kurucuModal"); // kilit ve odak, aşağıdaki gözcüde geri alınır
+    fab.addEventListener("click", open);
+    bubble.addEventListener("click", open);
+    modal.querySelector(".modal-close").addEventListener("click", close);
+    modal.addEventListener("click", (e) => { if (e.target === modal) close(); });
+    document.addEventListener("keydown", (e) => {
+      if (!modal.classList.contains("open")) return;
+      if (e.key === "Escape") { close(); return; }
+      if (e.key === "Tab") {
+        const f = [...modal.querySelectorAll("button, [tabindex='0']")].filter((n) => n.offsetParent !== null);
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+    // Pencere hangi yolla kapanırsa kapansın (kapat düğmesi, Esc, arka plan, sitenin genel
+    // Esc kapatıcısı) kaydırma kilidini kaldır ve odağı açan düğmeye geri ver.
+    let wasOpen = false, toWheel = false;
+    new MutationObserver(() => {
+      const isOpen = modal.classList.contains("open");
+      if (wasOpen && !isOpen) {
+        document.documentElement.classList.remove("kurucu-lock");
+        if (!toWheel && returnFocus && returnFocus.focus) returnFocus.focus({ preventScroll: true });
+        toWheel = false;
+      }
+      wasOpen = isOpen;
+    }).observe(modal, { attributes: true, attributeFilter: ["class"] });
+
+    modal.querySelector("#kurucuCarkBtn").addEventListener("click", () => {
+      toWheel = true;
+      closeModal("kurucuModal");
+      openLuckyWheelModal();
+    });
+
+    // 3) Kartlar: çevir, eğ, kıvılcım
+    const sparkle = (card) => {
+      if (reduce) return;
+      const colors = ["#C77DFF", "#E040FB", "#FBBF24", "#10B981", "#FB7185"];
+      const r = card.getBoundingClientRect();
+      for (let i = 0; i < 14; i++) {
+        const dot = document.createElement("span");
+        dot.className = "kc-spark";
+        const a = (Math.PI * 2 * i) / 14 + (Math.random() - 0.5) * 0.4;
+        const d = 42 + Math.random() * 68;
+        dot.style.left = `${r.width / 2}px`;
+        dot.style.top = `${r.height / 2}px`;
+        dot.style.background = colors[i % colors.length];
+        dot.style.setProperty("--tx", `${Math.cos(a) * d}px`);
+        dot.style.setProperty("--ty", `${Math.sin(a) * d}px`);
+        card.appendChild(dot);
+        setTimeout(() => dot.remove(), 800);
+      }
+    };
+    const flip = (card, force) => {
+      const on = card.classList.toggle("is-flipped", force);
+      card.setAttribute("aria-pressed", String(on));
+      if (on) sparkle(card);
+    };
+    cards.forEach((card) => {
+      card.addEventListener("click", () => flip(card));
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(card); }
+      });
+      if (reduce) return;
+      card.addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "mouse") return;
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        card.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
+        card.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
+        card.style.setProperty("--rx", `${((0.5 - py) * 11).toFixed(2)}deg`);
+        card.style.setProperty("--ry", `${((px - 0.5) * 11).toFixed(2)}deg`);
+        card.style.setProperty("--px", `${((0.5 - px) * 12).toFixed(1)}px`);
+        card.style.setProperty("--py", `${((0.5 - py) * 10).toFixed(1)}px`);
+      });
+      card.addEventListener("pointerleave", () => {
+        ["--rx", "--ry"].forEach((v) => card.style.setProperty(v, "0deg"));
+        ["--px", "--py"].forEach((v) => card.style.setProperty(v, "0px"));
+      });
+    });
+    modal.querySelector("#kurucuCevirBtn").addEventListener("click", () => {
+      const hepsiniCevir = cards.some((c) => !c.classList.contains("is-flipped"));
+      cards.forEach((c, i) => setTimeout(() => flip(c, hepsiniCevir), reduce ? 0 : i * 140));
+    });
+
+    setInterval(next, 3600);
   }
 
   /* ------------------------------------------------------------------------
@@ -3717,7 +3992,7 @@
     });
 
     // Global Şans Çarkı (Sağ alt sabit ikon + Ana Sayfa & Oyunlar butonları)
-    document.getElementById("globalWheelTrigger")?.addEventListener("click", openLuckyWheelModal);
+    // Sol alttaki çark düğmesi artık kurucu kartlarını açar; çark o pencereden açılır (initKurucular).
     document.getElementById("heroWheelJumpBtn")?.addEventListener("click", openLuckyWheelModal);
     document.getElementById("gamesToWheelBtn")?.addEventListener("click", openLuckyWheelModal);
     document.getElementById("spinWheelBtn")?.addEventListener("click", spinLuckyWheel);
@@ -4294,6 +4569,7 @@
     bindEvents();
     refreshRecentReservations();
     initAsistanWidget();
+    initKurucular();
 
     // Eski tek sayfa bağlantıları (ör. index.html#menu) yeni sayfalara yönlendirilir.
     const initialHash = window.location.hash.replace(/^#/, "");
