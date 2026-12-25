@@ -3463,6 +3463,18 @@
     const reduce = prefersReducedMotion();
     const byKey = Object.fromEntries(KURUCULAR.map((k) => [k.key, k]));
 
+    // 0) Şans Çarkı: kurucu düğmesinin hemen üstünde ayrı bir çark düğmesi (çarkı doğrudan açar)
+    const carkFab = document.createElement("button");
+    carkFab.type = "button";
+    carkFab.className = "global-wheel-fab sans-carki-fab";
+    carkFab.id = "sansCarkiFab";
+    carkFab.setAttribute("aria-label", "Şans Çarkını aç");
+    carkFab.setAttribute("aria-haspopup", "dialog");
+    carkFab.setAttribute("aria-controls", "luckyWheelModal");
+    carkFab.innerHTML = fab.innerHTML; // sitenin mevcut çark çizimi
+    carkFab.addEventListener("click", openLuckyWheelModal);
+    fab.before(carkFab);
+
     // 1) Düğme: çark renklerinde halka + içinde dönen kurucu yüzü + konuşma balonu
     fab.classList.add("kurucu-fab");
     fab.setAttribute("aria-label", "Kurucu kartlarını aç");

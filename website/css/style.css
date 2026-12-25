@@ -6529,3 +6529,12 @@ html.kurucu-lock { overflow: hidden; }
   .kurucu-modal-backdrop.open .kurucu-modal-dialog, .kurucu-modal-backdrop.open .kc-scene { animation: none; }
   .kc-inner, .kc-tilt, .kc-stat-fill, .kurucu-bubble, .kurucu-fab-img { transition: none; }
 }
+
+/* Sol alt: kurucu düğmesinin üstünde ayrı Şans Çarkı düğmesi */
+.global-wheel-fab.sans-carki-fab { right: auto; left: 24px; bottom: 104px; }
+.sans-carki-fab .global-wheel-fab-tooltip { right: auto; left: calc(100% + 12px); transform: translateY(-50%) translateX(-6px); }
+.sans-carki-fab:hover .global-wheel-fab-tooltip,
+.sans-carki-fab:focus-visible .global-wheel-fab-tooltip { transform: translateY(-50%) translateX(0); }
+@media (max-width: 600px) {
+  .global-wheel-fab.sans-carki-fab { left: 20px; bottom: 96px; }
+}
