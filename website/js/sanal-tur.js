@@ -2,8 +2,8 @@
    Play ProBiz — 3B SANAL TUR
    Kafenin krokisine göre kodla modellenmiş, içinde yürünebilen 3 boyutlu kafe.
 
-   - Galeri > Mekânımız sekmesindeki "Kapıdan içeri gir" düğmesiyle açılır.
-     Bu dosya ve three.js yalnızca o anda indirilir; site açılışını yavaşlatmaz.
+   - Üst menüdeki "Sanal Tur" (sanal-tur.html) sayfasında açılır.
+     Bu dosya ve three.js yalnızca o sayfada indirilir; diğer sayfaları yavaşlatmaz.
    - Bilgisayar: sürükle = etrafa bak · W A S D / ok tuşları = yürü · zemine tıkla = oraya git
    - Telefon:    sürükle = etrafa bak · sol alttaki kol = yürü · zemine dokun = oraya git
    - "Hareketi azalt" ayarı açıksa yürüyüş animasyonu yerine doğrudan geçiş yapılır.
@@ -33,7 +33,7 @@ const engeller = [];                             // {x, z, w, d} — yürünemey
 const engel = (x, z, w, d) => engeller.push({ x, z, w, d });
 
 /* Duraklar: durulacak nokta, bakılacak nokta, işaretin yeri ve ilgili sayfa.
-   Başlık, metin ve fotoğraflar galeri.html içindeki #mekanTurVerisi'nden gelir. */
+   Başlık, metin ve fotoğraflar sanal-tur.html içindeki #mekanTurVerisi'nden gelir. */
 const DURAK = {
   cephe:     { p: [18.5, 16.5], b: [15.6, 2.3, 13.6], i: [15.95, 2.3, 13.95], link: ["iletisim.html", "Bizi bul"] },
   lounge:    { p: [10.6, 11.9], b: [7.9, 0.6, 14.5], i: [8.2, 1.7, 14.1] },
@@ -631,10 +631,15 @@ const ARAYUZ = `
   <div class="st-kol" aria-hidden="true"><i></i></div>
   <div class="st-alt"><button type="button" class="st-rehber" data-st="rehber" aria-pressed="false">▶ Rehberli tur</button><div class="st-duraklar"></div></div>`;
 
-let tur = null;
+let tur = null, aciliyor = null;
 
-export async function ac() {
-  if (tur) return tur.ac();
+// Aynı anda iki kez çağrılsa da tek pencere açılır.
+export function ac() {
+  if (tur) return Promise.resolve(tur.dlg.open ? tur : tur.ac());
+  return (aciliyor ||= kur().finally(() => { aciliyor = null; }));
+}
+
+async function kur() {
   const dlg = document.createElement("dialog");
   dlg.className = "st"; dlg.setAttribute("aria-label", "Play ProBiz 3 boyutlu sanal tur"); dlg.innerHTML = ARAYUZ;
   if (dokunmatik) dlg.classList.add("st--dokunmatik");
@@ -655,7 +660,7 @@ export async function ac() {
     await nefes(15);
     R = new T.WebGLRenderer({ canvas: tuval, antialias: true, powerPreference: "high-performance" });
   } catch {
-    yukYazi.textContent = "Bu cihaz 3 boyutlu görüntüyü açamadı. Tarayıcını güncelleyip tekrar deneyebilir ya da aşağıdaki kroki ile gezebilirsin.";
+    yukYazi.textContent = "Bu cihaz 3 boyutlu görüntüyü açamadı. Tarayıcını güncelleyip tekrar deneyebilir ya da Galeri sayfasındaki kroki ile gezebilirsin.";
     $(".st-cubuk").remove(); return null;
   }
   let oran = Math.min(devicePixelRatio || 1, dokunmatik ? 1.5 : 1.75);

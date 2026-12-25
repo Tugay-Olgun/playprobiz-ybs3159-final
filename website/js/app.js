@@ -24,6 +24,7 @@
     "about",
     "club",
     "gallery",
+    "sanal-tur",
     "contact"
   ];
 
@@ -44,6 +45,7 @@
     reservation: "Rezervasyon & Etkinlikler — Play ProBiz",
     about: "Hakkımızda — Play ProBiz",
     gallery: "Galeri — Play ProBiz",
+    "sanal-tur": "Sanal Tur — Play ProBiz",
     contact: "İletişim — Play ProBiz",
     club: "Hesabım — Play ProBiz Club"
   };
@@ -60,6 +62,7 @@
     about: "hakkimizda.html",
     club: "club.html",
     gallery: "galeri.html",
+    "sanal-tur": "sanal-tur.html",
     contact: "iletisim.html"
   };
   const CURRENT_PAGE = (document.body && document.body.dataset.page) || "home";
@@ -4407,7 +4410,7 @@
      İSTEM 09 · GALERİ (yerel <dialog> ile büyük görüntüleme)
      ------------------------------------------------------------------------ */
   /* ------------------------------------------------------------------------
-     GALERİ SEKMELERİ + "MEKÂNIMIZ" SANAL TURU
+     GALERİ SEKMELERİ + "MEKÂNIMIZ" KROKİ TURU
      Krokideki numaralı noktalara tıklayınca o köşenin fotoğrafı sahnede açılır.
      ------------------------------------------------------------------------ */
   function initGaleriSekmeleri() {
@@ -4422,7 +4425,7 @@
         document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
       });
       if (focus) tab.focus();
-      const hash = tab.id === "sekmeMekan" ? "#mekan" : "";
+      const hash = tab.id === "sekmeAnlar" ? "#anlar" : "";
       if (location.hash !== hash) history.replaceState(null, "", location.pathname + location.search + hash);
     };
     tabs.forEach((t, i) => {
@@ -4434,32 +4437,10 @@
         }
       });
     });
-    const turIstendi = location.hash === "#sanal-tur";
-    if (turIstendi || location.hash === "#mekan") select(document.getElementById("sekmeMekan"));
+    if (location.hash === "#sanal-tur") { location.replace("sanal-tur.html"); return; }   // eski bağlantı
+    if (location.hash === "#anlar") select(document.getElementById("sekmeAnlar"));
 
-    // --- 3B sanal tur: dosyaları yalnızca düğmeye basılınca indirilir ---
-    const turKapak = document.getElementById("turKapak");
-    if (turKapak) {
-      const turAc = async () => {
-        if (turKapak.getAttribute("aria-busy") === "true") return;
-        const durum = document.getElementById("turDurum");
-        durum.textContent = "";
-        turKapak.setAttribute("aria-busy", "true");
-        try {
-          const modul = await import(new URL("js/sanal-tur.js", document.baseURI).href);
-          await modul.ac();
-        } catch (err) {
-          console.error("Sanal tur açılamadı:", err);
-          durum.textContent = "Sanal tur yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.";
-        } finally {
-          turKapak.removeAttribute("aria-busy");
-        }
-      };
-      turKapak.addEventListener("click", turAc);
-      if (turIstendi) turAc();
-    }
-
-    // --- Sanal tur ---
+    // --- Kroki turu ---
     const dataEl = document.getElementById("mekanTurVerisi");
     if (!dataEl) return;
     let duraklar = [];
@@ -4522,6 +4503,31 @@
       if (t) t.click();
     });
     goster(0);
+  }
+
+  /* 3B SANAL TUR sayfası (sanal-tur.html): sayfa açılınca tur kendiliğinden başlar,
+     kapatılınca kapaktaki düğmeyle yeniden açılabilir. 3B dosyalar yalnızca bu sayfada iner. */
+  function initSanalTur() {
+    const turKapak = document.getElementById("turKapak");
+    if (!turKapak) return;
+    const durum = document.getElementById("turDurum");
+    const turAc = async () => {
+      if (turKapak.getAttribute("aria-busy") === "true") return;
+      durum.textContent = "";
+      turKapak.setAttribute("aria-busy", "true");
+      try {
+        const modul = await import(new URL("js/sanal-tur.js", document.baseURI).href);
+        const tur = await modul.ac();
+        tur?.dlg.addEventListener("st-kapandi", () => turKapak.focus(), { once: true });
+      } catch (err) {
+        console.error("Sanal tur açılamadı:", err);
+        durum.textContent = "Sanal tur yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.";
+      } finally {
+        turKapak.removeAttribute("aria-busy");
+      }
+    };
+    turKapak.addEventListener("click", turAc);
+    turAc();
   }
 
   function initGallery() {
@@ -4718,6 +4724,7 @@
     // Sayfaya özel başlatma
     initGallery();
     initGaleriSekmeleri();
+    initSanalTur();
     initContactForm();
     if (state.currentPage === "mug-studio") startMugAmbientLoop();
     if (state.currentPage === "reservation") applyReservationPrefill(readReservationPrefillFromUrl());
