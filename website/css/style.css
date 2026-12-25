@@ -6888,3 +6888,32 @@ dialog.st { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100d
   .featured-paramanya { grid-template-columns: 1fr; }
   .featured-paramanya-media { height: auto; min-height: 0; aspect-ratio: 16 / 9; }
 }
+
+/* ==========================================================================
+   BİLDİRİM ZİLİ + BARDAK SİPARİŞİ PENCERESİ
+   ========================================================================== */
+.nav-bell { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; flex: none; border-radius: 999px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-main); cursor: pointer; }
+.nav-bell[hidden] { display: none; }
+.nav-bell:hover { background: var(--bg-surface); border-color: var(--accent-soft); }
+.nav-bell:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.nav-bell-count { position: absolute; top: -5px; right: -5px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: var(--accent-gold); color: #2a1240; font-size: .74rem; font-weight: 800; line-height: 20px; text-align: center; }
+.nav-bell-count[hidden] { display: none; }
+@media (max-width: 1180px) { .nav-actions { gap: 10px; } }
+
+.mug-order-dialog { max-width: 520px; }
+.mug-order-form { display: flex; flex-direction: column; gap: 14px; }
+.mug-order-form[hidden], .mug-order-tamam[hidden] { display: none; }
+.mug-order-ozet { display: flex; align-items: center; gap: 16px; padding: 12px; border-radius: 16px; background: rgba(123, 44, 191, .2); border: 1px solid var(--border-subtle); }
+.mug-order-ozet img { width: 150px; height: auto; border-radius: 10px; flex: none; }
+.mug-order-ozet p { color: var(--text-muted); font-size: .92rem; line-height: 1.5; }
+.mug-order-tuzak { position: absolute; left: -9999px; width: 1px; height: 1px; }
+.mug-order-hata { padding: 11px 14px; border-radius: 12px; background: rgba(251, 113, 133, .16); border: 1px solid rgba(251, 113, 133, .55); color: #ffd5dc; font-size: .92rem; }
+.mug-order-hata[hidden] { display: none; }
+.mug-order-gonder { justify-content: center; }
+.mug-order-bilgi { color: var(--text-muted); font-size: .85rem; text-align: center; }
+.mug-order-tamam { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 12px 6px 8px; text-align: center; }
+.mug-order-tamam p { color: var(--text-muted); max-width: 40ch; }
+.mug-order-tamam strong { color: #fff; }
+.mug-order-tik { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--accent-emerald); color: #06281c; font-size: 2rem; font-weight: 800; }
+@media (max-width: 420px) { .mug-order-ozet img { width: 112px; } }
+.mug-order-form .field-error { color: #ffb3c0; }

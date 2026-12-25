@@ -262,10 +262,6 @@
             <div class="studio-alert" id="studioAlert" role="status"></div>
 
             <div class="studio-actions-stack">
-              <button type="button" class="btn btn-universe-cta studio-action-primary" id="transformUniverseBtn">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3z" /></svg>
-                <span id="transformBtnText">Evren Stiliyle Canlı Önizlemeyi Uygula</span>
-              </button>
               <button type="button" class="btn btn-secondary studio-action-secondary" id="analyzeMugBtn">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
                 <span id="analyzeBtnText">Tasarım Yorumu &amp; Slogan Önerisi Al</span>
@@ -280,6 +276,10 @@
                   <span>Tasarımı PNG İndir</span>
                 </button>
               </div>
+              <button type="button" class="btn btn-universe-cta studio-action-primary" id="sendMugBtn" aria-haspopup="dialog">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13" /><path d="M22 2 15 22l-4-9-9-4 20-7z" /></svg>
+                <span>Tasarımı Gönder!</span>
+              </button>
             </div>
           </div>
 
@@ -294,8 +294,8 @@
             </div>
 
             <div id="aiPlaceholderState" class="ai-placeholder-state">
-              Fotoğrafını yükleyip renk, stil ve evren seçimlerini yaptıktan sonra tasarımını PNG olarak indirebilir
-              veya kafemize geldiğinde barista ekibimizle birlikte hatıra bardağını bastırabilirsin.
+              Fotoğrafını yükle, renk, stil ve evrenini seç, sonra “Tasarımı Gönder!” düğmesine bas.
+              Bardağın hazır olunca bildirim paneline haber düşer, kafemizden teslim alırsın.
             </div>
 
             <div id="aiResultContent" class="ai-result-content" style="display:none;">
@@ -381,6 +381,56 @@
       <span>Kurucular: Buse Naz Yürek, Tugay Olgun, Ayça Bekçi</span>
     </div>
   </footer>
+
+  <!-- ======================================================================
+       BARDAK TASARIMI GÖNDERME PENCERESİ (→ CRM · Bardak siparişleri)
+       ====================================================================== -->
+  <div class="modal-backdrop" id="mugOrderModal" role="dialog" aria-modal="true" aria-labelledby="mugOrderTitle">
+    <div class="modal-dialog mug-order-dialog">
+      <div class="modal-header">
+        <h2 id="mugOrderTitle">🥤 Tasarımını gönder</h2>
+        <button type="button" class="modal-close" data-close-modal="mugOrderModal" aria-label="Kapat">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="mugOrderForm" class="mug-order-form" novalidate>
+          <div class="mug-order-ozet">
+            <img id="mugOrderPreview" alt="Göndereceğin bardak tasarımı" width="560" height="460" />
+            <p id="mugOrderSpec"></p>
+          </div>
+          <div class="form-field">
+            <label for="mugOrderName">Ad soyad</label>
+            <input type="text" id="mugOrderName" class="form-input" maxlength="80" autocomplete="name" required aria-describedby="mugOrderNameErr" />
+            <p class="field-error" id="mugOrderNameErr" hidden></p>
+          </div>
+          <div class="form-field">
+            <label for="mugOrderEmail">E-posta</label>
+            <input type="email" id="mugOrderEmail" class="form-input" maxlength="120" autocomplete="email" required aria-describedby="mugOrderEmailErr" />
+            <p class="field-error" id="mugOrderEmailErr" hidden></p>
+          </div>
+          <div class="form-field">
+            <label for="mugOrderNote">Baristaya not (isteğe bağlı)</label>
+            <input type="text" id="mugOrderNote" class="form-input" maxlength="300" placeholder="Örn. Cumartesi 18.00 gibi alacağım" />
+          </div>
+          <input type="text" id="mugOrderWebsite" class="mug-order-tuzak" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <label class="kvkk-check">
+            <input type="checkbox" id="mugOrderKvkk" required aria-describedby="mugOrderKvkkErr" />
+            <span><button type="button" class="kvkk-inline-link" data-legal="kvkk">KVKK Aydınlatma Metni</button>'ni okudum. Fotoğrafımın bardağım hazırlanmak üzere kafeye gönderilmesini kabul ediyorum.</span>
+          </label>
+          <p class="field-error" id="mugOrderKvkkErr" hidden></p>
+          <p class="mug-order-hata" id="mugOrderError" role="alert" hidden></p>
+          <button type="submit" class="btn btn-primary mug-order-gonder" id="mugOrderSubmit">Siparişi gönder</button>
+          <p class="mug-order-bilgi">Bardağın kafemizde hazırlanır ve kafeden teslim alınır, kargo yapılmaz.</p>
+        </form>
+        <div id="mugOrderDone" class="mug-order-tamam" hidden>
+          <span class="mug-order-tik" aria-hidden="true">✓</span>
+          <h3>Bardak siparişin alındı!</h3>
+          <p>Sipariş kodun: <strong id="mugOrderCode"></strong></p>
+          <p>Bardağın hazır olunca bildirim paneline haber düşecek. Bildirimleri bu tarayıcıda, sağ üstteki zilden görebilirsin.</p>
+          <button type="button" class="btn btn-primary" id="mugOrderInboxBtn">Bildirimimi göster</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- ======================================================================
        GLOBAL SABİT ŞANS ÇARKI İKONU (TÜM SAYFALARDA SAĞ ALT KÖŞEDE)

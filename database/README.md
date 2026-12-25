@@ -14,6 +14,7 @@ Web sitesi, CRM paneli ve yapay zekâ uygulaması **aynı veritabanını** kulla
 | `06_crm_musteri.sql` | Müşteri 360° fonksiyonu `crm_customer_360`, RFM özeti ve R × F ızgarası, kampanya hedef kitlesi (İstem 14) |
 | `07_performans.sql` | RLS yetki kontrolünü sorgu başına bire indirir, kampanya istatistiklerini hızlandırır, indeks ekler (İstem 15) |
 | `08_menu_oyun_guncelleme.sql` | Yeni içecek menüsü (5 sıcak + 5 soğuk), Paramanya → Entrika; menüden çıkan ürünler silinmez, pasif yapılır (İstem 21) |
+| `09_bardak_siparisleri.sql` | ProBiz Atölye bardak siparişleri: `mug_orders` tablosu, CRM listesi, sipariş ve durum sorma fonksiyonları |
 
 Betikler tekrar çalıştırılabilir: var olan veriyi silmez, kopya kayıt oluşturmaz. Sentetik veri betiği, sentetik veri zaten yüklüyse hiçbir şey yapmaz.
 
@@ -29,8 +30,9 @@ SQL Editor → **New query** → dosyanın tamamını yapıştır → **Run**. S
 6. `06_crm_musteri.sql`
 7. `07_performans.sql`
 8. `08_menu_oyun_guncelleme.sql`
+9. `09_bardak_siparisleri.sql`
 
-Kontrol: Table Editor'da 13 tablo; `products` 28, `games` 9 satır; `customers` tablosunda 420 sentetik + siteden gelen gerçek müşteriler.
+Kontrol: Table Editor'da 14 tablo; `products` 28, `games` 9 satır; `customers` tablosunda 420 sentetik + siteden gelen gerçek müşteriler.
 
 ### CRM yöneticisi tanımlama
 
@@ -58,6 +60,7 @@ Bu tabloda olmayan bir kullanıcı giriş yapsa bile hiçbir CRM verisini görem
 | `interactions` | işlem | Müşteriyle her temas (telefon, mesaj, yüz yüze, AI asistan). |
 | `campaign_events` | işlem | Hedeflendi / gönderildi / açıldı / tıklandı / izinden çıktı. |
 | `consents` | işlem | Kanal bazında ileti izni geçmişi; güncellenmez, yalnızca eklenir. |
+| `mug_orders` | işlem | Atölye'den gönderilen bardak tasarımları. Durum: `alindi` → `hazirlandi` / `hazirlanamadi` / `iptal`. CRM'de seçilen durum kullanıcının bildirim paneline düşer. Kapanan siparişlerin görselleri 30 gün sonra silinir. |
 | `crm_admins` | yetki | CRM'e girebilecek kullanıcılar *(atölye modeline ek)*. |
 
 **Atölye modelinden farklar ve gerekçeleri**

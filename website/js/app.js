@@ -11,6 +11,7 @@
   const STORAGE_USERS = "play_probiz_club_users_v1";
   const STORAGE_ACTIVE_EMAIL = "play_probiz_club_active_email_v1";
   const STORAGE_INBOX = "play_probiz_email_inbox_v1";
+  const STORAGE_MUG_ORDERS = "play_probiz_mug_orders_v1";
   const STORAGE_WHEEL = "play_probiz_wheel_state_v1";
 
   const PAGE_ORDER = [
@@ -492,7 +493,7 @@
         <ul>
           <li><strong>Güvenli Mimari:</strong> Yapay zekâ API anahtarları hiçbir zaman tarayıcı koduna gömülmez veya istemci tarafında saklanmaz.</li>
           <li><strong>Şifre Koruması:</strong> Üyelik parolaları rastgele 16-byte tuz (salt) ve 200.000 tekrarlı <code>PBKDF2-HMAC-SHA256</code> ile şifrelenir.</li>
-          <li><strong>Bardak Önizleme Gizliliği:</strong> ProBiz Atölye'ye yüklediğiniz fotoğraflar önizleme için yalnızca tarayıcınızda işlenir.</li>
+          <li><strong>Bardak Önizleme Gizliliği:</strong> ProBiz Atölye'ye yüklediğiniz fotoğraflar önizleme sırasında yalnızca tarayıcınızda işlenir. “Tasarımı Gönder!” düğmesine basıp onay verirseniz tasarımınız ve fotoğrafınız, bardağınız hazırlanmak üzere kafemizin sipariş sistemine iletilir ve yalnızca yetkili ekibimiz görür.</li>
         </ul>
       `
     },
@@ -2568,7 +2569,14 @@
 
   function pushInboxNotification(emailObj, autoOpen = true) {
     if (!emailObj) return;
-    state.inbox.unshift(emailObj);
+    if (!isPyWebView()) {
+      // Başka sekmede gelen bildirimlerin üzerine yazmamak için önce güncel listeyi al
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_INBOX) || "[]");
+        if (Array.isArray(saved)) state.inbox = saved;
+      } catch (_) {}
+    }
+    state.inbox.unshift({ ...emailObj, unread: true });
     if (!isPyWebView()) {
       try {
         localStorage.setItem(STORAGE_INBOX, JSON.stringify(state.inbox.slice(0, 20)));
@@ -2585,6 +2593,34 @@
     if (clubInboxBtn && state.inbox.length > 0) {
       clubInboxBtn.textContent = `📬 Bildirimlerim (${state.inbox.length})`;
     }
+    // Üst menüdeki zil: bütün sayfalarda, bildirimi olan ya da üye olan herkese görünür
+    const bell = document.getElementById("navBell");
+    if (!bell) return;
+    const unread = state.inbox.filter((m) => m.unread).length;
+    bell.hidden = !(state.inbox.length || state.currentUser);
+    const count = bell.querySelector(".nav-bell-count");
+    count.hidden = !unread;
+    count.textContent = unread > 9 ? "9+" : String(unread);
+    bell.setAttribute("aria-label", unread ? `Bildirimlerim, ${unread} okunmamış` : "Bildirimlerim");
+  }
+
+  function initNavBell() {
+    const host = document.querySelector(".nav-actions");
+    if (!host || document.getElementById("navBell")) return;
+    const bell = document.createElement("button");
+    bell.type = "button";
+    bell.id = "navBell";
+    bell.className = "nav-bell";
+    bell.hidden = true;
+    bell.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg><span class="nav-bell-count" hidden></span>';
+    bell.addEventListener("click", () => openInboxModal(0));
+    host.prepend(bell);
+    // Bildirim başka sekmede gelirse buradaki zil de güncellensin
+    window.addEventListener("storage", (e) => {
+      if (e.key !== STORAGE_INBOX) return;
+      try { state.inbox = JSON.parse(e.newValue || "[]") || []; } catch (_) { return; }
+      updateInboxBadge();
+    });
   }
 
   function renderInboxEmailAt(idx) {
@@ -2604,6 +2640,11 @@
       .join("");
 
     const mail = state.inbox[idx] || state.inbox[0];
+    if (mail.unread) {
+      mail.unread = false;
+      if (!isPyWebView()) try { localStorage.setItem(STORAGE_INBOX, JSON.stringify(state.inbox.slice(0, 20))); } catch (_) {}
+      updateInboxBadge();
+    }
     const pill = document.getElementById("inboxStatusPill");
     if (mail.status === "sent") {
       pill.className = "source-badge source-live";
@@ -2611,6 +2652,9 @@
     } else if (mail.status === "smtp_error") {
       pill.className = "source-badge source-fallback";
       pill.textContent = "🟠 SMTP Hatası — HTML Önizleme";
+    } else if (MUG_STATUS[mail.status]) {
+      pill.className = `source-badge ${MUG_STATUS[mail.status].pill}`;
+      pill.textContent = `🥤 ${MUG_STATUS[mail.status].label}`;
     } else {
       pill.className = "source-badge source-cache";
       pill.textContent = "📬 Gelen Kutusu HTML Önizleme";
@@ -2829,6 +2873,7 @@
     );
     footerBtn.title = user ? `${name} · ${user.points} Club puanı` : "Play ProBiz Club'a giriş yap ya da kaydol";
     footerBtn.classList.toggle("is-member", Boolean(user));
+    updateInboxBadge();
   }
 
   async function redeemReward(rewardId) {
@@ -3163,23 +3208,251 @@
     drawMugCanvas();
   }
 
-  function applyUniversePreview() {
+  /* ------------------------------------------------------------------------
+     BARDAK SİPARİŞİ — "Tasarımı Gönder!" → /api/mug-order → CRM (Tasarım alındı)
+     CRM'de seçilen durum /api/mug-status ile sorulur ve bildirim paneline düşer.
+     Durum adları CRM'deki LABELS.mugStatus ve veritabanındaki mug_orders.status ile aynıdır.
+     ------------------------------------------------------------------------ */
+  const MUG_STATUS = {
+    alindi: { label: "Bardak siparişi alındı", pill: "source-cache", subject: "✅ Bardak siparişin alındı", title: "Bardak siparişin alındı!", text: "Tasarımın ekibimize ulaştı. Bardağın hazır olunca buradan haber vereceğiz." },
+    hazirlandi: { label: "Bardak hazırlandı", pill: "source-live", subject: "🎉 Bardağın hazırlandı", title: "Bardağın hazır, seni bekliyor!", text: "Kişiye özel bardağın hazırlandı. Kafemize uğrayıp sipariş kodunu söylemen yeterli." },
+    hazirlanamadi: { label: "Bardak hazırlanamadı", pill: "source-fallback", subject: "⚠️ Bardağın hazırlanamadı", title: "Bardağını hazırlayamadık", text: "Üzgünüz, bu tasarımla bardağını hazırlayamadık. ProBiz Atölye'den yeni bir tasarım gönderebilirsin." },
+    iptal: { label: "Bardak siparişi iptal", pill: "source-fallback", subject: "🚫 Bardak siparişin iptal edildi", title: "Bardak siparişin iptal edildi", text: "Bu bardak siparişi iptal edildi. Dilersen ProBiz Atölye'den yeni bir tasarım gönderebilirsin." }
+  };
+
+  function loadMugOrders() {
+    try {
+      const list = JSON.parse(localStorage.getItem(STORAGE_MUG_ORDERS) || "[]");
+      return Array.isArray(list) ? list : [];
+    } catch (_) {
+      return [];
+    }
+  }
+  function saveMugOrders(list) {
+    try { localStorage.setItem(STORAGE_MUG_ORDERS, JSON.stringify(list.slice(0, 20))); } catch (_) {}
+  }
+
+  function notifyMugStatus(order, status, note, reopened) {
+    const m = MUG_STATUS[status];
+    if (!m) return;
+    const title = reopened ? "Siparişin yeniden hazırlık sırasında" : m.title;
+    const text = reopened ? "Bardak siparişin yeniden açıldı. Hazır olunca buradan haber vereceğiz." : m.text;
+    pushInboxNotification(
+      {
+        id: `BARDAK-${order.code}-${Date.now()}`,
+        recipient: order.email,
+        subject: reopened ? `🔄 ${title} · ${order.code}` : `${m.subject} · ${order.code}`,
+        html: wrapBrowserEmailHtml(
+          title,
+          "ProBiz Atölye",
+          `<p>${escapeHtml(text)}</p>
+           ${note ? `<p style="padding:12px 14px;border-radius:12px;background:rgba(251,191,36,0.14);border:1px solid rgba(251,191,36,0.5);color:#fde68a;"><strong>Kafemizin açıklaması:</strong> ${escapeHtml(note)}</p>` : ""}
+           <div style="margin:14px 0;padding:14px;border-radius:14px;background:rgba(123,44,191,0.35);border:1px solid #c77dff;text-align:center;">
+             ${order.thumb ? `<img src="${order.thumb}" alt="Bardak tasarımın" width="240" height="184" style="border-radius:10px;max-width:100%;height:auto;" />` : ""}
+             <div style="font-size:12px;color:#e0aaff;margin-top:8px;">Sipariş kodun</div>
+             <div style="font-size:22px;font-weight:900;color:#fff;letter-spacing:1px;">${escapeHtml(order.code)}</div>
+           </div>`,
+          m.label
+        ),
+        created_at: new Date().toLocaleString("tr-TR", { dateStyle: "short", timeStyle: "short" }),
+        status,
+        notice: ""
+      },
+      false
+    );
+  }
+
+  let mugSyncBusy = false;
+  async function syncMugOrders() {
+    if (mugSyncBusy || document.hidden) return;
+    const mine = loadMugOrders();
+    if (!mine.length) return;
+    mugSyncBusy = true;
+    try {
+      const resp = await fetch("/api/mug-status", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ orders: mine.map(({ code, token }) => ({ code, token })) })
+      });
+      const data = await resp.json();
+      if (!resp.ok || !data.ok) return;
+      const list = loadMugOrders();                 // istek sürerken başka sekme güncellemiş olabilir
+      const changed = [];
+      data.orders.forEach((d) => {
+        const o = list.find((x) => x.code === d.code);
+        if (!o || !MUG_STATUS[d.status] || !(new Date(d.changedAt) > new Date(o.changedAt))) return;
+        if (o.status !== d.status) changed.push([o, d]);
+        o.status = d.status;
+        o.changedAt = d.changedAt;
+      });
+      saveMugOrders(list);
+      changed.forEach(([o, d]) => {
+        notifyMugStatus(o, d.status, d.note, d.status === "alindi");
+        showToast(`${d.status === "alindi" ? "🔄 Siparişin yeniden hazırlık sırasında" : MUG_STATUS[d.status].subject} (${o.code})`);
+      });
+    } catch (_) {
+      /* bağlantı yoksa bir sonraki denemede güncellenir */
+    } finally {
+      mugSyncBusy = false;
+    }
+  }
+
+  // Sayfa açılınca ve sekmeye dönünce bir kez; son 24 saatte hareket gören sipariş varsa 15 sn'de bir sorulur.
+  function initMugOrderSync() {
+    syncMugOrders();
+    setInterval(() => {
+      const active = loadMugOrders().some((o) => o.status === "alindi" || Date.now() - new Date(o.changedAt) < 86400000);
+      if (active) syncMugOrders();
+    }, 15000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) syncMugOrders(); });
+  }
+
+  /** Bardağın görüntüsünü koyu zemin üzerine JPG olarak alır (şeffaf köşeler siyah kalmasın). */
+  function captureMugDesign() {
+    const canvas = document.getElementById("mugCanvas");
+    state.mug.exportMode = true;
+    const before = state.mug.showBeforeOriginal;
+    state.mug.showBeforeOriginal = false;
+    drawMugCanvas();
+    const out = document.createElement("canvas");
+    out.width = canvas.width;
+    out.height = canvas.height;
+    const g = out.getContext("2d");
+    g.fillStyle = "#1a0d30";
+    g.fillRect(0, 0, out.width, out.height);
+    g.drawImage(canvas, 0, 0);
+    state.mug.exportMode = false;
+    state.mug.showBeforeOriginal = before;
+    drawMugCanvas();
+    return out.toDataURL("image/jpeg", 0.9);
+  }
+
+  const mugOrder = { design: "", thumb: "", sending: false };
+
+  function openMugOrder() {
     if (!state.mug.photoImg) {
-      showStudioAlert("Lütfen önce fotoğraf yükleyin veya hazır örneklerden birini seçin.", "warn");
+      showStudioAlert("Göndermeden önce fotoğraf yükleyin veya hazır örneklerden birini seçin.", "warn");
+      return;
+    }
+    showStudioAlert("");
+    try {
+      mugOrder.design = captureMugDesign();
+      mugOrder.thumb = captureMugThumbnail();
+    } catch (_) {
+      showStudioAlert("Tasarımın görüntüsü alınamadı. Başka bir fotoğrafla tekrar deneyin.", "warn");
       return;
     }
     const u = GAME_UNIVERSES[state.mug.gameUniverse] || GAME_UNIVERSES.original;
-    if (!state.mug.slogan) {
-      state.mug.slogan = u.slogan;
-      const customInp = document.getElementById("mugCustomSloganInput");
-      if (customInp && !customInp.value.trim()) customInp.value = u.slogan;
+    document.getElementById("mugOrderPreview").src = mugOrder.design;
+    document.getElementById("mugOrderSpec").textContent = [u.name, COLOR_LABELS[state.mug.cupColor], LID_LABELS[state.mug.lidColor], STYLE_LABELS[state.mug.printStyle]].join(" · ");
+    const name = document.getElementById("mugOrderName");
+    const email = document.getElementById("mugOrderEmail");
+    if (state.currentUser) {
+      if (!name.value) name.value = state.currentUser.full_name || "";
+      if (!email.value) email.value = state.currentUser.email || "";
     }
-    state.mug.showBeforeOriginal = false;
-    updateUniverseBadgeUI();
-    updateCanvasStatusTag();
-    drawMugCanvas();
-    showStudioAlert(`${u.name} önizlemesi bardağınıza uygulandı. Tasarımınızı PNG olarak indirebilir, kafemize geldiğinizde bastırabilirsiniz.`, "info");
-    showToast(`${u.short} bardak önizlemesi hazır.`);
+    document.getElementById("mugOrderForm").hidden = false;
+    document.getElementById("mugOrderDone").hidden = true;
+    showMugOrderErrors({});
+    openModal("mugOrderModal");
+    (name.value ? document.getElementById("mugOrderKvkk") : name).focus();
+  }
+
+  function showMugOrderErrors(errors, general) {
+    const map = { fullName: "Name", email: "Email", kvkk: "Kvkk" };
+    let first = null;
+    Object.entries(map).forEach(([key, id]) => {
+      const input = document.getElementById(`mugOrder${id}`);
+      const err = document.getElementById(`mugOrder${id}Err`);
+      err.textContent = errors[key] || "";
+      err.hidden = !errors[key];
+      input.setAttribute("aria-invalid", errors[key] ? "true" : "false");
+      if (errors[key] && !first) first = input;
+    });
+    const box = document.getElementById("mugOrderError");
+    const msg = errors.design || general || "";
+    box.textContent = msg;
+    box.hidden = !msg;
+    first?.focus();
+  }
+
+  async function submitMugOrder(ev) {
+    ev.preventDefault();
+    if (mugOrder.sending) return;
+    const val = (id) => document.getElementById(id).value.trim();
+    const fullName = val("mugOrderName");
+    const email = val("mugOrderEmail").toLowerCase();
+    const kvkk = document.getElementById("mugOrderKvkk").checked;
+    const errors = {};
+    if (fullName.length < 2) errors.fullName = "Lütfen adınızı ve soyadınızı yazın.";
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) errors.email = "Lütfen geçerli bir e-posta adresi yazın (ör. ad@ornek.com).";
+    if (!kvkk) errors.kvkk = "Devam etmek için KVKK Aydınlatma Metni'ni onaylayın.";
+    showMugOrderErrors(errors);
+    if (Object.keys(errors).length) return;
+
+    const btn = document.getElementById("mugOrderSubmit");
+    mugOrder.sending = true;
+    btn.disabled = true;
+    btn.textContent = "Gönderiliyor…";
+    try {
+      const resp = await fetch("/api/mug-order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fullName, email, kvkkConsent: kvkk, note: val("mugOrderNote"), website: val("mugOrderWebsite"),
+          universe: state.mug.gameUniverse,
+          cupColor: { black: "matte-black", white: "kraft-white" }[state.mug.cupColor] || state.mug.cupColor,
+          lidColor: state.mug.lidColor,
+          printStyle: state.mug.printStyle,
+          slogan: state.mug.showSlogan ? state.mug.slogan : "",
+          designImage: mugOrder.design,
+          photoImage: state.mug.photoDataUrl
+        })
+      });
+      const data = await resp.json().catch(() => ({}));
+      if (!resp.ok || !data.ok || !data.code) {
+        showMugOrderErrors(data.errors || {}, data.errors && Object.keys(data.errors).length ? "" : data.message || "Tasarım gönderilemedi. Lütfen biraz sonra tekrar deneyin.");
+        return;
+      }
+      const order = { code: data.code, token: data.token, status: data.status, changedAt: data.changedAt, email, thumb: mugOrder.thumb };
+      saveMugOrders([order, ...loadMugOrders()]);
+      notifyMugStatus(order, "alindi");
+      rememberMugDesign();
+      document.getElementById("mugOrderCode").textContent = data.code;
+      document.getElementById("mugOrderForm").hidden = true;
+      document.getElementById("mugOrderDone").hidden = false;
+      document.getElementById("mugOrderNote").value = "";
+      document.getElementById("mugOrderInboxBtn").focus();
+    } catch (_) {
+      showMugOrderErrors({}, "Bağlantı kurulamadı. Tasarımın ekranda duruyor, internetini kontrol edip tekrar dene.");
+    } finally {
+      mugOrder.sending = false;
+      btn.disabled = false;
+      btn.textContent = "Siparişi gönder";
+    }
+  }
+
+  // Club üyesiyse tasarım "Atölye tasarımlarım" sekmesine eklenir ve +75 puan yazılır.
+  function rememberMugDesign() {
+    if (!state.currentUser || isPyWebView()) return;
+    const users = loadBrowserUsers();
+    const u = users[state.currentUser.email];
+    if (!u) return;
+    const uni = GAME_UNIVERSES[state.mug.gameUniverse] || GAME_UNIVERSES.original;
+    u.mug_designs = [
+      {
+        slogan: state.mug.slogan || uni.name,
+        cup_color: COLOR_LABELS[state.mug.cupColor] || "",
+        print_style: STYLE_LABELS[state.mug.printStyle] || "",
+        rotation_deg: state.mug.rotationDeg,
+        drink_suggestion: uni.drink || "",
+        thumbnail_data_url: mugOrder.thumb
+      },
+      ...(u.mug_designs || [])
+    ].slice(0, 12);
+    saveBrowserUsers(users);
+    state.currentUser = u;
+    awardBrowserPoints(75, "ProBiz Atölye Bardak Siparişi");
   }
 
   async function runMugAnalysis() {
@@ -3950,6 +4223,7 @@
         if (users[activeEmail]) state.currentUser = users[activeEmail];
       }
     } catch (_) {}
+    initNavBell();
     updateClubNavUI();
     updateInboxBadge();
   }
@@ -4229,7 +4503,16 @@
       showToast("Bardak tasarımınız PNG olarak indirildi.");
     });
 
-    document.getElementById("transformUniverseBtn")?.addEventListener("click", applyUniversePreview);
+    document.getElementById("sendMugBtn")?.addEventListener("click", openMugOrder);
+    document.getElementById("mugOrderForm")?.addEventListener("submit", submitMugOrder);
+    document.getElementById("mugOrderForm")?.addEventListener("input", (e) => {
+      const err = document.getElementById(`${e.target.id}Err`);
+      if (err) { err.hidden = true; e.target.setAttribute("aria-invalid", "false"); }
+    });
+    document.getElementById("mugOrderInboxBtn")?.addEventListener("click", () => {
+      closeModal("mugOrderModal");
+      openInboxModal(0);
+    });
     document.getElementById("analyzeMugBtn")?.addEventListener("click", runMugAnalysis);
 
     // Rezervasyon Formları
@@ -4775,6 +5058,7 @@
     initGaleriSekmeleri();
     initSanalTur();
     initHeroSlayt();
+    initMugOrderSync();
     initContactForm();
     if (state.currentPage === "mug-studio") startMugAmbientLoop();
     if (state.currentPage === "reservation") applyReservationPrefill(readReservationPrefillFromUrl());

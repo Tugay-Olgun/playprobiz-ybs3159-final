@@ -68,6 +68,19 @@
       cozuldu: ["Çözüldü", "b-ok", "✓"],
       kapandi: ["Kapandı", "b-muted", "■"]
     },
+    mugStatus: {
+      alindi: ["Tasarım alındı", "b-brand", "●"],
+      hazirlandi: ["Bardak hazırlandı", "b-ok", "✓"],
+      hazirlanamadi: ["Bardak hazırlanamadı", "b-bad", "✕"],
+      iptal: ["İptal", "b-muted", "⊘"]
+    },
+    universe: {
+      original: "Orijinal (temasız)", hogwarts: "Büyücü Okulu", monopoly: "Monopoly", uno: "UNO Neon",
+      catan: "Catan", space: "Uzay / Among Us", dnd: "D&D"
+    },
+    cupColor: { "matte-black": "Siyah mat", "kraft-white": "Kraft / beyaz", "neon-purple": "Mor neon" },
+    lidColor: { black: "Siyah kapak", white: "Beyaz kapak" },
+    printStyle: { classic: "Klasik", framed: "Çerçeveli", minimal: "Minimal" },
     priority: { yuksek: ["Yüksek", "▲"], orta: ["Orta", "■"], dusuk: ["Düşük", "▽"] },
     ticketType: { soru: "Soru", talep: "Talep", oneri: "Öneri", sikayet: "Şikâyet", tesekkur: "Teşekkür", "is-birligi": "İş birliği" },
     category: {
@@ -152,6 +165,7 @@
   const ICONS = {
     panel: '<path d="M3 13h8V3H3zM13 21h8v-8h-8zM13 3v6h8V3zM3 21h8v-4H3z"/>',
     rezervasyon: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18M8 15h3"/>',
+    bardak: '<path d="M5 7h14M6.5 7 8 21h8l1.5-14M7 7l1-4h8l1 4M7.3 13h9.4"/>',
     mesaj: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
     musteri: '<circle cx="9" cy="8" r="4"/><path d="M1 21v-1a7 7 0 0 1 14 0v1M17 11a4 4 0 0 0 0-8M23 21v-1a6 6 0 0 0-4-5.6"/>',
     kampanya: '<path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1zM16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14"/>',
@@ -161,6 +175,7 @@
   const NAV = [
     { id: "panel", href: "index.html", label: "Yönetici paneli" },
     { id: "rezervasyon", href: "rezervasyonlar.html", label: "Rezervasyonlar", badge: "pending" },
+    { id: "bardak", href: "bardaklar.html", label: "Bardak siparişleri", badge: "mugs" },
     { id: "mesaj", href: "mesajlar.html", label: "Gelen mesajlar", badge: "tickets" },
     { id: "musteri", href: "musteriler.html", label: "Müşteriler" },
     { id: "kampanya", href: "kampanyalar.html", label: "Kampanyalar" },
@@ -216,9 +231,10 @@
 
   async function refreshCounts() {
     try {
-      const [p, t] = await Promise.all([
+      const [p, t, b] = await Promise.all([
         sb.from("reservations").select("id", { count: "exact", head: true }).eq("status", "beklemede"),
-        sb.from("tickets").select("id", { count: "exact", head: true }).in("status", ["yeni", "islemde"])
+        sb.from("tickets").select("id", { count: "exact", head: true }).in("status", ["yeni", "islemde"]),
+        sb.from("v_mug_order_list").select("id", { count: "exact", head: true }).eq("status", "alindi")
       ]);
       const set = (k, n) => {
         const el = $(`[data-count="${k}"]`);
@@ -230,9 +246,31 @@
       };
       set("pending", p.count);
       set("tickets", t.count);
+      set("mugs", b.count);
     } catch (_) {
       /* sayaçlar isteğe bağlı */
     }
+  }
+
+  // Yeni bardak tasarımı gelince hangi CRM sayfası açık olursa olsun haber ver (20 sn'de bir bakar).
+  const newMugListeners = [];
+  const onNewMug = (fn) => newMugListeners.push(fn);
+  function watchMugOrders() {
+    let since = null;
+    const look = async () => {
+      if (document.hidden) return;
+      const { data, error } = await sb.from("v_mug_order_list").select("code,customer_name,created_at").order("created_at", { ascending: false }).limit(5);
+      if (error) return;                       // 09_bardak_siparisleri.sql henüz çalıştırılmamış olabilir
+      const fresh = since === null ? [] : data.filter((m) => m.created_at > since);
+      since = data.length ? data[0].created_at : since || "";
+      if (!fresh.length) return;
+      fresh.reverse().forEach((m) => toast(`🥤 Tasarım alındı: ${m.code} · ${m.customer_name}`));
+      refreshCounts();
+      newMugListeners.forEach((fn) => fn(fresh));
+    };
+    look().catch(() => {});
+    setInterval(() => look().catch(() => {}), 20000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) look().catch(() => {}); });
   }
 
   // ---------------------------------------------------------------- sayfa başlatma
@@ -265,9 +303,10 @@
       throw new Error("not-admin");
     }
     renderShell(active, admin);
+    watchMugOrders();
     document.body.classList.add("ready");
     return { session, admin };
   }
 
-  window.PP = { CFG, TZ, sb, configured, esc, $, $$, fmt, addDays, dayStartUtc, LABELS, badge, prio, sourceBadge, state, errText, toast, initPage, getAdmin, refreshCounts };
+  window.PP = { CFG, TZ, sb, configured, esc, $, $$, fmt, addDays, dayStartUtc, LABELS, badge, prio, sourceBadge, state, errText, toast, initPage, getAdmin, refreshCounts, onNewMug };
 })();

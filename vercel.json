@@ -9,6 +9,12 @@
     "api/contact.js": {
       "maxDuration": 10
     },
+    "api/mug-order.js": {
+      "maxDuration": 15
+    },
+    "api/mug-status.js": {
+      "maxDuration": 10
+    },
     "api/asistan.js": {
       "maxDuration": 30,
       "includeFiles": "ai-app/src/{knowledge,prompts}/**"

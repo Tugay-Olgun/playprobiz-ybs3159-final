@@ -11,6 +11,7 @@ Her sayfa ayrı bir HTML dosyasıdır (tek sayfalık uygulama değildir).
 | Giriş | `giris.html` | E-posta + şifre ile giriş (Supabase Auth). Yalnızca `crm_admins` tablosundaki kullanıcılar girebilir. | 13 |
 | Yönetici paneli | `index.html` | 6 KPI kartı (önceki dönemle karşılaştırmalı), net satış grafiği, kategori payı, en çok satanlar, gün × saat yoğunluğu, RFM segmentleri, **siteden gelen canlı akış**, "bugün ilgilen" listesi | 13 |
 | Rezervasyonlar | `rezervasyonlar.html` | Arama ve filtre (zaman, tür, durum, gerçek/sentetik), durum değiştirme: beklemede → onaylandı → geldi / gelmedi / iptal | 13 |
+| Bardak siparişleri | `bardaklar.html` | Atölye'den gelen tasarımlar (görsel + baskı fotoğrafı), durum: tasarım alındı → bardak hazırlandı / hazırlanamadı / iptal; seçim müşterinin bildirim paneline düşer | revize |
 | Gelen mesajlar | `mesajlar.html` | "Bize Ulaşın" mesajları ve şikâyetler. Sorumlu, öncelik, durum, çözüm notu, iç not; işlem geçmişi otomatik tutulur | 13 |
 | Müşteriler | `musteriler.html` | Arama, segment/izin/kaynak filtresi, sıralama; yeni müşteri ekleme | 14 |
 | Müşteri 360° | `musteri.html?kod=MUS-…` | Bir müşterinin bütün rezervasyon, sipariş, mesaj, not ve izinleri tek ekranda; düzenleme ve not ekleme | 14 |

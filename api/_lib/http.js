@@ -17,11 +17,11 @@ export function allowPost(req, res) {
 
 const MAX_BODY_CHARS = 10_000;
 
-/** JSON gövdesini nesne olarak döndürür; geçersizse null. */
-export function readJsonBody(req) {
+/** JSON gövdesini nesne olarak döndürür; geçersizse null. Görsel taşıyan uç noktalar sınırı yükseltebilir. */
+export function readJsonBody(req, maxChars = MAX_BODY_CHARS) {
   let body = req.body;
   if (typeof body === "string") {
-    if (body.length > MAX_BODY_CHARS) return null;
+    if (body.length > maxChars) return null;
     try {
       body = JSON.parse(body);
     } catch {
@@ -29,7 +29,7 @@ export function readJsonBody(req) {
     }
   }
   if (!body || typeof body !== "object" || Array.isArray(body)) return null;
-  if (JSON.stringify(body).length > MAX_BODY_CHARS) return null;
+  if (JSON.stringify(body).length > maxChars) return null;
   return body;
 }
 

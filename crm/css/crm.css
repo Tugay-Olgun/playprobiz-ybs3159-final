@@ -365,3 +365,32 @@ dialog.drawer::backdrop { background: rgba(18, 8, 38, 0.35); }
 .mini-track { height: 6px; width: 72px; margin-left: auto; margin-top: 4px; background: var(--grid); border-radius: 0 3px 3px 0; overflow: hidden; }
 .mini-track .fill { height: 100%; background: var(--brand); border-radius: 0 3px 3px 0; min-width: 2px; }
 table.data .actions.stack { flex-direction: column; align-items: stretch; }
+
+/* ---------- Bardak siparişleri ---------- */
+.mug-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; padding-top: 6px; }
+.mug-card { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+.mug-card.is-open { border-color: #c9b3e8; }
+.mug-shot { position: relative; display: block; width: 100%; aspect-ratio: 560 / 460; padding: 0; border: 0; background: var(--brand-900); cursor: zoom-in; color: #d9c9f5; font: inherit; }
+.mug-shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mug-shot[disabled] { cursor: default; }
+.mug-info { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.mug-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.mug-head strong { font-variant-numeric: tabular-nums; }
+.mug-info .sub { color: var(--ink-3); font-size: 12.5px; overflow-wrap: anywhere; }
+.mug-spec { margin: 0; color: var(--ink-2); font-size: 13.5px; }
+.mug-quote { margin: 0; padding: 8px 10px; border-radius: 9px; background: var(--brand-soft); font-size: 13.5px; overflow-wrap: anywhere; }
+.mug-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px; }
+.mug-actions .wide { flex: 1 1 100%; }
+.mug-actions .btn { flex: 1 1 auto; }
+.btn-done { background: var(--ok); border-color: var(--ok); color: #fff; }
+.btn-done:hover { background: #1c5c2b; border-color: #1c5c2b; color: #fff; }
+.mug-dialog { border: 0; border-radius: 16px; padding: 22px; width: min(440px, calc(100vw - 32px)); box-shadow: 0 30px 80px rgba(18, 8, 38, 0.35); }
+.mug-dialog::backdrop { background: rgba(18, 8, 38, 0.45); }
+.mug-dialog form { display: flex; flex-direction: column; gap: 12px; }
+.mug-dialog h2 { font-size: 22px; }
+.mug-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.mug-dialog--img { width: min(860px, calc(100vw - 32px)); }
+.mug-dialog--img #imgBody { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 14px; }
+.mug-dialog--img figure { margin: 0; }
+.mug-dialog--img img { width: 100%; max-height: 62vh; object-fit: contain; border-radius: 10px; background: var(--brand-900); }
+.mug-dialog--img figcaption { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; font-weight: 600; font-size: 13px; }

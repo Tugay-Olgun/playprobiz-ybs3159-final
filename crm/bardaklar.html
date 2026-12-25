@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Bardak siparişleri — Play ProBiz CRM</title>
+  <meta name="description" content="Play ProBiz CRM: ProBiz Atölye'den gelen bardak tasarımları ve hazırlık durumu.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237B2CBF'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-size='34' fill='white' font-family='Arial' font-weight='700'%3ECRM%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/crm.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" defer></script>
+  <script src="src/config.js" defer></script>
+  <script src="src/core.js" defer></script>
+  <script src="src/bardaklar.js" defer></script>
+</head>
+<body class="guarded">
+  <a class="skip-link" href="#main">İçeriğe geç</a>
+  <div class="app">
+    <div class="mobile-bar">
+      <img src="assets/logo.webp" alt="Play ProBiz CRM" width="59" height="34">
+      <button type="button" class="btn btn-light btn-sm" id="menuToggle" aria-expanded="false" aria-controls="sidebar">☰ Menü</button>
+    </div>
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main" id="main" tabindex="-1">
+      <header class="topbar">
+        <div>
+          <h1>Bardak siparişleri</h1>
+          <p>ProBiz Atölye'den gelen tasarımlar. Seçtiğiniz durum, müşterinin sitedeki bildirim paneline düşer.</p>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="btn" id="refreshBtn">↻ Yenile</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="card" aria-labelledby="listTitle">
+          <h2 id="listTitle" class="sr-only">Bardak siparişi listesi</h2>
+          <div class="toolbar" role="search">
+            <div class="field grow">
+              <label for="q">Ara</label>
+              <input id="q" type="search" placeholder="Kod, müşteri adı ya da e-posta" maxlength="60" autocomplete="off">
+            </div>
+            <div class="seg" role="group" aria-label="Durum filtresi" id="statusTabs"></div>
+          </div>
+          <div class="card-body" id="list" aria-live="polite"></div>
+          <div class="pager" id="pager" hidden></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="mug-dialog" id="reasonDialog" aria-labelledby="reasonTitle">
+    <form method="dialog" id="reasonForm">
+      <h2 id="reasonTitle"></h2>
+      <p class="hint" id="reasonHint"></p>
+      <div class="field">
+        <label for="reasonText">Müşteriye açıklama (isteğe bağlı)</label>
+        <textarea id="reasonText" maxlength="200" placeholder="Örn. Fotoğrafın çözünürlüğü baskı için yetersiz."></textarea>
+      </div>
+      <div class="mug-dialog-actions">
+        <button type="button" class="btn" id="reasonCancel">Vazgeç</button>
+        <button type="submit" class="btn btn-primary" id="reasonOk"></button>
+      </div>
+    </form>
+  </dialog>
+  <dialog class="mug-dialog mug-dialog--img" id="imgDialog" aria-label="Bardak görseli">
+    <div id="imgBody"></div>
+    <div class="mug-dialog-actions"><button type="button" class="btn" id="imgClose">Kapat</button></div>
+  </dialog>
+</body>
+</html>

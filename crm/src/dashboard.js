@@ -176,11 +176,12 @@
   async function renderTodo() {
     const el = $("#todo");
     state(el, "loading");
-    const [res, tix] = await Promise.all([
+    const [res, tix, mug] = await Promise.all([
       sb.from("v_reservation_list").select("id,code,customer_name,reservation_at,party_size,reservation_type,is_synthetic,source")
         .eq("status", "beklemede").gte("reservation_at", new Date().toISOString()).order("reservation_at", { ascending: true }).limit(5),
       sb.from("v_ticket_list").select("id,code,customer_name,subject,ticket_type,priority,status,created_at,is_synthetic,source")
-        .in("status", ["yeni", "islemde"]).eq("priority", "yuksek").order("created_at", { ascending: true }).limit(5)
+        .in("status", ["yeni", "islemde"]).eq("priority", "yuksek").order("created_at", { ascending: true }).limit(5),
+      sb.from("v_mug_order_list").select("id,code,customer_name,slogan,created_at").eq("status", "alindi").order("created_at", { ascending: true }).limit(5)
     ]);
     if (res.error || tix.error) { state(el, "error", errText(res.error || tix.error), renderTodo); return; }
     const resHtml = res.data.length
@@ -189,7 +190,10 @@
     const tixHtml = tix.data.length
       ? `<ul class="feed">${tix.data.map((t) => `<li><span class="dot" aria-hidden="true">▲</span><div><div class="t"><a href="mesajlar.html?kod=${encodeURIComponent(t.code)}">${esc(t.code)}</a> · ${esc(t.customer_name)}</div><div class="m">${esc(LABELS.ticketType[t.ticket_type] || t.ticket_type)} · ${esc(fmt.ago(t.created_at))} · ${badge("ticketStatus", t.status)}</div></div></li>`).join("")}</ul>`
       : `<p class="hint">Yüksek öncelikli açık mesaj yok.</p>`;
-    el.innerHTML = `<h3 class="sr-only">Onay bekleyen rezervasyonlar</h3><p class="hint"><strong>Onay bekleyen rezervasyonlar</strong></p>${resHtml}<p class="hint" style="margin-top:12px"><strong>Yüksek öncelikli mesajlar</strong></p>${tixHtml}`;
+    const mugHtml = mug.data?.length
+      ? `<p class="hint"><strong>Hazırlanacak bardaklar</strong></p><ul class="feed">${mug.data.map((m) => `<li><span class="dot" aria-hidden="true">🥤</span><div><div class="t"><a href="bardaklar.html?ara=${encodeURIComponent(m.code)}">${esc(m.code)}</a> · ${esc(m.customer_name)}</div><div class="m">Tasarım alındı · ${esc(fmt.ago(m.created_at))}</div></div></li>`).join("")}</ul>`
+      : "";
+    el.innerHTML = `${mugHtml}<h3 class="sr-only">Onay bekleyen rezervasyonlar</h3><p class="hint"><strong>Onay bekleyen rezervasyonlar</strong></p>${resHtml}<p class="hint" style="margin-top:12px"><strong>Yüksek öncelikli mesajlar</strong></p>${tixHtml}`;
   }
 
   async function load() {

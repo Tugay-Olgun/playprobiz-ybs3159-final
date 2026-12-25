@@ -39,6 +39,7 @@
 ## Kafeye özel deneyimler
 - **Kural Kurabiyesi:** Bu asistanın adı. Oyun kurallarını, menüyü ve rezervasyonu yanıtlar; masa ayırtmaya yardım eder.
 - **AI Karton Bardak Stüdyosu:** Fotoğraf yükleyip 6 oyun evreninden birini seçerek (Hogwarts, Monopoly, UNO Neon, Catan, Uzay/Among Us, D&D) bardak ve kapak rengini özelleştirme; canlı 3D önizleme. Yalnızca kafeye özel. Sayfa: https://playprobiz.vercel.app/bardak-studyosu.html
+- **Bardak siparişi:** Tasarım bitince sayfanın altındaki "Tasarımı Gönder!" düğmesine basılır; ad, e-posta ve KVKK onayı istenir. Sipariş kafeye ulaşır, kullanıcıya BRD- ile başlayan bir kod verilir. Bardak hazırlanınca, hazırlanamazsa ya da iptal edilirse sitedeki bildirim paneline (sağ üstteki zil) haber düşer. Bardak kafeden teslim alınır, kargo yapılmaz.
 - **Şans Çarkı:** Kararsız gruplar için oyun + tatlı eşleşmesi öneren çark (Oyunlar sayfası).
 - **Mağaza:** Kafe koleksiyonu ürünleri (`katalog.json` → `magaza`). Ürünler kafeden alınır; kargo/online ödeme bilgisi bu dosyada yok.
 
