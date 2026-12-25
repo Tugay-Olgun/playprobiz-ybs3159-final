@@ -6874,3 +6874,17 @@ dialog.st { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100d
 .kurabiye-dugme:hover { color: #fff; border-color: var(--accent-soft); }
 .kurabiye-dugme:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 @media print { .kurabiye-akisi { display: none; } }
+
+/* Haftanın Favorisi: fotoğraf kartın bütün yüksekliğini doldurur */
+.featured-paramanya-media { aspect-ratio: auto; height: 100%; min-height: 210px; }
+.featured-paramanya-media img { position: absolute; inset: 0; }
+/* Yan yana dizilişte küçük kartlar kendi sütununda kalır, boyları eşitlenir */
+@media (min-width: 1121px), (max-width: 700px) {
+  .home-games-row .mini-game-card { aspect-ratio: auto; min-width: 0; }
+  .home-games-row .mini-game-card img { position: absolute; inset: 0; }
+}
+/* Telefonda fotoğraf üstte, yazı altta */
+@media (max-width: 640px) {
+  .featured-paramanya { grid-template-columns: 1fr; }
+  .featured-paramanya-media { height: auto; min-height: 0; aspect-ratio: 16 / 9; }
+}
