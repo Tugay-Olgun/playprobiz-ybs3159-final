@@ -189,6 +189,51 @@
   ];
 
   // 8. Menü — Yalnızca Konsept Oyun Tatlıları (Klasik Tatlılar tamamen kaldırıldı)
+  // Oyun kartı açılınca gösterilen kısa "Nasıl oynanır?" maddeleri
+  // (ai-app/src/knowledge/oyun-kurallari.md ile uyumlu; Entrika'nın ayrıntılı kuralı bilgi dosyasında yok)
+  const GAME_HOWTO = {
+    uno: [
+      "Herkese 7 kart dağıtılır; açık karta renk, sayı ya da sembolle uyan bir kart atarsın.",
+      "Atamazsan desteden kart çekersin; +2, +4, Engelle ve Yön Değiştir kartları oyunu karıştırır.",
+      "Sondan bir önceki kartında \u201cUNO!\u201d demeyi unutma; elini ilk bitiren kazanır."
+    ],
+    monopoly: [
+      "Zar at, piyonunu ilerlet; sahipsiz mülkü satın alabilir ya da açık artırmaya çıkarabilirsin.",
+      "Bir renk grubunun tamamını toplayınca ev ve otel kurup kirayı yükseltirsin.",
+      "Rakiplerini iflas ettiren son yatırımcı kazanır."
+    ],
+    catan: [
+      "Köy ve yollarını kur; zarda çıkan sayıya komşu araziler sana kaynak verir.",
+      "Kaynaklarını takas edip yol, köy ve şehir inşa edersin; 7 gelirse haydut devreye girer.",
+      "İlk 10 zafer puanına ulaşan kazanır."
+    ],
+    tabu: [
+      "İki takıma ayrılın; anlatıcı süre bitene kadar takımına kelime anlatır.",
+      "Kartın altındaki yasaklı kelimeleri söylemek, işaret ya da ses taklidi yapmak yasak.",
+      "Doğru tahminler takıma puan kazandırır; ihlalde zil çalınır."
+    ],
+    jenga: [
+      "Bloklardan 18 katlı kule kurulur.",
+      "Sırası gelen tek elle bir blok çekip kulenin en üstüne yerleştirir.",
+      "Kuleyi deviren kaybeder."
+    ],
+    dixit: [
+      "Anlatıcı elindeki bir kart için bir kelime, cümle ya da ses söyler.",
+      "Diğerleri ipucuna uyan kendi kartını verir; kartlar karıştırılıp açılır ve anlatıcının kartı tahmin edilir.",
+      "Puan tablosunda 30 puana ilk ulaşan kazanır."
+    ],
+    codenames: [
+      "İki takım; her takımın casus şefi tek kelime ve bir sayıdan oluşan ipucu verir.",
+      "Takım, masadaki 25 kelimeden kendi ajanlarını bulmaya çalışır.",
+      "Suikastçı kartını seçen takım anında kaybeder; ajanlarını ilk bulan kazanır."
+    ],
+    scrabble: [
+      "Herkes torbadan 7 harf çeker; ilk kelime ortadaki yıldızdan geçer.",
+      "Yeni kelimeler tahtadakilere bağlanır; katlama kareleri puanı büyütür.",
+      "Bir hamlede 7 taşın hepsini kullanırsan 50 bonus puan kazanırsın."
+    ]
+  };
+
   const CONCEPT_DESSERTS = [
     {
       id: "c_chimney",
@@ -507,6 +552,7 @@
     filterPlayer: "all",
     filterCategory: "all",
     filterQuery: "",
+    expandedGameId: null,
     menuTab: "concept",
     detailItem: null,
     currentUser: null,
@@ -1077,7 +1123,7 @@
     grid.innerHTML = filtered
       .map(
         (g) => `
-        <article class="game-card">
+        <article class="game-card" data-game-id="${escapeHtml(g.id)}">
           <div class="game-card-img-wrap">
             <img
               src="${g.image}"
@@ -1099,9 +1145,14 @@
               <span class="tag tag-players">👥 ${escapeHtml(g.playerLabel)}</span>
               ${g.categories.map((c) => `<span class="tag">${escapeHtml(c)}</span>`).join("")}
             </div>
-            <p class="game-desc">${escapeHtml(g.desc)}</p>
+            <div class="game-card-details" id="gameDetails-${escapeHtml(g.id)}">
+              <p class="game-desc">${escapeHtml(g.desc)}</p>
+              ${renderGameExtras(g)}
+            </div>
             <div class="game-card-footer">
-              <span style="font-size:0.8rem; color:var(--accent-soft); font-weight:700;">Masa Ücreti: 0 ₺</span>
+              <button type="button" class="game-expand-btn" aria-expanded="false" aria-controls="gameDetails-${escapeHtml(g.id)}">
+                <span class="game-expand-label">Ayrıntılar</span><span class="game-expand-caret" aria-hidden="true">▾</span>
+              </button>
               <button type="button" class="btn btn-secondary btn-sm reserve-game-btn" data-game="${escapeHtml(g.name)}">
                 📅 Masa Ayırt
               </button>
@@ -1118,6 +1169,78 @@
         navigateTo("reservation", { prefill: { game: gameName, tab: "standard" } });
       });
     });
+
+    // Karta (ya da "Ayrıntılar" düğmesine) tıklayınca kart büyür, açıklama altında açılır.
+    grid.querySelectorAll(".game-card").forEach((card) => {
+      card.addEventListener("click", (e) => {
+        if (e.target.closest("a, .reserve-game-btn")) return;
+        toggleGameCard(card);
+      });
+    });
+    if (state.expandedGameId) {
+      const again = grid.querySelector(`.game-card[data-game-id="${CSS.escape(state.expandedGameId)}"]`);
+      if (again) toggleGameCard(again, { open: true, scroll: false });
+      else state.expandedGameId = null;
+    }
+    if (!grid.dataset.escBound) {
+      grid.dataset.escBound = "1";
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        const open = document.querySelector("#gamesGrid .game-card.is-expanded");
+        if (open && !document.querySelector(".modal-backdrop.open")) toggleGameCard(open, { open: false });
+      });
+    }
+  }
+
+  function renderGameExtras(g) {
+    const steps = GAME_HOWTO[g.id];
+    const howTo = steps
+      ? `<ol class="game-howto">${steps.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}</ol>`
+      : `<p class="game-howto-note">Ayrıntılı kurallar kutudaki kitapçıkta; masada personelimiz de yardımcı olur.</p>`;
+    const dessert = CONCEPT_DESSERTS.find((d) => String(d.pairing || "").toLocaleLowerCase("tr-TR").includes(g.name.toLocaleLowerCase("tr-TR")));
+    const pair = dessert
+      ? `<a class="game-pair" href="menu.html" data-nav="menu">
+           <img src="${escapeHtml(dessert.imageSm || dessert.image)}" width="96" height="72" loading="lazy" decoding="async" alt="" />
+           <span><small>Yanına önerilen tatlı</small><strong>${escapeHtml(dessert.name)}</strong></span>
+         </a>`
+      : "";
+    return `
+      <div class="game-extras">
+        <div class="game-extras-col">
+          <h4 class="game-extras-title">Nasıl oynanır?</h4>
+          ${howTo}
+        </div>
+        <div class="game-extras-col">
+          ${pair}
+          <a class="btn btn-ghost btn-sm game-ask-btn" href="kural-kurabiyesi.html" data-nav="kural-kurabiyesi">🍪 Kuralları Kural Kurabiyesi'ne sor</a>
+        </div>
+      </div>`;
+  }
+
+  function toggleGameCard(card, opts = {}) {
+    const willOpen = typeof opts.open === "boolean" ? opts.open : !card.classList.contains("is-expanded");
+    document.querySelectorAll("#gamesGrid .game-card.is-expanded").forEach((c) => {
+      if (c === card && willOpen) return;
+      c.classList.remove("is-expanded");
+      const b = c.querySelector(".game-expand-btn");
+      if (b) {
+        b.setAttribute("aria-expanded", "false");
+        b.querySelector(".game-expand-label").textContent = "Ayrıntılar";
+      }
+    });
+    card.classList.toggle("is-expanded", willOpen);
+    const btn = card.querySelector(".game-expand-btn");
+    if (btn) {
+      btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+      btn.querySelector(".game-expand-label").textContent = willOpen ? "Kapat" : "Ayrıntılar";
+    }
+    state.expandedGameId = willOpen ? card.dataset.gameId : null;
+    if (willOpen && opts.scroll !== false) {
+      requestAnimationFrame(() => {
+        const top = card.getBoundingClientRect().top + window.scrollY - (parseInt(getComputedStyle(document.documentElement).getPropertyValue("--nav-height"), 10) || 76) - 16;
+        window.scrollTo({ top, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+      });
+    }
   }
 
   function resetGameFilters() {

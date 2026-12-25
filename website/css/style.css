@@ -5280,3 +5280,116 @@ html.drink-drawer-lock { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .drink-drawer-backdrop, .drink-drawer-panel { transition: none; }
 }
+
+/* ==========================================================================
+   OYUNLAR — TIKLAYINCA BÜYÜYEN OYUN KARTI
+   Kapalıyken: görsel + etiketler. Açıkken: kart tüm satırı kaplar,
+   görsel solda büyür, açıklama + "Nasıl oynanır?" + tatlı önerisi açılır.
+   ========================================================================== */
+.games-grid { grid-auto-flow: dense; }
+.game-card { cursor: pointer; }
+.game-card-details { display: none; }
+.game-card .game-card-footer { justify-content: space-between; }
+
+.game-expand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 4px;
+  border: none;
+  background: none;
+  color: var(--accent-soft);
+  font: 700 0.86rem var(--font-body);
+  cursor: pointer;
+}
+.game-expand-btn:hover { color: var(--text-main); }
+.game-expand-btn:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: 8px; }
+.game-expand-caret { transition: transform 0.25s ease; }
+
+.game-card.is-expanded {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  cursor: default;
+  border-color: var(--border-strong);
+  box-shadow: 0 24px 54px rgba(10, 3, 28, 0.72), 0 0 34px rgba(157, 78, 221, 0.32);
+  animation: gameCardGrow 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.game-card.is-expanded:hover { transform: none; }
+.game-card.is-expanded .game-card-img-wrap { aspect-ratio: auto; min-height: 100%; }
+.game-card.is-expanded .game-card-img-wrap img { position: absolute; inset: 0; }
+.game-card.is-expanded:hover .game-card-img-wrap img { transform: none; }
+.game-card.is-expanded .game-card-title-overlay h3 { font-size: clamp(1.6rem, 2.6vw, 2.3rem); }
+.game-card.is-expanded .game-card-body { padding: 26px 28px; gap: 14px; }
+.game-card.is-expanded .game-card-details {
+  display: block;
+  animation: gameDetailsIn 0.4s ease 0.08s both;
+}
+.game-card.is-expanded .game-desc { font-size: 1rem; color: var(--text-main); margin: 0 0 16px; }
+.game-card.is-expanded .game-expand-caret { transform: rotate(180deg); }
+
+.game-extras {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 18px;
+  align-items: start;
+}
+.game-extras-col { display: flex; flex-direction: column; gap: 12px; }
+.game-extras-title {
+  margin: 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
+}
+.game-howto {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+.game-howto li::marker { color: var(--accent-gold); font-weight: 800; }
+.game-howto-note { margin: 0; color: var(--text-muted); font-size: 0.9rem; }
+.game-pair {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: rgba(123, 44, 191, 0.16);
+  color: var(--text-main);
+  text-decoration: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.game-pair:hover { border-color: var(--border-strong); background: rgba(123, 44, 191, 0.28); }
+.game-pair img { width: 72px; height: 54px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
+.game-pair small { display: block; color: var(--text-dim); font-size: 0.74rem; }
+.game-pair strong { font-size: 0.94rem; }
+.game-ask-btn { justify-content: center; }
+
+@keyframes gameCardGrow {
+  from { opacity: 0.4; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes gameDetailsIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 920px) {
+  .game-card.is-expanded { grid-template-columns: 1fr; }
+  .game-card.is-expanded .game-card-img-wrap { aspect-ratio: 16 / 9; min-height: 0; }
+  .game-card.is-expanded .game-card-img-wrap img { position: static; }
+  .game-extras { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .game-card.is-expanded .game-card-body { padding: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .game-card.is-expanded, .game-card.is-expanded .game-card-details { animation: none; }
+  .game-expand-caret { transition: none; }
+}
