@@ -120,7 +120,7 @@
     kok.innerHTML =
       '<div class="pp-intro-bg" aria-hidden="true"></div>' +
       '<div class="pp-intro-stage" aria-hidden="true">' + anaKurabiye + kirintilar +
-      '<div class="pp-intro-brand"><img src="assets/logo.webp" alt="" width="180" height="104"/><span>Zarlar hazır, masa ücreti yok.</span></div>' +
+      '<div class="pp-intro-brand"><img src="assets/logo.webp" alt="" width="180" height="104"/><span>Oyun varsa, biz varız!</span></div>' +
       "</div>" +
       '<div class="pp-intro-rain" aria-hidden="true"></div>' +
       '<button type="button" class="pp-intro-skip">Geç ›</button>';
