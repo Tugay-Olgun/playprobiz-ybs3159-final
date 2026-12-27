@@ -64,6 +64,10 @@ export default async function handler(req, res) {
     return send(res, 422, { ok: false, errors: data?.errors || {}, message: "Lütfen işaretli alanları düzeltin." });
   }
 
+  // Cevap, müşteri kartındaki eski adrese değil bu forma yazılan adrese gitsin
+  const { error: adresHatasi } = await supabase.rpc("kayit_eposta", { p_code: data.code, p_email: payload.email });
+  if (adresHatasi) console.error("kayit_eposta hatası:", adresHatasi.code, adresHatasi.message);
+
   const emailSent = await sendTeamEmail({
     subject: `${type === "etkinlik" ? "🎉 Yeni etkinlik talebi" : "🎲 Yeni masa rezervasyonu"} — ${data.code}`,
     rows: [

@@ -5,16 +5,11 @@
 // Güvenilirlik: modelin yazdığı her rakam veriyle karşılaştırılır; veride olmayanlar "denetim" alanında bildirilir.
 import fs from "node:fs";
 import path from "node:path";
-import { createClient } from "@supabase/supabase-js";
 import { allowPost, rateLimited, readJsonBody, send } from "./_lib/http.js";
 import { text } from "./_lib/clean.js";
-import { getSupabase } from "./_lib/supabase.js";
+import { crmIzni, yoneticiOturumu } from "./_lib/yonetici.js";
 import { generateJson, LlmError } from "./_lib/gemini.js";
 
-const IZINLI = ["https://playprobiz-crm.vercel.app", ...(process.env.CRM_ORIGIN || "").split(",").map((s) => s.trim()).filter(Boolean)];
-// Yöneticinin oturumuyla okuma yapan istemci için "publishable" anahtar (gizli değildir; crm/src/config.js ile aynı).
-const YAYIN_ANAHTARI = process.env.SUPABASE_PUBLISHABLE_KEY || "sb_publishable_ehfTZ4ygxLIihOnSyIdq2A_U0vuR9eP";
-const YEREL = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 const GOREVLER = ["brifing", "soru", "kampanya", "yanit"];
 const SEGMENTLER = ["Tüm izinli müşteriler", "Şampiyonlar", "Sadık Müşteriler", "Potansiyel Sadıklar", "Yeni Müşteriler", "İlgi Bekleyenler", "Kaybedilmek Üzere", "Uykuda"];
 const KANALLAR = { "e-posta": "E-posta", sms: "SMS", whatsapp: "WhatsApp" };
@@ -93,43 +88,14 @@ function istem(ad) {
   return istemler[ad];
 }
 
-/** Oturumu doğrular; yöneticinin kendi yetkisiyle çalışan istemciyi döndürür. */
-async function yonetici(req) {
-  const token = String(req.headers?.authorization || "").replace(/^Bearer\s+/i, "").trim();
-  const sunucu = getSupabase();
-  if (!sunucu) return { hata: 500 };
-  if (token.split(".").length !== 3) return { hata: 401 };
-  const { data, error } = await sunucu.auth.getUser(token);
-  if (error || !data?.user) return { hata: 401 };
-  const db = createClient(process.env.SUPABASE_URL, YAYIN_ANAHTARI, {
-    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
-    accessToken: async () => token // sorgular yöneticinin kimliğiyle çalışır; RLS ve yönetici kontrolü geçerlidir
-  });
-  // Kontrol de kişinin kendi oturumuyla yapılır: "crm_admin_self" kuralı herkese yalnızca kendi satırını gösterir.
-  const { data: kayit, error: e2 } = await db.from("crm_admins").select("user_id").eq("user_id", data.user.id).maybeSingle();
-  if (e2) { console.error("crm_admins okunamadı:", e2.code, e2.message); return { hata: 502 }; }
-  if (!kayit) return { hata: 403 };
-  return { id: data.user.id, db };
-}
-
 export default async function handler(req, res) {
-  const origin = String(req.headers?.origin || "");
-  if (IZINLI.includes(origin) || (YEREL.test(origin) && process.env.VERCEL_ENV !== "production")) {
-    res.setHeader("Access-Control-Allow-Origin", origin);
-    res.setHeader("Vary", "Origin");
-    res.setHeader("Access-Control-Allow-Headers", "authorization, content-type");
-    res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
-    res.setHeader("Access-Control-Max-Age", "600");
-  }
-  if (req.method === "OPTIONS") { res.statusCode = 204; return res.end(); }
+  if (crmIzni(req, res)) return;
   if (!allowPost(req, res)) return;
   const body = readJsonBody(req);
   if (!body || !GOREVLER.includes(body.gorev)) return send(res, 400, { ok: false, message: "İstek okunamadı." });
 
-  const y = await yonetici(req);
-  if (y.hata === 401) return send(res, 401, { ok: false, message: "Oturumunuzun süresi dolmuş. Sayfayı yenileyip yeniden giriş yapın." });
-  if (y.hata === 403) return send(res, 403, { ok: false, message: "Bu asistanı yalnızca CRM yöneticileri kullanabilir." });
-  if (y.hata) return send(res, y.hata, { ok: false, message: "Sunucu şu anda yanıt veremiyor." });
+  const y = await yoneticiOturumu(req, res);
+  if (!y) return;
   if (rateLimited(`yonetici:${y.id}`, { limit: 40 })) return send(res, 429, { ok: false, message: "Kısa sürede çok fazla istek geldi. Birkaç dakika sonra tekrar deneyin." });
 
   // Görevin girdisi

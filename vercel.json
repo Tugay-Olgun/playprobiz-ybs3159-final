@@ -22,6 +22,9 @@
     "api/yonetici.js": {
       "maxDuration": 30,
       "includeFiles": "ai-app/src/{knowledge,prompts}/**"
+    },
+    "api/bildir.js": {
+      "maxDuration": 25
     }
   },
   "headers": [

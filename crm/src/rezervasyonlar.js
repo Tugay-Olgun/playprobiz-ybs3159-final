@@ -6,8 +6,8 @@
   const STATUSES = ["beklemede", "onaylandi", "geldi", "gelmedi", "iptal"];
   // Durum geçişleri: [yeni durum, düğme metni, stil, onay sorusu]
   const NEXT = {
-    beklemede: [["onaylandi", "Onayla", "btn-ok"], ["iptal", "İptal", "btn-bad", "Bu rezervasyon iptal edilsin mi?"]],
-    onaylandi: [["geldi", "Geldi", "btn-ok"], ["gelmedi", "Gelmedi", "btn-bad", "Müşteri gelmedi olarak işaretlensin mi?"], ["iptal", "İptal", "btn-bad", "Bu rezervasyon iptal edilsin mi?"]],
+    beklemede: [["onaylandi", "Onayla", "btn-ok"], ["iptal", "Reddet", "btn-bad", ["Rezervasyon talebini reddet", "Talep iptal durumuna geçer ve müşteriye \"onaylayamadık\" e-postası gider."]]],
+    onaylandi: [["geldi", "Geldi", "btn-ok"], ["gelmedi", "Gelmedi", "btn-bad", "Müşteri gelmedi olarak işaretlensin mi?"], ["iptal", "İptal", "btn-bad", ["Rezervasyonu iptal et", "Müşteriye \"rezervasyonun iptal edildi\" e-postası gider."]]],
     geldi: [["onaylandi", "Geri al", "btn-ghost"]],
     gelmedi: [["onaylandi", "Geri al", "btn-ghost"]],
     iptal: [["beklemede", "Geri al", "btn-ghost"]]
@@ -115,7 +115,8 @@
       r.reservation_type === "etkinlik" ? ["Hatıra bardak", r.souvenir_mug ? "İstiyor" : "İstemiyor"] : null,
       ["Not", esc(r.notes || "—")]
     ].filter(Boolean);
-    return `<tr class="detail-row" data-detail-for="${esc(r.id)}"><td colspan="9"><dl class="detail-grid">${dl.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl></td></tr>`;
+    return `<tr class="detail-row" data-detail-for="${esc(r.id)}"><td colspan="9"><dl class="detail-grid">${dl.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl>
+      <div class="eposta-kutu"><strong>Müşteriye giden e-postalar</strong><div data-eposta="${esc(r.code)}"></div>${!r.is_synthetic && ["onaylandi", "iptal"].includes(r.status) ? `<button type="button" class="btn btn-sm" data-yeniden="${esc(r.code)}">Durumu yeniden e-postala</button>` : ""}</div></td></tr>`;
   }
 
   let reqSeq = 0; // yalnızca en son isteğin cevabı ekrana basılır (yarış durumu)
@@ -153,7 +154,12 @@
     const r = rows.find((x) => x.id === id);
     if (!r) return;
     const def = (NEXT[r.status] || []).find((a) => a[0] === to);
-    if (def?.[3] && !window.confirm(`${r.code} · ${r.customer_name}\n${def[3]}`)) return;
+    let metin = "";
+    if (Array.isArray(def?.[3])) {
+      metin = await window.PPBildir.sebepSor({ baslik: def[3][0], ipucu: `${r.code} · ${r.customer_name}. ${def[3][1]}`, dugme: def[1] === "Reddet" ? "Reddet" : "İptal et" });
+      if (metin === null) return;
+    } else if (def?.[3] && !window.confirm(`${r.code} · ${r.customer_name}\n${def[3]}`)) return;
+    const onceki = r.status;
     const tr = btn.closest("tr");
     $$("button", tr).forEach((b) => (b.disabled = true));
     const { data, error } = await sb.from("reservations").update({ status: to, assignee: admin.full_name }).eq("id", id).select("id,status,assignee,updated_at");
@@ -167,6 +173,7 @@
     const detail = $(`[data-detail-for="${CSS.escape(id)}"]`);
     if (detail) detail.remove();
     toast(`${r.code} → ${LABELS.resStatus[to][0]}`);
+    if ((to === "onaylandi" && onceki === "beklemede") || to === "iptal") window.PPBildir.durum(r.code, { metin, onceki });
     loadTabs();
     refreshCounts();
   }
@@ -189,6 +196,12 @@
     $("#list").addEventListener("click", (e) => {
       const act = e.target.closest("[data-act]");
       if (act) { changeStatus(act.dataset.id, act.dataset.act, act); return; }
+      const yen = e.target.closest("[data-yeniden]");
+      if (yen) {
+        yen.disabled = true;
+        window.PPBildir.durum(yen.dataset.yeniden, { zorla: true }).then(() => { yen.disabled = false; const el = $(`[data-eposta="${yen.dataset.yeniden}"]`); if (el) window.PPBildir.gecmis(el, yen.dataset.yeniden); });
+        return;
+      }
       const det = e.target.closest("[data-detail]");
       if (det) {
         const id = det.dataset.detail;
@@ -197,6 +210,7 @@
         const r = rows.find((x) => x.id === id);
         det.closest("tr").insertAdjacentHTML("afterend", detailHtml(r));
         det.setAttribute("aria-expanded", "true");
+        window.PPBildir.gecmis($(`[data-eposta="${r.code}"]`), r.code);
       }
     });
   }

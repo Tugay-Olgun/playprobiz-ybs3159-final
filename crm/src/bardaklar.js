@@ -9,8 +9,8 @@
   const NEXT = {
     alindi: [
       ["hazirlandi", "✓ Bardak hazırlandı", "btn-done wide"],
-      ["hazirlanamadi", "Hazırlanamadı", "btn-bad", ["Bardak hazırlanamadı", "Müşteriye \"bardağın hazırlanamadı\" bildirimi gider."]],
-      ["iptal", "İptal", "btn-bad", ["Siparişi iptal et", "Müşteriye \"siparişin iptal edildi\" bildirimi gider."]]
+      ["hazirlanamadi", "Hazırlanamadı", "btn-bad", ["Bardak hazırlanamadı", "Müşteriye \"bardağın hazırlanamadı\" bildirimi ve e-postası gider."]],
+      ["iptal", "İptal", "btn-bad", ["Siparişi iptal et", "Müşteriye \"siparişin iptal edildi\" bildirimi ve e-postası gider."]]
     ],
     hazirlandi: [["alindi", "Geri al", "btn-ghost"]],
     hazirlanamadi: [["alindi", "Geri al", "btn-ghost"]],
@@ -151,7 +151,8 @@
     const { id: _id, status, status_note, assignee, status_changed_at } = data[0];
     Object.assign(r, { status, status_note, assignee, status_changed_at });
     redraw(r);
-    toast(`${r.code} → ${LABELS.mugStatus[to][0]}. Müşteriye bildirildi.`);
+    toast(`${r.code} → ${LABELS.mugStatus[to][0]}. Sitedeki bildirim paneline düştü.`);
+    if (to !== "alindi") window.PPBildir.durum(r.code);
     loadTabs().catch(() => {});
     refreshCounts();
   }

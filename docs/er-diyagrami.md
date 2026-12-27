@@ -2,7 +2,7 @@
 
 > Görsel (PNG) hâli: [`database/er-diagram.png`](../database/er-diagram.png). Aşağıdaki Mermaid kodundan üretilmiştir; GitHub bu kodu sayfada da çizer.
 
-Kaynak: `database/01_schema.sql` (İstem 10), `database/09_bardak_siparisleri.sql` (İstem 37) ve `database/10_crm_zeka.sql` (İstem 39). GitHub bu diyagramı otomatik olarak çizer.
+Kaynak: `database/01_schema.sql` (İstem 10), `database/09_bardak_siparisleri.sql` (İstem 37) ve `database/10_crm_zeka.sql` (İstem 39), `database/11_eposta.sql` (İstem 40). GitHub bu diyagramı otomatik olarak çizer.
 
 ```mermaid
 erDiagram
@@ -150,12 +150,25 @@ erDiagram
         timestamptz status_changed_at
         bool is_synthetic
     }
+    outbound_emails {
+        uuid id PK
+        text record_code "RZV | TLP | BRD kodu"
+        text kind "durum | yanit"
+        text status_key
+        text to_email
+        text subject
+        text body
+        text actor
+        timestamptz sent_at
+    }
     crm_admins {
         uuid user_id PK "auth.users"
         text full_name
         text role "yonetici | personel"
     }
 ```
+
+`outbound_emails`, kaydı koduyla (`RZV-…`, `TLP-…`, `BRD-…`) gösterir; üç farklı tabloya işaret edebildiği için yabancı anahtarı yoktur.
 
 `crm_admins` tablosu Supabase Authentication'daki `auth.users` tablosuna bağlıdır. İş verisiyle ilişkisi yoktur; yalnızca CRM erişimini belirler.
 

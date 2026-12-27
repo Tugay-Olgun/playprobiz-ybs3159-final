@@ -22,7 +22,7 @@ CRM paneli (sonraki adım) ────────────┘ aynı Supabas
 2. Sol menü **API Keys** → **Create API Key** → ad: `playprobiz-vercel`, izin: **Sending access** → **Add**.
 3. Çıkan `re_...` anahtarını kopyalayın ve 2. bölümde Vercel'e yapıştırana kadar sayfayı kapatmayın. Resend bu anahtarı bir daha göstermez.
 
-> Ücretsiz planda alan adı (domain) doğrulamadan e-posta yalnızca **Resend hesabını açtığınız adrese** gönderilebilir. Bu yüzden bildirimler ekibe gider (`CONTACT_TO_EMAIL`). Müşteriye otomatik onay e-postası için alan adı doğrulaması gerekir.
+> Ücretsiz planda alan adı (domain) doğrulamadan e-posta yalnızca **Resend hesabını açtığınız adrese** gönderilebilir. Bu yüzden bildirimler ekibe gider (`CONTACT_TO_EMAIL`). Müşteriye giden e-postalar bu yüzden Gmail ile gönderilir (2B).
 
 ## 2. Vercel (yayın)
 
@@ -45,6 +45,22 @@ CRM paneli (sonraki adım) ────────────┘ aynı Supabas
 
 Sonraki her `git push` işleminden sonra Vercel siteyi otomatik olarak yeniden yayınlar.
 
+## 2B. Müşteriye e-posta (Gmail)
+
+CRM'de verilen karar (onay, ret, iptal, bardak hazırlandı…) ve yazılan yanıt müşteriye ekibin Gmail hesabından gider. Resend alan adı doğrulaması istediği için bu iş Gmail ile yapılır. Resend yalnızca ekibe bildirim göndermeye devam eder.
+
+1. Supabase → **SQL Editor** → `database/11_eposta.sql` dosyasını çalıştırın.
+2. Gönderen olacak Gmail hesabında https://myaccount.google.com/security → **2 Adımlı Doğrulama** açık olmalı.
+3. https://myaccount.google.com/apppasswords → ad: `Play ProBiz` → **Oluştur**. Çıkan 16 harfli şifre bir daha gösterilmez.
+4. Vercel → **playprobiz-ybs3159-final** projesi (site projesi, CRM değil) → **Settings → Environment Variables**:
+
+| Key | Value |
+|---|---|
+| `GMAIL_USER` | Gönderen Gmail adresi |
+| `GMAIL_APP_PASSWORD` | 16 harfli uygulama şifresi (normal Gmail şifresi değil) |
+
+5. **Deployments → en üstteki → ⋯ → Redeploy**. Değişkenler ancak yeni yayından sonra geçerli olur.
+
 ## 3. Canlı test
 
 1. Sitede **Rezervasyon** sayfası → masa formunu doldurun → **Talebi Gönder** → `RZV-000…` kodu görünmeli.
@@ -59,6 +75,7 @@ Sonraki her `git push` işleminden sonra Vercel siteyi otomatik olarak yeniden y
 | "Sunucu yapılandırması eksik" | `SUPABASE_URL` veya `SUPABASE_SERVICE_ROLE_KEY` Vercel'de yok ya da yanlış yazılmış. Ekledikten sonra **Deployments → … → Redeploy** gerekir. |
 | "Rezervasyonunuz şu anda kaydedilemedi" | Anahtar yanlış (publishable key girilmiş olabilir) ya da SQL betikleri çalıştırılmamış. Vercel → Project → **Logs**'ta `create_web_reservation hatası` satırına bakın. |
 | Kayıt var ama e-posta yok | `RESEND_API_KEY` / `CONTACT_TO_EMAIL` eksik, ya da `CONTACT_TO_EMAIL` Resend hesabının adresinden farklı. Kayıt yine de başarılı sayılır. |
+| "Gmail girişi reddetti" | `GMAIL_APP_PASSWORD` yanlış ya da normal Gmail şifresi yazılmış. Yeni uygulama şifresi oluşturup Vercel'de değiştirin ve Redeploy yapın. |
 | 429 "çok fazla talep" | Aynı IP'den 10 dakikada 8'den fazla istek gönderildi; birkaç dakika bekleyin. |
 
 ## Güvenlik özeti

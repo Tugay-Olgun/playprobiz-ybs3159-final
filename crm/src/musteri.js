@@ -236,6 +236,7 @@
       if (error || !data?.length) { toast("Rezervasyon kaydedilemedi: " + (errText(error) || "yetki yok"), true); return; }
       dlg().close();
       toast(`${data[0].code} kaydedildi.`);
+      if (!D.customer.is_synthetic) window.PPBildir.durum(data[0].code);
       tlFilter = "rezervasyon";
       load();
       window.PP.refreshCounts();

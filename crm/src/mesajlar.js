@@ -121,13 +121,25 @@
       <section>
         <h3>Müşteri</h3>
         <p><a href="musteri.html?kod=${encodeURIComponent(t.customer_code)}"><strong>${esc(t.customer_name)}</strong> (${esc(t.customer_code)}) — 360° profil →</a><br>
-        ${t.customer_email ? `<a href="mailto:${esc(t.customer_email)}?subject=${replySubject}">✉️ ${esc(t.customer_email)} — e-postayla yanıtla</a><br>` : ""}
+        ${t.customer_email ? `<a href="mailto:${esc(t.customer_email)}?subject=${replySubject}">✉️ ${esc(t.customer_email)}</a><br>` : ""}
         ${t.customer_phone ? `<a href="tel:${esc(t.customer_phone.replace(/\s/g, ""))}">📞 ${esc(t.customer_phone)}</a>` : ""}</p>
       </section>
-      <section class="ai-kutu">
-        <div><strong><span aria-hidden="true">🍪</span> Yanıt taslağı</strong><p class="hint">Analist mesajın duygusunu okur, cevap önerir. Göndermeden önce siz düzenlersiniz.</p></div>
-        <button type="button" class="btn btn-sm" id="aiYanit">Taslak yaz</button>
-        <div class="full" id="aiSonuc" role="status"></div>
+      <section>
+        <h3>Müşteriye yanıt</h3>
+        ${t.is_synthetic ? '<p class="hint">Sentetik kayıt: taslak yazılabilir, e-posta gönderilmez.</p>' : ""}
+        <div class="ai-kutu">
+          <div><strong><span aria-hidden="true">🍪</span> Taslağı analist yazsın</strong><p class="hint">Mesajın duygusunu okur, cevap önerir. Siz düzenlersiniz.</p></div>
+          <button type="button" class="btn btn-sm" id="aiYanit">Taslak yaz</button>
+          <div class="full" id="aiSonuc" role="status"></div>
+        </div>
+        <form id="yForm" novalidate>
+          <label class="sr-only" for="aiMetin">Müşteriye yanıt</label>
+          <textarea id="aiMetin" rows="7" maxlength="3000" placeholder="Yanıtınızı yazın; müşterinin e-postasına aynen gider." aria-describedby="yErr"></textarea>
+          <p class="field-error" id="yErr" hidden></p>
+          <label class="secim"><input type="checkbox" id="yCozuldu" checked> Gönderince çözüldü olarak işaretle</label>
+          <div class="ai-alt"><button type="submit" class="btn btn-primary" id="yGonder"${t.is_synthetic ? " disabled" : ""}>✉️ E-postayla gönder</button><button type="button" class="btn" id="aiKopya">Kopyala</button></div>
+        </form>
+        <div class="eposta-kutu"><strong>Giden e-postalar</strong><div id="yGecmis"></div></div>
       </section>
       <section>
         <h3>Durum ve sorumlu</h3>
@@ -158,6 +170,9 @@
         <div id="dTimeline"></div>
       </section>`;
     $("#aiYanit").addEventListener("click", () => taslakYaz(t));
+    $("#yForm").addEventListener("submit", (e) => { e.preventDefault(); yanitGonder(t); });
+    $("#aiKopya").addEventListener("click", () => window.PPZeka.kopyala($("#aiMetin").value));
+    window.PPBildir.gecmis($("#yGecmis"), t.code);
     $("#tForm").addEventListener("submit", saveTicket);
     $("#nForm").addEventListener("submit", addNote);
     const dlg = $("#drawer");
@@ -172,12 +187,36 @@
       const c = await window.PPZeka.sor("yanit", { mesaj: t.message, konu: t.subject || "", tur: LABELS.ticketType[t.ticket_type] || t.ticket_type });
       if (current !== t) return;
       const d = { olumlu: ["b-ok", "☺"], "nötr": ["b-muted", "•"], olumsuz: ["b-bad", "☹"] }[c.duygu];
-      el.innerHTML = `<p><span class="badge ${d[0]}"><span class="ic" aria-hidden="true">${d[1]}</span>${esc(c.duygu)}</span> ${esc(c.ozet)}</p><label class="sr-only" for="aiMetin">Yanıt taslağı</label><textarea id="aiMetin" rows="8">${esc(c.yanit)}</textarea>
-        <div class="ai-alt"><button type="button" class="btn btn-sm" id="aiKopya">Kopyala</button>${t.customer_email ? `<a class="btn btn-sm btn-primary" id="aiPosta" href="#">E-postada aç</a>` : ""}</div>`;
-      $("#aiKopya").addEventListener("click", () => window.PPZeka.kopyala($("#aiMetin").value));
-      $("#aiPosta")?.addEventListener("click", (e) => { e.currentTarget.href = `mailto:${encodeURIComponent(t.customer_email)}?subject=${encodeURIComponent(`Play ProBiz — ${t.code} hakkında`)}&body=${encodeURIComponent($("#aiMetin").value)}`; });
+      el.innerHTML = `<p><span class="badge ${d[0]}"><span class="ic" aria-hidden="true">${d[1]}</span>${esc(c.duygu)}</span> ${esc(c.ozet)}</p>`;
+      $("#aiMetin").value = c.yanit;
     } catch (e) { if (current === t) el.innerHTML = `<p class="field-error">${esc(e.message)}</p>`; }
     if (current === t) { b.disabled = false; b.textContent = "Yeniden yaz"; }
+  }
+
+  async function yanitGonder(t) {
+    const metin = $("#aiMetin").value.trim(), err = $("#yErr"), b = $("#yGonder");
+    const sorun = metin.length < 5 ? "Yanıtınızı yazın." : /\[[^\]]+\]/.test(metin) ? "Köşeli parantezli yerleri doldurun ya da silin; e-posta aynen gidecek." : "";
+    err.textContent = sorun;
+    err.hidden = !sorun;
+    if (sorun) { $("#aiMetin").focus(); return; }
+    const coz = $("#yCozuldu").checked;
+    b.disabled = true; b.textContent = "Gönderiliyor…";
+    try {
+      const c = await window.PPBildir.yanit(t.code, metin);
+      if (!c.gonderildi) throw new Error(c.neden === "adres-yok" ? "Müşterinin e-postası yok; telefonla dönün." : "Bu kayda e-posta gönderilmez.");
+      toast(`✉️ Yanıt ${c.adres} adresine gönderildi.`);
+      t.status = c.durum;
+      if (coz && !["cozuldu", "kapandi"].includes(t.status)) {
+        const r = await sb.from("tickets").update({ status: "cozuldu", resolution_note: t.resolution_note || "E-postayla yanıtlandı.", assignee: t.assignee || admin.full_name }).eq("id", t.id).select("id,status,assignee,resolution_note,resolved_at,first_response_at,updated_at");
+        if (r.error || !r.data?.length) toast("Yanıt gitti ama durum kaydedilemedi: " + errText(r.error), true); else Object.assign(t, r.data[0]);
+      }
+      const tr = $(`#list tr[data-id="${CSS.escape(t.id)}"]`);
+      if (tr) tr.outerHTML = rowHtml(t);
+      if (current === t) openDrawer(t);
+      refreshCounts();
+    } catch (e) {
+      if (current === t) { err.textContent = "Gönderilemedi: " + e.message; err.hidden = false; b.disabled = false; b.textContent = "✉️ E-postayla gönder"; } else toast(e.message, true);
+    }
   }
 
   async function saveTicket(e) {
@@ -211,6 +250,7 @@
     if (error || !data?.length) { toast(`${t.code} kaydedilemedi: ${errText(error) || "yetki yok ya da kayıt bulunamadı."}`, true); return; }
     Object.assign(t, data[0]);
     toast(`${t.code} kaydedildi.`);
+    if (patch.status === "cozuldu") window.PPBildir.durum(t.code); // yanıt gönderilmişse sunucu ikinci e-postayı atmaz
     openDrawer(t);
     const tr = $(`#list tr[data-id="${CSS.escape(t.id)}"]`);
     if (tr) tr.outerHTML = rowHtml(t);

@@ -25,6 +25,7 @@ Her sayfa ayrı bir HTML dosyasıdır (tek sayfalık uygulama değildir).
 - **Kurabiye Analist** (`src/zeka.js` → `api/yonetici.js`): CRM verisini okuyup soruları yanıtlar, panelde günün brifingini, kampanyalarda segmente özel metni, mesajlarda yanıt taslağını yazar. Yazdığı rakamlar veriyle karşılaştırılır; eşleşmeyen varsa uyarı çıkar. Yapay zekâya ad, telefon ve e-posta gönderilmez. Yapay zekâ kapalıysa brifing kuralla yazılır.
 - **Hızlı arama** (`Ctrl+K`): müşteri, rezervasyon, sayfa ya da analiste soru.
 - **Gece / gündüz modu** (`src/tema.js`): seçim tarayıcıda hatırlanır.
+- **Müşteriye e-posta** (`src/bildir.js` → `api/bildir.js`): rezervasyon onayı, reddi ve iptali, bardak durumu ve mesaj yanıtı müşterinin e-postasına gider. Ret ve iptalde açıklama yazılabilir. Aynı durum için ikinci e-posta atılmaz; gidenler kaydın ayrıntısında görünür. Sentetik kayıtlara gönderilmez.
 - **Canlı bildirim:** siteden gelen rezervasyon, mesaj ve bardak tasarımı en geç 10 saniyede, sayfa yenilenmeden görünür.
 
 ## Klasör yapısı
