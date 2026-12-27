@@ -74,6 +74,7 @@ Kitapçığın dürüst ve izlenebilir olması için her istem şu etiketlerden 
 | 39-R1 | Yönetici asistanının canlıda çalışması ve geliş sırasına göre sıralama | CRM / Back-end | Claude | [ORİJİNAL · CO-STAR DIŞI] |
 | 40 | CRM kararlarının müşteriye e-postayla iletilmesi | CRM / Back-end / Veritabanı | Claude | [ORİJİNAL · CO-STAR DIŞI] |
 | 40-R1 | Son güvenlik denetimi ve kapanış | Bütünlük / Back-end | Claude | [ORİJİNAL · CO-STAR DIŞI] |
+| 41 | Club üyeleri: üye kartı ve profil fotoğrafı CRM'de | Web sitesi / Back-end / Veritabanı / CRM | Claude | [ORİJİNAL · CO-STAR DIŞI] |
 
 > Aşama 1 istemleri (01–07) aşağıda, Aşama 2'den önce yer alıyor. Kaynak dosyalar ayrıca `istem-arsivi-antigravity/` klasöründe saklanıyor.
 
@@ -3160,6 +3161,43 @@ Ders hocası ve proje ekibi.
 - Repoda gizli anahtar yok; kitapçıkta tekrar eden istem yok.
 
 **Sonuç notu:** Bulunan açık: demo hesabının şifresi README'de olduğu için bu hesapla giren herkes ekibin Gmail adresinden istediği metni gönderebilirdi. Demo hesabı hazır metinli durum e-postasıyla ve saatlik sınırla kısıtlandı.
+
+---
+
+## İSTEM 41 · Club üyeleri: üye kartı ve profil fotoğrafı CRM'de
+Parça: Web sitesi / Back-end / Veritabanı / CRM   Araç: Claude   Tarih: 28.12.2026 01:55   Etiket: [ORİJİNAL · CO-STAR DIŞI]
+
+### Kullanılan istem (kelimesi kelimesine)
+
+> crm panelinde müşteri kısmına bir yenilik eklemeni istiyorum. Bir müşteri siteye kayıt olduğunda onun profil kartını ve profil fotoğrafını görebileceğim ayrı bir panel istiyorum. Bu sadece yönetici profilinde bulunsun. CRM kısmına ekle. Yani web sitesinden benim sistemime üye olan herkesin hem profil fotoğrafını hem kartını görebileceğim bir ek sayfa istiyorum. Yap.  
+
+### CO-STAR karşılığı
+
+**C — Context (Bağlam):**
+Site üyeliği yalnızca ziyaretçinin kendi tarayıcısında duruyor; kafe yöneticisi kimin üye olduğunu göremiyor.
+
+**O — Objective (Amaç):**
+CRM'e yalnızca yöneticinin göreceği bir "Club üyeleri" sayfası ekle; siteye üye olan herkesin profil fotoğrafı ve üye kartı görünsün.
+
+**S — Style (Biçim):**
+Şifre tarayıcıdan çıkmasın. Kart sitedekiyle aynı görünsün. Şifresi herkese açık olan demo hesabı üyeleri menüde de veritabanında da göremesin. Üyeye, bilgilerinin yöneticiye gideceği söylensin.
+
+**T — Tone (Üslup):**
+Kişisel veriye özen gösteren, sade bir yönetim ekranı.
+
+**A — Audience (Kitle):**
+Kafe yöneticisi.
+
+**R — Response (Çıktı):**
+`database/12_uyeler.sql`, `api/member.js`, `crm/uyeler.html`, `crm/src/uyeler.js`, `crm/src/core.js`, `website/js/app.js`.
+
+**Kabul kriterleri:**
+- Yeni üye, CRM sayfası yenilenmeden listeye düşüyor; profil değişince aynı kayıt güncelleniyor.
+- İstekte şifre yok; sahte görsel ve bozuk anahtar reddediliyor.
+- Demo hesabı menüde sayfayı görmüyor, veritabanından satır alamıyor.
+- Bağlantı koparsa üyelik sonra gönderiliyor.
+
+**Sonuç notu:** Uçtan uca test 22/22 (test ortamında). Daha önce üye olanlar bu bilgilendirmeyi görmediği için kendiliğinden gönderilmedi; profillerini kaydedince listeye düşüyorlar. Puan, üyenin tarayıcısından bildirildiği için bilgi amaçlıdır.
 
 ---
 

@@ -34,7 +34,7 @@
 - Ücretsiz dijital üyelik; dijital Club üye kartı.
 - Puan kazanma: **+50 P** üyelik, **+100 P** rezervasyon, **+75 P** AI Bardak tasarımı.
 - Ödüller `katalog.json` → `club_odulleri` bölümünde (ör. 100 puana ücretsiz Türk kahvesi veya latte).
-- Club şu an web sitesinde bu cihazda tutulan bir demo hesabıdır; puanların kasada nasıl kullanılacağının ayrıntıları bu dosyada yok → personele sorulmasını öner.
+- Club hesabına giriş, üye olunan cihazdan yapılır; üye kartı ve profil fotoğrafı kafe yöneticisinin panelinde de görünür. Puanların kasada nasıl kullanılacağının ayrıntıları bu dosyada yok → personele sorulmasını öner.
 
 ## Kafeye özel deneyimler
 - **Kural Kurabiyesi:** Bu asistanın adı. Oyun kurallarını, menüyü ve rezervasyonu yanıtlar; masa ayırtmaya yardım eder.

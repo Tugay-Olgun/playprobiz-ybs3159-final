@@ -17,6 +17,7 @@ Web sitesi, CRM paneli ve yapay zekâ uygulaması **aynı veritabanını** kulla
 | `09_bardak_siparisleri.sql` | ProBiz Atölye bardak siparişleri: `mug_orders` tablosu, CRM listesi, sipariş ve durum sorma fonksiyonları |
 | `10_crm_zeka.sql` | CRM Zekâ: rezervasyonda `masa` sütunu, sentetik veriyi bugüne taşıma, günlük seri, arama listesi, ürün ikilileri, kanal değeri, günün özeti |
 | `11_eposta.sql` | Forma yazılan e-posta (`contact_email`) ve müşteriye giden e-postaların kaydı (`outbound_emails`) |
+| `12_uyeler.sql` | Club üyeleri: `members` tablosu, üye kaydetme fonksiyonu, yalnızca ekip yöneticisine açık okuma kuralı (`is_crm_owner`) |
 
 Betikler tekrar çalıştırılabilir: var olan veriyi silmez, kopya kayıt oluşturmaz. Sentetik veri betiği, sentetik veri zaten yüklüyse hiçbir şey yapmaz.
 
@@ -35,8 +36,9 @@ SQL Editor → **New query** → dosyanın tamamını yapıştır → **Run**. S
 9. `09_bardak_siparisleri.sql`
 10. `10_crm_zeka.sql`
 11. `11_eposta.sql`
+12. `12_uyeler.sql`
 
-Kontrol: Table Editor'da 15 tablo; `products` 28, `games` 9 satır; `customers` tablosunda başlangıçta 420 sentetik + siteden gelen gerçek müşteriler.
+Kontrol: Table Editor'da 16 tablo; `products` 28, `games` 9 satır; `customers` tablosunda başlangıçta 420 sentetik + siteden gelen gerçek müşteriler.
 
 ### CRM yöneticisi tanımlama
 

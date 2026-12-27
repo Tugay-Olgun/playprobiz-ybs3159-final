@@ -60,21 +60,22 @@ playprobiz-ybs3159-final/
 │   ├── reservation.js      rezervasyon formu → Supabase + ekibe e-posta
 │   ├── contact.js          Bize Ulaşın formu → Supabase + ekibe e-posta
 │   ├── mug-order.js        bardak tasarımı → Supabase (CRM: "Tasarım alındı") + ekibe e-posta
+│   ├── member.js           Club üyeliği ve profil fotoğrafı → CRM "Club üyeleri" sayfası
 │   ├── mug-status.js       kullanıcının bardağının durumu → bildirim paneli
 │   ├── yonetici.js         Kurabiye Analist: CRM verisini okuyup yorumlayan yönetici asistanı (Gemini)
 │   ├── bildir.js           CRM'deki onay, iptal ve yanıtı müşteriye e-postayla gönderir (Gmail)
 │   └── asistan.js          yapay zekâ asistanı (Gemini) → bilgi dosyası + sunucuda doğrulama
 ├── database/           Ortak veritabanı (Supabase / PostgreSQL)
-│   ├── 01_schema.sql … 11_eposta.sql     tablolar, ilişkiler, RLS, CRM görünümleri, bardak siparişleri, tahmin, özet, e-posta kaydı
+│   ├── 01_schema.sql … 12_uyeler.sql     tablolar, ilişkiler, RLS, CRM görünümleri, bardak siparişleri, tahmin, özet, e-posta kaydı, Club üyeleri
 │   └── seed/03_sentetik_veri.sql            sabit seed'li sentetik veri
-├── crm/                PARÇA 2 · CRM paneli (11 sayfa, ayrı Vercel projesi)
+├── crm/                PARÇA 2 · CRM paneli (12 sayfa, ayrı Vercel projesi)
 ├── ai-app/             PARÇA 3 · Yapay zekâ uygulaması "Kural Kurabiyesi"
 │   ├── src/knowledge/      start-up bilgi dosyası (menü, fiyatlar, saatler, kurallar, SSS)
 │   ├── src/prompts/        sistem istemi ve görev istemleri
 │   ├── src/renderer/       arayüz (site paneli, PWA ve masaüstü ortak)
 │   └── main.js, preload.js Electron masaüstü uygulaması
 ├── docs/               Belgeler
-│   ├── istem-kitapcigi.md  bütün CO-STAR istemleri, sırasıyla (İstem 01–40) + PDF hâli
+│   ├── istem-kitapcigi.md  bütün CO-STAR istemleri, sırasıyla (İstem 01–41) + PDF hâli
 │   ├── kpi-tanimlari.md    her metriğin tanımı ve formülü
 │   ├── mimari.md           parçalar birbirine nasıl bağlı?
 │   ├── er-diyagrami.md     varlık-ilişki diyagramı
@@ -96,6 +97,8 @@ Ayrıntılar: [`docs/mimari.md`](docs/mimari.md) · [`crm/README.md`](crm/README
 
 **Bardak siparişi:** ProBiz Atölye'de **Tasarımı Gönder!** → `/api/mug-order` → CRM'de **Tasarım alındı** → yöneticinin seçtiği durum (hazırlandı, hazırlanamadı, iptal) sitede kullanıcının bildirim paneline düşer.
 
+**Club üyeliği:** Sitede üye olunca ya da profil kaydedilince → `/api/member` → CRM'deki **Club üyeleri** sayfasında üye kartı ve profil fotoğrafı. Şifre gönderilmez. Kişisel fotoğraf içerdiği için bu sayfa demo hesabında görünmez; yalnızca ekip yöneticisi görür.
+
 ## 4. Kullanılan teknolojiler ve neden seçildikleri
 
 | Teknoloji | Ne için? | Neden? |
@@ -109,7 +112,7 @@ Ayrıntılar: [`docs/mimari.md`](docs/mimari.md) · [`crm/README.md`](crm/README
 | PWA + Electron | Asistanı masaüstüne kurmak | PWA, Windows'un imzasız uygulama engeline takılmadan kendi ikonuyla kuruluyor; Electron sürümü klasik bir Windows kurulum dosyası sunuyor. |
 | three.js (MIT) | 3 boyutlu sanal tur | Kafeyi tarayıcıda, ek kurulum olmadan gezdirebiliyor; yalnızca Sanal Tur sayfasında iniyor. |
 | GitHub Actions | Windows kurulum dosyasını üretmek | Ekipte derleme aracı kurmaya gerek kalmadan kurulum dosyası her değişiklikte GitHub'ın Windows sunucusunda aynı biçimde üretiliyor. |
-| Claude (Anthropic) | Kodun ve belgelerin yazılması | Final aşamasındaki kodu CO-STAR istemleriyle Claude'a yazdırdık (İstem 08–19 ve 30–40); vize aşamasında (İstem 01–07) ve görsel revizyonda (İstem 20–29) Google Antigravity de kullandık. |
+| Claude (Anthropic) | Kodun ve belgelerin yazılması | Final aşamasındaki kodu CO-STAR istemleriyle Claude'a yazdırdık (İstem 08–19 ve 30–41); vize aşamasında (İstem 01–07) ve görsel revizyonda (İstem 20–29) Google Antigravity de kullandık. |
 
 ## 5. Test için CRM giriş bilgisi
 
@@ -150,7 +153,7 @@ Canlı yayın kurulumu adım adım: [`docs/kurulum-vercel-resend.md`](docs/kurul
 | **Tugay Olgun** | Kurucu ortak · Operasyon & Teknoloji | Teknik altyapı: veritabanı (Supabase), CRM paneli, sunucu fonksiyonları, yapay zekâ asistanının yayını, GitHub ve Vercel kurulumu |
 | **Buse Naz Yürek** | Kurucu ortak · Marka & Deneyim Tasarımı | Web sitesinin arayüzü ve genel tasarımı |
 
-Bütün istemler (İstem 01–40, CO-STAR), sonuç notları ve canlı test sonuçları: [`docs/istem-kitapcigi.md`](docs/istem-kitapcigi.md) · PDF hâli: [`docs/istem-kitapcigi.pdf`](docs/istem-kitapcigi.pdf)
+Bütün istemler (İstem 01–41, CO-STAR), sonuç notları ve canlı test sonuçları: [`docs/istem-kitapcigi.md`](docs/istem-kitapcigi.md) · PDF hâli: [`docs/istem-kitapcigi.pdf`](docs/istem-kitapcigi.pdf)
 
 ---
 

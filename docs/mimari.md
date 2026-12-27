@@ -18,7 +18,7 @@ flowchart LR
         G["Google Gemini API"]
         M["Resend (e-posta)"]
     end
-    DB[("Supabase PostgreSQL<br/>15 tablo · RLS")]
+    DB[("Supabase PostgreSQL<br/>16 tablo · RLS")]
     CRM["📊 CRM paneli<br/>playprobiz-crm.vercel.app<br/>(crm/)"]
     Y["👩‍💼 Yönetici"]
 
@@ -48,6 +48,7 @@ flowchart LR
 | **Bize Ulaşın** | `iletisim.html` → `POST /api/contact` → `create_web_contact()` → `customers` + `tickets` → Resend ile ekibe e-posta (`reply_to` müşteri) | Aynı koruma katmanları |
 | **Bardak siparişi** | `bardak-studyosu.html` → `POST /api/mug-order` → `create_mug_order()` → `customers` + `mug_orders` → CRM'de **Tasarım alındı** | Sunucuda görsel türü ve boyutu kontrol edilir, KVKK onayı zorunludur; aynı e-posta en çok 5 bekleyen sipariş verebilir |
 | **Bardak durumu** | CRM'de durum seçilir → tarayıcı `POST /api/mug-status` ile sorar → kullanıcının bildirim paneli | Yalnızca siparişi veren tarayıcıdaki gizli anahtarla sorulur; anahtar CRM rolüne kapalıdır |
+| **Club üyeliği** | Kayıt ya da profil kaydı → `POST /api/member` → `save_member()` → `members` → CRM'de **Club üyeleri** | Şifre gönderilmez; kaydı yalnızca üyenin tarayıcısındaki gizli anahtar günceller (veritabanında özeti durur). Okuma yalnızca ekip yöneticisine açık, demo hesabına kapalı |
 | **Asistan yanıtı** | Arayüz → `POST /api/asistan` → sistem istemi (`ai-app/src/prompts/`) + bilgi dosyası (`ai-app/src/knowledge/`) → Gemini (JSON şeması) → **sunucuda doğrulama** → arayüz | Anahtar yalnızca Vercel'de. Katalog dışı ürün ve oyun atılır, fiyat ve toplam katalogdan hesaplanır, rezervasyon kuralları kontrol edilir, bilinmeyen soruda iletişim bilgisi eklenir |
 | **Müşteriye dönüş** | CRM'de durum değişir ya da yanıt yazılır → `POST /api/bildir` → Gmail (SMTP) → müşteri; kayıt `outbound_emails` | Alıcı ve durum istekten değil veritabanından okunur; yalnızca yönetici gönderebilir; sentetik kayıtlara gitmez |
 | **Yönetici asistanı** | CRM → `POST /api/yonetici` (oturum anahtarıyla) → `crm_ozet()` → Gemini → CRM | Oturum doğrulanır, `crm_admins` kontrol edilir, veri kişinin kendi yetkisiyle okunur. Ad, telefon, e-posta gitmez; rakamlar veriyle karşılaştırılır |

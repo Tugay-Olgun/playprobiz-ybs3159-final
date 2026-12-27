@@ -479,7 +479,7 @@
         <p><strong>Veri Sorumlusu:</strong> Play ProBiz Kutu Oyunu &amp; Konsept Tatlı Kafesi (Bandırma / Balıkesir).</p>
         <p>6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) kapsamında; Play ProBiz Club üyeliği ve masa/etkinlik rezervasyonu sırasında paylaştığınız verileriniz aşağıdaki ilkelerle işlenmektedir:</p>
         <ul>
-          <li><strong>İşlenen Veriler:</strong> Ad-soyad, e-posta, telefon (isteğe bağlı), PBKDF2-HMAC + tuz ile tek yönlü şifrelenmiş parola özeti ve rezervasyon detayları.</li>
+          <li><strong>İşlenen Veriler:</strong> Ad-soyad, e-posta, telefon (isteğe bağlı), Club üye kartı bilgileri (kullanıcı adı, favori oyun, motto, puan), eklerseniz profil fotoğrafı ve rezervasyon detayları. Parolanızın yalnızca tek yönlü özeti (PBKDF2) tutulur; bu özet tarayıcınızdan çıkmaz.</li>
           <li><strong>İşleme Amacı:</strong> Üyelik puan takibi ve fiziksel kafe masa/etkinlik rezervasyon planlaması.</li>
           <li><strong>Güvenlik:</strong> Tüm yapay zekâ entegrasyonları sunucu tarafında güvenli ortam değişkenleriyle yönetilir; istemci tarafında API anahtarı tutulmaz.</li>
           <li><strong>Haklarınız:</strong> KVKK Madde 11 kapsamındaki talepleriniz için: <em>merhaba@playprobiz.com</em></li>
@@ -493,6 +493,7 @@
         <ul>
           <li><strong>Güvenli Mimari:</strong> Yapay zekâ API anahtarları hiçbir zaman tarayıcı koduna gömülmez veya istemci tarafında saklanmaz.</li>
           <li><strong>Şifre Koruması:</strong> Üyelik parolaları rastgele 16-byte tuz (salt) ve 200.000 tekrarlı <code>PBKDF2-HMAC-SHA256</code> ile şifrelenir.</li>
+          <li><strong>Club Üyeliği:</strong> Üye olduğunuzda ya da profilinizi kaydettiğinizde üye kartınız ve profil fotoğrafınız kafemizin yönetim paneline iletilir ve yalnızca yetkili yöneticimiz görür. Silinmesini istediğinizde bize yazmanız yeterlidir.</li>
           <li><strong>Bardak Önizleme Gizliliği:</strong> ProBiz Atölye'ye yüklediğiniz fotoğraflar önizleme sırasında yalnızca tarayıcınızda işlenir. “Tasarımı Gönder!” düğmesine basıp onay verirseniz tasarımınız ve fotoğrafınız, bardağınız hazırlanmak üzere kafemizin sipariş sistemine iletilir ve yalnızca yetkili ekibimiz görür.</li>
         </ul>
       `
@@ -2717,6 +2718,33 @@
     } catch (_) {}
   }
 
+  /* Club üyeliği → CRM "Club üyeleri" sayfası. Üye olurken ve profil kaydedilirken gönderilir; şifre gönderilmez.
+     Bağlantı koparsa "crm_bekliyor" işareti kalır ve sonraki sayfada yeniden denenir. */
+  async function uyeyiCrmeGonder(email, baslat) {
+    if (isPyWebView() || !/^https?:$/.test(location.protocol)) return;
+    const users = loadBrowserUsers();
+    const u = users[email];
+    if (!u || (!baslat && !u.crm_key)) return;   // eski üye, profilini kaydedene kadar gönderilmez
+    if (!u.crm_key) u.crm_key = Array.from(crypto.getRandomValues(new Uint8Array(32))).map((b) => b.toString(16).padStart(2, "0")).join("");
+    const surum = String(Date.now()) + Math.random();
+    u.crm_bekliyor = surum;
+    saveBrowserUsers(users);
+    if (state.currentUser?.email === email) state.currentUser = u;
+    try {
+      const res = await fetch("/api/member", {
+        method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true,
+        body: JSON.stringify({ key: u.crm_key, memberCode: u.member_code, fullName: u.full_name, email: u.email, nickname: u.nickname || "",
+          favoriteGame: u.favorite_game || "Catan", cardTheme: u.card_theme || "purple", bio: u.bio || "", avatar: u.avatar_data_url || "", points: u.points || 0 })
+      });
+      if (!res.ok && res.status !== 422) return;
+      const son = loadBrowserUsers();
+      if (son[email]?.crm_bekliyor !== surum) return;   // bu sırada yeni bir değişiklik yapılmış
+      delete son[email].crm_bekliyor;
+      saveBrowserUsers(son);
+      if (state.currentUser?.email === email) state.currentUser = son[email];
+    } catch (_) {}
+  }
+
   function awardBrowserPoints(delta, reason) {
     if (!state.currentUser || isPyWebView()) return 0;
     const users = loadBrowserUsers();
@@ -2730,6 +2758,7 @@
     saveBrowserUsers(users);
     state.currentUser = u;
     updateClubNavUI();
+    uyeyiCrmeGonder(u.email);
     return delta;
   }
 
@@ -2774,6 +2803,7 @@
     localStorage.setItem(STORAGE_ACTIVE_EMAIL, cleanEmail);
     state.currentUser = user;
     updateClubNavUI();
+    uyeyiCrmeGonder(cleanEmail, true);
 
     const html = wrapBrowserEmailHtml(
       "Play ProBiz Club Üyeliğin Aktif!",
@@ -2922,6 +2952,7 @@
       users[u.email] = u;
       saveBrowserUsers(users);
       state.currentUser = u;
+      uyeyiCrmeGonder(u.email);
 
       const mailHtml = wrapBrowserEmailHtml(
         "Club Ödül Kuponun Tanımlandı!",
@@ -3004,6 +3035,7 @@
       users[u.email] = u;
       saveBrowserUsers(users);
       state.currentUser = u;
+      uyeyiCrmeGonder(u.email, true);
       res = { ok: true, message: "✨ Profilin ve Club kartın güncellendi!" };
     }
     if (res && res.ok) {
@@ -4221,6 +4253,7 @@
       if (activeEmail) {
         const users = loadBrowserUsers();
         if (users[activeEmail]) state.currentUser = users[activeEmail];
+        if (users[activeEmail]?.crm_bekliyor) uyeyiCrmeGonder(activeEmail);
       }
     } catch (_) {}
     initNavBell();
@@ -4565,6 +4598,13 @@
         document.getElementById("registerForm").style.display = tab === "register" ? "block" : "none";
         document.getElementById("loginForm").style.display = tab === "login" ? "block" : "none";
       });
+    });
+
+    // Bilgilendirme: bağlantıların tıklama olayı aşağıdaki [data-legal] döngüsünde bağlanır
+    [["registerForm", "Üye olunca adın, e-postan, Club kartın ve eklersen profil fotoğrafın kafe yöneticisinin panelinde görünür. Şifren gönderilmez."],
+      ["profileCustomizeForm", "Kaydettiğinde Club kartın ve profil fotoğrafın kafe yöneticisinin panelinde görünür."]].forEach(([id, metin]) => {
+      document.getElementById(id)?.insertAdjacentHTML("beforeend",
+        `<p class="uye-bilgi">${metin} <button type="button" class="kvkk-inline-link" data-legal="kvkk">KVKK Aydınlatma Metni</button></p>`);
     });
 
     document.getElementById("registerForm")?.addEventListener("submit", async (e) => {

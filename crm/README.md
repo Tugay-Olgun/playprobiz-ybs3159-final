@@ -17,6 +17,7 @@ Her sayfa ayrı bir HTML dosyasıdır (tek sayfalık uygulama değildir).
 | Gelen mesajlar | `mesajlar.html` | "Bize Ulaşın" mesajları ve şikâyetler. Sorumlu, öncelik, durum, çözüm notu, iç not; işlem geçmişi otomatik tutulur | 13 |
 | Müşteriler | `musteriler.html` | Arama, segment/izin/kaynak filtresi, sıralama; yeni müşteri ekleme | 14 |
 | Müşteri 360° | `musteri.html?kod=MUS-…` | Bir müşterinin bütün rezervasyon, sipariş, mesaj, not ve izinleri tek ekranda; düzenleme ve not ekleme | 14 |
+| Club üyeleri | `uyeler.html` | Siteye üye olanların Club kartı ve profil fotoğrafı; arama, seviye filtresi, sıralama. Yalnızca ekip yöneticisine açık: demo hesabına menüde de veritabanında da kapalı | 41 |
 | Kampanyalar | `kampanyalar.html` | Segmente bağlı kampanya oluşturma, huni ve dönüşüm | 14 |
 | Analitik | `analiz.html` | RFM segmentasyonu ve kohort (geri dönme) tablosu | 14 |
 

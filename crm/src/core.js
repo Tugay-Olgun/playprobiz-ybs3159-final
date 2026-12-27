@@ -164,6 +164,8 @@
   async function getAdmin(session) {
     const { data, error } = await sb.from("crm_admins").select("full_name,role").eq("user_id", session.user.id).maybeSingle();
     if (error) throw error;
+    // Ekip yöneticisi: Club üyelerini görebilir. Asıl engel veritabanındaki is_crm_owner() kuralıdır; burası yalnızca menü için.
+    if (data) data.sahip = data.role === "yonetici" && String(session.user.email || "").toLowerCase() !== "demo@playprobiz.com";
     return data; // null → yönetici değil
   }
 
@@ -174,6 +176,7 @@
     bardak: '<path d="M5 7h14M6.5 7 8 21h8l1.5-14M7 7l1-4h8l1 4M7.3 13h9.4"/>',
     mesaj: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
     musteri: '<circle cx="9" cy="8" r="4"/><path d="M1 21v-1a7 7 0 0 1 14 0v1M17 11a4 4 0 0 0 0-8M23 21v-1a6 6 0 0 0-4-5.6"/>',
+    uye: '<rect x="2" y="5" width="20" height="14" rx="2.5"/><circle cx="8" cy="11" r="2.2"/><path d="M4.8 16a3.4 3.4 0 0 1 6.4 0M14 10h5M14 14h3.5"/>',
     kampanya: '<path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1zM16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14"/>',
     salon: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="2"/><circle cx="15.5" cy="8.5" r="2"/><path d="M6.5 14h11v3.5h-11z"/>',
     tahmin: '<path d="M3 17l5-5 3 3 4-5"/><path d="M15 10l2-2.5M18.5 5.5L21 3"/><path d="M3 21h18"/>',
@@ -187,6 +190,7 @@
     { id: "bardak", href: "bardaklar.html", label: "Bardak siparişleri", badge: "mugs" },
     { id: "mesaj", href: "mesajlar.html", label: "Gelen mesajlar", badge: "tickets" },
     { id: "musteri", href: "musteriler.html", label: "Müşteriler" },
+    { id: "uye", href: "uyeler.html", label: "Club üyeleri", sahip: true },   // yalnızca ekip yöneticisi
     { id: "kampanya", href: "kampanyalar.html", label: "Kampanyalar" },
     { id: "analiz", href: "analiz.html", label: "Analitik (RFM · kohort)" },
     { id: "tahmin", href: "tahmin.html", label: "Tahmin ve fırsatlar" }
@@ -194,6 +198,7 @@
   const icon = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg>`;
 
   function renderShell(active, admin) {
+    if (!admin?.sahip) NAV.splice(0, NAV.length, ...NAV.filter((n) => !n.sahip));   // Ctrl+K araması da aynı listeyi kullanır
     const side = $("#sidebar");
     if (!side) return;
     side.innerHTML = `
@@ -273,7 +278,7 @@
   const newRecordListeners = [];
   const onNewMug = (fn) => newMugListeners.push(fn);
   const onNewRecord = (fn) => newRecordListeners.push(fn);
-  function watchLive() {
+  function watchLive(admin) {
     const KAYNAK = [
       { tur: "rezervasyon", q: () => sb.from("v_reservation_list").select("code,customer_name,created_at,party_size,reservation_at").eq("is_synthetic", false),
         msg: (x) => `📅 Yeni rezervasyon: ${x.customer_name} · ${x.party_size} kişi · ${fmt.dateTime(x.reservation_at)}`, href: (x) => `rezervasyonlar.html?ara=${encodeURIComponent(x.code)}&zaman=tumu` },
@@ -282,6 +287,8 @@
       { tur: "bardak", q: () => sb.from("v_mug_order_list").select("code,customer_name,created_at"),
         msg: (x) => `🥤 Tasarım alındı: ${x.code} · ${x.customer_name}`, href: (x) => `bardaklar.html?ara=${encodeURIComponent(x.code)}` }
     ];
+    if (admin.sahip) KAYNAK.push({ tur: "uye", q: () => sb.from("members").select("member_code,full_name,created_at"),
+      msg: (x) => `🪪 Yeni Club üyesi: ${x.full_name}`, href: (x) => `uyeler.html?ara=${encodeURIComponent(x.member_code)}` });
     const look = async () => {
       if (document.hidden) return;
       const gelen = await Promise.all(KAYNAK.map(async (k) => {
@@ -332,7 +339,7 @@
       throw new Error("not-admin");
     }
     renderShell(active, admin);
-    watchLive();
+    watchLive(admin);
     document.body.classList.add("ready");
     return { session, admin };
   }
