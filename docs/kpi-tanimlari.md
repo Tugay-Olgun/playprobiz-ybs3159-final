@@ -66,11 +66,42 @@ Segment kuralları **yukarıdan aşağıya** uygulanır; ilk uyan kural kazanır
 - **Dönüşüm:** Kampanyaya bağlı (indirim uygulanmış) tamamlanmış sipariş sayısı, dönüşen tekil müşteri, kampanya cirosu ve verilen toplam indirim.
 - Sentetik veride indirim yalnızca kampanya tarihlerinde ve müşterinin kampanya mesajına **siparişten önce tıklamış** olması hâlinde uygulanır.
 
+## Günün brifingi ve yönetici asistanı (`crm_ozet()`)
+
+- **Dün:** dünün tamamlanmış siparişleri. **Beklenen:** aynı haftanın gününün önceki 4 değerinin ortalaması.
+- Asistana giden veri yalnızca toplamlardan ve müşteri kodlarından oluşur.
+- **Rakam denetimi:** asistanın yazdığı, 10'dan büyük her rakam verinin metninde aranır. Bulunamayanlar ekranda uyarı olarak gösterilir. Denetim rakamın veride geçtiğini doğrular; cümlenin yorumunu yönetici değerlendirir.
+
+## Satış tahmini (`crm_gunluk()`, `crm/src/tahmin-motoru.js`)
+
+- **Yöntem:** her gün için aynı haftanın gününün son 4 değerinin ortalaması.
+- **Neden bu yöntem?** Son değer; 4, 6 ve 8 haftalık ortalama; üç ağırlıklı ortalama geçmiş veride sınandı. 1 Kasım – 19 Aralık 2026 arasında en düşük hatayı bu yöntem verdi: günlük %22,8, haftalık toplam %8,7.
+- **Ekrandaki hata** her açılışta son 8 hafta için yeniden ölçülür. Bant, geçmiş tahminlerin 10'da 8'inin düştüğü aralıktır.
+- **Sınırı:** okul açılışı ve kapanışı gibi geçişlerde hata belirgin büyür (haziran–ekim sınamasında haftalık %64,5). Veri sentetiktir; 19.12.2026 sonrası günler geçmiş örüntüden üretildiği için bu günlerdeki hata gerçek hayattakinden düşük çıkabilir.
+
+## Arama listesi (`crm_arama_listesi()`)
+
+- **Ritim:** en az 4 ayrı günde gelmiş müşterinin ziyaretleri arasındaki ortalama gün.
+- **Listeye girer:** son ziyaretinden bu yana ritminin 1,5 katından (en az 7 gün) uzun süre geçmişse ve 120 günü aşmamışsa.
+- **Girmez:** yaklaşan rezervasyonu varsa ya da son 7 günde görüşüldü olarak işaretlendiyse.
+- **Aylık değer:** ziyaret başına ortalama harcama × 30 / ritim.
+
+## Birlikte satılan ikililer (`crm_sepet()`) ve kanal değeri (`crm_kanal()`)
+
+- **Kat (lift):** ikilinin aynı siparişte görülme oranı / ürünler birbirinden bağımsız olsaydı beklenen oran. En az 20 sipariş ve siparişlerin %1'i şartı aranır; farklı kategoriler karşılaştırılır.
+- **Kanal değeri:** kanaldan gelen ve en az bir kez alışveriş yapan müşteri başına toplam net ciro.
+
+## Canlı salon
+
+- Masa yerleşimi sitedeki sanal turla aynıdır; kapasiteler (20 masa, 84 kişi) varsayımdır. Masa süresi 2 saat, etkinlik 3 saat sayılır.
+- Kayıtlı masa yoksa sistem yeterli en küçük boş masayı, olmazsa yakın masaların birleşimini önerir.
+
 ## Sentetik veri
 
 `database/seed/03_sentetik_veri.sql` — sabit seed `0.20261120`; aynı betik her çalıştırmada aynı veriyi üretir.
 
 - Kafe açılışı 15.09.2025, veri 19.12.2026'ya kadar. 21.12.2026 – 10.01.2027 arası yalnızca ileri tarihli rezervasyonlar var.
+- **Bugüne tamamlama** (`crm_sentetik_guncelle()`, `10_crm_zeka.sql`): CRM paneli açıldığında eksik günler, 3–6 hafta önceki aynı hafta gününün örüntüsünden doldurulur. Eklenen her satır `is_synthetic = true` olur; gerçek kayıtlara dokunulmaz.
 - 400 bireysel müşteri ("Müşteri 0001"…) ve 20 üniversite topluluğu ("Topluluk 01"…). Beş davranış personası: sadık oyuncu, hafta sonu grubu, sınav dönemi, keşifçi, kayıp.
 - Akademik takvim etkisi: Temmuz–Ağustos'ta öğrencilerin çoğu şehir dışında; sınav aylarında sıcak içecek ve ders çalışma ziyaretleri artar; yaz aylarında soğuk içecek payı yükselir.
 - 01.03.2026'da menüye zam yapılmıştır; öncesindeki siparişler eski fiyatla (%85) kayıtlıdır.

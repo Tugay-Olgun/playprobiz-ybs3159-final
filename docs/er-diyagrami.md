@@ -2,7 +2,7 @@
 
 > Görsel (PNG) hâli: [`database/er-diagram.png`](../database/er-diagram.png). Aşağıdaki Mermaid kodundan üretilmiştir; GitHub bu kodu sayfada da çizer.
 
-Kaynak: `database/01_schema.sql` (İstem 10). GitHub bu diyagramı otomatik olarak çizer.
+Kaynak: `database/01_schema.sql` (İstem 10), `database/09_bardak_siparisleri.sql` (İstem 37) ve `database/10_crm_zeka.sql` (İstem 39). GitHub bu diyagramı otomatik olarak çizer.
 
 ```mermaid
 erDiagram
@@ -12,6 +12,7 @@ erDiagram
     customers ||--o{ interactions : "temas"
     customers ||--o{ consents : "izin geçmişi"
     customers ||--o{ campaign_events : "kampanya olayı"
+    customers ||--o{ mug_orders : "bardak siparişi"
     reservations |o--o{ orders : "masada açılan sipariş"
     campaigns |o--o{ orders : "kampanyalı sipariş"
     campaigns ||--o{ campaign_events : "olaylar"
@@ -68,6 +69,7 @@ erDiagram
         timestamptz reservation_at
         int party_size
         text preferred_game
+        text masa "S4 | S1+S2"
         text status "beklemede | onaylandi | geldi | gelmedi | iptal"
         text channel
         bool is_synthetic
@@ -135,6 +137,19 @@ erDiagram
         text recorded_via
         timestamptz recorded_at
     }
+    mug_orders {
+        uuid id PK
+        text code "BRD-000001"
+        uuid customer_id FK
+        text track_token "gizli, CRM'e kapalı"
+        text universe
+        text cup_color
+        text design_image
+        text status "alindi | hazirlandi | hazirlanamadi | iptal"
+        text status_note
+        timestamptz status_changed_at
+        bool is_synthetic
+    }
     crm_admins {
         uuid user_id PK "auth.users"
         text full_name
@@ -154,12 +169,12 @@ erDiagram
 | `v_customer_rfm` | v_customer_metrics | RFM puanı ve segment (İstem 12) |
 | `v_customer_list` | customers + v_customer_metrics + v_customer_rfm + v_current_consents | CRM müşteri listesi (İstem 12) |
 | `v_campaign_stats` | campaigns + campaign_events + orders | Kampanya hunisi ve dönüşüm (İstem 12) |
-
 | `v_reservation_list`, `v_ticket_list` | reservations / tickets + customers (+ orders) | CRM listeleri (İstem 13) |
+| `v_mug_order_list` | mug_orders + customers | CRM bardak siparişleri (İstem 37) |
 | `v_rfm_summary`, `v_rfm_grid` | v_customer_rfm | Analitik sayfası (İstem 14) |
 | `v_campaign_targets` | campaign_events + customers + v_customer_rfm | Kampanya hedef kitlesi (İstem 14) |
 
 ## Analiz fonksiyonları (İstem 12–14)
 
-`crm_dashboard(başlangıç, bitiş)`, `crm_cohort(ay)`, `crm_campaign_audience(segment, kanal)`, `crm_create_campaign(payload)` ve `crm_customer_360(kod)` yalnızca CRM yöneticisi tarafından çağrılabilir. Tanımlar: [`kpi-tanimlari.md`](kpi-tanimlari.md).
+`crm_dashboard(başlangıç, bitiş)`, `crm_cohort(ay)`, `crm_campaign_audience(segment, kanal)`, `crm_create_campaign(payload)` , `crm_customer_360(kod)`, `crm_ozet()`, `crm_gunluk(gün)`, `crm_arama_listesi(adet)`, `crm_sepet(gün, adet)`, `crm_kanal()` ve `crm_sentetik_guncelle(gün)` yalnızca CRM yöneticisi tarafından çağrılabilir. Tanımlar: [`kpi-tanimlari.md`](kpi-tanimlari.md).
 

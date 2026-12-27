@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Canlı salon — Play ProBiz CRM</title>
+  <meta name="description" content="Play ProBiz CRM: günün rezervasyonları kafe planında, saat saat.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237B2CBF'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-size='34' fill='white' font-family='Arial' font-weight='700'%3ECRM%3C/text%3E%3C/svg%3E">
+  <script src="src/tema.js"></script>
+  <link rel="stylesheet" href="css/crm.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" defer></script>
+  <script src="src/config.js" defer></script>
+  <script src="src/core.js" defer></script>
+  <script src="src/zeka.js" defer></script>
+  <script src="src/salon.js" defer></script>
+</head>
+<body class="guarded">
+  <a class="skip-link" href="#main">İçeriğe geç</a>
+  <div class="app">
+    <div class="mobile-bar">
+      <img src="assets/logo.webp" alt="Play ProBiz CRM" width="59" height="34">
+      <button type="button" class="btn btn-light btn-sm" id="menuToggle" aria-expanded="false" aria-controls="sidebar">☰ Menü</button>
+    </div>
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main" id="main" tabindex="-1">
+      <header class="topbar">
+        <div><h1>Canlı salon</h1><p><span id="gunAdi"></span> · rezervasyonlar kafe planında, saat saat</p></div>
+        <div class="topbar-actions">
+          <button type="button" class="btn" id="once" aria-label="Önceki gün">←</button>
+          <label class="sr-only" for="gun">Gün</label><input type="date" id="gun" class="gun-sec">
+          <button type="button" class="btn" id="sonra" aria-label="Sonraki gün">→</button>
+          <button type="button" class="btn" id="bugun">Bugün</button>
+        </div>
+      </header>
+      <div class="content">
+        <section aria-label="Salon özeti"><div class="grid grid-kpi" id="ozet" aria-live="off"></div></section>
+        <div class="salon-ikili">
+          <section class="card" aria-labelledby="planBaslik">
+            <div class="card-head"><div><h2 id="planBaslik">Kafe planı</h2><p>Dolu masaya tıklayın: rezervasyon listede açılır</p></div>
+              <button type="button" class="btn btn-sm" id="oynat" aria-pressed="false">▶ Günü oynat</button></div>
+            <div class="card-body">
+              <div class="saat-serit"><output id="saatYazi" for="saat">20:00</output>
+                <div class="saat-ray"><div class="yogunluk" id="yogunluk" aria-hidden="true"></div>
+                <label class="sr-only" for="saat">Saat</label><input type="range" id="saat" min="660" max="1455" step="15" value="1200"></div></div>
+              <div class="plan" id="plan"></div>
+              <ul class="plan-anahtar"><li class="onayli">Onaylandı</li><li class="bekliyor">Onay bekliyor</li><li class="geldi">Geldi</li><li class="sorun">Yer sorunu</li><li class="bos">Boş</li></ul>
+              <p class="hint">Plan, sitedeki sanal turla aynı yerleşimdedir. Masa süresi 2 saat, etkinlik 3 saat sayılır; masa kapasiteleri varsayımdır.</p>
+            </div>
+          </section>
+          <section class="card" aria-labelledby="listeBaslik">
+            <div class="card-head"><div><h2 id="listeBaslik">Günün listesi</h2><p>Masa boşsa sistem önerir; seçtiğiniz masa kaydedilir</p></div></div>
+            <div class="card-body" id="liste"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

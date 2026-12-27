@@ -7,11 +7,14 @@
   <title>Yönetici paneli — Play ProBiz CRM</title>
   <meta name="description" content="Play ProBiz CRM: satış, rezervasyon, müşteri ve mesaj göstergeleri.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237B2CBF'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-size='34' fill='white' font-family='Arial' font-weight='700'%3ECRM%3C/text%3E%3C/svg%3E">
+  <script src="src/tema.js"></script>
   <link rel="stylesheet" href="css/crm.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" defer></script>
   <script src="src/config.js" defer></script>
   <script src="src/core.js" defer></script>
+  <script src="src/zeka.js" defer></script>
   <script src="src/charts.js" defer></script>
+  <script src="src/brifing.js" defer></script>
   <script src="src/dashboard.js" defer></script>
 </head>
 <body class="guarded">
@@ -42,6 +45,14 @@
       </header>
 
       <div class="content">
+        <section class="card brifing" aria-labelledby="brBaslik">
+          <span class="br-yuz" aria-hidden="true">🍪</span>
+          <div class="br-govde"><p class="br-ust"><span id="brTarih">Günün brifingi</span> <span class="badge b-brand" id="brKaynak" hidden></span></p>
+            <h2 id="brBaslik">Dün ne oldu, bugün ne yapmalı?</h2><div id="brIcerik" aria-live="polite"></div></div>
+          <div class="br-dugme"><button type="button" class="btn btn-primary btn-sm" data-analist="">Analiste sor</button>
+            <button type="button" class="btn btn-sm" id="brDinle" hidden>🔊 Dinle</button>
+            <button type="button" class="btn btn-sm" id="brYenile" hidden>↻ Yeniden yaz</button></div>
+        </section>
         <section aria-labelledby="kpiTitle">
           <h2 id="kpiTitle" class="sr-only">Temel göstergeler</h2>
           <div class="grid grid-kpi" id="kpis"></div>
@@ -60,13 +71,15 @@
           </section>
           <section class="card" aria-labelledby="feedTitle">
             <div class="card-head">
-              <div><h2 id="feedTitle">Canlı akış · web sitesi</h2><p>Siteden gelen son rezervasyon ve mesajlar</p></div>
+              <div><h2 id="feedTitle"><span class="canli-nokta" aria-hidden="true"></span>Canlı akış · web sitesi</h2><p>Siteden gelen son kayıtlar; yenisi kendiliğinden düşer</p></div>
             </div>
             <div class="card-body" id="feed"></div>
           </section>
         </div>
 
-        <div class="grid grid-3">
+        <div class="grid grid-2-1">
+          <div class="yigin">
+          <div class="grid grid-2">
           <section class="card" aria-labelledby="catTitle">
             <div class="card-head">
               <div><h2 id="catTitle">Kategori payı</h2><p>Net satış, seçili aralık</p></div>
@@ -81,6 +94,15 @@
             </div>
             <div class="card-body"><div id="topChart"></div><div id="topTable" hidden></div></div>
           </section>
+          </div>
+          <section class="card" aria-labelledby="heatTitle">
+            <div class="card-head">
+              <div><h2 id="heatTitle">Yoğunluk: gün × saat</h2><p>Sipariş sayısı — personel planlaması için</p></div>
+              <button type="button" class="btn btn-sm view-toggle" id="heatToggle">Değerler</button>
+            </div>
+            <div class="card-body"><div id="heatChart"></div></div>
+          </section>
+          </div>
           <section class="card" aria-labelledby="todoTitle">
             <div class="card-head">
               <div><h2 id="todoTitle">Bugün ilgilen</h2><p>Bardak tasarımları, onay bekleyen rezervasyonlar ve acil mesajlar</p></div>
@@ -89,20 +111,27 @@
           </section>
         </div>
 
-        <div class="grid grid-2">
-          <section class="card" aria-labelledby="heatTitle">
-            <div class="card-head">
-              <div><h2 id="heatTitle">Yoğunluk: gün × saat</h2><p>Sipariş sayısı — personel planlaması için</p></div>
-              <button type="button" class="btn btn-sm view-toggle" id="heatToggle">Değerler</button>
-            </div>
-            <div class="card-body"><div id="heatChart"></div></div>
-          </section>
+        <div class="grid grid-3">
           <section class="card" aria-labelledby="segTitle">
             <div class="card-head">
               <div><h2 id="segTitle">Müşteri segmentleri (RFM)</h2><p>Bütün müşteriler, bugün itibarıyla · ayrıntı Analitik'te</p></div>
               <button type="button" class="btn btn-sm view-toggle" id="segToggle">Tablo</button>
             </div>
             <div class="card-body"><div id="segChart"></div><div id="segTable" hidden></div></div>
+          </section>
+          <section class="card" aria-labelledby="dowTitle">
+            <div class="card-head">
+              <div><h2 id="dowTitle">Haftanın günleri</h2><p>Günlük ortalama net satış, seçili aralık</p></div>
+              <button type="button" class="btn btn-sm view-toggle" id="dowToggle">Tablo</button>
+            </div>
+            <div class="card-body"><div id="dowChart"></div><div id="dowTable" hidden></div></div>
+          </section>
+          <section class="card" aria-labelledby="rsTitle">
+            <div class="card-head">
+              <div><h2 id="rsTitle">Rezervasyon sonuçları</h2><p>Tarihi seçili aralıkta olan rezervasyonlar</p></div>
+              <button type="button" class="btn btn-sm view-toggle" id="rsToggle">Tablo</button>
+            </div>
+            <div class="card-body"><div id="rsChart"></div><div id="rsTable" hidden></div></div>
           </section>
         </div>
       </div>

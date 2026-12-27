@@ -16,7 +16,7 @@ YBS3159 Üretici Yapay Zekâ dersi final projesi · **Team ProBiz** (Ayça Bekç
 |---|---|
 | 🌐 **Canlı site** | https://playprobiz.vercel.app |
 | 📊 **CRM paneli** | https://playprobiz-crm.vercel.app (giriş bilgisi: [5. bölüm](#5-test-için-crm-giriş-bilgisi)) |
-| 🍪 **Yapay zekâ asistanı** | Sitedeki her sayfanın sağ altında **"🍪 Asistan"** düğmesi · ayrı sayfa: https://playprobiz.vercel.app/kural-kurabiyesi.html |
+| 🍪 **Yapay zekâ asistanı** | Sitedeki her sayfanın sağ altında **"Kural Kurabiyesi"** düğmesi · ayrı sayfa: https://playprobiz.vercel.app/kural-kurabiyesi.html |
 | 💻 **Asistanı masaüstüne kur** | Chrome / Edge / Brave ile https://playprobiz.vercel.app/asistan/index.html?yukle=1 → **📲 Yükle** *(önerilen)* · Windows kurulum dosyası (Electron): [Kural-Kurabiyesi-Kurulum.exe](https://github.com/Tugay-Olgun/playprobiz-ybs3159-final/releases/latest/download/Kural-Kurabiyesi-Kurulum.exe) |
 | 🎬 **Tanıtım videosu (2–3 dk)** | _eklenecek_ |
 
@@ -34,6 +34,18 @@ YBS3159 Üretici Yapay Zekâ dersi final projesi · **Team ProBiz** (Ayça Bekç
 |---|---|---|
 | ![CRM yönetici paneli](docs/ekran-goruntuleri/crm-yonetici-paneli.png) | ![CRM rezervasyonlar](docs/ekran-goruntuleri/crm-rezervasyonlar.png) | ![CRM analitik](docs/ekran-goruntuleri/crm-analitik.png) |
 
+**Bardak siparişi:** ProBiz Atölye'de tasarlanan bardak CRM'e düşer; CRM'de seçilen durum kullanıcının bildirim paneline gider
+
+| CRM · Bardak siparişleri | 3 boyutlu sanal tur |
+|---|---|
+| ![CRM bardak siparişleri](docs/ekran-goruntuleri/crm-bardak-siparisleri.png) | ![3B sanal tur](docs/ekran-goruntuleri/sanal-tur.jpg) |
+
+**CRM Zekâ:** canlı salon planı ve satış tahmini
+
+| Canlı salon (gece modu) | Tahmin ve fırsatlar |
+|---|---|
+| ![Rezervasyonlar kafe planında](docs/ekran-goruntuleri/crm-canli-salon.png) | ![14 günlük satış tahmini ve arama listesi](docs/ekran-goruntuleri/crm-tahmin.png) |
+
 **Yapay zekâ uygulaması "Kural Kurabiyesi":** masaüstünde kendi ikonuyla, kendi penceresinde
 
 | Masaüstü ikonu | Açık uygulama |
@@ -44,22 +56,25 @@ YBS3159 Üretici Yapay Zekâ dersi final projesi · **Team ProBiz** (Ayça Bekç
 
 ```
 playprobiz-ybs3159-final/
-├── website/            PARÇA 1 · Front-end: 11 ayrı HTML sayfası, tek token dosyası (css/tokens.css)
+├── website/            PARÇA 1 · Front-end: 12 ayrı HTML sayfası, tek token dosyası (css/tokens.css)
 ├── api/                PARÇA 1 · Back-end: Vercel sunucu fonksiyonları
 │   ├── reservation.js      rezervasyon formu → Supabase + ekibe e-posta
 │   ├── contact.js          Bize Ulaşın formu → Supabase + ekibe e-posta
+│   ├── mug-order.js        bardak tasarımı → Supabase (CRM: "Tasarım alındı") + ekibe e-posta
+│   ├── mug-status.js       kullanıcının bardağının durumu → bildirim paneli
+│   ├── yonetici.js         Kurabiye Analist: CRM verisini okuyup yorumlayan yönetici asistanı (Gemini)
 │   └── asistan.js          yapay zekâ asistanı (Gemini) → bilgi dosyası + sunucuda doğrulama
 ├── database/           Ortak veritabanı (Supabase / PostgreSQL)
-│   ├── 01_schema.sql … 08_menu_oyun_guncelleme.sql   tablolar, ilişkiler, RLS, CRM görünümleri, menü güncellemesi
+│   ├── 01_schema.sql … 10_crm_zeka.sql     tablolar, ilişkiler, RLS, CRM görünümleri, bardak siparişleri, tahmin ve özet
 │   └── seed/03_sentetik_veri.sql            sabit seed'li sentetik veri
-├── crm/                PARÇA 2 · CRM paneli (8 sayfa, ayrı Vercel projesi)
+├── crm/                PARÇA 2 · CRM paneli (11 sayfa, ayrı Vercel projesi)
 ├── ai-app/             PARÇA 3 · Yapay zekâ uygulaması "Kural Kurabiyesi"
 │   ├── src/knowledge/      start-up bilgi dosyası (menü, fiyatlar, saatler, kurallar, SSS)
 │   ├── src/prompts/        sistem istemi ve görev istemleri
 │   ├── src/renderer/       arayüz (site paneli, PWA ve masaüstü ortak)
 │   └── main.js, preload.js Electron masaüstü uygulaması
 ├── docs/               Belgeler
-│   ├── istem-kitapcigi.md  bütün CO-STAR istemleri, sırasıyla (İstem 01–19) + PDF hâli
+│   ├── istem-kitapcigi.md  bütün CO-STAR istemleri, sırasıyla (İstem 01–39) + PDF hâli
 │   ├── kpi-tanimlari.md    her metriğin tanımı ve formülü
 │   ├── mimari.md           parçalar birbirine nasıl bağlı?
 │   ├── er-diyagrami.md     varlık-ilişki diyagramı
@@ -75,6 +90,10 @@ Ayrıntılar: [`docs/mimari.md`](docs/mimari.md) · [`crm/README.md`](crm/README
 
 **Bir kayıt nasıl akıyor?** Sitede ya da asistanda yapılan rezervasyon → `/api/reservation` → Supabase'e "gerçek" kayıt olarak yazılır ve ekibe e-posta gider → CRM sayfası yenilenince kayıt **Beklemede** olarak görünür ve onaylanabilir.
 
+**Yönetici asistanı:** CRM'deki **Kurabiye Analist** → `/api/yonetici` → oturum ve yönetici kontrolü → veritabanındaki özet (ad, telefon, e-posta olmadan) → Gemini → yazdığı her rakam veriyle karşılaştırılarak panele döner.
+
+**Bardak siparişi:** ProBiz Atölye'de **Tasarımı Gönder!** → `/api/mug-order` → CRM'de **Tasarım alındı** → yöneticinin seçtiği durum (hazırlandı, hazırlanamadı, iptal) sitede kullanıcının bildirim paneline düşer.
+
 ## 4. Kullanılan teknolojiler ve neden seçildikleri
 
 | Teknoloji | Ne için? | Neden? |
@@ -85,8 +104,9 @@ Ayrıntılar: [`docs/mimari.md`](docs/mimari.md) · [`crm/README.md`](crm/README
 | Resend | Form e-postaları | Ücretsiz planı ve basit API'siyle "Bize Ulaşın" ve rezervasyon bildirimlerini ekibin posta kutusuna düşürüyor. |
 | Google Gemini API | Yapay zekâ asistanı | Ücretsiz katmanı var ve yanıtı JSON şemasıyla verebiliyor; böylece fiyatları ve rezervasyon bilgilerini sunucuda doğrulayabiliyoruz. |
 | PWA + Electron | Asistanı masaüstüne kurmak | PWA, Windows'un imzasız uygulama engeline takılmadan kendi ikonuyla kuruluyor; Electron sürümü klasik bir Windows kurulum dosyası sunuyor. |
+| three.js (MIT) | 3 boyutlu sanal tur | Kafeyi tarayıcıda, ek kurulum olmadan gezdirebiliyor; yalnızca Sanal Tur sayfasında iniyor. |
 | GitHub Actions | Windows kurulum dosyasını üretmek | Ekipte derleme aracı kurmaya gerek kalmadan kurulum dosyası her değişiklikte GitHub'ın Windows sunucusunda aynı biçimde üretiliyor. |
-| Claude (Anthropic) | Kodun ve belgelerin yazılması | Final aşamasındaki kodu CO-STAR istemleriyle Claude'a yazdırdık (İstem 08–18); vize aşamasında Google Antigravity kullanmıştık (İstem 01–07). |
+| Claude (Anthropic) | Kodun ve belgelerin yazılması | Final aşamasındaki kodu CO-STAR istemleriyle Claude'a yazdırdık (İstem 08–19 ve 30–39); vize aşamasında (İstem 01–07) ve görsel revizyonda (İstem 20–29) Google Antigravity de kullandık. |
 
 ## 5. Test için CRM giriş bilgisi
 
@@ -107,7 +127,7 @@ Bu hesap **yalnızca bu proje için oluşturulmuş bir demo hesabıdır**; ekip 
 Gerekenler: [Node.js 24](https://nodejs.org) ve ücretsiz [Supabase](https://supabase.com), [Vercel](https://vercel.com), [Resend](https://resend.com), [Google AI Studio](https://aistudio.google.com/apikey) hesapları.
 
 1. **Repoyu indirin:** GitHub'da **Code → Open with GitHub Desktop** (ya da `git clone https://github.com/Tugay-Olgun/playprobiz-ybs3159-final.git`).
-2. **Veritabanını kurun:** Supabase'de yeni bir proje açın. **SQL Editor**'da `database/` klasöründeki dosyaları sırayla çalıştırın: `01_schema.sql`, `02_katalog.sql`, `seed/03_sentetik_veri.sql`, `04_crm_analitik.sql`, `05_crm_ekranlar.sql`, `06_crm_musteri.sql`, `07_performans.sql`, `08_menu_oyun_guncelleme.sql`. Yönetici hesabı açma adımları: [`database/README.md`](database/README.md).
+2. **Veritabanını kurun:** Supabase'de yeni bir proje açın. **SQL Editor**'da `database/` klasöründeki dosyaları sırayla çalıştırın: `01_schema.sql`, `02_katalog.sql`, `seed/03_sentetik_veri.sql`, `04_crm_analitik.sql`, `05_crm_ekranlar.sql`, `06_crm_musteri.sql`, `07_performans.sql`, `08_menu_oyun_guncelleme.sql`, `09_bardak_siparisleri.sql`, `10_crm_zeka.sql`. Yönetici hesabı açma adımları: [`database/README.md`](database/README.md).
 3. **Gizli bilgileri ekleyin:** `.env.example` dosyasının bir kopyasını `.env` adıyla oluşturun ve değerleri doldurun (Supabase URL ve secret key, Resend anahtarı, ekip e-postası, Gemini anahtarı). `.env` GitHub'a **yüklenmez**.
 4. **Paketleri kurun:** Proje klasöründe terminal açıp `npm install` yazın.
 5. **Asistan arayüzünü siteye kopyalayın:** `node ai-app/scripts/site-kopyala.mjs` (Vercel bunu yayında kendisi yapar).
@@ -125,7 +145,7 @@ Canlı yayın kurulumu adım adım: [`docs/kurulum-vercel-resend.md`](docs/kurul
 | **Tugay Olgun** | Kurucu ortak · Operasyon & Teknoloji | Teknik altyapı: veritabanı (Supabase), CRM paneli, sunucu fonksiyonları, yapay zekâ asistanının yayını, GitHub ve Vercel kurulumu |
 | **Buse Naz Yürek** | Kurucu ortak · Marka & Deneyim Tasarımı | Web sitesinin arayüzü ve genel tasarımı |
 
-Bütün istemler (İstem 01–19, CO-STAR), sonuç notları ve canlı test sonuçları: [`docs/istem-kitapcigi.md`](docs/istem-kitapcigi.md) · PDF hâli: [`docs/istem-kitapcigi.pdf`](docs/istem-kitapcigi.pdf)
+Bütün istemler (İstem 01–39, CO-STAR), sonuç notları ve canlı test sonuçları: [`docs/istem-kitapcigi.md`](docs/istem-kitapcigi.md) · PDF hâli: [`docs/istem-kitapcigi.pdf`](docs/istem-kitapcigi.pdf)
 
 ---
 

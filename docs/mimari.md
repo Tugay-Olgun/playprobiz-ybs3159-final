@@ -12,23 +12,27 @@ flowchart LR
         R["/api/reservation"]
         C["/api/contact"]
         K["/api/asistan"]
+        B["/api/mug-order<br/>/api/mug-status"]
     end
     subgraph Dış servisler
         G["Google Gemini API"]
         M["Resend (e-posta)"]
     end
-    DB[("Supabase PostgreSQL<br/>13 tablo · RLS")]
+    DB[("Supabase PostgreSQL<br/>14 tablo · RLS")]
     CRM["📊 CRM paneli<br/>playprobiz-crm.vercel.app<br/>(crm/)"]
     Y["👩‍💼 Yönetici"]
 
     S -- "rezervasyon formu" --> R
     S -- "Bize Ulaşın formu" --> C
+    S -- "bardak tasarımı · durum sorma" --> B
     A -- "soru · öneri · taslak" --> K
     A -- "onaylanan taslak<br/>channel: ai-asistan" --> R
     K -- "bilgi dosyası + istem<br/>JSON şemalı yanıt" --> G
     R -- "service role · RPC" --> DB
     C -- "service role · RPC" --> DB
+    B -- "service role · RPC" --> DB
     R -- "bildirim" --> M
+    B -- "bildirim" --> M
     C -- "bildirim" --> M
     M -- "e-posta" --> Y
     Y -- "giriş (Supabase Auth)" --> CRM
@@ -42,7 +46,10 @@ flowchart LR
 | **Rezervasyon (site)** | `rezervasyon.html` → `POST /api/reservation` → `create_web_reservation()` → `customers` + `reservations` (+ `consents`) → Resend ile ekibe e-posta | Sunucuda alan temizleme, honeypot, IP başına hız sınırı; veritabanı fonksiyonu saat, kişi ve tarih kurallarını tekrar kontrol eder. Kayıt `is_synthetic = false` |
 | **Rezervasyon (asistan)** | Asistanın "Masa ayırt" sekmesi → kullanıcı taslağı onaylar → `POST /api/reservation` (`channel: "ai-asistan"`) | Aynı kurallar; ad, telefon ve e-posta sohbetten değil, formdan gelir |
 | **Bize Ulaşın** | `iletisim.html` → `POST /api/contact` → `create_web_contact()` → `customers` + `tickets` → Resend ile ekibe e-posta (`reply_to` müşteri) | Aynı koruma katmanları |
+| **Bardak siparişi** | `bardak-studyosu.html` → `POST /api/mug-order` → `create_mug_order()` → `customers` + `mug_orders` → CRM'de **Tasarım alındı** | Sunucuda görsel türü ve boyutu kontrol edilir, KVKK onayı zorunludur; aynı e-posta en çok 5 bekleyen sipariş verebilir |
+| **Bardak durumu** | CRM'de durum seçilir → tarayıcı `POST /api/mug-status` ile sorar → kullanıcının bildirim paneli | Yalnızca siparişi veren tarayıcıdaki gizli anahtarla sorulur; anahtar CRM rolüne kapalıdır |
 | **Asistan yanıtı** | Arayüz → `POST /api/asistan` → sistem istemi (`ai-app/src/prompts/`) + bilgi dosyası (`ai-app/src/knowledge/`) → Gemini (JSON şeması) → **sunucuda doğrulama** → arayüz | Anahtar yalnızca Vercel'de. Katalog dışı ürün ve oyun atılır, fiyat ve toplam katalogdan hesaplanır, rezervasyon kuralları kontrol edilir, bilinmeyen soruda iletişim bilgisi eklenir |
+| **Yönetici asistanı** | CRM → `POST /api/yonetici` (oturum anahtarıyla) → `crm_ozet()` → Gemini → CRM | Oturum doğrulanır, `crm_admins` kontrol edilir, veri kişinin kendi yetkisiyle okunur. Ad, telefon, e-posta gitmez; rakamlar veriyle karşılaştırılır |
 | **CRM okuma / yazma** | Tarayıcı → Supabase (publishable key + kullanıcı oturumu) → görünümler (`v_*`) ve fonksiyonlar (`crm_*`) | RLS: yalnızca `crm_admins` tablosundaki kullanıcı veri görür; destek kaydı değişiklikleri tetikleyiciyle günlüklenir |
 
 ## Neden böyle?

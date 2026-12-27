@@ -122,6 +122,11 @@
         ${t.customer_email ? `<a href="mailto:${esc(t.customer_email)}?subject=${replySubject}">✉️ ${esc(t.customer_email)} — e-postayla yanıtla</a><br>` : ""}
         ${t.customer_phone ? `<a href="tel:${esc(t.customer_phone.replace(/\s/g, ""))}">📞 ${esc(t.customer_phone)}</a>` : ""}</p>
       </section>
+      <section class="ai-kutu">
+        <div><strong><span aria-hidden="true">🍪</span> Yanıt taslağı</strong><p class="hint">Analist mesajın duygusunu okur, cevap önerir. Göndermeden önce siz düzenlersiniz.</p></div>
+        <button type="button" class="btn btn-sm" id="aiYanit">Taslak yaz</button>
+        <div class="full" id="aiSonuc" role="status"></div>
+      </section>
       <section>
         <h3>Durum ve sorumlu</h3>
         <form id="tForm" class="form-grid" novalidate>
@@ -150,11 +155,27 @@
         <h3>İşlem geçmişi</h3>
         <div id="dTimeline"></div>
       </section>`;
+    $("#aiYanit").addEventListener("click", () => taslakYaz(t));
     $("#tForm").addEventListener("submit", saveTicket);
     $("#nForm").addEventListener("submit", addNote);
     const dlg = $("#drawer");
     if (!dlg.open) dlg.showModal();
     loadTimeline(t);
+  }
+
+  async function taslakYaz(t) {
+    const b = $("#aiYanit"), el = $("#aiSonuc");
+    b.disabled = true; b.textContent = "Yazıyor…";
+    try {
+      const c = await window.PPZeka.sor("yanit", { mesaj: t.message, konu: t.subject || "", tur: LABELS.ticketType[t.ticket_type] || t.ticket_type });
+      if (current !== t) return;
+      const d = { olumlu: ["b-ok", "☺"], "nötr": ["b-muted", "•"], olumsuz: ["b-bad", "☹"] }[c.duygu];
+      el.innerHTML = `<p><span class="badge ${d[0]}"><span class="ic" aria-hidden="true">${d[1]}</span>${esc(c.duygu)}</span> ${esc(c.ozet)}</p><label class="sr-only" for="aiMetin">Yanıt taslağı</label><textarea id="aiMetin" rows="8">${esc(c.yanit)}</textarea>
+        <div class="ai-alt"><button type="button" class="btn btn-sm" id="aiKopya">Kopyala</button>${t.customer_email ? `<a class="btn btn-sm btn-primary" id="aiPosta" href="#">E-postada aç</a>` : ""}</div>`;
+      $("#aiKopya").addEventListener("click", () => window.PPZeka.kopyala($("#aiMetin").value));
+      $("#aiPosta")?.addEventListener("click", (e) => { e.currentTarget.href = `mailto:${encodeURIComponent(t.customer_email)}?subject=${encodeURIComponent(`Play ProBiz — ${t.code} hakkında`)}&body=${encodeURIComponent($("#aiMetin").value)}`; });
+    } catch (e) { if (current === t) el.innerHTML = `<p class="field-error">${esc(e.message)}</p>`; }
+    if (current === t) { b.disabled = false; b.textContent = "Yeniden yaz"; }
   }
 
   async function saveTicket(e) {

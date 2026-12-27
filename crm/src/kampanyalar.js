@@ -92,7 +92,9 @@
     $("#dSub").textContent = "Seçilen segmentteki, iletişim izni olan müşteriler hedeflenir.";
     $("#dBody").innerHTML = `<form id="kForm" class="form-grid" novalidate>
       <div class="field full"><label for="kName">Kampanya adı *</label><input id="kName" type="text" maxlength="80" aria-describedby="kNameErr" placeholder="Ör. Final Haftası Gece Masası"><p class="field-error" id="kNameErr" hidden></p></div>
-      <div class="field full"><label for="kDesc">Açıklama / mesaj özeti</label><textarea id="kDesc" maxlength="500" placeholder="Ör. 22:00 sonrası gelen gruplara sıcak çikolata %20 indirimli."></textarea></div>
+      <div class="full ai-kutu"><div><strong><span aria-hidden="true">🍪</span> Metni analist yazsın</strong><p class="hint">Aşağıdaki segment, kanal, indirim ve bitiş tarihine göre bir metin önerir; siz düzenlersiniz.</p></div>
+        <button type="button" class="btn btn-sm" id="kYaz">Metin öner</button><p class="hint full" id="kNeden" role="status" hidden></p></div>
+      <div class="field full"><label for="kDesc">Açıklama / kampanya metni</label><textarea id="kDesc" maxlength="500" rows="6" placeholder="Ör. 22:00 sonrası gelen gruplara sıcak çikolata %20 indirimli."></textarea></div>
       <div class="field"><label for="kSegment">Hedef segment *</label><select id="kSegment" aria-describedby="kSegmentErr">${SEGMENTS.map((s) => `<option ${s === preSegment ? "selected" : ""}>${esc(s)}</option>`).join("")}</select><p class="field-error" id="kSegmentErr" hidden></p></div>
       <div class="field"><label for="kChannel">Kanal *</label><select id="kChannel" aria-describedby="kChannelErr"><option value="e-posta">E-posta</option><option value="sms">SMS</option><option value="whatsapp">WhatsApp (e-posta izni)</option></select><p class="field-error" id="kChannelErr" hidden></p></div>
       <div class="full alert-box info" id="kAudience" role="status" aria-live="polite">Hedef kitle hesaplanıyor…</div>
@@ -115,6 +117,18 @@
     $("#kSegment").addEventListener("change", audience);
     $("#kChannel").addEventListener("change", audience);
     audience();
+    $("#kYaz").addEventListener("click", async () => {
+      const b = $("#kYaz"), n = $("#kNeden");
+      b.disabled = true; b.textContent = "Yazıyor…"; n.hidden = true;
+      try {
+        const c = await window.PPZeka.sor("kampanya", { segment: $("#kSegment").value, kanal: $("#kChannel").value, indirim: $("#kPct").value, bitis: $("#kEnd").value, fikir: [$("#kName").value, $("#kDesc").value].filter(Boolean).join(" — ").slice(0, 300) });
+        if (!$("#kYaz")) return;
+        if (!$("#kName").value.trim()) $("#kName").value = c.ad.slice(0, 80);
+        $("#kDesc").value = ($("#kChannel").value === "e-posta" && c.konu ? `Konu: ${c.konu}\n\n` : "").concat(c.metin).slice(0, 500);
+        n.textContent = "Neden bu dil? " + c.neden;
+      } catch (e) { n.textContent = e.message; }
+      n.hidden = false; b.disabled = false; b.textContent = "Yeniden öner";
+    });
     $("#kForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const map = { name: "kName", segment: "kSegment", channel: "kChannel", discountPct: "kPct", budgetTl: "kBudget", startDate: "kStart", endDate: "kEnd" };

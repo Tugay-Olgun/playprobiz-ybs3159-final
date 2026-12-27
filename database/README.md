@@ -15,6 +15,7 @@ Web sitesi, CRM paneli ve yapay zekâ uygulaması **aynı veritabanını** kulla
 | `07_performans.sql` | RLS yetki kontrolünü sorgu başına bire indirir, kampanya istatistiklerini hızlandırır, indeks ekler (İstem 15) |
 | `08_menu_oyun_guncelleme.sql` | Yeni içecek menüsü (5 sıcak + 5 soğuk), Paramanya → Entrika; menüden çıkan ürünler silinmez, pasif yapılır (İstem 21) |
 | `09_bardak_siparisleri.sql` | ProBiz Atölye bardak siparişleri: `mug_orders` tablosu, CRM listesi, sipariş ve durum sorma fonksiyonları |
+| `10_crm_zeka.sql` | CRM Zekâ: rezervasyonda `masa` sütunu, sentetik veriyi bugüne taşıma, günlük seri, arama listesi, ürün ikilileri, kanal değeri, günün özeti |
 
 Betikler tekrar çalıştırılabilir: var olan veriyi silmez, kopya kayıt oluşturmaz. Sentetik veri betiği, sentetik veri zaten yüklüyse hiçbir şey yapmaz.
 
@@ -31,8 +32,9 @@ SQL Editor → **New query** → dosyanın tamamını yapıştır → **Run**. S
 7. `07_performans.sql`
 8. `08_menu_oyun_guncelleme.sql`
 9. `09_bardak_siparisleri.sql`
+10. `10_crm_zeka.sql`
 
-Kontrol: Table Editor'da 14 tablo; `products` 28, `games` 9 satır; `customers` tablosunda 420 sentetik + siteden gelen gerçek müşteriler.
+Kontrol: Table Editor'da 14 tablo; `products` 28, `games` 9 satır; `customers` tablosunda başlangıçta 420 sentetik + siteden gelen gerçek müşteriler.
 
 ### CRM yöneticisi tanımlama
 

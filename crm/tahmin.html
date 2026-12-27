@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Tahmin ve fırsatlar — Play ProBiz CRM</title>
+  <meta name="description" content="Play ProBiz CRM: satış tahmini, arama listesi, ürün ikilileri ve kazanım kanalları.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237B2CBF'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-size='34' fill='white' font-family='Arial' font-weight='700'%3ECRM%3C/text%3E%3C/svg%3E">
+  <script src="src/tema.js"></script>
+  <link rel="stylesheet" href="css/crm.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" defer></script>
+  <script src="src/config.js" defer></script>
+  <script src="src/core.js" defer></script>
+  <script src="src/zeka.js" defer></script>
+  <script src="src/charts.js" defer></script>
+  <script src="src/tahmin-motoru.js" defer></script>
+  <script src="src/tahmin.js" defer></script>
+</head>
+<body class="guarded">
+  <a class="skip-link" href="#main">İçeriğe geç</a>
+  <div class="app">
+    <div class="mobile-bar">
+      <img src="assets/logo.webp" alt="Play ProBiz CRM" width="59" height="34">
+      <button type="button" class="btn btn-light btn-sm" id="menuToggle" aria-expanded="false" aria-controls="sidebar">☰ Menü</button>
+    </div>
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main" id="main" tabindex="-1">
+      <header class="topbar">
+        <div><h1>Tahmin ve fırsatlar</h1><p>Önümüzdeki iki hafta nasıl geçer, bugün kimi aramalıyım, neyi birlikte satmalıyım?</p></div>
+      </header>
+      <div class="content">
+        <section aria-label="Tahmin özeti"><div class="grid grid-kpi" id="kpis"></div></section>
+        <section class="card" aria-labelledby="tahBaslik">
+          <div class="card-head"><div><h2 id="tahBaslik">Net satış: son 4 hafta ve önümüzdeki 14 gün</h2><p id="tahAlt">Aynı haftanın gününün son 4 değerinin ortalaması</p></div>
+            <button type="button" class="btn btn-sm view-toggle" id="tahToggle">Tablo</button></div>
+          <div class="card-body"><div class="chart" id="tahGrafik"></div><div id="tahTablo" hidden></div><p class="hint" id="tahNot"></p></div>
+        </section>
+        <section class="card" aria-labelledby="araBaslik">
+          <div class="card-head"><div><h2 id="araBaslik">Bugün kimi aramalıyım?</h2><p>Her müşterinin kendi geliş ritmi ölçülür; ritmini 1,5 kattan fazla aşan düzenli müşteriler, aylık değerine göre</p></div></div>
+          <div class="card-body flush" id="arama"></div>
+        </section>
+        <div class="grid grid-2">
+          <section class="card" aria-labelledby="sepBaslik">
+            <div class="card-head"><div><h2 id="sepBaslik">Birlikte satılan ikililer</h2><p>Son 180 gün; beklenenden sık aynı siparişte görülen ürünler</p></div></div>
+            <div class="card-body" id="sepet"></div>
+          </section>
+          <section class="card" aria-labelledby="kanBaslik">
+            <div class="card-head"><div><h2 id="kanBaslik">En değerli müşteri nereden geliyor?</h2><p>Kazanım kanalına göre alışveriş yapan kişi başı toplam ciro</p></div>
+              <button type="button" class="btn btn-sm view-toggle" id="kanToggle">Tablo</button></div>
+            <div class="card-body"><div id="kanal"></div><div id="kanTablo" hidden></div></div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

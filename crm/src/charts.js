@@ -154,5 +154,50 @@
     };
   }
 
-  window.PPCharts = { bars, hbars, heat, withTableToggle, niceMax };
+  /** Kart içi küçük çizgi: eğilimi gösterir, değer taşımaz (değer kartın kendisinde). */
+  function spark(v) {
+    if (v.length < 3 || !v.some((x) => x > 0)) return "";
+    // uzun aralıkta gürültüyü azaltmak için en çok 30 noktaya toplanır
+    const k = Math.ceil(v.length / 30), t = [];
+    for (let i = 0; i < v.length; i += k) { const d = v.slice(i, i + k); t.push(d.reduce((a, b) => a + b, 0) / d.length); }
+    const max = Math.max(...t), P = t.map((y, i) => [(i / (t.length - 1)) * 116 + 2, 26 - (y / max) * 22]);
+    const d = P.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join("");
+    return `<svg class="spark" viewBox="0 0 120 30" preserveAspectRatio="none" aria-hidden="true"><path class="alan" d="${d}L118 30L2 30Z"/><path class="cizgi" d="${d}"/></svg>`;
+  }
+
+  /**
+   * Geçmiş (düz çizgi) + tahmin (kesikli çizgi ve belirsizlik bandı), tek eksen.
+   * gecmis: [{ label, value, tip }] · tahmin: [{ label, value, alt, ust, tip }]
+   */
+  function tahminCizgi(el, gecmis, tahmin, opts = {}) {
+    const draw = () => {
+      const W = Math.max(300, el.clientWidth || 700), H = opts.height || 300, m = { t: 22, r: 12, b: 28, l: 52 };
+      const iw = W - m.l - m.r, ih = H - m.t - m.b, hepsi = [...gecmis, ...tahmin], n = hepsi.length;
+      const { max, step } = niceMax(Math.max(...gecmis.map((d) => d.value), ...tahmin.map((d) => d.ust)));
+      const x = (i) => m.l + (i / (n - 1)) * iw, y = (v) => m.t + ih - (v / max) * ih, G = gecmis.length;
+      const cizgi = (a, i0, k) => a.map((d, i) => `${i ? "L" : "M"}${x(i0 + i).toFixed(1)},${y(d[k]).toFixed(1)}`).join("");
+      const son = gecmis[G - 1], T = [{ value: son.value, alt: son.value, ust: son.value }, ...tahmin];
+      let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opts.ariaLabel || "")}"><g class="grid">`;
+      for (let v = 0; v <= max + 1e-9; v += step) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}"/><text class="tick" x="${m.l - 8}" y="${y(v) + 4}" text-anchor="end">${esc(opts.axisFormat(v))}</text>`;
+      s += `</g><path class="bant" d="${cizgi(T, G - 1, "ust")}${T.map((d, i) => i).reverse().map((i) => `L${x(G - 1 + i).toFixed(1)},${y(T[i].alt).toFixed(1)}`).join("")}Z"/>`;
+      s += `<path class="seri" d="${cizgi(gecmis, 0, "value")}"/><path class="seri tahmin" d="${cizgi(T, G - 1, "value")}"/>`;
+      s += `<line class="bugun" x1="${x(G - 0.5)}" x2="${x(G - 0.5)}" y1="${m.t - 6}" y2="${m.t + ih}"/><text class="tick" x="${x(G - 0.5) - 6}" y="${m.t - 9}" text-anchor="end">Gerçekleşen</text><text class="tick" x="${x(G - 0.5) + 6}" y="${m.t - 9}">Tahmin</text>`;
+      const her = Math.ceil(n / Math.max(3, Math.floor(iw / 62)));
+      hepsi.forEach((d, i) => { if (i % her === 0) s += `<text class="tick" x="${x(i)}" y="${H - 8}" text-anchor="middle">${esc(d.label)}</text>`; });
+      s += `<circle class="nokta" r="5" visibility="hidden"/>`;
+      hepsi.forEach((d, i) => { s += `<rect class="hit" data-i="${i}" x="${x(i) - iw / (n - 1) / 2}" y="${m.t}" width="${iw / (n - 1)}" height="${ih}"/>`; });
+      el.innerHTML = s + `<line class="baseline" x1="${m.l}" x2="${W - m.r}" y1="${m.t + ih}" y2="${m.t + ih}"/></svg>`;
+      const tip = tooltip(el), nk = el.querySelector(".nokta");
+      el.querySelectorAll(".hit").forEach((h) => {
+        const i = +h.dataset.i, d = hepsi[i];
+        h.addEventListener("mouseenter", () => { const o = el.clientWidth / W; nk.setAttribute("cx", x(i)); nk.setAttribute("cy", y(d.value)); nk.setAttribute("visibility", "visible"); tip.show(Math.min(el.clientWidth - 90, Math.max(90, x(i) * o)), y(d.value) * o, d.tip); });
+        h.addEventListener("mouseleave", () => { nk.setAttribute("visibility", "hidden"); tip.hide(); });
+      });
+    };
+    draw();
+    if (!el._ro && "ResizeObserver" in window) { let last = el.clientWidth; el._ro = new ResizeObserver(() => { if (el.clientWidth && Math.abs(el.clientWidth - last) > 8) { last = el.clientWidth; el._draw(); } }); el._ro.observe(el); }
+    el._draw = draw;
+  }
+
+  window.PPCharts = { spark, tahminCizgi, bars, hbars, heat, withTableToggle, niceMax };
 })();

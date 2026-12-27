@@ -1,7 +1,7 @@
 // Play ProBiz CRM — yönetici paneli (dashboard)
 (function () {
   "use strict";
-  const { sb, esc, $, $$, fmt, addDays, LABELS, badge, prio, state, errText, initPage } = window.PP;
+  const { sb, esc, $, $$, fmt, addDays, LABELS, badge, prio, state, errText, initPage, toast, onNewRecord } = window.PP;
   const C = window.PPCharts;
   const SEGMENTS = ["Şampiyonlar", "Sadık Müşteriler", "Potansiyel Sadıklar", "Yeni Müşteriler", "İlgi Bekleyenler", "Kaybedilmek Üzere", "Uykuda", "Sipariş Yok"];
   const DOW = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"];
@@ -23,10 +23,10 @@
     return `<span class="delta ${good ? "up" : "down"}"><span aria-hidden="true">${up ? "▲" : "▼"}</span>${up ? "+" : "−"}${fmt.pct(Math.abs(p))} <span class="sr-only">${up ? "artış" : "azalış"}</span></span><span class="meta"> önceki döneme göre</span>`;
   }
 
-  function renderKpis(k, r) {
+  function renderKpis(k, daily) {
     const tiles = [
-      { label: "Net satış", value: fmt.tl(k.netSalesKurus), extra: delta(k.netSalesKurus, k.netSalesPrevKurus), meta: `Önceki dönem ${fmt.tl(k.netSalesPrevKurus)}` },
-      { label: "Sipariş", value: fmt.num(k.orders), extra: delta(k.orders, k.ordersPrev), meta: `Ortalama sepet ${fmt.tl(k.avgBasketKurus)} (önceki ${fmt.tl(k.avgBasketPrevKurus)})` },
+      { label: "Net satış", spark: daily.map((d) => d.netKurus), value: fmt.tl(k.netSalesKurus), extra: delta(k.netSalesKurus, k.netSalesPrevKurus), meta: `Önceki dönem ${fmt.tl(k.netSalesPrevKurus)}` },
+      { label: "Sipariş", spark: daily.map((d) => d.orders), value: fmt.num(k.orders), extra: delta(k.orders, k.ordersPrev), meta: `Ortalama sepet ${fmt.tl(k.avgBasketKurus)} (önceki ${fmt.tl(k.avgBasketPrevKurus)})` },
       { label: "Yeni müşteri", value: fmt.num(k.newCustomers), extra: delta(k.newCustomers, k.newCustomersPrev), meta: "Seçili aralıkta kaydı açılan" },
       { label: "Aktif müşteri", value: fmt.num(k.activeCustomers), meta: "Son 90 günde sipariş ya da gelinen rezervasyon", link: ["musteriler.html", "Müşteri listesi →"] },
       { label: "Rezervasyon · bugün", value: fmt.num(k.reservationsToday), meta: `Bu hafta ${fmt.num(k.reservationsWeek)} · gelmeme oranı ${fmt.pct(k.noShowRate)}`, link: ["rezervasyonlar.html?durum=beklemede", `${fmt.num(k.pendingReservations)} onay bekliyor →`], alert: k.pendingReservations > 0 },
@@ -36,6 +36,7 @@
       .map((t) => `<article class="card kpi${t.alert ? " alert" : ""}">
         <span class="label">${esc(t.label)}</span>
         <span class="value">${esc(t.value)}</span>
+        ${t.spark ? C.spark(t.spark) : ""}
         ${t.extra ? `<span>${t.extra}</span>` : ""}
         <span class="meta">${esc(t.meta)}</span>
         ${t.link ? `<a href="${esc(t.link[0])}">${esc(t.link[1])}</a>` : ""}
@@ -83,7 +84,7 @@
       value: r.net / 100,
       tip: `<strong>${esc(period(r))}</strong>${esc(fmt.tl(r.net))} net<br><span>${esc(fmt.num(r.orders))} sipariş · ort. ${esc(fmt.tl(r.orders ? r.net / r.orders : 0))}</span>`
     })), {
-      height: 250,
+      height: 372,
       ariaLabel: `Net satış grafiği, ${rows.length} ${unit}`,
       format: (v) => fmt.tl(v * 100),
       axisFormat: (v) => (v >= 1000 ? `₺${fmt.num(Math.round(v / 1000))}B` : `₺${fmt.num(v)}`)
@@ -151,6 +152,24 @@
         .join("")}</tbody></table>`);
   }
 
+  function renderDow(daily) {
+    const el = $("#dowChart");
+    const t = DOW.map(() => ({ net: 0, gun: 0 })), bugun = fmt.isoDay();
+    daily.filter((d) => d.day < bugun).forEach((d) => { const k = (new Date(d.day + "T12:00:00Z").getUTCDay() + 6) % 7; t[k].net += d.netKurus; t[k].gun++; }); // bugün henüz bitmedi
+    const rows = t.map((x, i) => ({ label: DOW[i], value: x.gun ? x.net / x.gun : 0, gun: x.gun })).map((r) => ({ ...r, valueLabel: r.gun ? fmt.tl(r.value) : "—" }));
+    if (!rows.some((r) => r.value > 0)) { state(el, "empty", "Bu aralıkta satış yok."); return; }
+    C.hbars(el, rows, { ariaLabel: "Haftanın günlerine göre ortalama net satış" });
+    C.withTableToggle($("#dowToggle"), el, $("#dowTable"), () => `<table class="mini"><thead><tr><th>Gün</th><th class="num">Ortalama</th><th class="num">Gün sayısı</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${esc(r.label)}</td><td class="num">${esc(r.valueLabel)}</td><td class="num">${esc(fmt.num(r.gun))}</td></tr>`).join("")}</tbody></table>`);
+  }
+
+  function renderResStatus(st) {
+    const el = $("#rsChart"), total = Object.values(st).reduce((a, b) => a + b, 0);
+    if (!total) { state(el, "empty", "Bu aralıkta rezervasyon yok."); return; }
+    const rows = Object.keys(LABELS.resStatus).filter((k) => st[k]).map((k) => ({ label: LABELS.resStatus[k][0], value: st[k], valueLabel: `${fmt.num(st[k])} · ${fmt.pct((st[k] * 100) / total)}`, href: `rezervasyonlar.html?durum=${k}&zaman=tumu` }));
+    C.hbars(el, rows, { ariaLabel: "Rezervasyon sonuçları" });
+    C.withTableToggle($("#rsToggle"), el, $("#rsTable"), () => `<table class="mini"><thead><tr><th>Durum</th><th class="num">Rezervasyon</th><th class="num">Pay</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${esc(r.label)}</td><td class="num">${esc(fmt.num(r.value))}</td><td class="num">${esc(fmt.pct((r.value * 100) / total))}</td></tr>`).join("")}</tbody></table>`);
+  }
+
   function renderFeed(items) {
     const el = $("#feed");
     if (!items.length) {
@@ -158,7 +177,7 @@
       return;
     }
     el.innerHTML = `<ul class="feed">${items
-      .slice(0, 8)
+      .slice(0, 5)
       .map((f) => {
         const isRes = f.kind === "rezervasyon";
         const href = isRes ? `rezervasyonlar.html?ara=${encodeURIComponent(f.code)}&zaman=tumu` : `mesajlar.html?kod=${encodeURIComponent(f.code)}`;
@@ -196,29 +215,47 @@
     el.innerHTML = `${mugHtml}<h3 class="sr-only">Onay bekleyen rezervasyonlar</h3><p class="hint"><strong>Onay bekleyen rezervasyonlar</strong></p>${resHtml}<p class="hint" style="margin-top:12px"><strong>Yüksek öncelikli mesajlar</strong></p>${tixHtml}`;
   }
 
-  async function load() {
+  // Sentetik satışlar düne kadar tamamlanır (yalnızca is_synthetic satır eklenir; 10_crm_zeka.sql).
+  async function guncelle() {
+    try {
+      for (let i = 0, kalan = 1, top = 0; kalan > 0 && i < 12; i++) {
+        const { data, error } = await sb.rpc("crm_sentetik_guncelle", { p_en_fazla_gun: 30 });
+        if (error) return;
+        kalan = data.kalanGun;
+        top += data.siparis;
+        if (!kalan && top) toast(`Sentetik satış verisi bugüne tamamlandı (${fmt.num(top)} sipariş).`);
+      }
+    } catch (_) { /* panel eldeki veriyle açılır */ }
+  }
+
+  async function load(sessiz) {
+    sessiz = sessiz === true;
     const r = computeRange(range);
     $("#rangeText").textContent = `${fmt.date(r.from + "T12:00:00+03:00")} – ${fmt.date(r.to + "T12:00:00+03:00")} · önceki eşit uzunluktaki dönemle karşılaştırmalı`;
-    $("#kpis").innerHTML = Array.from({ length: 6 }, () => `<div class="card kpi"><div class="skeleton" style="height:14px;width:60%"></div><div class="skeleton" style="height:30px;width:70%;margin-top:8px"></div><div class="skeleton" style="height:12px;width:80%;margin-top:8px"></div></div>`).join("");
-    ["#salesChart", "#feed", "#catChart", "#topChart", "#heatChart", "#segChart"].forEach((s) => state($(s), "loading"));
-    $$(".view-toggle").forEach((b) => { b.setAttribute("aria-pressed", "false"); });
-    ["#salesTable", "#catTable", "#topTable", "#segTable"].forEach((s) => ($(s).hidden = true));
-    ["#salesChart", "#catChart", "#topChart", "#segChart"].forEach((s) => ($(s).hidden = false));
+    if (!sessiz) {
+      $("#kpis").innerHTML = Array.from({ length: 6 }, () => `<div class="card kpi"><div class="skeleton" style="height:14px;width:60%"></div><div class="skeleton" style="height:30px;width:70%;margin-top:8px"></div><div class="skeleton" style="height:12px;width:80%;margin-top:8px"></div></div>`).join("");
+      ["#salesChart", "#feed", "#catChart", "#topChart", "#heatChart", "#segChart", "#dowChart", "#rsChart"].forEach((s) => state($(s), "loading"));
+      $$(".view-toggle").forEach((b) => { b.setAttribute("aria-pressed", "false"); });
+      ["#salesTable", "#catTable", "#topTable", "#segTable", "#dowTable", "#rsTable"].forEach((s) => ($(s).hidden = true));
+      ["#salesChart", "#catChart", "#topChart", "#segChart", "#dowChart", "#rsChart"].forEach((s) => ($(s).hidden = false));
+    }
     $("#refreshBtn").disabled = true;
     try {
       const { data, error } = await sb.rpc("crm_dashboard", { p_from: r.from, p_to: r.to });
       if (error) throw error;
-      renderKpis(data.kpis, data.range);
+      renderKpis(data.kpis, data.daily || []);
       renderSales(data.daily || []);
       renderCategories(data.categories || []);
       renderTop(data.topProducts || []);
       renderHeat(data.heatmap || []);
       renderSegments(data.segments || {});
+      renderDow(data.daily || []);
+      renderResStatus(data.reservationStatus || {});
       renderFeed(data.liveFeed || []);
     } catch (e) {
       $("#kpis").innerHTML = "";
       state($("#kpis"), "error", errText(e), load);
-      ["#salesChart", "#feed", "#catChart", "#topChart", "#heatChart", "#segChart"].forEach((s) => state($(s), "error", "", null));
+      ["#salesChart", "#feed", "#catChart", "#topChart", "#heatChart", "#segChart", "#dowChart", "#rsChart"].forEach((s) => state($(s), "error", "", null));
     } finally {
       $("#refreshBtn").disabled = false;
     }
@@ -235,6 +272,7 @@
       })
     );
     $("#refreshBtn").addEventListener("click", load);
-    load();
+    onNewRecord(() => load(true));          // siteden yeni kayıt geldi: sayfa yenilenmeden tazele
+    guncelle().then(() => { load(); window.PPBrifing.yukle(); });
   }).catch(() => {});
 })();

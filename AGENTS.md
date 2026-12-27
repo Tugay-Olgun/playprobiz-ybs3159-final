@@ -10,9 +10,10 @@ Proje üç parçadan oluşur ve **canlıda çalışır**:
 
 | Parça | Klasör | Canlı adres |
 |---|---|---|
-| Web sitesi (11 ayrı HTML sayfası) | `website/` | https://playprobiz.vercel.app |
-| CRM yönetici paneli (8 sayfa) | `crm/` | https://playprobiz-crm.vercel.app |
-| Yapay zekâ asistanı "Kural Kurabiyesi" | `ai-app/` + `api/asistan.js` | sitedeki "🍪 Asistan" düğmesi |
+| Web sitesi (12 ayrı HTML sayfası) | `website/` | https://playprobiz.vercel.app |
+| CRM yönetici paneli (11 sayfa) | `crm/` | https://playprobiz-crm.vercel.app |
+| Yapay zekâ asistanı "Kural Kurabiyesi" | `ai-app/` + `api/asistan.js` | sitedeki "Kural Kurabiyesi" düğmesi |
+| Yönetici asistanı "Kurabiye Analist" | `api/yonetici.js` + `crm/src/zeka.js` | CRM'de "Analiste sor" |
 
 Nasıl çalışır: Dosyalar GitHub'a gönderilince (push) **Vercel siteyi kendiliğinden yeniden yayınlar**. Formlar `api/` klasöründeki sunucu fonksiyonlarıyla **Supabase** veritabanına yazar ve e-posta gönderir. CRM aynı veritabanını okur. Asistan Google Gemini'yi sunucu üzerinden çağırır.
 

@@ -4800,6 +4800,8 @@
     let aktif = 0, zaman = null, oynuyor = !prefersReducedMotion();
     const yukle = (img) => {
       if (!img.dataset.src) return;
+      const mobil = img.parentElement.querySelector("source[data-srcset]");   // telefona özel kadraj
+      if (mobil) { mobil.srcset = mobil.dataset.srcset; delete mobil.dataset.srcset; }
       img.srcset = img.dataset.srcset; img.src = img.dataset.src;
       delete img.dataset.src; delete img.dataset.srcset;
     };

@@ -130,7 +130,7 @@
   };
 
   // ---------------------------------------------------------------- bildirim
-  const toast = (msg, isError = false) => {
+  const toast = (msg, isError = false, href = "") => {
     let host = $(".toast-host");
     if (!host) {
       host = document.createElement("div");
@@ -142,8 +142,14 @@
     const t = document.createElement("div");
     t.className = "toast" + (isError ? " error" : "");
     t.textContent = msg;
+    if (href) {
+      const a = document.createElement("a");
+      a.href = href;
+      a.textContent = "Aç →";
+      t.append(" ", a);
+    }
     host.appendChild(t);
-    setTimeout(() => t.remove(), isError ? 7000 : 4000);
+    setTimeout(() => t.remove(), isError || href ? 7000 : 4000);
   };
 
   // ---------------------------------------------------------------- Supabase
@@ -169,17 +175,21 @@
     mesaj: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
     musteri: '<circle cx="9" cy="8" r="4"/><path d="M1 21v-1a7 7 0 0 1 14 0v1M17 11a4 4 0 0 0 0-8M23 21v-1a6 6 0 0 0-4-5.6"/>',
     kampanya: '<path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1zM16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14"/>',
+    salon: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="2"/><circle cx="15.5" cy="8.5" r="2"/><path d="M6.5 14h11v3.5h-11z"/>',
+    tahmin: '<path d="M3 17l5-5 3 3 4-5"/><path d="M15 10l2-2.5M18.5 5.5L21 3"/><path d="M3 21h18"/>',
     analiz: '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/>',
     site: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'
   };
   const NAV = [
     { id: "panel", href: "index.html", label: "Yönetici paneli" },
     { id: "rezervasyon", href: "rezervasyonlar.html", label: "Rezervasyonlar", badge: "pending" },
+    { id: "salon", href: "salon.html", label: "Canlı salon" },
     { id: "bardak", href: "bardaklar.html", label: "Bardak siparişleri", badge: "mugs" },
     { id: "mesaj", href: "mesajlar.html", label: "Gelen mesajlar", badge: "tickets" },
     { id: "musteri", href: "musteriler.html", label: "Müşteriler" },
     { id: "kampanya", href: "kampanyalar.html", label: "Kampanyalar" },
-    { id: "analiz", href: "analiz.html", label: "Analitik (RFM · kohort)" }
+    { id: "analiz", href: "analiz.html", label: "Analitik (RFM · kohort)" },
+    { id: "tahmin", href: "tahmin.html", label: "Tahmin ve fırsatlar" }
   ];
   const icon = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg>`;
 
@@ -191,6 +201,8 @@
         <img src="assets/logo.webp" alt="" width="92" height="53">
         <span>CRM<small>Yönetim paneli</small></span>
       </a>
+      <button type="button" class="komut-ac" data-komut><span aria-hidden="true">⌕</span> Hızlı ara <kbd>Ctrl K</kbd></button>
+      <button type="button" class="komut-ac analist-menu" data-analist="" aria-haspopup="dialog"><span aria-hidden="true">🍪</span> Analiste sor</button>
       <nav class="nav" aria-label="CRM menüsü">
         ${NAV.map((n) => `<a href="${n.href}" ${n.id === active ? 'aria-current="page"' : ""}>${icon(n.id)}<span>${esc(n.label)}</span>${n.badge ? `<span class="count" data-count="${n.badge}" hidden></span>` : ""}</a>`).join("")}
         <div class="nav-label">Bağlantılar</div>
@@ -199,12 +211,16 @@
       <div class="sidebar-foot">
         <div class="who">${esc(admin?.full_name || "")}</div>
         <div class="role">${admin?.role === "personel" ? "Personel" : "Yönetici"} · oturum açık</div>
+        <button type="button" class="btn btn-light btn-sm" data-tema></button>
         <button type="button" class="btn btn-light btn-sm" id="logoutBtn">Çıkış yap</button>
       </div>`;
     $("#logoutBtn").addEventListener("click", async () => {
       await sb.auth.signOut();
       location.href = "giris.html?cikis=1";
     });
+    $("[data-tema]", side).addEventListener("click", (e) => window.PPTema.degistir(e));
+    window.PPTema.etiketle();
+    if (!$(".analist-ac")) document.body.insertAdjacentHTML("beforeend", `<button type="button" class="analist-ac" data-analist="" aria-haspopup="dialog" aria-label="Analiste sor"><span aria-hidden="true">🍪</span></button>`);
     // Mobil menü
     const app = $(".app");
     const toggle = $("#menuToggle");
@@ -252,24 +268,37 @@
     }
   }
 
-  // Yeni bardak tasarımı gelince hangi CRM sayfası açık olursa olsun haber ver (20 sn'de bir bakar).
+  // Siteden yeni kayıt gelince hangi CRM sayfası açık olursa olsun haber ver (10 sn'de bir bakar, sayfa yenilenmez).
   const newMugListeners = [];
+  const newRecordListeners = [];
   const onNewMug = (fn) => newMugListeners.push(fn);
-  function watchMugOrders() {
-    let since = null;
+  const onNewRecord = (fn) => newRecordListeners.push(fn);
+  function watchLive() {
+    const KAYNAK = [
+      { tur: "rezervasyon", q: () => sb.from("v_reservation_list").select("code,customer_name,created_at,party_size,reservation_at").eq("is_synthetic", false),
+        msg: (x) => `📅 Yeni rezervasyon: ${x.customer_name} · ${x.party_size} kişi · ${fmt.dateTime(x.reservation_at)}`, href: (x) => `rezervasyonlar.html?ara=${encodeURIComponent(x.code)}&zaman=tumu` },
+      { tur: "mesaj", q: () => sb.from("v_ticket_list").select("code,customer_name,created_at,subject").eq("is_synthetic", false),
+        msg: (x) => `✉️ Yeni mesaj: ${x.customer_name}${x.subject ? " · " + x.subject : ""}`, href: (x) => `mesajlar.html?kod=${encodeURIComponent(x.code)}` },
+      { tur: "bardak", q: () => sb.from("v_mug_order_list").select("code,customer_name,created_at"),
+        msg: (x) => `🥤 Tasarım alındı: ${x.code} · ${x.customer_name}`, href: (x) => `bardaklar.html?ara=${encodeURIComponent(x.code)}` }
+    ];
     const look = async () => {
       if (document.hidden) return;
-      const { data, error } = await sb.from("v_mug_order_list").select("code,customer_name,created_at").order("created_at", { ascending: false }).limit(5);
-      if (error) return;                       // 09_bardak_siparisleri.sql henüz çalıştırılmamış olabilir
-      const fresh = since === null ? [] : data.filter((m) => m.created_at > since);
-      since = data.length ? data[0].created_at : since || "";
-      if (!fresh.length) return;
-      fresh.reverse().forEach((m) => toast(`🥤 Tasarım alındı: ${m.code} · ${m.customer_name}`));
+      const gelen = await Promise.all(KAYNAK.map(async (k) => {
+        const { data, error } = await k.q().order("created_at", { ascending: false }).limit(5);
+        if (error) return [];                  // ilgili SQL dosyası henüz çalıştırılmamış olabilir
+        const fresh = k.since === undefined ? [] : data.filter((x) => x.created_at > k.since);
+        k.since = data.length ? data[0].created_at : k.since || "";
+        fresh.reverse().forEach((x) => toast(k.msg(x), false, k.href(x)));
+        if (fresh.length && k.tur === "bardak") newMugListeners.forEach((fn) => fn(fresh));
+        return fresh;
+      }));
+      if (!gelen.flat().length) return;
       refreshCounts();
-      newMugListeners.forEach((fn) => fn(fresh));
+      newRecordListeners.forEach((fn) => fn());
     };
     look().catch(() => {});
-    setInterval(() => look().catch(() => {}), 20000);
+    setInterval(() => look().catch(() => {}), 10000);
     document.addEventListener("visibilitychange", () => { if (!document.hidden) look().catch(() => {}); });
   }
 
@@ -303,10 +332,10 @@
       throw new Error("not-admin");
     }
     renderShell(active, admin);
-    watchMugOrders();
+    watchLive();
     document.body.classList.add("ready");
     return { session, admin };
   }
 
-  window.PP = { CFG, TZ, sb, configured, esc, $, $$, fmt, addDays, dayStartUtc, LABELS, badge, prio, sourceBadge, state, errText, toast, initPage, getAdmin, refreshCounts, onNewMug };
+  window.PP = { CFG, TZ, sb, configured, esc, $, $$, fmt, addDays, dayStartUtc, LABELS, badge, prio, sourceBadge, state, errText, toast, initPage, getAdmin, refreshCounts, onNewMug, onNewRecord, NAV };
 })();

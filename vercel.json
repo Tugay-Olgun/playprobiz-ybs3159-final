@@ -18,6 +18,10 @@
     "api/asistan.js": {
       "maxDuration": 30,
       "includeFiles": "ai-app/src/{knowledge,prompts}/**"
+    },
+    "api/yonetici.js": {
+      "maxDuration": 30,
+      "includeFiles": "ai-app/src/{knowledge,prompts}/**"
     }
   },
   "headers": [
