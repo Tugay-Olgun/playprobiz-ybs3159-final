@@ -72,6 +72,7 @@ Kitapçığın dürüst ve izlenebilir olması için her istem şu etiketlerden 
 | 39 | CRM Zekâ: yönetici yapay zekâsı, canlı salon, tahmin, gece modu | CRM / Yapay zekâ uygulaması / Veritabanı | Claude | [ORİJİNAL · CO-STAR DIŞI] |
 | 39-R1 | Yönetici asistanının canlıda çalışması ve geliş sırasına göre sıralama | CRM / Back-end | Claude | [ORİJİNAL · CO-STAR DIŞI] |
 | 40 | CRM kararlarının müşteriye e-postayla iletilmesi | CRM / Back-end / Veritabanı | Claude | [ORİJİNAL · CO-STAR DIŞI] |
+| 40-R1 | Son güvenlik denetimi ve kapanış | Bütünlük / Back-end | Claude | [ORİJİNAL · CO-STAR DIŞI] |
 
 > Aşama 1 istemleri (01–07) aşağıda, Aşama 2'den önce yer alıyor. Kaynak dosyalar ayrıca `istem-arsivi-antigravity/` klasöründe saklanıyor.
 
@@ -2687,3 +2688,38 @@ Rezervasyon yapan ya da mesaj yazan müşteri ve kafe yöneticisi.
 - Yönetici olmayan kişi e-posta gönderemiyor.
 
 **Sonuç notu:** Uçtan uca test 23/23 (e-posta sunucusu testte taklit edildi). Aynı telefonla farklı e-posta yazan kişide müşteri kartındaki eski adresin kullanılacağı fark edildi; forma yazılan adres artık kayıtla birlikte saklanıyor.
+
+---
+
+## İSTEM 40-R1 · Son güvenlik denetimi ve kapanış
+Parça: Bütünlük / Back-end   Araç: Claude   Tarih: 27.12.2026 22:00   Etiket: [ORİJİNAL · CO-STAR DIŞI]
+
+### Kullanılan istem (kelimesi kelimesine)
+
+> Her şey tamam. Eğer daha fazla yapacağımız bir şey kalmadıysa son adımları yapıp projeyi bitirelim. Hadi.  
+
+### CO-STAR karşılığı
+
+**C — Context (Bağlam):**
+Bütün özellikler canlıda çalışıyor; onay e-postası gerçek adreslere ulaştı. Proje teslim edilmeden önce son kontrol gerekiyor.
+
+**O — Objective (Amaç):**
+Canlı siteyi, CRM'i, repoyu ve kitapçığı yönergeyle son kez karşılaştır; bulduğun açığı kapat ve belgeleri kapat.
+
+**S — Style (Biçim):**
+Yeni özellik ekleme; yalnızca güvenlik, doğruluk ve belge düzeltmesi.
+
+**T — Tone (Üslup):**
+Titiz bir denetçi gibi.
+
+**A — Audience (Kitle):**
+Ders hocası ve proje ekibi.
+
+**R — Response (Çıktı):**
+`api/bildir.js`, `api/_lib/yonetici.js`, `README.md`, kitapçık.
+
+**Kabul kriterleri:**
+- Herkese açık demo hesabı serbest metinli e-posta gönderemiyor; onay ve iptal e-postası çalışıyor.
+- Repoda gizli anahtar yok; kitapçıkta tekrar eden istem yok.
+
+**Sonuç notu:** Bulunan açık: demo hesabının şifresi README'de olduğu için bu hesapla giren herkes ekibin Gmail adresinden istediği metni gönderebilirdi. Demo hesabı hazır metinli durum e-postasıyla ve saatlik sınırla kısıtlandı.

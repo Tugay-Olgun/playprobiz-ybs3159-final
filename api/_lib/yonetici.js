@@ -6,6 +6,8 @@ import { send } from "./http.js";
 const IZINLI = ["https://playprobiz-crm.vercel.app", ...(process.env.CRM_ORIGIN || "").split(",").map((s) => s.trim()).filter(Boolean)];
 // Yöneticinin oturumuyla çalışan istemci için "publishable" anahtar (gizli değildir; crm/src/config.js ile aynı).
 const YAYIN_ANAHTARI = process.env.SUPABASE_PUBLISHABLE_KEY || "sb_publishable_ehfTZ4ygxLIihOnSyIdq2A_U0vuR9eP";
+// Giriş bilgisi README'de herkese açık olan hesap: serbest metinli e-posta gönderemez.
+const DEMO = ["demo@playprobiz.com"];
 const YEREL = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 
 /** CRM adresine izin verir. Ön istekse (OPTIONS) yanıtlar ve true döndürür. */
@@ -42,5 +44,5 @@ export async function yoneticiOturumu(req, res) {
   const { data: kayit, error: e2 } = await db.from("crm_admins").select("user_id,full_name").eq("user_id", data.user.id).maybeSingle();
   if (e2) { console.error("crm_admins okunamadı:", e2.code, e2.message); return red(502, "Yönetici kaydı şu anda okunamıyor."); }
   if (!kayit) return red(403, "Bunu yalnızca CRM yöneticileri yapabilir.");
-  return { id: data.user.id, ad: kayit.full_name, db };
+  return { id: data.user.id, ad: kayit.full_name, demo: DEMO.includes(String(data.user.email || "").toLowerCase()), db };
 }

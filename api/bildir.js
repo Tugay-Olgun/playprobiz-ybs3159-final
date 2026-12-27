@@ -25,7 +25,9 @@ export default async function handler(req, res) {
 
   const y = await yoneticiOturumu(req, res);
   if (!y) return;
-  if (rateLimited(`bildir:${y.id}`, { limit: 60 })) return send(res, 429, { ok: false, message: "Kısa sürede çok fazla e-posta gönderildi. Birkaç dakika bekleyin." });
+  // Demo hesabının şifresi herkese açık: yalnızca hazır metinli durum e-postası, saatte en çok 10 tane.
+  if (y.demo && islem === "yanit") return send(res, 403, { ok: false, message: "Demo hesabıyla serbest metinli e-posta gönderilemez. Rezervasyon onayı ve iptali gönderilebilir." });
+  if (rateLimited(`bildir:${y.id}`, y.demo ? { limit: 10, windowMs: 60 * 60 * 1000 } : { limit: 60 })) return send(res, 429, { ok: false, message: "Kısa sürede çok fazla e-posta gönderildi. Birkaç dakika bekleyin." });
 
   const [tur, gorunum, tablo] = TUR[m[1]];
   const eksikSql = (e) => /contact_email|outbound_emails/.test(e?.message || "");
@@ -49,7 +51,7 @@ export default async function handler(req, res) {
   let e;
   if (islem === "yanit") e = yanitEpostasi(r, metin);
   else {
-    e = durumEpostasi(tur, r, { not: metin, onceki: text(body.onceki, 20) });
+    e = durumEpostasi(tur, y.demo ? { ...r, status_note: "" } : r, { not: y.demo ? "" : metin, onceki: text(body.onceki, 20) });
     if (!e) return atla("durum-epostasiz");
     const son = giden.find((g) => g.kind === "durum");
     if (!body.zorla && son?.status_key === r.status) return atla("zaten");

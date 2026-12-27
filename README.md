@@ -40,11 +40,11 @@ YBS3159 Üretici Yapay Zekâ dersi final projesi · **Team ProBiz** (Ayça Bekç
 |---|---|
 | ![CRM bardak siparişleri](docs/ekran-goruntuleri/crm-bardak-siparisleri.png) | ![3B sanal tur](docs/ekran-goruntuleri/sanal-tur.jpg) |
 
-**CRM Zekâ:** canlı salon planı ve satış tahmini
+**CRM Zekâ:** yönetici yapay zekâsı, canlı salon planı ve satış tahmini
 
-| Canlı salon (gece modu) | Tahmin ve fırsatlar |
-|---|---|
-| ![Rezervasyonlar kafe planında](docs/ekran-goruntuleri/crm-canli-salon.png) | ![14 günlük satış tahmini ve arama listesi](docs/ekran-goruntuleri/crm-tahmin.png) |
+| Kurabiye Analist: canlı sistemde günün brifingi | Canlı salon (gece modu) | Tahmin ve fırsatlar |
+|---|---|---|
+| ![Yapay zekânın CRM verisinden yazdığı günün brifingi](docs/ekran-goruntuleri/crm-analist.jpg) | ![Rezervasyonlar kafe planında](docs/ekran-goruntuleri/crm-canli-salon.png) | ![14 günlük satış tahmini ve arama listesi](docs/ekran-goruntuleri/crm-tahmin.png) |
 
 **Yapay zekâ uygulaması "Kural Kurabiyesi":** masaüstünde kendi ikonuyla, kendi penceresinde
 
@@ -122,7 +122,9 @@ Bu hesap **yalnızca bu proje için oluşturulmuş bir demo hesabıdır**; ekip 
 | E-posta | `demo@playprobiz.com` |
 | Şifre | `ProBiz-Demo-2026` |
 
-Önerilen deneme: sitede ya da asistanda bir rezervasyon yapın → CRM'de **Rezervasyonlar** sayfasını yenileyin → kayıt "Gerçek" rozetiyle listede görünür → **Onayla**'ya basın; sayfa yenilense de onay kalıcıdır.
+Önerilen deneme: sitede ya da asistanda bir rezervasyon yapın → CRM'de **Rezervasyonlar** sayfasını yenileyin → kayıt "Gerçek" rozetiyle listede görünür → **Onayla**'ya basın; onay kalıcıdır ve formda yazdığınız adrese onay e-postası gelir (Spam klasörüne de bakın). Ardından **Analiste sor**'dan "Dün nasıl geçti?" diye sorun.
+
+Demo hesabının şifresi herkese açık olduğu için bu hesapla mesajlara serbest metinli yanıt gönderilemez ve ret/iptal açıklaması e-postaya eklenmez. Bu özellikler ekip hesabında çalışır ve tanıtım videosunda gösterilir.
 
 > CRM'deki müşterilerin çoğu sentetiktir ("Müşteri 0001" gibi, "Sentetik" rozetiyle). Gerçek kişilere ait veri kullanılmamıştır; "Gerçek" rozetli kayıtlar ekibin kendi test kayıtlarıdır.
 
