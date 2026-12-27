@@ -6908,6 +6908,11 @@ dialog.st { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100d
 .mug-order-ozet { display: flex; align-items: center; gap: 16px; padding: 12px; border-radius: 16px; background: rgba(123, 44, 191, .2); border: 1px solid var(--border-subtle); }
 .mug-order-ozet img { width: 150px; height: auto; border-radius: 10px; flex: none; }
 .mug-order-ozet p { color: var(--text-muted); font-size: .92rem; line-height: 1.5; }
+.mug-order-detay { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.mug-order-ozet .mug-order-fiyat { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.mug-order-fiyat strong { color: #fff; font-size: 1.45rem; font-weight: 800; }
+.mug-fiyat-satiri { margin: 10px 0 0; color: var(--text-muted); font-size: .95rem; text-align: center; }
+.mug-fiyat-satiri strong { margin-left: 6px; color: #fff; font-size: 1.2rem; }
 .mug-order-tuzak { position: absolute; left: -9999px; width: 1px; height: 1px; }
 .mug-order-hata { padding: 11px 14px; border-radius: 12px; background: rgba(251, 113, 133, .16); border: 1px solid rgba(251, 113, 133, .55); color: #ffd5dc; font-size: .92rem; }
 .mug-order-hata[hidden] { display: none; }

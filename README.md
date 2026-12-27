@@ -18,7 +18,6 @@ YBS3159 Üretici Yapay Zekâ dersi final projesi · **Team ProBiz** (Ayça Bekç
 | 📊 **CRM paneli** | https://playprobiz-crm.vercel.app (giriş bilgisi: [5. bölüm](#5-test-için-crm-giriş-bilgisi)) |
 | 🍪 **Yapay zekâ asistanı** | Sitedeki her sayfanın sağ altında **"Kural Kurabiyesi"** düğmesi · ayrı sayfa: https://playprobiz.vercel.app/kural-kurabiyesi.html |
 | 💻 **Asistanı masaüstüne kur** | Chrome / Edge / Brave ile https://playprobiz.vercel.app/asistan/index.html?yukle=1 → **📲 Yükle** *(önerilen)* · Windows kurulum dosyası (Electron): [Kural-Kurabiyesi-Kurulum.exe](https://github.com/Tugay-Olgun/playprobiz-ybs3159-final/releases/latest/download/Kural-Kurabiyesi-Kurulum.exe) |
-| 🎬 **Tanıtım videosu (2–3 dk)** | _eklenecek_ |
 
 ## 2. Ekran görüntüleri
 
@@ -124,7 +123,7 @@ Bu hesap **yalnızca bu proje için oluşturulmuş bir demo hesabıdır**; ekip 
 
 Önerilen deneme: sitede ya da asistanda bir rezervasyon yapın → CRM'de **Rezervasyonlar** sayfasını yenileyin → kayıt "Gerçek" rozetiyle listede görünür → **Onayla**'ya basın; onay kalıcıdır ve formda yazdığınız adrese onay e-postası gelir (Spam klasörüne de bakın). Ardından **Analiste sor**'dan "Dün nasıl geçti?" diye sorun.
 
-Demo hesabının şifresi herkese açık olduğu için bu hesapla mesajlara serbest metinli yanıt gönderilemez ve ret/iptal açıklaması e-postaya eklenmez. Bu özellikler ekip hesabında çalışır ve tanıtım videosunda gösterilir.
+Demo hesabının şifresi herkese açık olduğu için bu hesapla mesajlara serbest metinli yanıt gönderilemez ve ret/iptal açıklaması e-postaya eklenmez. Bu özellikler ekip hesabında çalışır.
 
 > CRM'deki müşterilerin çoğu sentetiktir ("Müşteri 0001" gibi, "Sentetik" rozetiyle). Gerçek kişilere ait veri kullanılmamıştır; "Gerçek" rozetli kayıtlar ekibin kendi test kayıtlarıdır.
 

@@ -44,17 +44,17 @@ Kitapçığın dürüst ve izlenebilir olması için her istem şu etiketlerden 
 | 17 | Kural Kurabiyesi arayüzü, Windows masaüstü uygulaması ve web sitesi entegrasyonu | Yapay zekâ uygulaması / Web | Claude | [ORİJİNAL] |
 | 18 | Canlıda bulunan engel: Akıllı Uygulama Denetimi → yüklenebilir web uygulaması (PWA) | Yapay zekâ uygulaması | Claude | [ORİJİNAL] |
 | 19 | README'nin 7 zorunlu maddesi, mimari belgesi, ER diyagramı görseli ve CRM demo hesabı | Bütünlük / Belgeler | Claude | [ORİJİNAL] |
-| 20 | Üst menüye Mağaza, Club'ın üst menüye taşınması | Web sitesi | Antigravity | [YENİDEN YAZILDI] |
+| 20 | Üst menüye Mağaza, Club'ın üst menüye taşınması | Web sitesi | Antigravity | [ORİJİNAL] |
 | 21 | Veri revizyonu: e-posta ile dönüş, yeni içecek menüsü, Paramanya yerine Entrika | Web sitesi / Back-end / Veritabanı / Yapay zekâ | Claude | [YENİDEN YAZILDI] |
-| 22 | Üst menünün sadeleştirilmesi, profil düğmesi ve Entrika görseli | Web sitesi / Görsel üretim | Antigravity + Claude | [YENİDEN YAZILDI] |
-| 23 | Alt sayfa başlık alanlarının yenilenmesi | Web sitesi | Antigravity | [YENİDEN YAZILDI] |
-| 24 | Ana sayfa giriş bölümü (hero) | Web sitesi | Antigravity | [YENİDEN YAZILDI] |
-| 25 | Menü sayfası: yazılar, tatlı ve içecek görselleri, içecek paneli | Web sitesi / Görsel üretim | Antigravity + Claude | [YENİDEN YAZILDI] |
-| 26 | ProBiz Atölye: isim, sade tasarım, emojilerin kaldırılması | Web sitesi | Antigravity + Claude | [YENİDEN YAZILDI] |
+| 22 | Üst menünün sadeleştirilmesi, profil düğmesi ve Entrika görseli | Web sitesi / Görsel üretim | Antigravity + Claude | [ORİJİNAL] |
+| 23 | Alt sayfa başlık alanlarının yenilenmesi | Web sitesi | Antigravity | [ORİJİNAL] |
+| 24 | Ana sayfa giriş bölümü (hero) | Web sitesi | Antigravity | [ORİJİNAL] |
+| 25 | Menü sayfası: yazılar, tatlı ve içecek görselleri, içecek paneli | Web sitesi / Görsel üretim | Antigravity + Claude | [ORİJİNAL] |
+| 26 | ProBiz Atölye: isim, sade tasarım, emojilerin kaldırılması | Web sitesi | Antigravity + Claude | [ORİJİNAL] |
 | 26-R1 | ProBiz Atölye başlığına emoji ve ışık | Web sitesi | Claude | [ORİJİNAL · CO-STAR DIŞI] |
-| 27 | Galeri: mozaik düzen | Web sitesi | Antigravity | [YENİDEN YAZILDI] |
-| 28 | İletişim: "Bizi Bulun" kartı ve tanıtım videosu | Web sitesi / Görsel üretim | Antigravity + Claude | [YENİDEN YAZILDI] |
-| 29 | Club üye kartı ve VIP ifadelerinin kaldırılması | Web sitesi | Antigravity + Claude | [YENİDEN YAZILDI] |
+| 27 | Galeri: mozaik düzen | Web sitesi | Antigravity | [ORİJİNAL] |
+| 28 | İletişim: "Bizi Bulun" kartı ve tanıtım videosu | Web sitesi / Görsel üretim | Antigravity + Claude | [ORİJİNAL] |
+| 29 | Club üye kartı ve VIP ifadelerinin kaldırılması | Web sitesi | Antigravity + Claude | [ORİJİNAL] |
 | 30 | Açılış animasyonu: kırılan kurabiye | Web sitesi | Claude | [YENİDEN YAZILDI] |
 | 30-R1 | Giriş ve kayıttan sonra aynı animasyon | Web sitesi | Claude | [ORİJİNAL · CO-STAR DIŞI] |
 | 31 | Oyunlar: tıklayınca büyüyen oyun kartları | Web sitesi | Claude | [YENİDEN YAZILDI] |
@@ -68,6 +68,7 @@ Kitapçığın dürüst ve izlenebilir olması için her istem şu etiketlerden 
 | 36 | Ana sayfa slaydı ve arka planda akan kurabiyeler | Web sitesi | Claude | [ORİJİNAL · CO-STAR DIŞI] |
 | 36-R1 | Ana sayfadaki oyun kartlarının düzeltilmesi | Web sitesi | Claude | [ORİJİNAL · CO-STAR DIŞI] |
 | 37 | Bardak siparişi: siteden CRM'e, CRM'den kullanıcının bildirimine | Web sitesi / Back-end / Veritabanı / CRM | Claude | [ORİJİNAL · CO-STAR DIŞI] |
+| 37-R1 | Sipariş ekranında bardak fiyatı | Web sitesi / Yapay zekâ uygulaması | Claude | [ORİJİNAL · CO-STAR DIŞI] |
 | 38 | Teslim öncesi denetim ve kapanış | Bütünlük / Belgeler | Claude | [ORİJİNAL · CO-STAR DIŞI] |
 | 39 | CRM Zekâ: yönetici yapay zekâsı, canlı salon, tahmin, gece modu | CRM / Yapay zekâ uygulaması / Veritabanı | Claude | [ORİJİNAL · CO-STAR DIŞI] |
 | 39-R1 | Yönetici asistanının canlıda çalışması ve geliş sırasına göre sıralama | CRM / Back-end | Claude | [ORİJİNAL · CO-STAR DIŞI] |
@@ -1751,33 +1752,62 @@ Projeyi değerlendirecek ders hocası ve repoyu ilk kez açan biri.
 
 Bu aşamada iki tür kayıt var:
 
-- **Antigravity istemleri (İstem 20, 22–29)** CO-STAR biçiminde kullanıldı, ancak birebir metinleri dosya olarak saklanmadı. Aşağıdaki metinler çalışma notlarına ve üretilen sonuca bakılarak yeniden yazıldı; bu yüzden **[YENİDEN YAZILDI]** etiketini taşıyor.
-- **Claude'a sohbetle verilen istekler (İstem 30 ve sonrası)** serbest dille yazıldı ya da sesli söylendi. Elimizde olanlar kelimesi kelimesine kaydedildi, hemen altına CO-STAR karşılığı eklendi. Bir sonucu düzelten istekler **R1, R2** ekiyle ayrı kaydedildi.
+- **Antigravity istemleri (İstem 20, 22–29)** CO-STAR biçiminde yazıldı. Asıl metinler Antigravity'nin sohbet kayıtlarından alındı ve kelimesi kelimesine verildi (**[ORİJİNAL]**). Kaynak: `docs/istem-arsivi-antigravity/06_gorsel_revizyon_istemleri.md`.
+- **Claude'a sohbetle verilen istekler (İstem 30 ve sonrası)** serbest dille yazıldı ya da sesli söylendi. Elimizde olanlar kelimesi kelimesine kaydedildi, hemen altına CO-STAR karşılığı eklendi. Asıl metni kalmayanlar (İstem 21, 30–33) **[YENİDEN YAZILDI]** etiketini taşıyor. Bir sonucu düzelten istekler **R1, R2** ekiyle ayrı kaydedildi.
+
+Antigravity'ye ayrıca iki hazırlık istemi verildi: projeyi yeni hesaba tanıtan aktarım brifi (21.12.2026) ve proje kurallarını okuyup özetleme istemi (24.12.2026). Bunlar sitede değişiklik yapmadığı için numaralandırılmadı; tam metinleri aynı arşiv dosyasının 01 ve 02 numaralı kayıtlarındadır.
 
 İstem 30–33, İstem 25–29 ile aynı gün dönüşümlü çalışıldı; tam sıra tarih ve saatlerden izlenebilir.
 
 ---
 
 ## İSTEM 20 · Üst menüye Mağaza, Club'ın üst menüye taşınması
-Parça: Web sitesi   Araç: Google Antigravity (Gemini)   Tarih: 25.12.2026   Etiket: [YENİDEN YAZILDI]
+Parça: Web sitesi   Araç: Google Antigravity (Gemini)   Tarih: 25.12.2026 01:20   Etiket: [ORİJİNAL]
 
-**C — Context (Bağlam):**
-Site 11 ayrı sayfadan oluşuyor ve canlıda çalışıyor. Mağaza sayfası üst menüde yok; Play ProBiz Club bağlantısı yalnızca alt bilgide duruyor ve fark edilmiyor.
+### Kullanılan istem (kelimesi kelimesine)
 
-**O — Objective (Amaç):**
-Üst menüye Mağaza bağlantısını ekle. Club bağlantısını alt bilgiden alıp üst menüye "Üye Ol" düğmesi olarak taşı. Menü 1440, 1280 ve 1200 px'te tek satırda kalsın.
+````text
+C — Bağlam: Play ProBiz web sitesinin (website/ klasörü, 11 ayrı HTML sayfası) üst
+menüsü (header.navbar içindeki ul#navLinks) ve alt bilgisindeki "Deneyim" sütunu
+yeniden düzenlenecek. Üst menü her sayfada ayrı ayrı yazılmış: değişiklik 11
+sayfanın HAPSİNE aynı şekilde uygulanmalı (index, oyunlar, menu, kural-kurabiyesi,
+bardak-studyosu, galeri, hakkimizda, iletisim, rezervasyon, magaza, club).
 
-**S — Style (Biçim):**
-Mevcut HTML/CSS yapısı ve `css/tokens.css` değişkenleri; yeni kütüphane yok. `AGENTS.md` kuralları geçerli: `api/`, `database/`, `ai-app/` ve form kodlarına dokunulmaz, `id` ve `data-*` değerleri değişmez, hareket azaltma tercihi desteklenir.
+O — Amaç:
+1) Üst menüye "🛍️ Mağaza" bağlantısını ekle: "🥤 AI Bardak" ile "📸 Galeri"
+   arasına, diğerleriyle aynı yapıda:
+   <li><a class="nav-link" href="magaza.html" data-nav="magaza">🛍️ Mağaza</a></li>
+   magaza.html sayfasında bu bağlantıya aria-current="page" ekle (diğer sayfalarda
+   kendi bağlantılarında olduğu gibi).
+2) Alt bilgideki "Deneyim" sütunundan "🛍️ Mağaza" satırını kaldır.
+3) Alt bilgideki <button id="footerClubBtn"> düğmesini oradan KALDIR ve üst menüye,
+   "📅 Masa Ayırt" düğmesinin hemen soluna, ayrı bir <li class="nav-cta-item">
+   içinde ikincil (outline / btn-ghost görünümlü) bir düğme olarak taşı.
+   ÖNEMLİ: Düğmenin id="footerClubBtn" değeri AYNEN kalsın (JavaScript bu id ile
+   giriş/üye ol penceresini açıyor). Görünen yazısı "👑 Üye Ol" olsun.
+   Her sayfada bu id'den yalnızca BİR tane olsun.
+4) website/js/app.js içinde YALNIZCA şu satırdaki metni değiştir:
+   footerBtn.textContent = "👑 Play ProBiz Club";
+   yerine: footerBtn.textContent = "👑 Üye Ol";
+   app.js'te başka hiçbir satıra dokunma.
 
-**T — Tone (Üslup):**
-Kıdemli bir arayüz tasarımcısı gibi; sade, tutarlı ve abartısız. Türkçe metinlerde samimi ama düzgün bir dil.
+S — Biçim: AGENTS.md kurallarına uy. Yeni stil gerekiyorsa website/css/style.css'e
+ekle, renkleri tokens.css değişkenlerinden kullan. "Masa Ayırt" ana (dolu mor) düğme
+olarak kalsın; "Üye Ol" ondan daha sade (çerçeveli) görünsün. Üst menü 1280 px ve
+1440 px genişlikte tek satıra sığmalı, taşmamalı ya da alt satıra kaymamalı; gerekirse
+menü bağlantılarının yatay boşluklarını biraz azalt. Mobil menüde (hamburger, dar
+ekran) "Mağaza" diğer bağlantılarla birlikte, "Üye Ol" ise "Masa Ayırt"ın üstünde tam
+genişlikte görünsün. Klavyeyle gezinme ve odak görünümü korunsun.
 
-**A — Audience (Kitle):**
-Siteyi telefonundan ya da bilgisayarından açan, Bandırma'daki üniversite öğrencileri.
+T — Üslup: Deneyimli bir arayüz tasarımcısı gibi; mevcut mor marka kimliğini koru.
 
-**R — Response (Çıktı):**
-11 HTML dosyası, `css/style.css` (`.nav-club-btn`) ve `js/app.js` içinde tek satırlık düğme metni.
+A — Kitle: Siteyi telefondan ve bilgisayardan kullanan üniversite öğrencileri.
+
+R — Çıktı: Değiştirdiğin dosyaların listesi ve her değişikliğin bir cümlelik
+açıklaması. Ayrıca şunu doğrula ve bana yaz: 11 sayfanın her birinde üst menüde
+"Mağaza" var mı, her sayfada id="footerClubBtn" tam olarak 1 kez mi geçiyor, alt
+bilgide Mağaza ve Club satırları kaldırıldı mı?
+````
 
 **Kabul kriterleri:**
 - Mağaza bağlantısı `magaza.html`'de `aria-current` ile işaretli.
@@ -1822,25 +1852,64 @@ Site ziyaretçileri, CRM kullanan ekip ve asistana soru soran müşteriler.
 ---
 
 ## İSTEM 22 · Üst menünün sadeleştirilmesi, profil düğmesi ve Entrika görseli
-Parça: Web sitesi / Görsel üretim   Araç: Google Antigravity (Gemini) + Claude   Tarih: 25.12.2026   Etiket: [YENİDEN YAZILDI]
+Parça: Web sitesi / Görsel üretim   Araç: Google Antigravity (Gemini) + Claude   Tarih: 25.12.2026 02:30   Etiket: [ORİJİNAL]
 
-**C — Context (Bağlam):**
-Menüye eklenen bağlantılarla üst menü kalabalıklaştı. Entrika için geçici bir görsel kullanılıyor.
+### Kullanılan istem (kelimesi kelimesine)
 
-**O — Objective (Amaç):**
-Kural Kurabiyesi, Hakkımızda ve İletişim bağlantılarını üst menüden kaldır (alt bilgide kalsın). Club düğmesini en sağa al, profil ikonu ekle: giriş yapılmamışsa "Giriş Yap / Kaydol", yapılmışsa "Profilim" yazsın. Entrika için yazısız, logosuz, özgün bir oyun masası görseli üret.
+````text
+C — Bağlam: Play ProBiz web sitesi (website/ klasörü, 11 ayrı HTML sayfası). Önce
+AGENTS.md dosyasını tekrar oku ve kurallarına uy. Üst menü (header.navbar içindeki
+ul#navLinks) her sayfada ayrı ayrı yazılmış: değişiklik 11 sayfanın HEPSİNE aynı
+şekilde uygulanmalı (index, oyunlar, menu, kural-kurabiyesi, bardak-studyosu, galeri,
+hakkimizda, iletisim, rezervasyon, magaza, club).
 
-**S — Style (Biçim):**
-Mevcut HTML/CSS yapısı ve `css/tokens.css` değişkenleri; yeni kütüphane yok. `AGENTS.md` kuralları geçerli: `api/`, `database/`, `ai-app/` ve form kodlarına dokunulmaz, `id` ve `data-*` değerleri değişmez, hareket azaltma tercihi desteklenir.
+O — Amaç:
+1) Üst menüden şu üç bağlantıyı kaldır: "🍪 Kural Kurabiyesi", "💜 Hakkımızda",
+   "✉️ İletişim". Alt bilgideki (footer) bağlantılarına DOKUNMA; orada kalmaya devam
+   etsinler. hakkimizda.html, iletisim.html ve kural-kurabiyesi.html sayfalarında üst
+   menüde artık seçili (aria-current) bağlantı olmayacak; bu normal.
+2) id="footerClubBtn" olan düğmenin bulunduğu <li class="nav-cta-item"> öğesini
+   "📅 Masa Ayırt" öğesinin SAĞINA taşı (menünün en sağı). Düğmenin id'si AYNEN kalsın.
+   Düğmenin içeriğini şöyle yap: başta küçük, profesyonel bir kullanıcı/profil ikonu
+   (satır içi SVG, aria-hidden="true", currentColor ile renklenen) ve yanında
+   <span class="nav-club-label">Giriş Yap / Kaydol</span>. Düğmeye
+   aria-label="Play ProBiz Club: giriş yap veya kaydol" ekle. (Yazıyı JavaScript
+   güncelleyecek; app.js'e DOKUNMA.)
+3) Entrika kutu oyunu için yeni bir görsel üret ve şu iki dosyanın yerine kaydet:
+   website/assets/game_entrika.webp (1344x756) ve website/assets/game_entrika-sm.webp
+   (640x360). Entrika, 5–10 kişilik kalabalık masalarda oynanan bir parti oyunudur
+   (gizem, ittifak ve şüphe teması). Görsel, website/assets/ içindeki diğer oyun
+   görselleriyle (ör. game_monopoly.webp, game_catan.webp) aynı tarz, ışık ve kalitede
+   olsun: kafe masasında kutu oyunu sahnesi, mor neon atmosfer. Görselde gerçek bir
+   markanın logosu, telifli karakter ya da okunaklı yazı/metin OLMASIN.
 
-**T — Tone (Üslup):**
-Kıdemli bir arayüz tasarımcısı gibi; sade, tutarlı ve abartısız. Türkçe metinlerde samimi ama düzgün bir dil.
+S — Biçim: Gerekirse yalnızca website/css/style.css'e stil ekle; renkleri tokens.css
+değişkenlerinden kullan. Club düğmesi çerçeveli (ikincil) görünümünü korusun, ikon
+metinle hizalı olsun. Menü 1280 px ve 1440 px'te tek satıra sığsın; mobil (hamburger)
+menüde Club düğmesi Masa Ayırt'ın ALTINDA tam genişlikte görünsün. Klavye odağı
+görünür kalsın.
 
-**A — Audience (Kitle):**
-Siteyi telefonundan ya da bilgisayarından açan, Bandırma'daki üniversite öğrencileri.
+T — Üslup: Deneyimli bir arayüz tasarımcısı gibi; mevcut mor marka kimliğini koru.
 
-**R — Response (Çıktı):**
-11 HTML, `css/style.css`, `assets/game_entrika(-sm).webp`; Claude tarafında `js/app.js` ve `api/_lib/email.js` (gönderen adında müşterinin adı).
+A — Kitle: Siteyi telefondan ve bilgisayardan kullanan üniversite öğrencileri.
+
+R — Çıktı: Değiştirdiğin dosyaların listesi ve her değişikliğin bir cümlelik
+açıklaması. Ayrıca doğrula ve yaz: 11 sayfada üst menüde Kural Kurabiyesi,
+Hakkımızda ve İletişim kaldı mı; footerClubBtn her sayfada 1 kez ve Masa Ayırt'ın
+sağında mı; footer bağlantıları yerinde mi; iki görsel dosyası kaydedildi mi?
+````
+
+**Claude tarafında yapılan ek iş:** Claude tarafında düğmenin duruma göre "Giriş Yap / Kaydol" ya da "Profilim" yazması (`js/app.js`) ve ekibe giden e-postada gönderen adında müşterinin adı (`api/_lib/email.js`) eklendi.
+
+### Görsel üretim istemleri (kelimesi kelimesine)
+
+Bu istemleri, yukarıdaki istek üzerine Antigravity yazdı ve kendi görsel aracına (Nano Banana) gönderdi.
+
+**Entrika kutu oyunu görseli** · 25.12.2026 02:31
+
+````text
+Photorealistic high-end editorial tabletop board-game photography of a mysterious social-deduction party board game set up for a large group on a rich dark rustic wooden cafe table. Angled three-quarter perspective with shallow depth of field and crisp focus on the central game components. In the center rests a dark circular parchment-style council game board adorned with ornate gold geometric filigree rings and abstract compass-like markings, completely free of any text, letters, or numbers. Arranged around the circular board are 8 carved wooden player pawns in muted jewel and earth tones, antique brass circular voting tokens embossed with tiny key and mask symbols, and glowing translucent purple amethyst and warm amber crystal markers catching the light. To the side and around the table edge lie fanned matte deep-purple and gold mystery role cards (mostly face-down showing intricate gold-foil geometric patterns, stylized Venetian masquerade masks, daggers, keys, and compass emblems, with zero letters or text), alongside several dark burgundy and charcoal wax-sealed secret envelopes stamped with blank geometric seals. Lighting combines a warm golden overhead tabletop spotlight illuminating the rich wood grain, brass, and matte card textures with moody purple and violet neon ambient rim lighting from the cozy modern board game and dessert cafe interior behind. The softly blurred bokeh background features warm wood paneling, glowing violet neon accent strips, and distant silhouettes of cafe glassware and warm lamps. Shot on a 50mm f/1.8 lens, rich contrast, tactile micro-details, cinematic atmosphere. Strictly no text, no letters, no words, no numbers, no logos, and no watermarks anywhere on the board, cards, tokens, or background.
+````
 
 **Kabul kriterleri:**
 - Menü 1200 px'te tek satır.
@@ -1851,25 +1920,56 @@ Siteyi telefonundan ya da bilgisayarından açan, Bandırma'daki üniversite ö�
 ---
 
 ## İSTEM 23 · Alt sayfa başlık alanlarının yenilenmesi
-Parça: Web sitesi   Araç: Google Antigravity (Gemini)   Tarih: 25.12.2026   Etiket: [YENİDEN YAZILDI]
+Parça: Web sitesi   Araç: Google Antigravity (Gemini)   Tarih: 25.12.2026 02:45   Etiket: [ORİJİNAL]
 
-**C — Context (Bağlam):**
-Alt sayfaların başlık alanları birbirinden farklı görünüyor ve uzun açıklama paragrafları taşıyor.
+### Kullanılan istem (kelimesi kelimesine)
 
-**O — Objective (Amaç):**
-10 alt sayfanın başlığını ortak bir kalıba getir: ikon, küçük üst yazı, tek `h1`, sayfaya özel ışık rengi. Açıklama paragraflarını kaldır.
+````text
+C — Bağlam: Play ProBiz web sitesi (website/ klasörü). Önce AGENTS.md'yi tekrar oku ve
+kurallarına uy. Ana sayfa (index.html) DIŞINDAKİ 10 sayfanın en üstünde aynı yapıda bir
+başlık alanı var: <div class="page-hero-banner"> içinde bir <h1> ve altında açıklama
+paragrafı (<p>). Sayfalar: oyunlar, menu, kural-kurabiyesi, bardak-studyosu, galeri,
+hakkimizda, iletisim, rezervasyon, magaza, club. Ana sayfaya bu adımda DOKUNMA.
 
-**S — Style (Biçim):**
-Mevcut HTML/CSS yapısı ve `css/tokens.css` değişkenleri; yeni kütüphane yok. `AGENTS.md` kuralları geçerli: `api/`, `database/`, `ai-app/` ve form kodlarına dokunulmaz, `id` ve `data-*` değerleri değişmez, hareket azaltma tercihi desteklenir.
+O — Amaç: Bu başlık alanlarını daha gösterişli ve daha az yazılı hâle getir.
+1) Her başlık alanındaki açıklama paragrafını (<p>) kaldır.
+2) Başlık metinlerinden emojiyi çıkar; emojiyi başlığın yanında büyük, dekoratif bir
+   ikon olarak kullan (aria-hidden="true" olan ayrı bir öğe). Başlık metinleri tam olarak
+   şöyle olsun:
+   oyunlar → "Kutu Oyunu Kütüphanemiz" · menu → "Tatlı & İçecek Menüsü" ·
+   kural-kurabiyesi → "Kural Kurabiyesi" · bardak-studyosu → "AI Karton Bardak Stüdyosu" ·
+   galeri → "Galeri" · hakkimizda → "Biz Kimiz" · iletisim → "İletişim" ·
+   rezervasyon → "Rezervasyon & Etkinlikler" · magaza → "Play ProBiz Mağaza" ·
+   club → "Play ProBiz Club"  ("VIP" kelimesi artık yok)
+3) İstersen başlığın üstüne 2–4 kelimelik küçük bir etiket (eyebrow) ekleyebilirsin
+   (ör. kural-kurabiyesi için "Yapay zekâ asistanı", rezervasyon için "Masa ücreti yok").
+   Bunun dışında başlık alanına yeni cümle ya da paragraf ekleme.
+4) Daha gösterişli görünüm: daha büyük ve güçlü tipografi, sayfaya özgü hafif bir renk
+   vurgusu (her sayfaya bir modifier sınıfı ekleyerek, ör. page-hero-banner hero--menu),
+   arka planda yavaş hareket eden, kontrollü dekoratif ışık/şekil animasyonu. Başlık
+   alanı mevcut hâlinden daha kısa (daha az dikey yer kaplayan) olmalı.
+5) KORU: oyunlar.html'deki id="gamesToWheelBtn" düğmesi ile club.html'deki
+   id="clubOpenInboxBtn" ve id="clubLogoutBtn" düğmeleri başlık alanında aynen kalsın
+   ve çalışsın. magaza.html ve bardak-studyosu.html'deki "✨ Yalnızca kafemize özel."
+   (cafe-exclusive-pill) rozeti kalabilir. Başlık alanındaki satır içi style=""
+   özniteliklerini gerekirse style.css'e taşı.
 
-**T — Tone (Üslup):**
-Kıdemli bir arayüz tasarımcısı gibi; sade, tutarlı ve abartısız. Türkçe metinlerde samimi ama düzgün bir dil.
+S — Biçim: Yalnızca bu 10 HTML dosyası ve website/css/style.css değişebilir. Renkleri
+tokens.css değişkenlerinden kullan. Her sayfada tek <h1> kalsın. Animasyonlar
+prefers-reduced-motion: reduce ayarında tamamen dursun. 390 px telefon genişliğinde
+başlıklar taşmasın, ikon ve düğmeler düzgün sığsın. Ortak .page-hero-banner stili
+dışında başka sayfa bölümlerinin stiline dokunma.
 
-**A — Audience (Kitle):**
-Siteyi telefonundan ya da bilgisayarından açan, Bandırma'daki üniversite öğrencileri.
+T — Üslup: Deneyimli bir arayüz tasarımcısı gibi; mevcut mor marka kimliğini koru,
+abartılı değil, şık ve modern.
 
-**R — Response (Çıktı):**
-10 HTML dosyası ve `css/style.css`.
+A — Kitle: Siteyi telefondan ve bilgisayardan kullanan üniversite öğrencileri.
+
+R — Çıktı: Değiştirdiğin dosyaların listesi ve her değişikliğin bir cümlelik
+açıklaması. Ayrıca doğrula ve yaz: 10 sayfada açıklama paragrafı kaldırıldı mı, başlık
+metinleri yukarıdaki listeyle birebir aynı mı, her sayfada tek <h1> mi var, korunması
+gereken üç düğmenin id'leri yerinde mi?
+````
 
 **Kabul kriterleri:**
 - Her sayfada tek `h1` var.
@@ -1881,25 +1981,58 @@ Siteyi telefonundan ya da bilgisayarından açan, Bandırma'daki üniversite ö�
 ---
 
 ## İSTEM 24 · Ana sayfa giriş bölümü (hero)
-Parça: Web sitesi   Araç: Google Antigravity (Gemini)   Tarih: 25.12.2026   Etiket: [YENİDEN YAZILDI]
+Parça: Web sitesi   Araç: Google Antigravity (Gemini)   Tarih: 25.12.2026 03:02   Etiket: [ORİJİNAL]
 
-**C — Context (Bağlam):**
-Ana sayfanın girişinde birincil düğmeler küçük ekranlarda kaydırmadan görünmüyor.
+### Kullanılan istem (kelimesi kelimesine)
 
-**O — Objective (Amaç):**
-Hero'yu yenile: kısa başlık, birincil düğme "Masa Ayırt", ikincil "Oyunları Keşfet", bir de Şans Çarkı düğmesi. Düğmeler 1280×720'de kaydırmadan görünsün; telefonda metin ve düğmeler görselden önce gelsin. Yazı ile arka plan arasında yeterli kontrast olsun.
+````text
+C — Bağlam: Play ProBiz web sitesi. Önce AGENTS.md'yi tekrar oku ve kurallarına uy.
+website/index.html dosyasındaki ana sayfa giriş bölümü (<div class="hero-card"> ve
+hemen üstündeki <div class="hero-ticker-bar">) çok yazılı ve sade duruyor. Alt
+sayfaların başlık alanlarını bir önceki adımda yeniledik (.page-hero-banner, hero--*
+sınıfları); ana sayfa da aynı modern çizgiye ama daha güçlü bir sahneye kavuşmalı.
 
-**S — Style (Biçim):**
-Mevcut HTML/CSS yapısı ve `css/tokens.css` değişkenleri; yeni kütüphane yok. `AGENTS.md` kuralları geçerli: `api/`, `database/`, `ai-app/` ve form kodlarına dokunulmaz, `id` ve `data-*` değerleri değişmez, hareket azaltma tercihi desteklenir.
+O — Amaç: Giriş bölümünü daha az yazılı ve çok daha çarpıcı yap.
+1) Metinler tam olarak şöyle olsun:
+   - Üst etiket (hero-kicker): "Bandırma · Kutu oyunu & tatlı kafe" (emoji yok)
+   - Başlık (h1, class="hero-title"): Zarlar hazır, <span>masa ücreti yok.</span>
+   - Açıklama (hero-desc): tek cümle → "Kutu oyunları, oyun temalı tatlılar ve
+     kuralları anlatan yapay zekâ asistanı — hepsi tek masada."
+   Bunlar dışında giriş bölümüne yeni cümle ya da paragraf ekleme.
+2) Görsel daha baskın olsun: assets/hero.webp görseli (mevcut <picture> öğesi, src,
+   srcset, width, height, fetchpriority ve alt değerleri aynen kalarak) bölümün daha
+   büyük bir kısmını kaplasın; metin okunur kalsın (gerekirse görselin üstüne/yanına
+   mor bir degrade geçiş). Başlık tipografisi daha büyük ve güçlü olsun.
+3) Hafif, kontrollü hareket: mevcut zar ve oyun kolu çizimleri (hero-doodle) yavaşça
+   süzülebilir, "Masa Ücreti: 0 ₺" rozeti (hero-floating-badge) hafifçe öne çıkabilir.
+   Rozetteki satır içi style="" özniteliğini style.css'e taşı.
+4) Masaüstünde giriş bölümü tek ekrana sığsın (1440×900'de düğmeler kaydırmadan
+   görünsün); telefonda (390 px) başlık, açıklama ve üç düğme görselden önce gelsin
+   ve rahatça okunsun.
+5) KORU (aynen kalmalı ve çalışmalı): id="heroTickerBox" ve id="heroTickerText"
+   (kayan mesaj şeridi; site kodu bu metni değiştiriyor), id="heroWheelJumpBtn"
+   düğmesi, iki bağlantının href ve data-nav değerleri (rezervasyon.html /
+   data-nav="reservation", oyunlar.html / data-nav="games"), üç düğmenin yazıları.
 
-**T — Tone (Üslup):**
-Kıdemli bir arayüz tasarımcısı gibi; sade, tutarlı ve abartısız. Türkçe metinlerde samimi ama düzgün bir dil.
+S — Biçim: Yalnızca website/index.html ve website/css/style.css değişebilir.
+index.html'de yalnızca hero-ticker-bar ve hero-card bölümlerine dokun; altındaki
+"highlights-grid" ve diğer bölümlere dokunma. style.css'te yalnızca .hero-* ile
+başlayan kurallar ve yeni eklediğin kurallar değişsin; .page-hero-banner stillerine
+dokunma. Renkleri tokens.css değişkenlerinden kullan. Sayfada tek <h1> kalsın.
+Animasyonlar prefers-reduced-motion: reduce ayarında tamamen dursun. Yeni görsel
+üretme, yeni JavaScript dosyası ekleme.
 
-**A — Audience (Kitle):**
-Siteyi telefonundan ya da bilgisayarından açan, Bandırma'daki üniversite öğrencileri.
+T — Üslup: Deneyimli bir arayüz tasarımcısı gibi; mor marka kimliğini koru, şık,
+modern, abartısız.
 
-**R — Response (Çıktı):**
-`index.html` ve `css/style.css` (`.hero-*` kuralları).
+A — Kitle: Siteyi telefondan ve bilgisayardan açan üniversite öğrencileri; ilk
+saniyede "burası ne, ne yapabilirim" sorusunun cevabını görmeliler.
+
+R — Çıktı: Değiştirdiğin dosyaların listesi ve her değişikliğin bir cümlelik
+açıklaması. Ayrıca doğrula ve yaz: metinler yukarıdakiyle birebir aynı mı, sayfada
+tek <h1> mi var, korunması gereken id'ler ve href/data-nav değerleri yerinde mi,
+<picture> öğesinin özellikleri değişmeden kaldı mı?
+````
 
 **Kabul kriterleri:**
 - Tek `h1`; düğmeler doğru sayfaya gidiyor.
@@ -1910,25 +2043,155 @@ Siteyi telefonundan ya da bilgisayarından açan, Bandırma'daki üniversite ö�
 ---
 
 ## İSTEM 25 · Menü sayfası: yazılar, tatlı ve içecek görselleri, içecek paneli
-Parça: Web sitesi / Görsel üretim   Araç: Google Antigravity (Gemini) + Claude   Tarih: 25.12.2026   Etiket: [YENİDEN YAZILDI]
+Parça: Web sitesi / Görsel üretim   Araç: Google Antigravity (Gemini) + Claude   Tarih: 25.12.2026 18:22   Etiket: [ORİJİNAL]
 
-**C — Context (Bağlam):**
-Menüde bazı tatlıların görseli düşük kaliteli, içeceklerin görseli hiç yok. Üstteki şerit ve açıklama sayfayı kalabalıklaştırıyor.
+### Kullanılan istem (kelimesi kelimesine)
 
-**O — Objective (Amaç):**
-Şeridi ve "Barista İmzalı Lezzetler" açıklamasını kaldır. 4 tatlı ve 10 içecek için aynı ışıkta, yazısız ve logosuz görseller üret. İçeceğe tıklayınca büyük görselini, fiyatını ve oyun eşleşmesini gösteren bir panel açılsın.
+````text
+C — Bağlam: Play ProBiz web sitesi. Önce AGENTS.md'yi tekrar oku ve kurallarına uy.
+website/menu.html sayfasında iki gereksiz yazı var ve menüde bazı görseller eksik ya da
+kalitesiz. Menü verisi (website/js/app.js) ve görsellerin siteye bağlanması Tugay'ın
+teknik tarafında yapılacak; sen app.js'e DOKUNMA.
 
-**S — Style (Biçim):**
-Görseller 1152×864 WebP, 540 px küçük sürümleriyle. Panel masaüstünde sağdan, telefonda alttan açılsın; Esc ile kapansın, odak yönetimi doğru olsun.
+O — Amaç:
+A) website/menu.html'de iki değişiklik:
+   1) <div class="no-table-fee-banner"> bloğunu ("Masa ücreti almıyoruz...") tamamen kaldır.
+   2) İçecek bölümündeki <div class="drinks-visual-caption"> bloğunu ("Barista İmzalı
+      Lezzetler" başlığı ve altındaki paragraf) tamamen kaldır. Üstündeki <img> kalsın;
+      yalnızca alt metnini "Play ProBiz içecek barı" yap.
+   Başka hiçbir yere dokunma (id'ler, sekmeler, listeler aynen kalsın).
 
-**T — Tone (Üslup):**
-İştah açıcı ama gerçekçi bir yemek fotoğrafçısı dili.
+B) 14 yeni görsel üret ve website/assets/ klasörüne tam bu adlarla .webp olarak kaydet.
+   Hepsi yatay 4:3 oranında, en az 1152×864 piksel olsun (küçük boyutları ben çıkaracağım).
+   Ortak stil: Bandırma'daki samimi bir kutu oyunu kafesi; koyu ahşap masa, hafif mor
+   neon ışık ve sıcak kafe ışığı karışımı, sığ alan derinliği, gerçekçi yemek fotoğrafı.
+   Görsellerde HİÇBİR yazı, harf, logo, marka ya da filigran olmasın; gerçek bir
+   kişinin yüzü olmasın; tanınan bir oyun/film karakteri birebir kopyalanmasın.
 
-**A — Audience (Kitle):**
-Siteyi telefonundan ya da bilgisayarından açan, Bandırma'daki üniversite öğrencileri.
+   Tatlılar (mevcut 4 dosyanın ÜZERİNE yaz):
+   - c_space.webp → "Lost in Space Tart": yaban mersini ve böğürtlenli, galaksi
+     desenli parlak aynalı çıtır tart.
+   - c_chess.webp → "Chess Cake": kesitinde kakao ve vanilya karelerinden dama deseni
+     görünen dilim pasta, yanında küçük bir satranç taşı.
+   - c_amongus.webp → "Among Us Cake": kırmızı kadife pasta, üstünde beyaz çikolatadan
+     küçük, özgün, sevimli bir astronot figürü (bilinen bir karakterin kopyası değil).
+   - c_aglayan.webp → "Ağlayan Pasta": üstünden çikolata sosu "gözyaşı" gibi süzülen,
+     tatlı ve komik görünümlü küçük pasta; yanında devrilmiş bir oyun piyonu.
 
-**R — Response (Çıktı):**
-`menu.html`, `css/style.css`, `js/app.js`, `assets/drink_*.webp` ve 4 tatlı görseli.
+   İçecekler (yeni dosyalar):
+   - drink_hd_cay.webp → ince belli bardakta demli Türk çayı, tabağıyla
+   - drink_hd_turk.webp → fincanda köpüklü Türk kahvesi, yanında lokum ve su
+   - drink_hd_filtre.webp → seramik kupada filtre kahve
+   - drink_hd_latte.webp → latte art'lı fincanda latte
+   - drink_hd_sicakcik.webp → krem şantili sıcak çikolata, kupada
+   - drink_cd_icelatte.webp → uzun bardakta buzlu, katmanlı ice latte
+   - drink_cd_americano.webp → buzlu bardakta ice americano
+   - drink_cd_berry.webp → mor-pembe orman meyveli milkshake, üstünde krema
+   - drink_cd_kutu.webp → markasız, düz renkli birkaç teneke kutu içecek ve meyve suyu
+   - drink_cd_su.webp → markasız, etiketsiz 500 ml cam ya da pet şişe su ve bardak
+
+S — Biçim: Yalnızca website/menu.html ve website/assets/ içindeki bu 14 dosya değişebilir
+ya da eklenebilir. app.js, style.css ve diğer sayfalara dokunma. Görsel oluşturamadığın
+bir dosya olursa onu atla ve hangisi olduğunu yaz.
+
+T — Üslup: Profesyonel bir yemek fotoğrafçısı ve arayüz tasarımcısı gibi; menüdeki
+diğer tatlı görselleriyle uyumlu, iştah açıcı.
+
+A — Kitle: Siteyi telefondan ve bilgisayardan açan üniversite öğrencileri.
+
+R — Çıktı: Değiştirdiğin/eklediğin dosyaların listesi. menu.html'den hangi iki bloğun
+kaldırıldığını doğrula; üretilen görsellerin adlarını ve piksel boyutlarını yaz.
+````
+
+**Claude tarafında yapılan ek iş:** İçeceğe tıklayınca açılan panel (büyük görsel, fiyat, oyun eşleşmesi) Claude ile `js/app.js` ve `css/style.css` içinde yapıldı. Sıcak Çikolata ve Orman Meyveli Milkshake görselleri kota dolduğu için bu oturumda üretilemedi; aşağıdaki iki istem o denemelere aittir. Yayındaki iki görsel başka bir hesapta üretildi ve o istemlerin metni kayıtlı değil.
+
+### Görsel üretim istemleri (kelimesi kelimesine)
+
+Bu istemleri, yukarıdaki istek üzerine Antigravity yazdı ve kendi görsel aracına (Nano Banana) gönderdi.
+
+**Lost in Space Tart görseli** · 25.12.2026 18:24
+
+````text
+Ultra-realistic gourmet food photography of a crisp golden-brown pastry tart ("Lost in Space" galaxy tart) served on a matte black slate plate resting on a dark rustic wooden café table. The tart has a fluted golden-brown shortcrust pastry shell filled with a deep midnight-indigo and violet-purple glossy galaxy mirror glaze speckled with delicate edible silver and gold stardust swirls, topped generously on one side with fresh plump glistening blueberries and blackberries. Shot at a flattering 45-degree three-quarter angle with shallow depth of field. Cozy board game café ambiance in the softly blurred background featuring warm amber Edison-bulb and candlelight bokeh mixed with a subtle purple neon ambient light glow reflecting softly off the glossy glaze and dark wood grain. Crisp food textures, appetizing lighting, DSLR 85mm f/2.0 photography style. Strictly no text, no letters, no words, no signs, no logos, no watermarks, no people or faces.
+````
+
+**Chess Cake görseli** · 25.12.2026 18:24
+
+````text
+Ultra-realistic gourmet food photography of a neat slice of layered checkerboard cake ("Chess Cake") served on a matte black slate plate resting on a dark rustic wooden café table. The clean cross-section of the cake slice clearly displays an exact alternating checkerboard pattern of rich dark cocoa chocolate sponge squares and creamy vanilla sponge squares separated by thin dark chocolate ganache, glazed on top with glossy dark chocolate mirror icing. Right beside the cake slice on the black slate plate stands a small classic carved dark wooden knight chess piece. Shot at a 45-degree three-quarter angle with shallow depth of field. Cozy board game café ambiance in the softly blurred background featuring warm amber Edison-bulb and candlelight bokeh mixed with a subtle purple neon ambient light glow catching the edges of the glossy chocolate and wood grain. Appetizing crumb texture, DSLR 85mm f/2.0 food photography. Strictly no text, no letters, no words, no signs, no logos, no watermarks, no people or faces.
+````
+
+**Among Us Cake görseli** · 25.12.2026 18:24
+
+````text
+Ultra-realistic gourmet food photography of a rich crimson red velvet layered cake slice (or small gourmet mini round cake cut open to show vivid crimson red velvet sponge crumb layered with smooth white cream cheese frosting) served on a matte black slate plate resting on a dark rustic wooden café table. Perched neatly on top of the white frosting is a small, cute, original pastry-chef sculpted white-chocolate miniature classic NASA-style astronaut figurine with a round white helmet, dark chocolate visor, tiny arms and legs, and pastry details (completely original culinary sculpture, not any copyrighted video game character). Shot at a 45-degree three-quarter angle with shallow depth of field. Cozy board game café ambiance in the softly blurred background featuring warm amber Edison-bulb and candlelight bokeh mixed with a subtle purple neon ambient light glow. Appetizing velvety crumb and creamy frosting texture, DSLR 85mm f/2.0 food photography. Strictly no text, no letters, no words, no signs, no logos, no watermarks, no people or faces.
+````
+
+**Ağlayan Pasta görseli** · 25.12.2026 18:25
+
+````text
+Ultra-realistic gourmet food photography of a small, sweet, playful Turkish crying chocolate cake (Aglayan Pasta) served on a matte black slate plate resting on a dark rustic wooden café table. It is a neat individual portion of moist dark cocoa sponge cake topped with a generous fluffy layer of whipped white cream, with rich glossy dark chocolate ganache sauce dripping heavily and humorously down the sides like thick teardrops onto the slate plate. Right beside the cake on the black slate plate lies a single knocked-over classic wooden board game pawn resting on its side. Shot at a 45-degree three-quarter angle with shallow depth of field. Cozy board game café ambiance in the softly blurred background featuring warm amber Edison-bulb and candlelight bokeh mixed with a subtle purple neon ambient light glow reflecting on the glossy chocolate drips. Appetizing moist cake and fluffy cream textures, DSLR 85mm f/2.0 food photography. Strictly no text, no letters, no words, no signs, no logos, no watermarks, no people or faces.
+````
+
+**Türk Çayı görseli** · 25.12.2026 18:24
+
+````text
+Ultra-realistic appetizing beverage photography of traditional freshly brewed deep ruby-red Turkish black tea in a classic tulip-shaped clear glass (ince belli çay bardağı) resting on a delicate clear glass saucer with a small polished metal teaspoon beside it, gentle wisps of warm steam rising from the hot tea. Placed on a dark rustic weathered wooden café table with rich wood grain. Cozy evening café atmosphere in the softly blurred background featuring subtle purple neon ambient light glow blended with warm amber Edison-bulb and candlelight bokeh. Shot at a slightly elevated 3/4 table angle with a professional DSLR, 85mm f/1.8 lens, shallow depth of field, sharp focus on the gleaming ruby-red tea glass, moody rich lighting. Strictly no text, no letters, no words, no logos, no brand names, no watermarks, no human faces.
+````
+
+**Türk Kahvesi görseli** · 25.12.2026 18:24
+
+````text
+Ultra-realistic appetizing beverage photography of authentic freshly brewed frothy Turkish coffee with thick velvety golden-brown foam in a traditional decorative ceramic demitasse cup and matching saucer on a small serving tray, served alongside a small clear glass of cold water and two powdered-sugar-dusted Turkish delight (lokum) cubes on a tiny dish. Placed on a dark rustic weathered wooden café table. Cozy evening café atmosphere in the softly blurred background with subtle purple neon ambient light glow mixed with warm amber Edison-bulb and candlelight bokeh. Shot at a slightly elevated 3/4 table angle with a professional DSLR, 85mm f/1.8 lens, shallow depth of field, crisp focus on the coffee foam and tray arrangement, moody rich lighting. Strictly no text, no letters, no words, no logos, no brand names, no watermarks, no human faces.
+````
+
+**Filtre Kahve görseli** · 25.12.2026 18:26
+
+````text
+Ultra-realistic appetizing beverage photography of freshly brewed rich dark black filter coffee in a plain unbranded handcrafted matte dark ceramic mug, with soft wisps of warm steam rising gently from the glossy dark coffee surface, a few roasted whole coffee beans scattered naturally nearby on a dark rustic weathered wooden café table. Cozy evening café atmosphere in the softly blurred background featuring subtle purple neon ambient light glow blended with warm amber Edison-bulb and candlelight bokeh. Shot at a slightly elevated 3/4 table angle with a professional DSLR, 85mm f/1.8 lens, shallow depth of field, sharp focus on the mug and rising steam, moody rich lighting. Strictly no text, no letters, no words, no logos, no brand names, no watermarks, no human faces.
+````
+
+**Latte görseli** · 25.12.2026 18:27
+
+````text
+Ultra-realistic appetizing beverage photography of a creamy café latte in a wide plain unbranded ceramic cup resting on a matching ceramic saucer, topped with crisp rosetta heart latte art poured in velvety microfoam on golden-brown espresso crema. Placed on a dark rustic weathered wooden café table. Cozy evening café atmosphere in the softly blurred background featuring subtle purple neon ambient light glow mixed with warm amber Edison-bulb and candlelight bokeh. Shot at a slightly elevated 3/4 table angle with a professional DSLR, 85mm f/1.8 lens, shallow depth of field, sharp focus on the velvety latte art, moody rich lighting. Strictly no text, no letters, no words, no logos, no brand names, no watermarks, no human faces.
+````
+
+**Sıcak Çikolata görseli — kota nedeniyle tamamlanamayan deneme** · 25.12.2026 18:27
+
+````text
+Ultra-realistic appetizing beverage photography of rich thick hot chocolate in a cozy plain unbranded ceramic mug, crowned with a generous tall swirl of fluffy whipped cream, delicate glossy dark chocolate sauce drizzle cascading over the cream, and a light dusting of fine cocoa powder. Placed on a dark rustic weathered wooden café table. Cozy evening café atmosphere in the softly blurred background featuring subtle purple neon ambient light glow mixed with warm amber Edison-bulb and candlelight bokeh. Shot at a slightly elevated 3/4 table angle with a professional DSLR, 85mm f/1.8 lens, shallow depth of field, sharp focus on the whipped cream swirl and chocolate drizzle, moody rich lighting. Strictly no text, no letters, no words, no logos, no brand names, no watermarks, no human faces.
+````
+
+**Ice Latte görseli** · 25.12.2026 18:24
+
+````text
+Ultra-realistic appetizing food photography of a tall clear unbranded glass of iced latte packed with crystal-clear ice cubes, showing distinct appetizing marbling layers where rich golden-brown espresso cascades and swirls into cold creamy white milk, cool condensation droplets covering the outside of the glass. Placed on a dark rustic wooden café table. Cozy board game café evening atmosphere with subtle purple neon ambient light glow mixed with warm amber Edison-bulb bokeh lights in the softly blurred background. Shallow depth of field, crisp focus on the glass and ice, rich textures, natural highlights and reflections. Strictly no text, no letters, no words, no logos, no brand names, no watermarks, and no human faces anywhere in the image.
+````
+
+**Ice Americano görseli** · 25.12.2026 18:24
+
+````text
+Ultra-realistic appetizing food photography of a tall clear unbranded glass of refreshing iced americano filled with crystal-clear ice cubes, dark rich espresso swirling down into chilled clear water with a thin layer of subtle golden-amber crema on top, fine cool condensation droplets on the outside of the glass. Placed on a dark rustic wooden café table. Cozy board game café evening atmosphere with subtle purple neon ambient light glow mixed with warm amber Edison-bulb bokeh lights in the softly blurred background. Shallow depth of field, crisp focus on the glass and condensation, dramatic appetizing lighting. Strictly no text, no letters, no words, no logos, no brand names, no watermarks, and no human faces anywhere in the image.
+````
+
+**Orman Meyveli Milkshake görseli — kapasite hatası nedeniyle tamamlanamayan deneme** · 25.12.2026 18:25
+
+````text
+Ultra-realistic gourmet beverage photography of a tall clear glass of vibrant purple-pink mixed forest berry milkshake resting directly on a dark rustic wooden café table (with a subtle dark slate coaster or wooden tabletop). The milkshake has a rich creamy berry color with subtle swirl textures inside the glass, crowned generously with a tall swirl of fluffy whipped cream, fresh plump blackberries, blueberries, and a bright red raspberry on top, finished with a delicate drizzle of berry syrup and a plain unbranded dark matte straw. Shot at a slightly elevated eye-level angle in horizontal 4:3 composition with shallow depth of field. Cozy board game café ambiance in the softly blurred background featuring warm amber Edison-bulb and candlelight bokeh mixed with a subtle purple neon ambient light glow reflecting on the glass and wood grain. Crisp frost/condensation and fresh berry textures, DSLR 85mm f/2.0 photography. Strictly no text, no letters, no words, no signs, no logos, no watermarks, no people or faces.
+````
+
+**Kutu İçecek ve Meyve Suyu görseli** · 25.12.2026 18:24
+
+````text
+Ultra-realistic commercial beverage photography, 4:3 horizontal composition, shallow depth of field. Three chilled, completely unbranded, plain solid-color aluminum beverage cans arranged neatly on a dark rustic wooden café table: one matte teal can, one matte coral-orange can, and one matte berry-purple can. Each aluminum can has a completely smooth, blank, solid-color surface with zero text, zero letters, zero numbers, zero logos, zero graphics, zero barcodes, and zero labels, covered in crisp cold condensation water droplets. Beside the three blank cans sits a clear glass tumbler filled with fresh golden fruit juice and crystal-clear ice cubes, glistening with cool condensation. In the softly blurred cozy board game café background, a subtle purple neon ambient light glow mixes with warm amber Edison-bulb and candlelight bokeh. Shot on a 50mm f/1.8 lens, rich moody contrast, appetizing realistic lighting. Strictly no text, no letters, no words, no numbers, no labels, no logos, no barcodes, no watermarks, and no human faces anywhere.
+````
+
+**Şişe Su görseli** · 25.12.2026 18:24
+
+````text
+Ultra-realistic commercial beverage photography, 4:3 horizontal composition, shallow depth of field. A completely unbranded, completely label-free 500 ml clear glass water bottle with a plain smooth unmarked cap, filled with pure crystal-clear cold water and covered in light cool condensation droplets, standing on a dark rustic wooden café table. Beside the bottle is a clear drinking glass tumbler filled with crisp pure cold water and subtle cool condensation droplets on the glass. In the softly blurred cozy board game café background, a subtle purple neon ambient light glow mixes with warm amber Edison-bulb and candlelight bokeh. Shot on a 50mm f/1.8 lens, crisp light refractions through the clear glass and pure water, moody cozy lighting. Strictly no labels, no embossed brand names, no text, no letters, no words, no numbers, no logos, no barcodes, no watermarks, and no human faces anywhere.
+````
 
 **Kabul kriterleri:**
 - 10 içeceğin hepsinde görsel var.
@@ -1939,25 +2202,74 @@ Siteyi telefonundan ya da bilgisayarından açan, Bandırma'daki üniversite ö�
 ---
 
 ## İSTEM 26 · ProBiz Atölye: isim, sade tasarım, emojilerin kaldırılması
-Parça: Web sitesi   Araç: Google Antigravity (Gemini) + Claude   Tarih: 25.12.2026   Etiket: [YENİDEN YAZILDI]
+Parça: Web sitesi   Araç: Google Antigravity (Gemini) + Claude   Tarih: 25.12.2026 19:04   Etiket: [ORİJİNAL]
 
-**C — Context (Bağlam):**
-"AI Karton Bardak Stüdyosu" adı uzun; sayfada çok sayıda emoji ve teknik etiket var.
+### Kullanılan istem (kelimesi kelimesine)
 
-**O — Objective (Amaç):**
-Sayfanın adını her yerde "ProBiz Atölye" yap. Oyun evreni seçimi kalsın, yalnızca emojiler kalksın; yerine ince çizgi ikonlar gelsin. Teknik durum etiketlerini kaldır, hazır fotoğrafları eşit küçük kartlar yap.
+````text
+C — Bağlam: Play ProBiz web sitesi. Önce AGENTS.md'yi tekrar oku ve kurallarına uy.
+"AI Bardak Stüdyosu" sayfasının (website/bardak-studyosu.html) adı artık "ProBiz Atölye".
+Sayfanın çalışan kodu (website/js/app.js) Tugay tarafından zaten güncellendi; app.js'e
+DOKUNMA. Kod öğeleri id'leriyle bulduğu için id'ler korunduğu sürece öğeleri sayfada
+taşıyabilirsin.
 
-**S — Style (Biçim):**
-Mevcut HTML/CSS yapısı ve `css/tokens.css` değişkenleri; yeni kütüphane yok. `AGENTS.md` kuralları geçerli: `api/`, `database/`, `ai-app/` ve form kodlarına dokunulmaz, `id` ve `data-*` değerleri değişmez, hareket azaltma tercihi desteklenir.
+O — Amaç:
+A) İsim değişikliği (yalnızca görünen metinler; href ve data-nav="mug-studio" aynen kalsın):
+   - 11 sayfanın üst menüsünde ve alt menüsünde "🥤 AI Bardak" → "🥤 ProBiz Atölye".
+     Üst menü 1280 px ve 1440 px genişlikte tek satırda kalmalı.
+   - bardak-studyosu.html: <title> "ProBiz Atölye — Play ProBiz"; başlıktaki <h1>
+     "ProBiz Atölye"; section'ın aria-label'ı "ProBiz Atölye".
+   - index.html'deki "AI Bardak Stüdyosu" başlıkları/bant metni, hakkimizda.html'deki
+     "AI Bardak Stüdyosu" ifadesi ve club.html'deki "AI Bardak" etiketi → "ProBiz Atölye";
+     club.html'deki "☕ AI Bardaklarım" sekmesi → "Atölye Tasarımlarım".
+B) bardak-studyosu.html sadeleştirme:
+   1) Sayfanın ana içeriğindeki bütün küçük emojileri kaldır (adım başlıkları, evren
+      kartlarındaki universe-icon'lar, yükleme kutusundaki 📸, kaydırıcı etiketleri,
+      düğmeler, hazırlık bilgisi kutusu, sonuç kartı başlıkları). Gerekirse sade, ince
+      çizgili SVG ikonlar kullanabilirsin ama emoji olmasın. Üst menü ve alt menüye
+      bu maddede dokunma. Oyun evreni seçimi bölümü işleviyle birlikte KALSIN, yalnızca
+      emojiler gitsin.
+   2) Önizleme kartının başlığı: "🥤 Canlı Konik Karton Bardak Önizleme" yerine
+      "Bardağınız böyle görünecek:".
+   3) Önizleme kartında yalnızca bardak önizlemesi kalsın: sağ üstteki durum etiketini
+      (id="canvasStatusTag") ve kaynak rozetini (id="universeSourceBadge") tamamen kaldır.
+      Önizlemenin altındaki üç kontrolü (id="beforeAfterToggleBtn" karşılaştırma düğmesi,
+      id="showSloganOnMug" slogan onay kutusu, id="downloadMugBtn" PNG indir düğmesi)
+      sağ sütuna taşı: slogan kutusunu 3. adımdaki "Bardak Üstü Özel Yazı" alanının
+      yanına/altına, karşılaştırma ve indirme düğmelerini en alttaki iki büyük düğmenin
+      yanına. Bardak görseli sayfanın odak noktası olsun.
+   4) "Hızlı Deneme Fotoğrafları" (id="demoPhotosRow") daha küçük olsun: üç fotoğraf
+      aynı boyutta, aynı oranda (ör. kare ya da 4:3), küçük ve modern kartlar; sayfada
+      gereğinden büyük yer kaplamasın.
+   5) Düğmelerin içindeki id="transformBtnIcon" ve id="analyzeBtnIcon" span'leri
+      kaldırılabilir; id="transformBtnText" ve id="analyzeBtnText" KALSIN.
+C) KORU (id ve data-* aynen kalmalı): mugCanvas, beforeAfterToggleBtn, showSloganOnMug,
+   downloadMugBtn, uploadDropzone, mugPhotoInput, clearPhotoBtn, demoPhotosRow (+ data-demo,
+   data-src), gameUniverseGroup (+ data-universe), cupColorGroup (+ data-color),
+   lidColorGroup (+ data-lid), printStyleGroup (+ data-style), mugCustomSloganInput,
+   resetMugTransformBtn, mugRotateSlider/mugRotateVal, mugZoomSlider/mugZoomVal,
+   mugPanXSlider/mugPanXVal, mugPanYSlider/mugPanYVal, studioAlert, transformUniverseBtn,
+   transformBtnText, analyzeMugBtn, analyzeBtnText, aiResultCard, aiSourceBadge,
+   aiPlaceholderState, aiResultContent, aiNoticeLine, resSlogan, resComment, resPlacement,
+   resDrink, resPrep.
 
-**T — Tone (Üslup):**
-Kıdemli bir arayüz tasarımcısı gibi; sade, tutarlı ve abartısız. Türkçe metinlerde samimi ama düzgün bir dil.
+S — Biçim: Değişebilecek dosyalar: website içindeki 11 HTML dosyası ve
+website/css/style.css. app.js'e ve başka dosyalara dokunma. Her sayfada tek <h1>.
+390 px telefon genişliğinde taşma olmasın. Satır içi style="" özniteliklerini
+dokunduğun yerlerde style.css'e taşıyabilirsin. Renkler tokens.css değişkenlerinden.
 
-**A — Audience (Kitle):**
-Siteyi telefonundan ya da bilgisayarından açan, Bandırma'daki üniversite öğrencileri.
+T — Üslup: Profesyonel bir ürün tasarım stüdyosu arayüzü gibi; sade, modern, mor marka
+kimliğine uygun.
 
-**R — Response (Çıktı):**
-`bardak-studyosu.html`, 11 sayfanın menüsü, `css/style.css`; Claude tarafında `js/app.js`.
+A — Kitle: Siteyi telefondan ve bilgisayardan açan üniversite öğrencileri.
+
+R — Çıktı: Değiştirdiğin dosyaların listesi ve her biri için bir cümlelik açıklama.
+Ayrıca doğrula: korunması gereken bütün id'ler yerinde mi, canvasStatusTag ve
+universeSourceBadge kaldırıldı mı, bardak-studyosu.html ana içeriğinde emoji kaldı mı,
+üst menü 1280 px'te tek satır mı?
+````
+
+**Claude tarafında yapılan ek iş:** Claude, Antigravity istemi verilmeden önce `js/app.js` dosyasını yeni düzene göre güncelledi.
 
 **Kabul kriterleri:**
 - Fotoğraf yükleme, evren seçimi, karşılaştırma ve PNG indirme çalışıyor.
@@ -2002,25 +2314,50 @@ Siteyi telefonundan ya da bilgisayarından açan, Bandırma'daki üniversite ö�
 ---
 
 ## İSTEM 27 · Galeri: mozaik düzen
-Parça: Web sitesi   Araç: Google Antigravity (Gemini)   Tarih: 25.12.2026   Etiket: [YENİDEN YAZILDI]
+Parça: Web sitesi   Araç: Google Antigravity (Gemini)   Tarih: 25.12.2026 19:23   Etiket: [ORİJİNAL]
 
-**C — Context (Bağlam):**
-Galerideki bütün görseller aynı boyda duruyor ve sayfanın üstünde büyük bir yapay zekâ uyarı kutusu var.
+### Kullanılan istem (kelimesi kelimesine)
 
-**O — Objective (Amaç):**
-Galeriyi farklı boyutlu karelerden oluşan boşluksuz bir mozaiğe çevir. Üzerine gelince ve klavyeyle odaklanınca başlık görünsün. Uyarı kutusunun yerine altta küçük bir not olsun.
+````text
+C — Bağlam: Play ProBiz web sitesi. Önce AGENTS.md'yi tekrar oku ve kurallarına uy.
+website/galeri.html sayfasında 12 görsellik bir galeri var (<ul class="gallery-grid"
+id="galleryGrid">). Görsele tıklayınca açılan büyütme penceresi website/js/app.js
+tarafından çalıştırılıyor; app.js'e DOKUNMA.
 
-**S — Style (Biçim):**
-Mevcut HTML/CSS yapısı ve `css/tokens.css` değişkenleri; yeni kütüphane yok. `AGENTS.md` kuralları geçerli: `api/`, `database/`, `ai-app/` ve form kodlarına dokunulmaz, `id` ve `data-*` değerleri değişmez, hareket azaltma tercihi desteklenir.
+O — Amaç: Galeriyi daha gösterişli ve göz alıcı hâle getir.
+1) Düzen: sıradan eşit ızgara yerine modern, dergi tarzı bir "bento / mozaik" düzen
+   kur. Bazı görseller 2 sütun ya da 2 satır kaplayan büyük kutular olsun (ör. ilk
+   görsel "Kafe atmosferi" en büyük kutu). Kutular arasında düzenli boşluk olsun.
+   Görseller object-fit: cover ile kırpılsın, bozulmasın.
+2) Hover ve odak efekti: üzerine gelince görsel hafifçe yakınlaşsın, alttan mor bir
+   degrade ile başlık (gallery-caption) belirsin; klavyeyle odaklanınca da aynı şey
+   olsun. Hareketler prefers-reduced-motion: reduce ayarında dursun.
+3) Üstteki uyarı kutusunu (<p class="gallery-note">) kaldır. Onun yerine galerinin
+   en altına, ortalanmış, küçük ve sönük renkli tek bir satır ekle (emoji yok):
+   "Görseller yapay zekâ ile üretilmiş konsept görsellerdir."
+4) "İçecek barı" görselinin alt metni limonata içeriyor; şöyle yap:
+   "Bar tezgâhında karamelli ve böğürtlenli milkshake'ler".
+5) KORU: id="galleryGrid", her öğedeki <button class="gallery-trigger"> ile onun
+   data-gallery-index ve data-full öznitelikleri, içindeki .gallery-caption ve
+   .gallery-zoom, sayfadaki büyütme penceresinin (galleryDialog, galleryDialogImg,
+   galleryDialogTitle, galleryCounter, galleryPrev, galleryNext, galleryClose)
+   id'leri. Görsellerin sırası ve sayısı (12) aynı kalsın.
 
-**T — Tone (Üslup):**
-Kıdemli bir arayüz tasarımcısı gibi; sade, tutarlı ve abartısız. Türkçe metinlerde samimi ama düzgün bir dil.
+S — Biçim: Yalnızca website/galeri.html ve website/css/style.css değişebilir.
+style.css'te yalnızca galeri ile ilgili kurallar (.gallery-*) değişsin ya da eklensin.
+Renkler tokens.css değişkenlerinden. Tek <h1>. 390 px telefon genişliğinde düzen tek
+ya da iki sütuna insin ve taşmasın; 1440 px'te boş delik kalmasın.
 
-**A — Audience (Kitle):**
-Siteyi telefonundan ya da bilgisayarından açan, Bandırma'daki üniversite öğrencileri.
+T — Üslup: Deneyimli bir arayüz tasarımcısı gibi; mor marka kimliğine uygun, şık.
 
-**R — Response (Çıktı):**
-`galeri.html` ve `css/style.css`.
+A — Kitle: Siteyi telefondan ve bilgisayardan açan üniversite öğrencileri.
+
+R — Çıktı: Değiştirdiğin dosyalar ve kısa açıklama. Doğrula: gallery-note kaldırıldı
+mı, alttaki küçük not eklendi mi, korunması gereken id ve data-* öznitelikleri yerinde
+mi, 12 görsel duruyor mu?
+````
+
+**Claude tarafında yapılan ek iş:** Dış cephe ve iç mekân görsellerini Claude sayfaya yerleştirdi.
 
 **Kabul kriterleri:**
 - 1440, 1024 ve 390 px'te boşluk ve taşma yok.
@@ -2031,25 +2368,48 @@ Siteyi telefonundan ya da bilgisayarından açan, Bandırma'daki üniversite ö�
 ---
 
 ## İSTEM 28 · İletişim: "Bizi Bulun" kartı ve tanıtım videosu
-Parça: Web sitesi / Görsel üretim   Araç: Google Antigravity (Gemini) + Claude   Tarih: 25.12.2026   Etiket: [YENİDEN YAZILDI]
+Parça: Web sitesi / Görsel üretim   Araç: Google Antigravity (Gemini) + Claude   Tarih: 25.12.2026 19:43   Etiket: [ORİJİNAL]
 
-**C — Context (Bağlam):**
-İletişim sayfasında gerçek olmayan bir harita çizimi var.
+### Kullanılan istem (kelimesi kelimesine)
 
-**O — Objective (Amaç):**
-Harita çizimini kaldır; adres, ulaşım, çalışma saatleri, "Yol tarifi al" ve "Hemen Masa Ayırt" düğmeleri olan bir kart yap. Ekibin ürettiği 4 saniyelik kafe videosu bu kartta bir kez oynasın ve dış cephede dursun.
+````text
+C — Bağlam: Play ProBiz web sitesi. Önce AGENTS.md'yi tekrar oku ve kurallarına uy.
+website/iletisim.html'de çizilmiş (SVG) bir "Bandırma Konum Haritası" kartı
+(<div class="glass-card map-card">) var. Gerçek bir harita olmadığı için yanıltıcı
+duruyor. Kafe konsept bir proje olduğundan gerçek bir konum işareti de koymuyoruz.
 
-**S — Style (Biçim):**
-Video sessiz ve sıkıştırılmış olsun (MP4 + WebM), tekrar oynatma düğmesi bulunsun, hareket azaltma açıkken kendiliğinden oynamasın.
+O — Amaç:
+1) map-card'ı ve içindeki SVG'yi tamamen kaldır. Yerine aynı yerde, şık bir
+   "Bizi Bulun" kartı koy:
+   - Başlık: "Bizi Bulun"
+   - Adres: "Atatürk Caddesi No: 42/B, 17 Eylül Mahallesi, Bandırma / Balıkesir"
+   - Kısa ulaşım notu: "Üniversite dolmuş hattına 2 dakika yürüme mesafesinde"
+   - Çalışma saatleri: "Pazartesi – Cuma 11:00 – 23:30" ve
+     "Cumartesi – Pazar 11:00 – 00:30" (bugünü vurgulamaya gerek yok)
+   - İki düğme: "Yol tarifi al" → https://www.google.com/maps/search/?api=1&query=Band%C4%B1rma%2C+Bal%C4%B1kesir
+     (target="_blank" rel="noopener") ve mevcut "Hemen Masa Ayırt" bağlantısı
+     (href="rezervasyon.html" data-nav="reservation" aynen kalsın).
+   - Görsel olarak: mor marka renklerinde hafif bir degrade ya da soyut, sade bir
+     desen kullanabilirsin; sahte sokak/harita çizimi ve konum iğnesi OLMASIN.
+2) Soldaki iletişim kartında "Telefon & E-posta" başlığını "E-posta" yap (kafenin
+   telefonu yok). Sayfanın <meta name="description"> metnindeki "telefon" kelimesini
+   çıkar.
+3) Formlara ve form öğelerinin id/name/data-* değerlerine DOKUNMA.
 
-**T — Tone (Üslup):**
-Kıdemli bir arayüz tasarımcısı gibi; sade, tutarlı ve abartısız. Türkçe metinlerde samimi ama düzgün bir dil.
+S — Biçim: Yalnızca website/iletisim.html ve website/css/style.css değişebilir.
+style.css'te kaldırılan harita stillerini (.map-card, .stylized-map) temizleyebilir,
+yeni kart için kural ekleyebilirsin; başka bölümlere dokunma. Renkler tokens.css
+değişkenlerinden. Tek <h1>. 390 px'te taşma olmasın.
 
-**A — Audience (Kitle):**
-Kafeye ilk kez gelecek ziyaretçiler.
+T — Üslup: Deneyimli bir arayüz tasarımcısı gibi; sade, şık, mor marka kimliğine uygun.
 
-**R — Response (Çıktı):**
-`iletisim.html`, `css/style.css`, `js/efektler.js`, `assets/bizi-bulun.*`.
+A — Kitle: Kafeye gelmek isteyen üniversite öğrencileri.
+
+R — Çıktı: Değiştirdiğin dosyalar ve kısa açıklama. Doğrula: SVG harita kaldırıldı
+mı, "Yol tarifi al" bağlantısı doğru mu, formlara dokunulmadı mı?
+````
+
+**Claude tarafında yapılan ek iş:** Karttaki 4 saniyelik kafe videosunu Claude ekledi (`js/efektler.js`, `assets/bizi-bulun.*`): bir kez oynar, dış cephe karesinde durur; 6,8 MB'tan 1,7 MB'a indirildi.
 
 **Kabul kriterleri:**
 - Video görünür olunca bir kez oynuyor, sonunda cephe karesinde duruyor.
@@ -2059,25 +2419,65 @@ Kafeye ilk kez gelecek ziyaretçiler.
 ---
 
 ## İSTEM 29 · Club üye kartı ve VIP ifadelerinin kaldırılması
-Parça: Web sitesi   Araç: Google Antigravity (Gemini) + Claude   Tarih: 25.12.2026   Etiket: [YENİDEN YAZILDI]
+Parça: Web sitesi   Araç: Google Antigravity (Gemini) + Claude   Tarih: 25.12.2026 20:06   Etiket: [ORİJİNAL]
 
-**C — Context (Bağlam):**
-Club sayfasındaki holografik "VIP" kart markanın samimi diline uymuyor.
+### Kullanılan istem (kelimesi kelimesine)
 
-**O — Objective (Amaç):**
-Kartı sade bir Club üye kartına dönüştür; dört renk teması kalsın. Sitedeki ve asistandaki bütün VIP ifadelerini Club olarak değiştir.
+````text
+C — Bağlam: Play ProBiz web sitesi. Önce AGENTS.md'yi tekrar oku ve kurallarına uy.
+website/club.html sayfasında üyenin profil kartı var (<div class="vip-holo-card"
+id="vipHoloCard">, "holografik VIP kart" olarak tasarlanmış). Kartın içeriğini ve
+temasını website/js/app.js dolduruyor; app.js Tugay tarafından güncellendi, ona DOKUNMA.
+Sitede artık "VIP" ifadesi kullanılmıyor; üyelik adı yalnızca "Play ProBiz Club".
 
-**S — Style (Biçim):**
-Mevcut HTML/CSS yapısı ve `css/tokens.css` değişkenleri; yeni kütüphane yok. `AGENTS.md` kuralları geçerli: `api/`, `database/`, `ai-app/` ve form kodlarına dokunulmaz, `id` ve `data-*` değerleri değişmez, hareket azaltma tercihi desteklenir.
+O — Amaç: Profil kartını sade, profesyonel ve modern bir "Club üye kartı"na dönüştür
+ve sayfadaki VIP / holografik ifadelerini temizle.
+1) Kart tasarımı: gerçek bir üyelik/banka kartı oranında (yaklaşık 1.6:1), temiz
+   tipografi, ince mor degrade, çok hafif bir parıltı (abartılı hologram, folyo ve
+   yansıma efektleri olmasın; .vip-holo-foil ve .vip-holo-glare katmanlarını
+   kaldırabilir ya da çok hafifletebilirsin). Kartın üzerinde: logo, seviye etiketi,
+   avatar, "CLUB ÜYE KARTI" yazısı, kart kodu, favori oyun satırı, üye adı/e-posta/bio,
+   Club puanı. Kartın yanında ya da altında üç küçük bilgi kutusu (puan kazanma
+   yolları) şu an olduğu gibi kalsın ama daha düzenli dursun.
+2) Temalar: app.js karta "vip-holo-card theme-XXX" sınıfını veriyor; mevcut
+   theme-* sınıflarının hepsi yeni tasarımda da çalışsın (her tema kendi renk
+   degradesini korusun). Sınıf adlarını DEĞİŞTİRME.
+3) Metin temizliği (yalnızca club.html'de görünen metinler):
+   - "DİJİTAL VIP ÜYE KARTI" → "CLUB ÜYE KARTI"
+   - kart kodu yer tutucusu "PBZ-VIP-0000" → "PBZ-CLUB-0000"
+   - "🎁 Kafe İçi VIP Ödüller & Kuponlar" → "Kafe İçi Club Ödülleri & Kuponlar"
+   - "🎨 Holografik VIP Kart Teması" → "Kart Teması"
+   - "💾 Profilimi ve VIP Kartımı Güncelle" → "Profilimi ve Kartımı Güncelle"
+   - avatar seçeneğindeki title="VIP Taç" → title="Taç"
+   - sayfanın en üstündeki HTML yorumundaki "VIP" ifadesi de gitsin.
+   club.html'de "VIP" ya da "Holografik" kelimesi kalmasın (id ve sınıf adları hariç:
+   vip... ile başlayan id ve sınıflar aynen KALSIN).
+4) KORU (id'ler aynen kalmalı): vipHoloCard, vipTierChip, vipCardAvatar, vipCardCode,
+   vipCardMetaLine, vipNicknameLine, vipMemberName, vipMemberEmail, vipMemberBio,
+   vipPointsValue, vipTierProgressLabel, vipTierProgressPct, vipTierProgressFill,
+   clubHistoryTabs (+ data-club-tab), clubTabRewards, vipRewardsStoreGrid,
+   vipMyCouponsList, clubTabCustomize, profileCustomizeForm, ppEditorPreview,
+   uploadPpBtn, clearPpBtn, ppFileInput, presetAvatarsRow (+ data-emoji), profFullName,
+   profNickname, profFavGame, profBio, vipThemeSwatches (+ düğmelerin data-* değerleri),
+   clubTabReservations, clubTabMugs, clubTabPoints, clubOpenInboxBtn, clubLogoutBtn.
 
-**T — Tone (Üslup):**
-Kıdemli bir arayüz tasarımcısı gibi; sade, tutarlı ve abartısız. Türkçe metinlerde samimi ama düzgün bir dil.
+S — Biçim: Yalnızca website/club.html ve website/css/style.css değişebilir.
+style.css'te yalnızca Club sayfası ve kart ile ilgili kurallar (.vip-*, .club-*,
+.tier-*, .theme-*) değişsin. Kartın içindeki satır içi style="" özniteliklerini
+style.css'e taşıyabilirsin. Renkler tokens.css değişkenlerinden. Tek <h1>.
+390 px telefon genişliğinde kart ekrana sığsın, taşma olmasın.
 
-**A — Audience (Kitle):**
-Play ProBiz Club üyeleri.
+T — Üslup: Fintech/üyelik kartı tasarlayan deneyimli bir arayüz tasarımcısı gibi;
+sade, şık, mor marka kimliğine uygun.
 
-**R — Response (Çıktı):**
-`club.html`, `css/style.css`, `js/app.js`, `ai-app/src/knowledge/`.
+A — Kitle: Play ProBiz Club üyesi üniversite öğrencileri.
+
+R — Çıktı: Değiştirdiğin dosyalar ve kısa açıklama. Doğrula: korunması gereken bütün
+id'ler yerinde mi, club.html'de görünür metinlerde "VIP"/"Holografik" kaldı mı,
+bütün theme-* sınıfları çalışıyor mu?
+````
+
+**Claude tarafında yapılan ek iş:** Diğer sayfalardaki, `js/app.js` içindeki ve asistanın bilgi dosyasındaki "VIP" ifadelerini Claude değiştirdi.
 
 **Kabul kriterleri:**
 - Eski üyelerin kartı da yeni biçimde görünüyor.
@@ -2543,6 +2943,43 @@ Bardağını tasarlayan ziyaretçi ve siparişi hazırlayan kafe ekibi.
 
 ---
 
+## İSTEM 37-R1 · Sipariş ekranında bardak fiyatı
+Parça: Web sitesi / Yapay zekâ uygulaması   Araç: Claude   Tarih: 27.12.2026 22:34   Etiket: [ORİJİNAL · CO-STAR DIŞI]
+
+### Kullanılan istem (kelimesi kelimesine)
+
+> bi isteğim daha var  
+> sitede bardak sipariş ekranında play probiz atölye bardağının fiyatı da olsun  
+> bardak fiyatı 75tl olsun  
+
+### CO-STAR karşılığı
+
+**C — Context (Bağlam):**
+Bardak sipariş penceresi tasarımı ve iletişim bilgilerini gösteriyor, ancak bardağın fiyatı hiçbir yerde yazmıyor.
+
+**O — Objective (Amaç):**
+ProBiz Atölye bardağının fiyatını 75 ₺ olarak sipariş penceresinde göster; Kural Kurabiyesi de aynı fiyatı söylesin.
+
+**S — Style (Biçim):**
+Mevcut pencere tasarımı korunur; sitede ödeme alınmaz.
+
+**T — Tone (Üslup):**
+Kısa ve açık.
+
+**A — Audience (Kitle):**
+Bardak siparişi veren ziyaretçi.
+
+**R — Response (Çıktı):**
+`website/bardak-studyosu.html`, `website/css/style.css`, `ai-app/src/knowledge/playprobiz-bilgi.md`.
+
+**Kabul kriterleri:**
+- Fiyat gönder düğmesinin altında, sipariş penceresinde ve onay ekranında 75 ₺ görünüyor.
+- 1440 ve 390 px'te taşma yok.
+
+**Sonuç notu:** Fiyat, asistanın bilgi dosyasına da eklendi. Ödemenin kafede teslim alırken yapılacağı bilgisini Claude ekledi.
+
+---
+
 ## İSTEM 38 · Teslim öncesi denetim ve kapanış
 Parça: Bütünlük / Belgeler   Araç: Claude   Tarih: 27.12.2026   Etiket: [ORİJİNAL · CO-STAR DIŞI]
 
@@ -2723,3 +3160,16 @@ Ders hocası ve proje ekibi.
 - Repoda gizli anahtar yok; kitapçıkta tekrar eden istem yok.
 
 **Sonuç notu:** Bulunan açık: demo hesabının şifresi README'de olduğu için bu hesapla giren herkes ekibin Gmail adresinden istediği metni gönderebilirdi. Demo hesabı hazır metinli durum e-postasıyla ve saatlik sınırla kısıtlandı.
+
+---
+
+## İstem metni kayıtlı olmayan görseller
+
+Aşağıdaki görseller proje için yapay zekâ ile üretildi, ancak üretildikleri sohbetlere artık ulaşılamadığı için istem metinleri kayıtlı değil. Metin uydurmak yerine burada açıkça belirtiyoruz:
+
+- Ana sayfanın ilk görseli, logo, içecek barı, ilk dört tatlı (Chimney Cake, Monopoly Pastası, UNO Cheesecake, Hogwarts Brownie), mağaza ürünleri ve bardak atölyesinin deneme fotoğrafları (vize dönemi)
+- Sıcak Çikolata ve Orman Meyveli Milkshake görsellerinin yayındaki hâli
+- Dış cephe, iç mekân, kroki ve köşe köşe mekân görselleri
+- Ana sayfa slaydındaki dört fotoğraf
+- Kurucu karakterleri ve kurucu kartlarının ilk HTML taslağı
+- İletişim sayfasındaki kafe videosu
