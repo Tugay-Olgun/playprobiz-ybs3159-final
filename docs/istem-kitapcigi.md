@@ -18,6 +18,8 @@ Kitapçığın dürüst ve izlenebilir olması için her istem şu etiketlerden 
 - **Aşama 2 (İstem 08–19):** Claude. Bu aşamadaki her istem baştan CO-STAR biçiminde yazılmış ve çalıştırılmıştır.
 - **Aşama 3 (İstem 20 ve sonrası):** Görsel revizyon. Arayüz düzenlemelerinde Google Antigravity, kod, veri ve etkileşimlerde Claude kullanıldı. Antigravity'nin değiştirdiği dosyalar her seferinde Claude ile satır satır kontrol edildi.
 - **Skill kullanımı:** Claude tarafında kayıtlı olarak `dataviz` (CRM grafikleri), `pdf` (bu kitapçığın PDF'i) ve `built-in-browser` (canlı site kontrolü) skill'leri kullanıldı. Ders 09'daki skill'lerin hangi istemde kullanıldığına dair elimizde kayıt bulunmadığı için burada belirtilmemiştir.
+- **Aşama 3 (İstem 20 ve sonrası):** Görsel revizyon. Arayüz düzenlemelerinde Google Antigravity, kod, veri ve etkileşimlerde Claude kullanıldı. Antigravity'nin değiştirdiği dosyalar her seferinde Claude ile satır satır kontrol edildi.
+- **Skill kullanımı:** Claude tarafında kayıtlı olarak `dataviz` (CRM grafikleri), `pdf` (bu kitapçığın PDF'i) ve `built-in-browser` (canlı site kontrolü) skill'leri kullanıldı. Ders 09'daki skill'lerin hangi istemde kullanıldığına dair elimizde kayıt bulunmadığı için burada belirtilmemiştir.
 
 ---
 
@@ -44,6 +46,33 @@ Kitapçığın dürüst ve izlenebilir olması için her istem şu etiketlerden 
 | 17 | Kural Kurabiyesi arayüzü, Windows masaüstü uygulaması ve web sitesi entegrasyonu | Yapay zekâ uygulaması / Web | Claude | [ORİJİNAL] |
 | 18 | Canlıda bulunan engel: Akıllı Uygulama Denetimi → yüklenebilir web uygulaması (PWA) | Yapay zekâ uygulaması | Claude | [ORİJİNAL] |
 | 19 | README'nin 7 zorunlu maddesi, mimari belgesi, ER diyagramı görseli ve CRM demo hesabı | Bütünlük / Belgeler | Claude | [ORİJİNAL] |
+| 20 | Üst menüye Mağaza, Club'ın üst menüye taşınması | Web sitesi | Antigravity | [YENİDEN YAZILDI] |
+| 21 | Veri revizyonu: e-posta ile dönüş, yeni içecek menüsü, Paramanya yerine Entrika | Web sitesi / Back-end / Veritabanı / Yapay zekâ | Claude | [YENİDEN YAZILDI] |
+| 22 | Üst menünün sadeleştirilmesi, profil düğmesi ve Entrika görseli | Web sitesi / Görsel üretim | Antigravity + Claude | [YENİDEN YAZILDI] |
+| 23 | Alt sayfa başlık alanlarının yenilenmesi | Web sitesi | Antigravity | [YENİDEN YAZILDI] |
+| 24 | Ana sayfa giriş bölümü (hero) | Web sitesi | Antigravity | [YENİDEN YAZILDI] |
+| 25 | Menü sayfası: yazılar, tatlı ve içecek görselleri, içecek paneli | Web sitesi / Görsel üretim | Antigravity + Claude | [YENİDEN YAZILDI] |
+| 26 | ProBiz Atölye: isim, sade tasarım, emojilerin kaldırılması | Web sitesi | Antigravity + Claude | [YENİDEN YAZILDI] |
+| 26-R1 | ProBiz Atölye başlığına emoji ve ışık | Web sitesi | Claude | [ORİJİNAL · CO-STAR DIŞI] |
+| 27 | Galeri: mozaik düzen | Web sitesi | Antigravity | [YENİDEN YAZILDI] |
+| 28 | İletişim: "Bizi Bulun" kartı ve tanıtım videosu | Web sitesi / Görsel üretim | Antigravity + Claude | [YENİDEN YAZILDI] |
+| 29 | Club üye kartı ve VIP ifadelerinin kaldırılması | Web sitesi | Antigravity + Claude | [YENİDEN YAZILDI] |
+| 30 | Açılış animasyonu: kırılan kurabiye | Web sitesi | Claude | [YENİDEN YAZILDI] |
+| 30-R1 | Giriş ve kayıttan sonra aynı animasyon | Web sitesi | Claude | [ORİJİNAL · CO-STAR DIŞI] |
+| 31 | Oyunlar: tıklayınca büyüyen oyun kartları | Web sitesi | Claude | [YENİDEN YAZILDI] |
+| 32 | Hakkımızda sayfası metinleri | Web sitesi | Claude | [YENİDEN YAZILDI] |
+| 33 | Kurucu kartları ve Kural Kurabiyesi düğmesi | Web sitesi | Claude | [YENİDEN YAZILDI] |
+| 33-R1 | Şans Çarkı düğmesinin geri gelmesi | Web sitesi | Claude | [ORİJİNAL · CO-STAR DIŞI] |
+| 33-R2 | Kurucu kartlarının telefonda düzgün çevrilmesi | Web sitesi | Claude | [ORİJİNAL · CO-STAR DIŞI] |
+| 34 | Galeri: iki bölüm ve etkileşimli kafe krokisi | Web sitesi | Claude | [ORİJİNAL · CO-STAR DIŞI] |
+| 35 | İçinde yürünebilen 3 boyutlu sanal tur | Web sitesi | Claude | [ORİJİNAL · CO-STAR DIŞI] |
+| 35-R1 | Sanal turun ayrı sayfa olması, galeri sekmelerinin sırası | Web sitesi | Claude | [ORİJİNAL · CO-STAR DIŞI] |
+| 36 | Ana sayfa slaydı ve arka planda akan kurabiyeler | Web sitesi | Claude | [ORİJİNAL · CO-STAR DIŞI] |
+| 36-R1 | Ana sayfadaki oyun kartlarının düzeltilmesi | Web sitesi | Claude | [ORİJİNAL · CO-STAR DIŞI] |
+| 37 | Bardak siparişi: siteden CRM'e, CRM'den kullanıcının bildirimine | Web sitesi / Back-end / Veritabanı / CRM | Claude | [ORİJİNAL · CO-STAR DIŞI] |
+| 38 | Teslim öncesi denetim ve kapanış | Bütünlük / Belgeler | Claude | [ORİJİNAL · CO-STAR DIŞI] |
+| 39 | CRM Zekâ: yönetici yapay zekâsı, canlı salon, tahmin, gece modu | CRM / Yapay zekâ uygulaması / Veritabanı | Claude | [ORİJİNAL · CO-STAR DIŞI] |
+| 39-R1 | Yönetici asistanının canlıda çalışması ve geliş sırasına göre sıralama | CRM / Back-end | Claude | [ORİJİNAL · CO-STAR DIŞI] |
 | 20 | Üst menüye Mağaza, Club'ın üst menüye taşınması | Web sitesi | Antigravity | [YENİDEN YAZILDI] |
 | 21 | Veri revizyonu: e-posta ile dönüş, yeni içecek menüsü, Paramanya yerine Entrika | Web sitesi / Back-end / Veritabanı / Yapay zekâ | Claude | [YENİDEN YAZILDI] |
 | 22 | Üst menünün sadeleştirilmesi, profil düğmesi ve Entrika görseli | Web sitesi / Görsel üretim | Antigravity + Claude | [YENİDEN YAZILDI] |
@@ -2610,3 +2639,910 @@ Sabah paneli açan kafe yöneticisi ve projeyi değerlendiren hoca.
 - CRM'in 10 korumalı sayfası 320, 390 ve 1440 px'te taşmıyor.
 
 **Sonuç notu:** Uçtan uca test 40/40 (yapay zekâ yanıtları testte taklit edildi). Tahmin için yedi yöntem geçmiş veride yarıştırıldı; en düşük hatayı veren seçildi. "Rezervasyona gelmeme riski" fikri, veride anlamlı bir örüntü bulunmadığı için bilerek eklenmedi. İlk denemede panelde büyük boşluklar kaldı ve asistan düğmesi tablo düğmelerini kapattı; ikisi de düzeltildi.
+
+---
+
+# AŞAMA 3 — Görsel Revizyon ve Yeni Özellikler (Antigravity + Claude)
+
+Bu aşamada iki tür kayıt var:
+
+- **Antigravity istemleri (İstem 20, 22–29)** CO-STAR biçiminde kullanıldı, ancak birebir metinleri dosya olarak saklanmadı. Aşağıdaki metinler çalışma notlarına ve üretilen sonuca bakılarak yeniden yazıldı; bu yüzden **[YENİDEN YAZILDI]** etiketini taşıyor.
+- **Claude'a sohbetle verilen istekler (İstem 30 ve sonrası)** serbest dille yazıldı ya da sesli söylendi. Elimizde olanlar kelimesi kelimesine kaydedildi, hemen altına CO-STAR karşılığı eklendi. Bir sonucu düzelten istekler **R1, R2** ekiyle ayrı kaydedildi.
+
+İstem 30–33, İstem 25–29 ile aynı gün dönüşümlü çalışıldı; tam sıra tarih ve saatlerden izlenebilir.
+
+---
+
+## İSTEM 20 · Üst menüye Mağaza, Club'ın üst menüye taşınması
+Parça: Web sitesi   Araç: Google Antigravity (Gemini)   Tarih: 25.12.2026   Etiket: [YENİDEN YAZILDI]
+
+**C — Context (Bağlam):**
+Site 11 ayrı sayfadan oluşuyor ve canlıda çalışıyor. Mağaza sayfası üst menüde yok; Play ProBiz Club bağlantısı yalnızca alt bilgide duruyor ve fark edilmiyor.
+
+**O — Objective (Amaç):**
+Üst menüye Mağaza bağlantısını ekle. Club bağlantısını alt bilgiden alıp üst menüye "Üye Ol" düğmesi olarak taşı. Menü 1440, 1280 ve 1200 px'te tek satırda kalsın.
+
+**S — Style (Biçim):**
+Mevcut HTML/CSS yapısı ve `css/tokens.css` değişkenleri; yeni kütüphane yok. `AGENTS.md` kuralları geçerli: `api/`, `database/`, `ai-app/` ve form kodlarına dokunulmaz, `id` ve `data-*` değerleri değişmez, hareket azaltma tercihi desteklenir.
+
+**T — Tone (Üslup):**
+Kıdemli bir arayüz tasarımcısı gibi; sade, tutarlı ve abartısız. Türkçe metinlerde samimi ama düzgün bir dil.
+
+**A — Audience (Kitle):**
+Siteyi telefonundan ya da bilgisayarından açan, Bandırma'daki üniversite öğrencileri.
+
+**R — Response (Çıktı):**
+11 HTML dosyası, `css/style.css` (`.nav-club-btn`) ve `js/app.js` içinde tek satırlık düğme metni.
+
+**Kabul kriterleri:**
+- Mağaza bağlantısı `magaza.html`'de `aria-current` ile işaretli.
+- "Üye Ol" giriş/üyelik penceresini açıyor; mobil menüde de var.
+- Hiçbir genişlikte taşma yok.
+
+**Sonuç notu:** Claude dosyaları satır satır karşılaştırdı: her sayfada 2 satır değişmişti, form kodları yerindeydi. Tarayıcı testi 13/13, asistan arayüz testi 18/18.
+
+---
+
+## İSTEM 21 · Veri revizyonu: e-posta ile dönüş, yeni içecek menüsü, Paramanya yerine Entrika
+Parça: Web sitesi / Back-end / Veritabanı / Yapay zekâ   Araç: Claude   Tarih: 25.12.2026   Etiket: [YENİDEN YAZILDI]
+
+**C — Context (Bağlam):**
+Kafenin gerçek bir telefonu yok, ama sitede telefon numarası görünüyor ve formlar telefonu zorunlu tutuyor. İçecek menüsü güncelliğini yitirdi. Aynı bilgiler sitede, veritabanında ve asistanın bilgi dosyasında ayrı ayrı duruyor.
+
+**O — Objective (Amaç):**
+1. Müşteriye e-posta ile dönülsün: e-posta zorunlu, telefon isteğe bağlı olsun; kafe telefonu her yerden kalksın.
+2. İçecek menüsü 5 sıcak + 5 soğuk içecek olarak yeni fiyatlarla güncellensin.
+3. Paramanya'nın yerini Entrika alsın; asistan Satranç önermesin.
+4. Site, veritabanı, CRM ve asistan birebir aynı bilgiyi göstersin.
+
+**S — Style (Biçim):**
+Menüden çıkan ürünler silinmesin, pasif yapılsın (geçmiş siparişler bozulmasın). SQL betiği tekrar çalıştırılabilir olsun. Doğrulama hem tarayıcıda hem sunucuda yapılsın.
+
+**T — Tone (Üslup):**
+Veri tutarlılığına önem veren kıdemli bir geliştirici gibi. Emin olunmayan oyun kuralı uydurulmasın.
+
+**A — Audience (Kitle):**
+Site ziyaretçileri, CRM kullanan ekip ve asistana soru soran müşteriler.
+
+**R — Response (Çıktı):**
+`website/js/app.js`, `rezervasyon.html` ve diğer sayfalar, `api/reservation.js`, `api/asistan.js`, `ai-app/src/knowledge/`, `ai-app/src/prompts/`, `database/08_menu_oyun_guncelleme.sql`.
+
+**Kabul kriterleri:**
+- E-posta olmadan rezervasyon 422 hatası ve Türkçe mesaj döndürüyor.
+- Menü ve asistan aynı fiyatları veriyor.
+- SQL iki kez çalıştırıldığında kopya oluşmuyor.
+
+**Sonuç notu:** Entrika'nın ayrıntılı kuralları doğrulanamadığı için asistan bu soruda "bilgi dosyamda yok" diyor. Testler: revize 16/16, sunucu 31/31, menü 13/13.
+
+---
+
+## İSTEM 22 · Üst menünün sadeleştirilmesi, profil düğmesi ve Entrika görseli
+Parça: Web sitesi / Görsel üretim   Araç: Google Antigravity (Gemini) + Claude   Tarih: 25.12.2026   Etiket: [YENİDEN YAZILDI]
+
+**C — Context (Bağlam):**
+Menüye eklenen bağlantılarla üst menü kalabalıklaştı. Entrika için geçici bir görsel kullanılıyor.
+
+**O — Objective (Amaç):**
+Kural Kurabiyesi, Hakkımızda ve İletişim bağlantılarını üst menüden kaldır (alt bilgide kalsın). Club düğmesini en sağa al, profil ikonu ekle: giriş yapılmamışsa "Giriş Yap / Kaydol", yapılmışsa "Profilim" yazsın. Entrika için yazısız, logosuz, özgün bir oyun masası görseli üret.
+
+**S — Style (Biçim):**
+Mevcut HTML/CSS yapısı ve `css/tokens.css` değişkenleri; yeni kütüphane yok. `AGENTS.md` kuralları geçerli: `api/`, `database/`, `ai-app/` ve form kodlarına dokunulmaz, `id` ve `data-*` değerleri değişmez, hareket azaltma tercihi desteklenir.
+
+**T — Tone (Üslup):**
+Kıdemli bir arayüz tasarımcısı gibi; sade, tutarlı ve abartısız. Türkçe metinlerde samimi ama düzgün bir dil.
+
+**A — Audience (Kitle):**
+Siteyi telefonundan ya da bilgisayarından açan, Bandırma'daki üniversite öğrencileri.
+
+**R — Response (Çıktı):**
+11 HTML, `css/style.css`, `assets/game_entrika(-sm).webp`; Claude tarafında `js/app.js` ve `api/_lib/email.js` (gönderen adında müşterinin adı).
+
+**Kabul kriterleri:**
+- Menü 1200 px'te tek satır.
+- Üye girişinden sonra düğme "Profilim" oluyor.
+
+**Sonuç notu:** Claude kontrol sırasında iletişim formunda alan adının `fullName` değil `name` olduğunu fark edip düzeltti. Menü testleri 6/6 ve 5/5.
+
+---
+
+## İSTEM 23 · Alt sayfa başlık alanlarının yenilenmesi
+Parça: Web sitesi   Araç: Google Antigravity (Gemini)   Tarih: 25.12.2026   Etiket: [YENİDEN YAZILDI]
+
+**C — Context (Bağlam):**
+Alt sayfaların başlık alanları birbirinden farklı görünüyor ve uzun açıklama paragrafları taşıyor.
+
+**O — Objective (Amaç):**
+10 alt sayfanın başlığını ortak bir kalıba getir: ikon, küçük üst yazı, tek `h1`, sayfaya özel ışık rengi. Açıklama paragraflarını kaldır.
+
+**S — Style (Biçim):**
+Mevcut HTML/CSS yapısı ve `css/tokens.css` değişkenleri; yeni kütüphane yok. `AGENTS.md` kuralları geçerli: `api/`, `database/`, `ai-app/` ve form kodlarına dokunulmaz, `id` ve `data-*` değerleri değişmez, hareket azaltma tercihi desteklenir.
+
+**T — Tone (Üslup):**
+Kıdemli bir arayüz tasarımcısı gibi; sade, tutarlı ve abartısız. Türkçe metinlerde samimi ama düzgün bir dil.
+
+**A — Audience (Kitle):**
+Siteyi telefonundan ya da bilgisayarından açan, Bandırma'daki üniversite öğrencileri.
+
+**R — Response (Çıktı):**
+10 HTML dosyası ve `css/style.css`.
+
+**Kabul kriterleri:**
+- Her sayfada tek `h1` var.
+- 1440 ve 390 px'te taşma yok.
+- Hareket azaltma açıkken animasyon duruyor.
+
+**Sonuç notu:** Dosya karşılaştırmasında ana sayfanın ve `app.js`'in değişmediği görüldü; test 5/5.
+
+---
+
+## İSTEM 24 · Ana sayfa giriş bölümü (hero)
+Parça: Web sitesi   Araç: Google Antigravity (Gemini)   Tarih: 25.12.2026   Etiket: [YENİDEN YAZILDI]
+
+**C — Context (Bağlam):**
+Ana sayfanın girişinde birincil düğmeler küçük ekranlarda kaydırmadan görünmüyor.
+
+**O — Objective (Amaç):**
+Hero'yu yenile: kısa başlık, birincil düğme "Masa Ayırt", ikincil "Oyunları Keşfet", bir de Şans Çarkı düğmesi. Düğmeler 1280×720'de kaydırmadan görünsün; telefonda metin ve düğmeler görselden önce gelsin. Yazı ile arka plan arasında yeterli kontrast olsun.
+
+**S — Style (Biçim):**
+Mevcut HTML/CSS yapısı ve `css/tokens.css` değişkenleri; yeni kütüphane yok. `AGENTS.md` kuralları geçerli: `api/`, `database/`, `ai-app/` ve form kodlarına dokunulmaz, `id` ve `data-*` değerleri değişmez, hareket azaltma tercihi desteklenir.
+
+**T — Tone (Üslup):**
+Kıdemli bir arayüz tasarımcısı gibi; sade, tutarlı ve abartısız. Türkçe metinlerde samimi ama düzgün bir dil.
+
+**A — Audience (Kitle):**
+Siteyi telefonundan ya da bilgisayarından açan, Bandırma'daki üniversite öğrencileri.
+
+**R — Response (Çıktı):**
+`index.html` ve `css/style.css` (`.hero-*` kuralları).
+
+**Kabul kriterleri:**
+- Tek `h1`; düğmeler doğru sayfaya gidiyor.
+- 1440×900 ve 1280×720'de düğmeler ilk ekranda.
+
+**Sonuç notu:** İlk denemede kabul edildi; test 10/10. Slogan ve görsel daha sonra İstem 36 ile değişti.
+
+---
+
+## İSTEM 25 · Menü sayfası: yazılar, tatlı ve içecek görselleri, içecek paneli
+Parça: Web sitesi / Görsel üretim   Araç: Google Antigravity (Gemini) + Claude   Tarih: 25.12.2026   Etiket: [YENİDEN YAZILDI]
+
+**C — Context (Bağlam):**
+Menüde bazı tatlıların görseli düşük kaliteli, içeceklerin görseli hiç yok. Üstteki şerit ve açıklama sayfayı kalabalıklaştırıyor.
+
+**O — Objective (Amaç):**
+Şeridi ve "Barista İmzalı Lezzetler" açıklamasını kaldır. 4 tatlı ve 10 içecek için aynı ışıkta, yazısız ve logosuz görseller üret. İçeceğe tıklayınca büyük görselini, fiyatını ve oyun eşleşmesini gösteren bir panel açılsın.
+
+**S — Style (Biçim):**
+Görseller 1152×864 WebP, 540 px küçük sürümleriyle. Panel masaüstünde sağdan, telefonda alttan açılsın; Esc ile kapansın, odak yönetimi doğru olsun.
+
+**T — Tone (Üslup):**
+İştah açıcı ama gerçekçi bir yemek fotoğrafçısı dili.
+
+**A — Audience (Kitle):**
+Siteyi telefonundan ya da bilgisayarından açan, Bandırma'daki üniversite öğrencileri.
+
+**R — Response (Çıktı):**
+`menu.html`, `css/style.css`, `js/app.js`, `assets/drink_*.webp` ve 4 tatlı görseli.
+
+**Kabul kriterleri:**
+- 10 içeceğin hepsinde görsel var.
+- Panel klavyeyle açılıp kapanıyor.
+
+**Sonuç notu:** Antigravity'nin görsel hakkı 12. görselde doldu; kalan ikisi (Sıcak Çikolata, Milkshake) aynı kurallarla başka bir hesapta üretildi. Test 20/20.
+
+---
+
+## İSTEM 26 · ProBiz Atölye: isim, sade tasarım, emojilerin kaldırılması
+Parça: Web sitesi   Araç: Google Antigravity (Gemini) + Claude   Tarih: 25.12.2026   Etiket: [YENİDEN YAZILDI]
+
+**C — Context (Bağlam):**
+"AI Karton Bardak Stüdyosu" adı uzun; sayfada çok sayıda emoji ve teknik etiket var.
+
+**O — Objective (Amaç):**
+Sayfanın adını her yerde "ProBiz Atölye" yap. Oyun evreni seçimi kalsın, yalnızca emojiler kalksın; yerine ince çizgi ikonlar gelsin. Teknik durum etiketlerini kaldır, hazır fotoğrafları eşit küçük kartlar yap.
+
+**S — Style (Biçim):**
+Mevcut HTML/CSS yapısı ve `css/tokens.css` değişkenleri; yeni kütüphane yok. `AGENTS.md` kuralları geçerli: `api/`, `database/`, `ai-app/` ve form kodlarına dokunulmaz, `id` ve `data-*` değerleri değişmez, hareket azaltma tercihi desteklenir.
+
+**T — Tone (Üslup):**
+Kıdemli bir arayüz tasarımcısı gibi; sade, tutarlı ve abartısız. Türkçe metinlerde samimi ama düzgün bir dil.
+
+**A — Audience (Kitle):**
+Siteyi telefonundan ya da bilgisayarından açan, Bandırma'daki üniversite öğrencileri.
+
+**R — Response (Çıktı):**
+`bardak-studyosu.html`, 11 sayfanın menüsü, `css/style.css`; Claude tarafında `js/app.js`.
+
+**Kabul kriterleri:**
+- Fotoğraf yükleme, evren seçimi, karşılaştırma ve PNG indirme çalışıyor.
+
+**Sonuç notu:** İsteği özetleyen başka bir yapay zekâ "oyun evreni alanını kaldır" diye yanlış yorumlamıştı; asıl cümleye dönülerek yalnızca emojiler kaldırıldı. Test 26/26.
+
+---
+
+## İSTEM 26-R1 · ProBiz Atölye başlığına emoji ve ışık
+Parça: Web sitesi   Araç: Claude   Tarih: 25.12.2026 23:33   Etiket: [ORİJİNAL · CO-STAR DIŞI]
+
+### Kullanılan istem (kelimesi kelimesine)
+
+> yine bir görsel değişikliği isteyeceğim ufak bir istek  
+> diğer sayfalarda örneğin menüde emoji ve ışıklar daha şık ama probiz atölye de öyle değil onun emojisini değiştir ve arkasına da ışık renk ekle falan güzelce uyarla onu  
+
+### CO-STAR karşılığı
+
+**C — Context (Bağlam):**
+İstem 26'dan sonra Atölye'nin başlığında beyaz çizgi ikon ve zemine karışan mor ışık kaldı; diğer sayfaların başlıkları daha canlı.
+
+**O — Objective (Amaç):**
+Atölye başlığını Menü sayfasıyla aynı şıklığa getir: renkli emoji ve arkasına kendi ışık rengi.
+
+**S — Style (Biçim):**
+Mevcut `--hero-accent` değişkeni; yeni sınıf yok.
+
+**T — Tone (Üslup):**
+Görsel tutarlılığa bakan bir tasarımcı gibi.
+
+**A — Audience (Kitle):**
+Siteyi telefonundan ya da bilgisayarından açan, Bandırma'daki üniversite öğrencileri.
+
+**R — Response (Çıktı):**
+`bardak-studyosu.html`, `css/style.css`.
+
+**Kabul kriterleri:**
+- Başlık, Menü sayfasının başlığıyla yan yana tutarlı.
+
+**Sonuç notu:** Menüdeki 🥤 emojisi ve logodaki mavi (#38BDF8) kullanıldı.
+
+---
+
+## İSTEM 27 · Galeri: mozaik düzen
+Parça: Web sitesi   Araç: Google Antigravity (Gemini)   Tarih: 25.12.2026   Etiket: [YENİDEN YAZILDI]
+
+**C — Context (Bağlam):**
+Galerideki bütün görseller aynı boyda duruyor ve sayfanın üstünde büyük bir yapay zekâ uyarı kutusu var.
+
+**O — Objective (Amaç):**
+Galeriyi farklı boyutlu karelerden oluşan boşluksuz bir mozaiğe çevir. Üzerine gelince ve klavyeyle odaklanınca başlık görünsün. Uyarı kutusunun yerine altta küçük bir not olsun.
+
+**S — Style (Biçim):**
+Mevcut HTML/CSS yapısı ve `css/tokens.css` değişkenleri; yeni kütüphane yok. `AGENTS.md` kuralları geçerli: `api/`, `database/`, `ai-app/` ve form kodlarına dokunulmaz, `id` ve `data-*` değerleri değişmez, hareket azaltma tercihi desteklenir.
+
+**T — Tone (Üslup):**
+Kıdemli bir arayüz tasarımcısı gibi; sade, tutarlı ve abartısız. Türkçe metinlerde samimi ama düzgün bir dil.
+
+**A — Audience (Kitle):**
+Siteyi telefonundan ya da bilgisayarından açan, Bandırma'daki üniversite öğrencileri.
+
+**R — Response (Çıktı):**
+`galeri.html` ve `css/style.css`.
+
+**Kabul kriterleri:**
+- 1440, 1024 ve 390 px'te boşluk ve taşma yok.
+- Büyütme penceresi çalışıyor.
+
+**Sonuç notu:** Test 13/13. Ardından Claude, ekibin ürettiği dış cephe ve iç mekân görsellerini ekleyip ön izleme kalitesini yükseltti.
+
+---
+
+## İSTEM 28 · İletişim: "Bizi Bulun" kartı ve tanıtım videosu
+Parça: Web sitesi / Görsel üretim   Araç: Google Antigravity (Gemini) + Claude   Tarih: 25.12.2026   Etiket: [YENİDEN YAZILDI]
+
+**C — Context (Bağlam):**
+İletişim sayfasında gerçek olmayan bir harita çizimi var.
+
+**O — Objective (Amaç):**
+Harita çizimini kaldır; adres, ulaşım, çalışma saatleri, "Yol tarifi al" ve "Hemen Masa Ayırt" düğmeleri olan bir kart yap. Ekibin ürettiği 4 saniyelik kafe videosu bu kartta bir kez oynasın ve dış cephede dursun.
+
+**S — Style (Biçim):**
+Video sessiz ve sıkıştırılmış olsun (MP4 + WebM), tekrar oynatma düğmesi bulunsun, hareket azaltma açıkken kendiliğinden oynamasın.
+
+**T — Tone (Üslup):**
+Kıdemli bir arayüz tasarımcısı gibi; sade, tutarlı ve abartısız. Türkçe metinlerde samimi ama düzgün bir dil.
+
+**A — Audience (Kitle):**
+Kafeye ilk kez gelecek ziyaretçiler.
+
+**R — Response (Çıktı):**
+`iletisim.html`, `css/style.css`, `js/efektler.js`, `assets/bizi-bulun.*`.
+
+**Kabul kriterleri:**
+- Video görünür olunca bir kez oynuyor, sonunda cephe karesinde duruyor.
+
+**Sonuç notu:** Video 6,8 MB'tan 1,7 MB'a indirildi.
+
+---
+
+## İSTEM 29 · Club üye kartı ve VIP ifadelerinin kaldırılması
+Parça: Web sitesi   Araç: Google Antigravity (Gemini) + Claude   Tarih: 25.12.2026   Etiket: [YENİDEN YAZILDI]
+
+**C — Context (Bağlam):**
+Club sayfasındaki holografik "VIP" kart markanın samimi diline uymuyor.
+
+**O — Objective (Amaç):**
+Kartı sade bir Club üye kartına dönüştür; dört renk teması kalsın. Sitedeki ve asistandaki bütün VIP ifadelerini Club olarak değiştir.
+
+**S — Style (Biçim):**
+Mevcut HTML/CSS yapısı ve `css/tokens.css` değişkenleri; yeni kütüphane yok. `AGENTS.md` kuralları geçerli: `api/`, `database/`, `ai-app/` ve form kodlarına dokunulmaz, `id` ve `data-*` değerleri değişmez, hareket azaltma tercihi desteklenir.
+
+**T — Tone (Üslup):**
+Kıdemli bir arayüz tasarımcısı gibi; sade, tutarlı ve abartısız. Türkçe metinlerde samimi ama düzgün bir dil.
+
+**A — Audience (Kitle):**
+Play ProBiz Club üyeleri.
+
+**R — Response (Çıktı):**
+`club.html`, `css/style.css`, `js/app.js`, `ai-app/src/knowledge/`.
+
+**Kabul kriterleri:**
+- Eski üyelerin kartı da yeni biçimde görünüyor.
+- Sitede ve asistanda "VIP" geçmiyor.
+
+**Sonuç notu:** Ödül metinlerinde menüde olmayan içecekler geçtiği fark edilip düzeltildi. Asistan sunucu testleri 31/31.
+
+---
+
+## İSTEM 30 · Açılış animasyonu: kırılan kurabiye
+Parça: Web sitesi   Araç: Claude   Tarih: 25.12.2026 17:55–18:07   Etiket: [YENİDEN YAZILDI]
+
+**C — Context (Bağlam):**
+Site açılışında markayı akılda bırakacak bir an yok.
+
+**O — Objective (Amaç):**
+Ana sayfada oturumda bir kez oynayan kısa bir açılış yap: kurabiye düşer, çatlar, ikiye ayrılır; logo ve "Oyun varsa, biz varız!" çıkar, kurabiyeler yağar.
+
+**S — Style (Biçim):**
+Ayrı bir dosyada, kütüphanesiz JavaScript ve SVG. En çok 3 saniye; Geç düğmesi, Esc ya da tıklamayla atlanabilsin; hareket azaltmada oynamasın.
+
+**T — Tone (Üslup):**
+Eğlenceli ama yormayan.
+
+**A — Audience (Kitle):**
+Siteyi telefonundan ya da bilgisayarından açan, Bandırma'daki üniversite öğrencileri.
+
+**R — Response (Çıktı):**
+`js/efektler.js`, `index.html`.
+
+**Kabul kriterleri:**
+- Aynı oturumda ikinci kez oynamıyor.
+- Bittiğinde sayfa tıklanabilir.
+
+**Sonuç notu:** İlk sürümde "Zarlar hazır, masa ücreti yok" yazıyordu; ekibin isteğiyle slogan "Oyun varsa, biz varız!" oldu. Test 12/12.
+
+---
+
+## İSTEM 30-R1 · Giriş ve kayıttan sonra aynı animasyon
+Parça: Web sitesi   Araç: Claude   Tarih: 25.12.2026 18:15   Etiket: [ORİJİNAL · CO-STAR DIŞI]
+
+### Kullanılan istem (kelimesi kelimesine)
+
+> Bu yaptığımız animasyonun aynısını giriş yap ekranından giriş yaptıktan hemen sonra da gelsin. Tek fark etrafta kurabiyelerin akmasına gerek yok […]  
+
+### CO-STAR karşılığı
+
+**C — Context (Bağlam):**
+Açılış animasyonu beğenildi; üye girişinden sonra da kullanılmak isteniyor.
+
+**O — Objective (Amaç):**
+Başarılı giriş ya da kayıttan sonra Club sayfasında aynı kurabiye kırılsın, yağmur olmasın, "Hoş geldin, Ad!" yazsın.
+
+**S — Style (Biçim):**
+`efektler.js` içindeki animasyon tekrar kullanılabilir hâle getirilsin.
+
+**T — Tone (Üslup):**
+Karşılayıcı ve kısa.
+
+**A — Audience (Kitle):**
+Club üyeleri.
+
+**R — Response (Çıktı):**
+`js/efektler.js`, `js/app.js`.
+
+**Kabul kriterleri:**
+- Yanlış şifrede ve sayfa yenilemede oynamıyor.
+
+**Sonuç notu:** Test 13/13. İstek sesli mesajla verildi; yukarıda ilgili bölümü var.
+
+---
+
+## İSTEM 31 · Oyunlar: tıklayınca büyüyen oyun kartları
+Parça: Web sitesi   Araç: Claude   Tarih: 25.12.2026 18:49   Etiket: [YENİDEN YAZILDI]
+
+**C — Context (Bağlam):**
+Oyunlar sayfasındaki kartlar yalnızca kısa bilgi veriyor.
+
+**O — Objective (Amaç):**
+Karta tıklayınca kart yerinde büyüsün; açıklama, 3 maddelik "Nasıl oynanır?", önerilen tatlı ve Kural Kurabiyesi bağlantısı açılsın. Aynı anda tek kart açık olsun.
+
+**S — Style (Biçim):**
+Mevcut kart yapısı; `aria-expanded` ve Esc desteği. Kurallar `oyun-kurallari.md` ile aynı olsun.
+
+**T — Tone (Üslup):**
+Oyunu masada anlatan bir arkadaş gibi.
+
+**A — Audience (Kitle):**
+Ne oynayacağına karar veremeyen gruplar.
+
+**R — Response (Çıktı):**
+`js/app.js`, `css/style.css`.
+
+**Kabul kriterleri:**
+- Filtre değişince ve klavyeyle de çalışıyor.
+
+**Sonuç notu:** Entrika için doğrulanmış kural bulunamadığından uydurma adım yazılmadı, oyun kitapçığına yönlendirildi. Test 23/23.
+
+---
+
+## İSTEM 32 · Hakkımızda sayfası metinleri
+Parça: Web sitesi   Araç: Claude   Tarih: 25.12.2026 19:22   Etiket: [YENİDEN YAZILDI]
+
+**C — Context (Bağlam):**
+Hakkımızda sayfasında eski "VIP" ve doğrulanamayan "50+ oyun" ifadeleri var.
+
+**O — Objective (Amaç):**
+VIP kutusunu Club ile değiştir, "50+" yerine "Zengin" yaz, hikâyede menüde olmayan ürünleri çıkar.
+
+**S — Style (Biçim):**
+Yalnızca metin; düzen aynı kalsın.
+
+**T — Tone (Üslup):**
+Samimi, abartısız.
+
+**A — Audience (Kitle):**
+Siteyi telefonundan ya da bilgisayarından açan, Bandırma'daki üniversite öğrencileri.
+
+**R — Response (Çıktı):**
+`hakkimizda.html`, `index.html` ve giriş penceresi metinleri.
+
+**Kabul kriterleri:**
+- Sayfada menüde olmayan ürün geçmiyor.
+
+**Sonuç notu:** Aynı ifadeler 11 sayfadaki giriş penceresinde de düzeltildi.
+
+---
+
+## İSTEM 33 · Kurucu kartları ve Kural Kurabiyesi düğmesi
+Parça: Web sitesi   Araç: Claude   Tarih: 25.12.2026 20:35   Etiket: [YENİDEN YAZILDI]
+
+**C — Context (Bağlam):**
+Ekip, Antigravity'ye bir HTML taslağı hazırlattı: dönen kurucu yüzleri ve çevrilen oyuncu kartları. Taslağın kodu siteye uymuyor, fikri beğenildi.
+
+**O — Objective (Amaç):**
+Taslağın kodunu kullanmadan fikri siteye uyarla. Sol altta kurucuların yüzü sırayla dönen bir düğme olsun; açılan pencerede üç kart çevrilerek favori oyunu, tatlıyı ve istatistikleri göstersin. Kartlarda herkesin projedeki görevi yazsın. Asistan düğmesi "Kural Kurabiyesi" adını ve hareketli bir kurabiye karakterini alsın.
+
+**S — Style (Biçim):**
+Karakter görselleri değiştirilmeden kalitesi yükseltilsin. Klavye, Esc, odak dönüşü ve hareket azaltma desteklensin.
+
+**T — Tone (Üslup):**
+Oyun kartı havasında, eğlenceli.
+
+**A — Audience (Kitle):**
+Siteyi telefonundan ya da bilgisayarından açan, Bandırma'daki üniversite öğrencileri.
+
+**R — Response (Çıktı):**
+`js/app.js`, `css/style.css`, `assets/kurucu-*.webp`.
+
+**Kabul kriterleri:**
+- Kartlar fare, dokunma ve klavyeyle çevriliyor.
+
+**Sonuç notu:** Görseller 360 pikselden 1080 piksele süper çözünürlükle (EDSR) büyütüldü. Test 23/23.
+
+---
+
+## İSTEM 33-R1 · Şans Çarkı düğmesinin geri gelmesi
+Parça: Web sitesi   Araç: Claude   Tarih: 25.12.2026 20:45   Etiket: [ORİJİNAL · CO-STAR DIŞI]
+
+### Kullanılan istem (kelimesi kelimesine)
+
+> Çark oraya gelsin. Oraya bir çark koyalım. Şans çarkımız orada bulunsun.  
+
+### CO-STAR karşılığı
+
+**C — Context (Bağlam):**
+İstem 33'te çark düğmesi kurucu düğmesiyle birleştirildi; çarkı bulmak zorlaştı.
+
+**O — Objective (Amaç):**
+Sol altta, kurucu düğmesinin üstüne Şans Çarkı'nı doğrudan açan ayrı bir düğme koy.
+
+**S — Style (Biçim):**
+Mevcut çark SVG'si.
+
+**T — Tone (Üslup):**
+Kısa ve net.
+
+**A — Audience (Kitle):**
+Siteyi telefonundan ya da bilgisayarından açan, Bandırma'daki üniversite öğrencileri.
+
+**R — Response (Çıktı):**
+`js/app.js`, `css/style.css`.
+
+**Kabul kriterleri:**
+- İki düğme telefonda da üst üste binmiyor.
+
+**Sonuç notu:** Test 8/8.
+
+---
+
+## İSTEM 33-R2 · Kurucu kartlarının telefonda düzgün çevrilmesi
+Parça: Web sitesi   Araç: Claude   Tarih: 27.12.2026 20:09   Etiket: [ORİJİNAL · CO-STAR DIŞI]
+
+### Kullanılan istem (kelimesi kelimesine)
+
+> bi hatayla karşılaştım web sitesine eklediğimiz kurucu kartları kısmını mobilden açtığımızda kartlar çevrilmesi gerekirken ayna görünümü alıyo arka kısım görünmüyo onu düzelt  
+
+### CO-STAR karşılığı
+
+**C — Context (Bağlam):**
+Kurucu kartları bilgisayarda doğru, telefonda ise ayna görüntüsü veriyor: arka yüz yerine ön yüz ters görünüyor.
+
+**O — Objective (Amaç):**
+Kart çevrildiğinde bütün telefonlarda arka yüz görünsün.
+
+**S — Style (Biçim):**
+Yalnızca CSS; tarayıcının `backface-visibility` desteğine bağlı kalma.
+
+**T — Tone (Üslup):**
+Hatanın nedenini açıklayan bir geliştirici gibi.
+
+**A — Audience (Kitle):**
+Siteyi telefondan açan herkes.
+
+**R — Response (Çıktı):**
+`css/style.css`.
+
+**Kabul kriterleri:**
+- 3B desteği kapatılmış taklit ortamda da arka yüz düzgün.
+- Gerçek telefonda kontrol ekip tarafından yapılacak.
+
+**Sonuç notu:** Yüzler artık kart tam yan döndüğü anda görünürlükle değişiyor.
+
+---
+
+## İSTEM 34 · Galeri: iki bölüm ve etkileşimli kafe krokisi
+Parça: Web sitesi   Araç: Claude   Tarih: 25.12.2026 22:04   Etiket: [ORİJİNAL · CO-STAR DIŞI]
+
+### Kullanılan istem (kelimesi kelimesine)
+
+> Web sitemizin galeri kısmına yeni bir kısım ekleyeceğiz. Tatlıların insanlar oyun oynarken olan fotoğrafımız vesaire, içecekler, bunlar ayrı bir yerde duracak. Ben sana toplam yaklaşık 12 tane fotoğraf atacağım. Kafemiz diye, kafemizin işte görselleri diye, artık ismini sen bul. Yeni bir yer aç. Yani galeri kısmı 2 çeşit olsun. Bir tarafta bir tatlılar, oyunlar vesaire, işte kafenin içinden fotoğraflar. Diğer tarafta da kafemizin görselleri bulunsun. Ben sana görselleri atacağım. Yap kafana göre bir şeyler. Hadi bakalım. YARATICILIĞINI KONUŞTUR VE BENİ ŞAŞIRT  
+
+### CO-STAR karşılığı
+
+**C — Context (Bağlam):**
+Ekip, kafenin mekânını gösteren 12 yeni görsel hazırladı (dış cephe, iç mekân, kroki ve köşe köşe çekimler). Galeride tatlı, oyun ve mekân görselleri karışık duruyor.
+
+**O — Objective (Amaç):**
+Galeriyi iki sekmeye ayır: "Lezzet & Oyun Anları" ve "Mekânımız". Mekânımız'da krokinin üstünde numaralı duraklar olsun; tıklanan köşenin fotoğrafı ve açıklaması açılsın, istenirse duraklar kendiliğinden gezilsin.
+
+**S — Style (Biçim):**
+ARIA sekme yapısı, klavye desteği, `srcset` ile boyutlandırılmış WebP görseller.
+
+**T — Tone (Üslup):**
+Yaratıcı, ama kullanımı kendiliğinden anlaşılır.
+
+**A — Audience (Kitle):**
+Kafeyi gelmeden önce görmek isteyenler.
+
+**R — Response (Çıktı):**
+`galeri.html`, `js/app.js`, `css/style.css`, `assets/mekan-*.webp`.
+
+**Kabul kriterleri:**
+- 9 durak doğru fotoğrafı açıyor.
+- 1440, 1024 ve 390 px'te taşma yok.
+
+**Sonuç notu:** Test 32/32. İstek sesli mesajla verildi.
+
+---
+
+## İSTEM 35 · İçinde yürünebilen 3 boyutlu sanal tur
+Parça: Web sitesi   Araç: Claude   Tarih: 25.12.2026 22:29   Etiket: [ORİJİNAL · CO-STAR DIŞI]
+
+### Kullanılan istem (kelimesi kelimesine)
+
+> şuan eklediğin özellikler gayet güzel olmuş özellikle kroki ile etkileşimli bir şekilde ilerlenebiliyor oluşunu beğendim ama ben gerçekten bir sanal turun da olmasını istiyorum. sen eğer oraya SANAL TUR yazdıysan onun hakkını vermelisin. bu yaptığın eklemeler haricinde ekstra olarak gerçekten bir sanal tur kısmı oluşturmanı istiyorum  
+
+### CO-STAR karşılığı
+
+**C — Context (Bağlam):**
+Galerideki kroki turu beğenildi, ama fotoğraflar arasında geçiş yapıyor; gerçek bir sanal tur değil.
+
+**O — Objective (Amaç):**
+Krokideki yerleşime göre kafeyi 3 boyutlu modelle: kitaplık, neon duvar, atölye, vitrin, mağaza, lounge, balkon. Ziyaretçi içinde yürüyebilsin, masaların içinden geçemesin. 9 durakta bilgi kartı, rehberli tur, harita ve akşam/gündüz düğmesi olsun.
+
+**S — Style (Biçim):**
+three.js (MIT lisanslı, yalnızca bu turda iner); modeller ve dokular kodla üretilsin. Bilgisayarda klavye ve fare, telefonda ekran kolu. 3B desteklemeyen cihazda açıklama göster.
+
+**T — Tone (Üslup):**
+Oyun tasarımcısı gibi: keşfetmeyi ödüllendiren, kaybolmayı önleyen.
+
+**A — Audience (Kitle):**
+Kafeyi gelmeden önce gezmek isteyenler ve projeyi değerlendirenler.
+
+**R — Response (Çıktı):**
+`js/sanal-tur.js`, `js/vendor/three-tur.min.js`, `assets/tur-*.webp`, `css/style.css`.
+
+**Kabul kriterleri:**
+- 9 durağın hepsi birbirinden yürünerek ulaşılabilir.
+- Telefonda arayüz öğeleri çakışmıyor.
+
+**Sonuç notu:** İlk denemede puflar biçimsiz, gökyüzü fazla koyu çıktı ve bir lamba logoyu kapatıyordu; görüntüler incelenip düzeltildi. Test 24/24.
+
+---
+
+## İSTEM 35-R1 · Sanal turun ayrı sayfa olması, galeri sekmelerinin sırası
+Parça: Web sitesi   Araç: Claude   Tarih: 25.12.2026 23:07   Etiket: [ORİJİNAL · CO-STAR DIŞI]
+
+### Kullanılan istem (kelimesi kelimesine)
+
+> galeri kısmında kafemiz ve oyun kısmının yerleri değişsin  
+> kafemiz solda yani ilk sırada olsun  
+> sanal tur kısmıı galerinin içine girince açılan bir yer olarak değil de üst menüye galeri ve masa ayırt butonlarının arasına yeni bir buton olarak ekle  
+
+### CO-STAR karşılığı
+
+**C — Context (Bağlam):**
+Sanal tur galerinin içinde açılıyor; bulmak için iki adım gerekiyor.
+
+**O — Objective (Amaç):**
+Sanal turu üst menüde Galeri ile Masa Ayırt arasına ayrı bir sayfa olarak koy. Galeride Mekânımız ilk sekme olsun.
+
+**S — Style (Biçim):**
+Diğer sayfalarla aynı üst menü ve alt bilgi; eski bağlantı yeni sayfaya yönlensin.
+
+**T — Tone (Üslup):**
+Sade.
+
+**A — Audience (Kitle):**
+Siteyi telefonundan ya da bilgisayarından açan, Bandırma'daki üniversite öğrencileri.
+
+**R — Response (Çıktı):**
+`sanal-tur.html` (12. sayfa), 12 sayfanın menüsü, `js/app.js`.
+
+**Kabul kriterleri:**
+- Menü 1181 px'te tek satır.
+- Sayfa açılınca tur kendiliğinden başlıyor.
+
+**Sonuç notu:** Test 25/25, galeri 35/35.
+
+---
+
+## İSTEM 36 · Ana sayfa slaydı ve arka planda akan kurabiyeler
+Parça: Web sitesi   Araç: Claude   Tarih: 25.12.2026 23:26   Etiket: [ORİJİNAL · CO-STAR DIŞI]
+
+### Kullanılan istem (kelimesi kelimesine)
+
+> şimdi ana sayfa için birkaç değişiklik daha yapmak istiyorum  
+> ben sana istediklerimden bahsedeceğim hepsini tek seferde  
+> sen bölünmesi gerekirse böl ve eğer mümkünse hepsini tek commitle yapalım  
+> Öncelikle  
+> sana ssini ilettiğim kısımda değişiklikler yapmak istiyorum arkada dönmesi için sana 4 tane fotoğraf ileticem bu fotolar sırayla bir slayt gösterisi gibi geçsin  
+> slogan yerine zarlar hazır masa ücreti yok yazısı yerine "oyun varsa biz varız" yazsın  
+> sloganın altında yazan yazı gitsin yazı olmasın  
+>
+> ve şimdi de tüm sayfalarda uygulaman için bir değişiklik isteyeceğim  
+> sitemizin arka planı tek bir renk olmak yerine tıpkı açılış animasyonumuzdaki gibi arka tarafta sürekli bir akış şeklinde kurabiyeler aksın istiyorum siteye biraz daha canlı tasarım olarak ilgi çekici bir hava ekleyeceğini düşünüyorum  
+>
+> şimdilik değiştirmek istediklerim bunlar eğer tam olarak anlayamadığın veya çelişkili olan yerler varsa daha önce yaptığın gibi bana bir test sunarak soru sorarak da ilerleyebilirsin hadi bakalım yaratıclığını konuştur göreyim bakalım seni  
+> (ekran görüntüsünü ve eklenmesi gereken 4 fotoğrafı da gönderdim sana)  
+
+### CO-STAR karşılığı
+
+**C — Context (Bağlam):**
+Ana sayfada tek bir sabit görsel var ve sitenin arka planı düz. Ekip, kurucuları kafede gösteren 4 görsel hazırladı.
+
+**O — Objective (Amaç):**
+Hero'da 4 görsel sırayla geçsin: kapıya geliş, içeri giriş, oyun, el sallama. Slogan "Oyun varsa, biz varız!" olsun, altındaki yazı kalksın. Bütün sayfaların arka planında kurabiyeler yavaşça aksın.
+
+**S — Style (Biçim):**
+Fotoğraf yazının üstüne binmesin; durdurma düğmesi olsun. Kurabiyeler metin sütununda soluk olsun, ziyaretçi akışı kapatabilsin; hareket azaltmada ikisi de dursun.
+
+**T — Tone (Üslup):**
+Canlı ama okumayı zorlaştırmayan.
+
+**A — Audience (Kitle):**
+Siteyi telefonundan ya da bilgisayarından açan, Bandırma'daki üniversite öğrencileri.
+
+**R — Response (Çıktı):**
+`index.html`, `js/app.js`, `js/efektler.js`, `css/style.css`, `assets/slayt-*.webp`.
+
+**Kabul kriterleri:**
+- 4 kare sırayla dönüyor, geçişte kararma yok.
+- 12 sayfada akış var, metinler okunuyor.
+
+**Sonuç notu:** İlk denemede fare kartın üstündeyken yeni kareler görünmüyordu; düzeltildi. Test 25/25.
+
+---
+
+## İSTEM 36-R1 · Ana sayfadaki oyun kartlarının düzeltilmesi
+Parça: Web sitesi   Araç: Claude   Tarih: 25.12.2026 23:30   Etiket: [ORİJİNAL · CO-STAR DIŞI]
+
+### Kullanılan istem (kelimesi kelimesine)
+
+> şu kısımda entrikanın fotosu yarım onu düzeltir misin girişte kara tahtadaki yazılar çok da önemli değil uğraşma bunun için  
+
+### CO-STAR karşılığı
+
+**C — Context (Bağlam):**
+Ana sayfada Entrika kartının fotoğrafı kartın yalnızca yarısını kaplıyor.
+
+**O — Objective (Amaç):**
+Fotoğraf kartın tamamını doldursun.
+
+**S — Style (Biçim):**
+Yalnızca CSS.
+
+**T — Tone (Üslup):**
+Kısa.
+
+**A — Audience (Kitle):**
+Siteyi telefonundan ya da bilgisayarından açan, Bandırma'daki üniversite öğrencileri.
+
+**R — Response (Çıktı):**
+`css/style.css`.
+
+**Kabul kriterleri:**
+- 9 ekran genişliğinde üst üste binen ya da taşan kart yok.
+
+**Sonuç notu:** Kontrol sırasında yandaki üç kartın birbirine bindiği ve telefonda Entrika kartının sıkıştığı görüldü; onlar da düzeltildi.
+
+---
+
+## İSTEM 37 · Bardak siparişi: siteden CRM'e, CRM'den kullanıcının bildirimine
+Parça: Web sitesi / Back-end / Veritabanı / CRM   Araç: Claude   Tarih: 25.12.2026 23:54   Etiket: [ORİJİNAL · CO-STAR DIŞI]
+
+### Kullanılan istem (kelimesi kelimesine)
+
+> şimdi hem crm i ilgilendiren hem de web sitesini ilgilendiren bir isteğim olacak bunu da yapmanı istiyorum ben yine sana dilim döndüğünce açıklayacağım sen anlayamadığın kısımları sorabilirsin veya uygun olan neyse yapabilirsin yaratıcılığını konuştur  
+> açıklıyorum:  
+> Bardak kutusu yollayamıyoruz!  
+>
+> Bardak siparişi alındığında crme onay gelsin.  
+> Sipariş alındığında alındı iptalse iptal diye kullanıcının bildirim paneline bildirim düşsün.  
+>
+> crm sisteminde bardak hazırlandı, hazırlanamadı,iptal seçenekleri bulunsun.  
+> Crmden seçilen seçenek de aynı tutarlılıkta kullanıcının bildirim paneline düşsün  
+>
+> Evren stili... olan buton "Tasarımı Gönder!" olarak değişsin.  
+> O buton görseldeki diğer butonların alt kısmına geçsin.  
+>
+> O butona basıldığında crme düşsün Tasarım alındı diye gerisini yazdım zaten  
+
+### CO-STAR karşılığı
+
+**C — Context (Bağlam):**
+ProBiz Atölye'de tasarlanan bardak yalnızca ziyaretçinin tarayıcısında kalıyor; kafeye sipariş olarak ulaşmıyor. Rezervasyonlar CRM'e düşüyor, bardaklar düşmüyor.
+
+**O — Objective (Amaç):**
+1. "Evren Stiliyle…" düğmesi "Tasarımı Gönder!" olsun ve diğer düğmelerin altına insin.
+2. Basınca tasarım CRM'e "Tasarım alındı" diye düşsün, kullanıcının paneline "siparişin alındı" bildirimi gelsin.
+3. CRM'de hazırlandı, hazırlanamadı ve iptal seçenekleri olsun.
+4. CRM'de seçilen durum kullanıcının bildirim paneline aynen düşsün.
+
+**S — Style (Biçim):**
+Yeni bir ilişkisel tablo (`mug_orders`), satır düzeyi güvenlik, sunucuda doğrulama, KVKK onayı, spam koruması. Kullanıcı durumu yalnızca kendi siparişinin gizli anahtarıyla sorabilsin.
+
+**T — Tone (Üslup):**
+Uçtan uca düşünen bir full stack geliştirici gibi.
+
+**A — Audience (Kitle):**
+Bardağını tasarlayan ziyaretçi ve siparişi hazırlayan kafe ekibi.
+
+**R — Response (Çıktı):**
+`database/09_bardak_siparisleri.sql`, `api/mug-order.js`, `api/mug-status.js`, `crm/bardaklar.html`, `crm/src/bardaklar.js`, `bardak-studyosu.html`, `js/app.js`.
+
+**Kabul kriterleri:**
+- Siteden gönderilen tasarım CRM'de görseliyle görünüyor.
+- CRM'deki her durum kullanıcının paneline aynı adla düşüyor.
+- Ziyaretçi başkasının siparişini göremiyor; onaysız ya da görselsiz istek reddediliyor.
+
+**Sonuç notu:** Uçtan uca test 34/34. Kapanan siparişlerin fotoğrafları 30 günden sonra gelen ilk siparişte siliniyor. SQL dosyası Supabase'de çalıştırıldı; canlı sitede durum sorma adresi yanıt veriyor.
+
+---
+
+## İSTEM 38 · Teslim öncesi denetim ve kapanış
+Parça: Bütünlük / Belgeler   Araç: Claude   Tarih: 27.12.2026   Etiket: [ORİJİNAL · CO-STAR DIŞI]
+
+### Kullanılan istem (kelimesi kelimesine)
+
+> Şu an için projemizle ilgili sana ilettiğim, yani hocanın bizle paylaştığı dosyalar içerisinde bizim puan alacağımız, yapmamız gereken kritik, zorunlu olduğumuz herhangi bir nokta kaldı mı?  
+
+### CO-STAR karşılığı
+
+**C — Context (Bağlam):**
+Görsel revizyon bitti. Ders yönergesindeki zorunlu maddelerle projenin son hâli karşılaştırılmalı.
+
+**O — Objective (Amaç):**
+Yönergedeki eksikleri bul ve gider: kitapçığa İstem 20 ve sonrasını ekle, README'yi, mimari belgesini, ER diyagramını ve ekran görüntülerini güncelle, hero'da telefona özel kadrajı geri getir.
+
+**S — Style (Biçim):**
+Belgeler Markdown; kitapçığın PDF'i aynı kaynaktan üretilsin.
+
+**T — Tone (Üslup):**
+Hocanın gözüyle bakan, eksik olanı açıkça söyleyen.
+
+**A — Audience (Kitle):**
+Ders hocası ve proje ekibi.
+
+**R — Response (Çıktı):**
+`docs/`, `README.md`, `AGENTS.md`, `database/er-diagram.png`, `index.html`, `assets/slayt-*-mobil.webp`.
+
+**Kabul kriterleri:**
+- 12 sayfanın hepsinde tek `h1` var; 390 ve 320 px'te taşma yok.
+- Kitapçığın Markdown ve PDF hâli aynı içerikte.
+
+**Sonuç notu:** Slayt eklenirken telefona özel kadrajın kaldırıldığı bu denetimde fark edildi; dört kare için ayrı mobil kesim hazırlandı.
+
+---
+
+## İSTEM 39 · CRM Zekâ: yönetici yapay zekâsı, canlı salon, tahmin, gece modu
+Parça: CRM / Yapay zekâ uygulaması / Veritabanı   Araç: Claude   Tarih: 27.12.2026 20:34   Etiket: [ORİJİNAL · CO-STAR DIŞI]
+
+### Kullanılan istem (kelimesi kelimesine)
+
+> Anladığım kadarıyla projenin web sitesiyle ilgili yapmamız gerekenler tamamen bitti. Fakat benim ekleme yapmak istediğim CRM kısmı var. Şu an senden istediğim şey CRM panelimizi incele. Oraya daha fazla ne yenilik ekleyebiliriz? Birkaç grafik daha, belki birkaç analiz daha. Gece gündüz modu belki. Eksik bir şeyimiz var mı? Eğer eksik bir şey yoksa, şu an puan alacağımız kısımlar tamamsa, ben ekstra puan alabileceğimiz, fark yaratabileceğimiz birkaç yenilik, özellik eklemek istiyorum. Beni şaşırt. Onu diyecektim. Güzel şeyler yap. Göster kendini. Wow olalım. Wow olalım. Tamam.  
+
+### CO-STAR karşılığı
+
+**C — Context (Bağlam):**
+Play ProBiz CRM'inde yönergedeki bütün modüller çalışıyor. Ancak sentetik satışlar 19.12.2026'da bitiyor; sonraki günlerde panel boş görünüyor. Yönergenin "fark yaratan" maddesi, yani yönetici asistanının CRM verisini okuyup yorumlaması henüz yok.
+
+**O — Objective (Amaç):**
+Önce CRM'i yönergeyle karşılaştır, eksiği gider. Sonra yöneticinin gerçek sorularını cevaplayan yenilikler ekle: (1) CRM verisini okuyan yönetici yapay zekâsı: günün brifingi, soru-cevap, segmente özel kampanya metni, mesaja yanıt taslağı; (2) günün rezervasyonlarını kafe planında saat saat gösteren ve masa atanabilen Canlı salon; (3) 14 günlük satış tahmini, aranacak müşteriler, birlikte satılan ürünler ve kanal değeri; (4) haftanın günleri ve rezervasyon sonuçları grafikleri; (5) gece/gündüz modu, Ctrl+K hızlı arama ve siteden gelen kayıtlar için canlı bildirim; (6) sentetik verinin her gün düne kadar tamamlanması.
+
+**S — Style (Biçim):**
+Mevcut sade HTML/CSS/JS yapısı ve renk değişkenleri; yeni çatı yok. Hesaplar veritabanında. Yapay zekâ anahtarı yalnızca sunucuda; istemler `ai-app/src/prompts/` içinde. Yapay zekâya ad, telefon, e-posta gitmesin; yazdığı rakamlar veriyle karşılaştırılsın.
+
+**T — Tone (Üslup):**
+Veriye sadık bir CRM analisti ve kıdemli bir ürün geliştirici gibi. Veride karşılığı olmayan özelliği ekleme.
+
+**A — Audience (Kitle):**
+Sabah paneli açan kafe yöneticisi ve projeyi değerlendiren hoca.
+
+**R — Response (Çıktı):**
+`database/10_crm_zeka.sql`, `api/yonetici.js`, `ai-app/src/prompts/yonetici-*.md`, `crm/salon.html`, `crm/tahmin.html`, `crm/src/` (zeka, brifing, salon, tahmin, tahmin-motoru, tema), `crm/css/crm.css`, belgeler.
+
+**Kabul kriterleri:**
+- Panel hangi gün açılırsa açılsın dünün satışını gösteriyor; gerçek kayıtlar değişmiyor.
+- Brifingdeki ve 7 günlük tahmindeki rakamlar SQL ile elle hesaplananla aynı.
+- Yapay zekânın uydurduğu bir rakam uyarı olarak gösteriliyor; yapay zekâ kapalıyken panel otomatik özetle çalışıyor.
+- Yönetici olmayan hesap yeni fonksiyonları ve asistanı kullanamıyor.
+- CRM'in 10 korumalı sayfası 320, 390 ve 1440 px'te taşmıyor.
+
+**Sonuç notu:** Uçtan uca test 40/40 (yapay zekâ yanıtları testte taklit edildi). Tahmin için yedi yöntem geçmiş veride yarıştırıldı; en düşük hatayı veren seçildi. "Rezervasyona gelmeme riski" fikri, veride anlamlı bir örüntü bulunmadığı için bilerek eklenmedi. İlk denemede panelde büyük boşluklar kaldı ve asistan düğmesi tablo düğmelerini kapattı; ikisi de düzeltildi.
+
+---
+
+## İSTEM 39-R1 · Yönetici asistanının canlıda çalışması ve geliş sırasına göre sıralama
+Parça: CRM / Back-end   Araç: Claude   Tarih: 27.12.2026 21:12   Etiket: [ORİJİNAL · CO-STAR DIŞI]
+
+### Kullanılan istem (kelimesi kelimesine)
+
+> şimdi sana crm ile ilgili düzeltmeni veya değiştirmeni istediğim şeyleri sıralıyorum  
+>
+> 1. analist yapay zeka hiç çalışmıyo onu düzelt  
+> 2. rezervasyonları veya talepleri görüntülediğim kısımlarda en son gelen talep veya rezervasyon en üstte görünsün yani gelen sıralamaya göre sıralamak istiyorum öyle bir sıralama filtresi ekle  
+
+### CO-STAR karşılığı
+
+**C — Context (Bağlam):**
+İstem 39 canlıya alındı. Yönetici asistanı canlı sitede "Sunucu şu anda yanıt veremiyor" hatası veriyor. Rezervasyon ve mesaj listelerinde yeni gelen kayıt altta kalabiliyor.
+
+**O — Objective (Amaç):**
+Asistanın canlıdaki hatasının nedenini bul ve gider. Rezervasyon, mesaj ve bardak listelerine geliş sırasına göre sıralama filtresi ekle; varsayılan olarak son gelen kayıt en üstte olsun.
+
+**S — Style (Biçim):**
+Yeni veritabanı izni açmadan, mevcut satır düzeyi güvenlik kurallarıyla. Sıralama veritabanında yapılsın, seçim adres çubuğunda saklansın.
+
+**T — Tone (Üslup):**
+Önce hatayı yeniden üreten, sonra düzelten bir geliştirici gibi.
+
+**A — Audience (Kitle):**
+CRM'i kullanan kafe yöneticisi.
+
+**R — Response (Çıktı):**
+`api/yonetici.js`, `crm/rezervasyonlar.html`, `crm/mesajlar.html`, `crm/bardaklar.html`, `crm/index.html`, `crm/src/` içindeki ilgili dosyalar.
+
+**Kabul kriterleri:**
+- Canlıdaki hata test ortamında aynı mesajla üretildi; düzeltmeden sonra yönetici cevap alıyor, yönetici olmayan 403 alıyor.
+- Son gelen rezervasyon ve mesaj en üstte; yeni kayıt, sayfa yenilenmeden listenin başına ekleniyor.
+
+**Sonuç notu:** Neden: sunucu anahtarının `crm_admins` tablosunu okuma izni yoktu; test ortamında bu izin açık olduğu için hata önceden görülmedi. Yönetici kontrolü artık kişinin kendi oturumuyla yapılıyor. Sıralama testi 16/16, CRM Zekâ testi 40/40.

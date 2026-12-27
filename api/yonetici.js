@@ -101,13 +101,14 @@ async function yonetici(req) {
   if (token.split(".").length !== 3) return { hata: 401 };
   const { data, error } = await sunucu.auth.getUser(token);
   if (error || !data?.user) return { hata: 401 };
-  const { data: kayit, error: e2 } = await sunucu.from("crm_admins").select("user_id").eq("user_id", data.user.id).maybeSingle();
-  if (e2) { console.error("crm_admins okunamadı:", e2.message); return { hata: 502 }; }
-  if (!kayit) return { hata: 403 };
   const db = createClient(process.env.SUPABASE_URL, YAYIN_ANAHTARI, {
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
     accessToken: async () => token // sorgular yöneticinin kimliğiyle çalışır; RLS ve yönetici kontrolü geçerlidir
   });
+  // Kontrol de kişinin kendi oturumuyla yapılır: "crm_admin_self" kuralı herkese yalnızca kendi satırını gösterir.
+  const { data: kayit, error: e2 } = await db.from("crm_admins").select("user_id").eq("user_id", data.user.id).maybeSingle();
+  if (e2) { console.error("crm_admins okunamadı:", e2.code, e2.message); return { hata: 502 }; }
+  if (!kayit) return { hata: 403 };
   return { id: data.user.id, db };
 }
 

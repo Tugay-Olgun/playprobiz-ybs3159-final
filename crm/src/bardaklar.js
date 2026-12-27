@@ -84,7 +84,7 @@
     if (!quiet) { state(list, "loading", "Bardak siparişleri yükleniyor…"); pager.hidden = true; }
     let q = base(sb.from("v_mug_order_list").select("*", { count: "exact" }));
     if (f.durum) q = q.eq("status", f.durum);
-    const { data, error, count } = await q.order("created_at", { ascending: false }).range(f.page * PAGE, f.page * PAGE + PAGE - 1);
+    const { data, error, count } = await q.order("created_at", { ascending: $("#sirala").value === "eski" }).range(f.page * PAGE, f.page * PAGE + PAGE - 1);
     if (seq !== reqSeq) return;
     if (error) {
       const missing = /PGRST205|42P01/.test(error.code || "") || /mug_order/.test(error.message || "");
@@ -174,6 +174,7 @@
     let timer;
     $("#q").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => { f.q = $("#q").value.trim(); f.page = 0; syncUrl(); reload(); }, 300); });
     $("#refreshBtn").addEventListener("click", () => reload());
+    $("#sirala").addEventListener("change", () => { f.page = 0; reload(); });
     $("#imgClose").addEventListener("click", () => $("#imgDialog").close());
     $("#list").addEventListener("click", (e) => {
       const act = e.target.closest("[data-act]");

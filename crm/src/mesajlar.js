@@ -1,7 +1,7 @@
 // Play ProBiz CRM — gelen mesajlar / destek kayıtları
 (function () {
   "use strict";
-  const { sb, CFG, esc, $, $$, fmt, LABELS, badge, prio, sourceBadge, state, errText, toast, initPage, refreshCounts } = window.PP;
+  const { sb, CFG, esc, $, $$, fmt, LABELS, badge, prio, sourceBadge, state, errText, toast, initPage, refreshCounts, onNewRecord } = window.PP;
   const PAGE = 25;
   const params = new URLSearchParams(location.search);
   const f = {
@@ -10,6 +10,7 @@
     oncelik: params.get("oncelik") || "",
     tur: params.get("tur") || "",
     kaynak: params.get("kaynak") || "",
+    sirala: params.get("sirala") === "eski" ? "eski" : "yeni",
     page: 0
   };
   const openCode = params.get("kod");
@@ -24,6 +25,7 @@
     if (f.oncelik) p.set("oncelik", f.oncelik);
     if (f.tur) p.set("tur", f.tur);
     if (f.kaynak) p.set("kaynak", f.kaynak);
+    if (f.sirala === "eski") p.set("sirala", "eski");
     history.replaceState(null, "", location.pathname + (p.toString() ? "?" + p : ""));
   }
 
@@ -55,8 +57,8 @@
     if (f.kaynak === "sentetik") q = q.eq("is_synthetic", true);
     const s = f.q.replace(/[,()*%\\]/g, " ").trim();
     if (s) q = q.or(["code", "customer_name", "customer_email", "subject", "message", "customer_code"].map((c) => `${c}.ilike.*${s}*`).join(","));
-    // Açık mesajlarda en eski en üstte (bekletilen önce), diğerlerinde en yeni en üstte
-    q = q.order("created_at", { ascending: f.durum === "acik" || f.durum === "yeni" || f.durum === "islemde" }).range(f.page * PAGE, f.page * PAGE + PAGE - 1);
+    const eski = f.sirala === "eski"; // varsayılan: son gelen en üstte
+    q = q.order("created_at", { ascending: eski }).order("code", { ascending: eski }).range(f.page * PAGE, f.page * PAGE + PAGE - 1);
     const { data, error, count } = await q;
     if (seq !== reqSeq) return;
     if (error) { state(list, "error", errText(error), loadList); return; }
@@ -237,12 +239,13 @@
     $("#oncelik").value = f.oncelik;
     $("#tur").value = f.tur;
     $("#kaynak").value = f.kaynak;
+    $("#sirala").value = f.sirala;
     let timer;
     $("#q").addEventListener("input", () => {
       clearTimeout(timer);
       timer = setTimeout(() => { f.q = $("#q").value.trim(); f.page = 0; syncUrl(); loadList(); }, 300);
     });
-    ["durum", "oncelik", "tur", "kaynak"].forEach((id) =>
+    ["durum", "oncelik", "tur", "kaynak", "sirala"].forEach((id) =>
       $("#" + id).addEventListener("change", () => { f[id] = $("#" + id).value; f.page = 0; syncUrl(); loadList(); })
     );
     $("#refreshBtn").addEventListener("click", loadList);
@@ -262,6 +265,7 @@
   initPage("mesaj").then((ctx) => {
     admin = ctx.admin;
     wire();
+    onNewRecord(() => { if (!$("dialog[open]")) loadList(); }); // yeni mesaj geldi: liste kendiliğinden tazelenir
     loadList();
   }).catch(() => {});
 })();

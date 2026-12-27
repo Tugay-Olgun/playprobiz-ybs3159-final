@@ -196,15 +196,15 @@
     const el = $("#todo");
     state(el, "loading");
     const [res, tix, mug] = await Promise.all([
-      sb.from("v_reservation_list").select("id,code,customer_name,reservation_at,party_size,reservation_type,is_synthetic,source")
-        .eq("status", "beklemede").gte("reservation_at", new Date().toISOString()).order("reservation_at", { ascending: true }).limit(5),
+      sb.from("v_reservation_list").select("id,code,customer_name,reservation_at,created_at,party_size,reservation_type,is_synthetic,source")
+        .eq("status", "beklemede").gte("reservation_at", new Date().toISOString()).order("created_at", { ascending: false }).limit(5),
       sb.from("v_ticket_list").select("id,code,customer_name,subject,ticket_type,priority,status,created_at,is_synthetic,source")
-        .in("status", ["yeni", "islemde"]).eq("priority", "yuksek").order("created_at", { ascending: true }).limit(5),
-      sb.from("v_mug_order_list").select("id,code,customer_name,slogan,created_at").eq("status", "alindi").order("created_at", { ascending: true }).limit(5)
+        .in("status", ["yeni", "islemde"]).eq("priority", "yuksek").order("created_at", { ascending: false }).limit(5),
+      sb.from("v_mug_order_list").select("id,code,customer_name,slogan,created_at").eq("status", "alindi").order("created_at", { ascending: false }).limit(5)
     ]);
     if (res.error || tix.error) { state(el, "error", errText(res.error || tix.error), renderTodo); return; }
     const resHtml = res.data.length
-      ? `<ul class="feed">${res.data.map((r) => `<li><span class="dot" aria-hidden="true">⏳</span><div><div class="t"><a href="rezervasyonlar.html?ara=${encodeURIComponent(r.code)}&zaman=tumu">${esc(r.code)}</a> · ${esc(r.customer_name)}</div><div class="m">${esc(fmt.dateTime(r.reservation_at))} · ${esc(r.party_size)} kişi · ${esc(LABELS.resType[r.reservation_type])}${r.is_synthetic ? "" : " · web"}</div></div></li>`).join("")}</ul>`
+      ? `<ul class="feed">${res.data.map((r) => `<li><span class="dot" aria-hidden="true">⏳</span><div><div class="t"><a href="rezervasyonlar.html?ara=${encodeURIComponent(r.code)}&zaman=tumu">${esc(r.code)}</a> · ${esc(r.customer_name)}</div><div class="m">${esc(fmt.dateTime(r.reservation_at))} · ${esc(r.party_size)} kişi · ${esc(LABELS.resType[r.reservation_type])}${r.is_synthetic ? "" : " · web"} · ${esc(fmt.ago(r.created_at))} geldi</div></div></li>`).join("")}</ul>`
       : `<p class="hint">Onay bekleyen yaklaşan rezervasyon yok. 👍</p>`;
     const tixHtml = tix.data.length
       ? `<ul class="feed">${tix.data.map((t) => `<li><span class="dot" aria-hidden="true">▲</span><div><div class="t"><a href="mesajlar.html?kod=${encodeURIComponent(t.code)}">${esc(t.code)}</a> · ${esc(t.customer_name)}</div><div class="m">${esc(LABELS.ticketType[t.ticket_type] || t.ticket_type)} · ${esc(fmt.ago(t.created_at))} · ${badge("ticketStatus", t.status)}</div></div></li>`).join("")}</ul>`

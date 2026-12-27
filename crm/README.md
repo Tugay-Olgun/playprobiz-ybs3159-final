@@ -10,7 +10,7 @@ Her sayfa ayrı bir HTML dosyasıdır (tek sayfalık uygulama değildir).
 |---|---|---|---|
 | Giriş | `giris.html` | E-posta + şifre ile giriş (Supabase Auth). Yalnızca `crm_admins` tablosundaki kullanıcılar girebilir. | 13 |
 | Yönetici paneli | `index.html` | 6 KPI kartı (önceki dönemle karşılaştırmalı), net satış grafiği, kategori payı, en çok satanlar, gün × saat yoğunluğu, RFM segmentleri, **siteden gelen canlı akış**, "bugün ilgilen" listesi | 13 |
-| Rezervasyonlar | `rezervasyonlar.html` | Arama ve filtre (zaman, tür, durum, gerçek/sentetik), durum değiştirme: beklemede → onaylandı → geldi / gelmedi / iptal | 13 |
+| Rezervasyonlar | `rezervasyonlar.html` | Arama, filtre (zaman, tür, durum, gerçek/sentetik) ve sıralama (varsayılan: son gelen üstte), durum değiştirme: beklemede → onaylandı → geldi / gelmedi / iptal | 13 |
 | Canlı salon | `salon.html` | Günün rezervasyonları kafe planında, saat saat; masa önerisi, kalıcı masa atama, yer çakışması uyarısı, günü oynatma | 39 |
 | Tahmin ve fırsatlar | `tahmin.html` | 14 günlük satış tahmini (ölçülen hata payıyla), aranacak müşteriler, birlikte satılan ikililer, kazanım kanalı değeri | 39 |
 | Bardak siparişleri | `bardaklar.html` | Atölye'den gelen tasarımlar (görsel + baskı fotoğrafı), durum: tasarım alındı → bardak hazırlandı / hazırlanamadı / iptal; seçim müşterinin bildirim paneline düşer | revize |

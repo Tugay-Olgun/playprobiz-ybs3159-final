@@ -1,7 +1,7 @@
 // Play ProBiz CRM — rezervasyonlar
 (function () {
   "use strict";
-  const { sb, esc, $, $$, fmt, addDays, dayStartUtc, LABELS, badge, sourceBadge, state, errText, toast, initPage, refreshCounts } = window.PP;
+  const { sb, esc, $, $$, fmt, addDays, dayStartUtc, LABELS, badge, sourceBadge, state, errText, toast, initPage, refreshCounts, onNewRecord } = window.PP;
   const PAGE = 25;
   const STATUSES = ["beklemede", "onaylandi", "geldi", "gelmedi", "iptal"];
   // Durum geçişleri: [yeni durum, düğme metni, stil, onay sorusu]
@@ -12,6 +12,7 @@
     gelmedi: [["onaylandi", "Geri al", "btn-ghost"]],
     iptal: [["beklemede", "Geri al", "btn-ghost"]]
   };
+  const SIRA = { yeni: ["created_at", false], eski: ["created_at", true], yakin: ["reservation_at", true], uzak: ["reservation_at", false] };
   const params = new URLSearchParams(location.search);
   const f = {
     q: params.get("ara") || "",
@@ -19,6 +20,7 @@
     tur: params.get("tur") || "",
     kaynak: params.get("kaynak") || "",
     durum: params.get("durum") || "",
+    sirala: SIRA[params.get("sirala")] ? params.get("sirala") : "yeni",
     page: 0
   };
   let admin = null;
@@ -31,6 +33,7 @@
     if (f.tur) p.set("tur", f.tur);
     if (f.kaynak) p.set("kaynak", f.kaynak);
     if (f.durum) p.set("durum", f.durum);
+    if (f.sirala !== "yeni") p.set("sirala", f.sirala);
     history.replaceState(null, "", location.pathname + (p.toString() ? "?" + p : ""));
   }
 
@@ -46,7 +49,7 @@
     if (f.zaman === "gecmis") query = query.lt("reservation_at", new Date().toISOString());
     const s = f.q.replace(/[,()*%\\]/g, " ").trim();
     if (s) query = query.or(["code", "customer_name", "customer_email", "customer_phone", "customer_code"].map((c) => `${c}.ilike.*${s}*`).join(","));
-    if (withOrder) query = query.order("reservation_at", { ascending: f.zaman !== "gecmis" && f.zaman !== "tumu" });
+    if (withOrder) query = query.order(SIRA[f.sirala][0], { ascending: SIRA[f.sirala][1] }).order("code", { ascending: SIRA[f.sirala][1] });
     return query;
   }
 
@@ -173,12 +176,13 @@
     $("#zaman").value = f.zaman;
     $("#tur").value = f.tur;
     $("#kaynak").value = f.kaynak;
+    $("#sirala").value = f.sirala;
     let timer;
     $("#q").addEventListener("input", () => {
       clearTimeout(timer);
       timer = setTimeout(() => { f.q = $("#q").value.trim(); f.page = 0; syncUrl(); reload(); }, 300);
     });
-    ["zaman", "tur", "kaynak"].forEach((id) =>
+    ["zaman", "tur", "kaynak", "sirala"].forEach((id) =>
       $("#" + id).addEventListener("change", () => { f[id] = $("#" + id).value; f.page = 0; syncUrl(); reload(); })
     );
     $("#refreshBtn").addEventListener("click", reload);
@@ -205,6 +209,7 @@
   initPage("rezervasyon").then((ctx) => {
     admin = ctx.admin;
     wire();
+    onNewRecord(() => { if (!$("#list .detail-row")) reload(); }); // yeni rezervasyon geldi: liste kendiliğinden tazelenir
     reload();
   }).catch(() => {});
 })();
