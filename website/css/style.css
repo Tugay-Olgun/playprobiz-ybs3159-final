@@ -6913,6 +6913,58 @@ dialog.st { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100d
 .mug-order-fiyat strong { color: #fff; font-size: 1.45rem; font-weight: 800; }
 .mug-fiyat-satiri { margin: 10px 0 0; color: var(--text-muted); font-size: .95rem; text-align: center; }
 .mug-fiyat-satiri strong { margin-left: 6px; color: #fff; font-size: 1.2rem; }
+/* Üyelik: şifre gücü */
+.sifre-dugmeler { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.sifre-dugmeler button, .bildirim-toplu button { padding: 6px 10px; border-radius: 10px; border: 1px solid var(--border-subtle); background: rgba(255, 255, 255, .06); color: var(--text-main); font: inherit; font-size: .8rem; font-weight: 600; cursor: pointer; }
+.sifre-dugmeler button:hover, .bildirim-toplu button:hover:not(:disabled) { background: rgba(157, 78, 221, .35); }
+.bildirim-toplu button:disabled { opacity: .5; cursor: default; }
+.sifre-guc { --renk: var(--text-dim); display: flex; align-items: center; gap: 12px; margin-top: 10px; font-size: .82rem; font-weight: 700; color: var(--renk); }
+.sifre-guc[data-level="1"] { --renk: #ff9aa9; }
+.sifre-guc[data-level="2"] { --renk: #fbbf24; }
+.sifre-guc[data-level="3"] { --renk: #6ee7b7; }
+.sifre-guc[data-level="4"] { --renk: #34d399; }
+.sifre-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; flex: 1; }
+.sifre-bar i { height: 7px; border-radius: 99px; background: rgba(255, 255, 255, .14); transition: background .2s ease; }
+.sifre-guc[data-level="1"] i:nth-child(-n+1), .sifre-guc[data-level="2"] i:nth-child(-n+2), .sifre-guc[data-level="3"] i:nth-child(-n+3), .sifre-guc[data-level="4"] i { background: var(--renk); }
+.modal-body .sifre-kurallar { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 0 0; padding: 0; list-style: none; font-size: .8rem; }
+.modal-body .sifre-kurallar li { margin: 0; }
+.sifre-kurallar li::before { content: "○ "; }
+.sifre-kurallar li.tamam { color: #6ee7b7; }
+.sifre-kurallar li.tamam::before { content: "✓ "; }
+.modal-body .sifre-esles { margin: 6px 0 0; font-size: .8rem; color: #ffb3c0; }
+.modal-body .sifre-esles.tamam { color: #6ee7b7; }
+
+/* Bildirim çekmecesi: masaüstünde sağdan, telefonda tam genişlik */
+.bildirim-cekmece { padding: 0; justify-content: flex-end; align-items: stretch; }
+.bildirim-panel { display: flex; flex-direction: column; max-width: 480px; max-height: none; height: 100%; border-radius: 22px 0 0 22px; border-width: 0 0 0 1px; padding: 24px 22px 18px; }
+.bildirim-cekmece.open .bildirim-panel { animation: bildirimAc .25s ease; }
+@keyframes bildirimAc { from { transform: translateX(60px); } to { transform: none; } }
+.bildirim-panel .modal-body { flex: 1; min-height: 0; }
+.bildirim-panel [hidden] { display: none !important; }
+.bildirim-arac { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.bildirim-filtre { display: inline-flex; padding: 3px; gap: 3px; border-radius: 12px; border: 1px solid var(--border-subtle); }
+.bildirim-filtre button { padding: 6px 12px; border: 0; border-radius: 9px; background: none; color: var(--text-muted); font: inherit; font-size: .84rem; font-weight: 700; cursor: pointer; }
+.bildirim-filtre button[aria-pressed="true"] { background: var(--accent-primary); color: #fff; }
+.bildirim-toplu { display: flex; flex-wrap: wrap; gap: 8px; }
+.modal-body .bildirim-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.modal-body .bildirim { display: flex; align-items: center; gap: 4px; margin: 0; padding-right: 8px; border-radius: 14px; border: 1px solid var(--border-subtle); background: rgba(18, 8, 38, .5); }
+.modal-body .bildirim.yeni { border-color: var(--accent-soft); background: rgba(123, 44, 191, .3); }
+.bildirim-ac { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 12px 6px 12px 12px; border: 0; background: none; color: var(--text-main); font: inherit; text-align: left; cursor: pointer; }
+.bildirim-ikon { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: rgba(157, 78, 221, .28); font-size: 1.1rem; }
+.bildirim-metin { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.bildirim-metin strong { font-size: .9rem; font-weight: 500; line-height: 1.35; overflow-wrap: anywhere; }
+.bildirim.yeni .bildirim-metin strong { font-weight: 800; }
+.bildirim-metin small { color: var(--text-muted); font-size: .78rem; }
+.bildirim-dugme { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .07); color: var(--text-main); font-size: .85rem; cursor: pointer; }
+.bildirim-dugme:hover { background: var(--accent-primary); }
+.bildirim-panel button:focus-visible, .sifre-dugmeler button:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.modal-body .bildirim-bos { padding: 40px 14px; text-align: center; }
+.bildirim-not { color: #E0AAFF; font-size: .8rem; }
+.bildirim-panel .email-preview-frame { height: max(320px, calc(100vh - 330px)); }
+.bildirim-geri { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; padding: 10px 14px; border-radius: 12px; background: #3a1c78; color: #fff; font-size: .88rem; }
+.bildirim-geri button { padding: 6px 14px; border: 0; border-radius: 9px; background: #fff; color: #3a1c78; font: inherit; font-weight: 800; cursor: pointer; }
+@media (max-width: 560px) { .bildirim-panel { max-width: none; border-radius: 0; padding: 18px 16px; } }
+@media (prefers-reduced-motion: reduce) { .bildirim-cekmece.open .bildirim-panel { animation: none; } }
 .uye-bilgi { margin: 12px 0 0; color: var(--text-muted); font-size: .82rem; line-height: 1.5; }
 .mug-order-tuzak { position: absolute; left: -9999px; width: 1px; height: 1px; }
 .mug-order-hata { padding: 11px 14px; border-radius: 12px; background: rgba(251, 113, 133, .16); border: 1px solid rgba(251, 113, 133, .55); color: #ffd5dc; font-size: .92rem; }

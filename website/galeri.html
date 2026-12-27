@@ -453,12 +453,28 @@
             <input type="email" id="regEmail" class="form-input" placeholder="E-posta adresinizi giriniz" required />
           </div>
           <div class="form-field" style="margin-bottom:12px;">
-            <label for="regPassword">Şifre (En az 6 karakter) *</label>
-            <input type="password" id="regPassword" class="form-input" placeholder="Şifrenizi giriniz" required />
+            <label for="regPassword">Şifre *</label>
+            <input type="password" id="regPassword" class="form-input" placeholder="Şifrenizi giriniz" autocomplete="new-password" aria-describedby="regPwRules" required />
+            <div class="sifre-dugmeler">
+              <button type="button" id="regPwShow" aria-pressed="false">👁️ Göster</button>
+              <button type="button" id="regPwSuggest">🎲 Güçlü şifre öner</button>
+            </div>
+            <div class="sifre-guc" id="regPwMeter" data-level="0">
+              <div class="sifre-bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <span id="regPwLabel" role="status">Şifre gücü</span>
+            </div>
+            <ul class="sifre-kurallar" id="regPwRules">
+              <li data-rule="len">En az 8 karakter</li>
+              <li data-rule="upper">Bir büyük harf</li>
+              <li data-rule="lower">Bir küçük harf</li>
+              <li data-rule="digit">Bir sayı</li>
+              <li data-rule="special">Bir özel karakter (! ? . * #)</li>
+            </ul>
           </div>
           <div class="form-field" style="margin-bottom:16px;">
             <label for="regPasswordConfirm">Şifre Tekrar *</label>
-            <input type="password" id="regPasswordConfirm" class="form-input" placeholder="Şifrenizi tekrar giriniz" required />
+            <input type="password" id="regPasswordConfirm" class="form-input" placeholder="Şifrenizi tekrar giriniz" autocomplete="new-password" aria-describedby="regPwMatch" required />
+            <p class="sifre-esles" id="regPwMatch" role="status" hidden></p>
           </div>
           <button type="submit" class="btn btn-primary" style="width:100%;">🎉 Üye Ol &amp; +50 Puan Kazan</button>
         </form>
@@ -481,29 +497,45 @@
   <!-- ======================================================================
        MODAL 2: GELEN KUTUSU BİLDİRİMİ (REZERVASYON & CLUB ÖNİZLEME)
        ====================================================================== -->
-  <div class="modal-backdrop" id="inboxModal" role="dialog" aria-modal="true" aria-labelledby="inboxModalTitle">
-    <div class="modal-dialog modal-wide">
+  <div class="modal-backdrop bildirim-cekmece" id="inboxModal" role="dialog" aria-modal="true" aria-labelledby="inboxModalTitle">
+    <div class="modal-dialog bildirim-panel">
       <div class="modal-header">
-        <h2 id="inboxModalTitle">📬 Bildirimlerim</h2>
+        <h2 id="inboxModalTitle">🔔 Bildirimlerim</h2>
         <button type="button" class="modal-close" data-close-modal="inboxModal" aria-label="Kapat">✕</button>
       </div>
       <div class="modal-body">
-        <div id="inboxEmptyState" style="text-align:center; padding:30px 14px; color:var(--text-muted);">
-          Henüz oluşturulmuş bir bildirim yok. Üye olun, rezervasyon yapın veya kupon kazanın!
+        <div id="inboxListWrap">
+          <div class="bildirim-arac" id="inboxTools">
+            <div class="bildirim-filtre" role="group" aria-label="Bildirim filtresi">
+              <button type="button" data-inbox-filter="all" aria-pressed="true">Tümü</button>
+              <button type="button" data-inbox-filter="unread" aria-pressed="false">Okunmamış</button>
+            </div>
+            <div class="bildirim-toplu">
+              <button type="button" id="inboxReadAllBtn">✓ Tümünü okundu yap</button>
+              <button type="button" id="inboxClearBtn">🗑️ Tümünü temizle</button>
+            </div>
+          </div>
+          <ul class="bildirim-liste" id="inboxList"></ul>
+          <p class="bildirim-bos" id="inboxEmptyState"></p>
         </div>
-        <div id="inboxViewerWrap" style="display:none;">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-            <span class="source-badge source-fallback" id="inboxStatusPill">Dijital Önizleme</span>
-            <select id="inboxSelectDropdown" class="form-select" style="width:auto; min-width:240px; padding:7px 12px; font-size:0.82rem;" aria-label="Bildirim seç"></select>
+        <div id="inboxViewerWrap" hidden>
+          <div class="bildirim-arac">
+            <button type="button" class="btn btn-ghost btn-sm" id="inboxBackBtn">← Bütün bildirimler</button>
+            <div class="bildirim-toplu">
+              <button type="button" id="inboxUnreadBtn">Okunmadı yap</button>
+              <button type="button" id="inboxDeleteBtn">🗑️ Sil</button>
+            </div>
           </div>
           <div class="email-meta-bar">
-            <div><strong>Konu:</strong> <span id="inboxSubject"></span></div>
-            <div><strong>Alıcı:</strong> <span id="inboxRecipient"></span> • <strong>Tarih:</strong> <span id="inboxDate"></span></div>
-            <div id="inboxNoticeText" style="color:#E0AAFF; font-size:0.8rem;"></div>
+            <div><span class="source-badge source-fallback" id="inboxStatusPill"></span></div>
+            <div><strong id="inboxSubject"></strong></div>
+            <div><span id="inboxRecipient"></span> • <span id="inboxDate"></span></div>
+            <div id="inboxNoticeText" class="bildirim-not"></div>
           </div>
-          <iframe id="emailPreviewFrame" class="email-preview-frame" title="HTML E-posta Önizlemesi" sandbox=""></iframe>
+          <iframe id="emailPreviewFrame" class="email-preview-frame" title="Bildirim içeriği" sandbox=""></iframe>
         </div>
       </div>
+      <div class="bildirim-geri" id="inboxUndo" role="status" hidden><span id="inboxUndoText"></span> <button type="button" id="inboxUndoBtn">Geri al</button></div>
     </div>
   </div>
 

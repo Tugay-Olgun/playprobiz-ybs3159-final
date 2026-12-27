@@ -2577,27 +2577,21 @@
         if (Array.isArray(saved)) state.inbox = saved;
       } catch (_) {}
     }
-    state.inbox.unshift({ ...emailObj, unread: true });
-    if (!isPyWebView()) {
-      try {
-        localStorage.setItem(STORAGE_INBOX, JSON.stringify(state.inbox.slice(0, 20)));
-      } catch (_) {}
-    }
-    updateInboxBadge();
+    state.inbox.unshift({ ...emailObj, unread: true, at: Date.now() });
+    saveInbox();
     if (autoOpen) {
       openInboxModal(0);
     }
   }
 
   function updateInboxBadge() {
+    const unread = state.inbox.filter((m) => m.unread).length;
     const clubInboxBtn = document.getElementById("clubOpenInboxBtn");
-    if (clubInboxBtn && state.inbox.length > 0) {
-      clubInboxBtn.textContent = `📬 Bildirimlerim (${state.inbox.length})`;
-    }
+    if (clubInboxBtn) clubInboxBtn.textContent = unread ? `📬 Bildirimlerim (${unread} yeni)` : "📬 Bildirimlerim";
+    if (document.getElementById("inboxModal")?.classList.contains("open")) renderInboxList();
     // Üst menüdeki zil: bütün sayfalarda, bildirimi olan ya da üye olan herkese görünür
     const bell = document.getElementById("navBell");
     if (!bell) return;
-    const unread = state.inbox.filter((m) => m.unread).length;
     bell.hidden = !(state.inbox.length || state.currentUser);
     const count = bell.querySelector(".nav-bell-count");
     count.hidden = !unread;
@@ -2614,7 +2608,7 @@
     bell.className = "nav-bell";
     bell.hidden = true;
     bell.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg><span class="nav-bell-count" hidden></span>';
-    bell.addEventListener("click", () => openInboxModal(0));
+    bell.addEventListener("click", () => openInboxModal());
     host.prepend(bell);
     // Bildirim başka sekmede gelirse buradaki zil de güncellensin
     window.addEventListener("storage", (e) => {
@@ -2624,27 +2618,118 @@
     });
   }
 
-  function renderInboxEmailAt(idx) {
+  function saveInbox() {
+    if (!isPyWebView()) try { localStorage.setItem(STORAGE_INBOX, JSON.stringify(state.inbox.slice(0, 20))); } catch (_) {}
+    updateInboxBadge();
+  }
+
+  const inboxKey = (m) => String(m.id || m.created_at + m.subject);
+  const inboxFind = (key) => state.inbox.find((m) => inboxKey(m) === key);
+
+  function inboxTime(m) {
+    if (!m.at) return String(m.created_at || "").replace("T", " ").slice(0, 16);   // bu özellikten önce gelen bildirim
+    const dk = Math.floor((Date.now() - m.at) / 60000);
+    if (dk < 1) return "az önce";
+    if (dk < 60) return `${dk} dk önce`;
+    if (dk < 1440) return `${Math.floor(dk / 60)} sa önce`;
+    return new Date(m.at).toLocaleString("tr-TR", { dateStyle: "short", timeStyle: "short" });
+  }
+
+  function renderInboxList() {
+    const unread = state.inbox.filter((m) => m.unread).length;
+    const onlyUnread = state.inboxFilter === "unread";
+    const list = state.inbox.filter((m) => !onlyUnread || m.unread);
+    document.querySelectorAll("[data-inbox-filter]").forEach((b) => {
+      const isUnread = b.dataset.inboxFilter === "unread";
+      b.textContent = isUnread ? `Okunmamış (${unread})` : `Tümü (${state.inbox.length})`;
+      b.setAttribute("aria-pressed", String(isUnread === onlyUnread));
+    });
+    document.getElementById("inboxTools").hidden = !state.inbox.length;
+    document.getElementById("inboxReadAllBtn").disabled = !unread;
+    document.getElementById("inboxList").innerHTML = list.map((m) => {
+      const icon = (String(m.subject).match(/^\p{Extended_Pictographic}\uFE0F?/u) || ["🔔"])[0];
+      const title = String(m.subject).replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u, "");
+      const key = escapeHtml(inboxKey(m));
+      return `<li class="bildirim${m.unread ? " yeni" : ""}">
+        <button type="button" class="bildirim-ac" data-inbox-open="${key}">
+          <span class="bildirim-ikon" aria-hidden="true">${icon}</span>
+          <span class="bildirim-metin"><strong>${escapeHtml(title)}</strong><small>${m.unread ? "Yeni · " : ""}${escapeHtml(inboxTime(m))}</small></span>
+        </button>
+        <button type="button" class="bildirim-dugme" data-inbox-toggle="${key}" title="${m.unread ? "Okundu yap" : "Okunmadı yap"}" aria-label="${m.unread ? "Okundu yap" : "Okunmadı yap"}: ${escapeHtml(title)}">${m.unread ? "✓" : "●"}</button>
+        <button type="button" class="bildirim-dugme" data-inbox-delete="${key}" title="Sil" aria-label="Sil: ${escapeHtml(title)}">✕</button>
+      </li>`;
+    }).join("");
     const empty = document.getElementById("inboxEmptyState");
-    const wrap = document.getElementById("inboxViewerWrap");
-    if (!state.inbox.length) {
-      empty.style.display = "block";
-      wrap.style.display = "none";
-      return;
-    }
-    empty.style.display = "none";
-    wrap.style.display = "block";
+    empty.hidden = list.length > 0;
+    empty.textContent = state.inbox.length ? "Okunmamış bildirimin yok, hepsini gördün! 🎉" : "Henüz bildirimin yok. Rezervasyon yapınca, bardak siparişi verince ya da kupon kazanınca burada görünür.";
+  }
 
-    const select = document.getElementById("inboxSelectDropdown");
-    select.innerHTML = state.inbox
-      .map((m, i) => `<option value="${i}" ${i === idx ? "selected" : ""}>${escapeHtml(m.subject.slice(0, 48))}</option>`)
-      .join("");
+  function showInboxList() {
+    state.inboxOpen = "";
+    document.getElementById("inboxViewerWrap").hidden = true;
+    document.getElementById("inboxListWrap").hidden = false;
+    renderInboxList();
+  }
 
-    const mail = state.inbox[idx] || state.inbox[0];
+  // Silinenler, çekmece kapanana ya da yeni bir silme yapılana kadar geri alınabilir
+  function removeInbox(silinecek, metin) {
+    if (!silinecek.length) return;
+    const keys = new Set(silinecek.map(inboxKey));
+    state.inboxUndo = silinecek;
+    state.inbox = state.inbox.filter((m) => !keys.has(inboxKey(m)));
+    saveInbox();
+    showInboxList();
+    document.getElementById("inboxUndoText").textContent = metin;
+    document.getElementById("inboxUndo").hidden = false;
+    document.getElementById("inboxUndoBtn").focus();
+  }
+
+  function initInboxDrawer() {
+    const modal = document.getElementById("inboxModal");
+    if (!modal) return;
+    const on = (id, fn) => document.getElementById(id).addEventListener("click", fn);
+    const focusClose = () => modal.querySelector(".modal-close").focus();
+    modal.querySelectorAll("[data-inbox-filter]").forEach((b) => b.addEventListener("click", () => { state.inboxFilter = b.dataset.inboxFilter; renderInboxList(); }));
+    on("inboxReadAllBtn", () => { state.inbox.forEach((m) => { m.unread = false; }); saveInbox(); focusClose(); });
+    on("inboxClearBtn", () => removeInbox([...state.inbox], `${state.inbox.length} bildirim temizlendi.`));
+    on("inboxBackBtn", () => { showInboxList(); focusClose(); });
+    on("inboxDeleteBtn", () => { const m = inboxFind(state.inboxOpen); if (m) removeInbox([m], "Bildirim silindi."); });
+    on("inboxUnreadBtn", () => { const m = inboxFind(state.inboxOpen); if (m) m.unread = true; saveInbox(); showInboxList(); focusClose(); });
+    on("inboxUndoBtn", () => {
+      const geri = (state.inboxUndo || []).filter((m) => !inboxFind(inboxKey(m)));
+      state.inbox = [...state.inbox, ...geri].sort((a, b) => (b.at || 0) - (a.at || 0));
+      state.inboxUndo = null;
+      document.getElementById("inboxUndo").hidden = true;
+      saveInbox();
+      focusClose();
+    });
+    document.getElementById("inboxList").addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      const { inboxOpen, inboxToggle, inboxDelete } = b.dataset;
+      const m = inboxFind(inboxOpen || inboxToggle || inboxDelete);
+      if (!m) return;
+      if (inboxOpen) { renderInboxEmailAt(state.inbox.indexOf(m)); document.getElementById("inboxBackBtn").focus(); }
+      else if (inboxDelete) removeInbox([m], "Bildirim silindi.");
+      else {
+        m.unread = !m.unread;
+        saveInbox();
+        const same = [...document.querySelectorAll("[data-inbox-toggle]")].find((x) => x.dataset.inboxToggle === inboxToggle);
+        if (same) same.focus(); else focusClose();
+      }
+    });
+  }
+
+  function renderInboxEmailAt(idx) {
+    const mail = state.inbox[idx];
+    if (!mail) { showInboxList(); return; }
+    state.inboxOpen = inboxKey(mail);
+    document.getElementById("inboxListWrap").hidden = true;
+    document.getElementById("inboxViewerWrap").hidden = false;
+    document.getElementById("inboxUndo").hidden = true;
     if (mail.unread) {
       mail.unread = false;
-      if (!isPyWebView()) try { localStorage.setItem(STORAGE_INBOX, JSON.stringify(state.inbox.slice(0, 20))); } catch (_) {}
-      updateInboxBadge();
+      saveInbox();
     }
     const pill = document.getElementById("inboxStatusPill");
     if (mail.status === "sent") {
@@ -2658,17 +2743,21 @@
       pill.textContent = `🥤 ${MUG_STATUS[mail.status].label}`;
     } else {
       pill.className = "source-badge source-cache";
-      pill.textContent = "📬 Gelen Kutusu HTML Önizleme";
+      pill.textContent = "📬 Play ProBiz bildirimi";
     }
     document.getElementById("inboxSubject").textContent = mail.subject;
     document.getElementById("inboxRecipient").textContent = mail.recipient || "misafir@playprobiz.com";
-    document.getElementById("inboxDate").textContent = mail.created_at || "";
+    document.getElementById("inboxDate").textContent = inboxTime(mail);
     document.getElementById("inboxNoticeText").textContent = mail.notice || "";
     document.getElementById("emailPreviewFrame").srcdoc = mail.html || "";
   }
 
-  function openInboxModal(index = 0) {
-    renderInboxEmailAt(index);
+  // Sıra numarası verilirse o bildirimi, verilmezse listeyi açar
+  function openInboxModal(index = null) {
+    document.getElementById("inboxUndo").hidden = true;
+    state.inboxUndo = null;
+    state.inboxFilter = "all";
+    if (index === null) showInboxList(); else renderInboxEmailAt(index);
     openModal("inboxModal");
   }
 
@@ -2762,6 +2851,73 @@
     return delta;
   }
 
+  /* Üyelik şifresi: beş kural da zorunludur. Güç çubuğu ve kayıt aynı listeyi kullanır. */
+  const PASSWORD_RULES = [
+    ["len", "en az 8 karakter", (p) => p.length >= 8],
+    ["upper", "büyük harf", (p) => /\p{Lu}/u.test(p)],
+    ["lower", "küçük harf", (p) => /\p{Ll}/u.test(p)],
+    ["digit", "sayı", (p) => /\d/.test(p)],
+    ["special", "özel karakter", (p) => /[^\p{L}\p{N}\s]/u.test(p)]
+  ];
+  const passwordMissing = (p) => PASSWORD_RULES.filter((r) => !r[2](p)).map((r) => r[1]);
+
+  // Karışan harfler (0/O, 1/l/I) olmadan 14 karakterlik rastgele şifre; her türden en az bir karakter
+  function suggestPassword() {
+    const pick = (chars) => {   // eşit olasılık için artık değerler atılır
+      const limit = 256 - (256 % chars.length);
+      for (;;) { const [n] = crypto.getRandomValues(new Uint8Array(1)); if (n < limit) return chars[n % chars.length]; }
+    };
+    const sets = ["ABCDEFGHJKLMNPQRSTUVWXYZ", "abcdefghijkmnpqrstuvwxyz", "23456789", "!?.*#+-"];
+    const out = sets.map(pick);
+    while (out.length < 14) out.push(pick(sets.join("")));
+    for (let i = out.length - 1; i > 0; i--) {
+      const j = Number(pick(Array.from({ length: i + 1 }, (_, n) => String(n))));
+      [out[i], out[j]] = [out[j], out[i]];
+    }
+    return out.join("");
+  }
+
+  function initPasswordMeter() {
+    const pw = document.getElementById("regPassword");
+    const confirm = document.getElementById("regPasswordConfirm");
+    const meter = document.getElementById("regPwMeter");
+    if (!pw || !confirm || !meter) return;
+    const show = document.getElementById("regPwShow");
+    const match = document.getElementById("regPwMatch");
+    const label = document.getElementById("regPwLabel");
+    const setVisible = (v) => {
+      pw.type = confirm.type = v ? "text" : "password";
+      show.textContent = v ? "🙈 Gizle" : "👁️ Göster";
+      show.setAttribute("aria-pressed", String(v));
+    };
+    const update = () => {
+      const p = pw.value;
+      const ok = PASSWORD_RULES.filter(([id, , test]) => {
+        const pass = test(p);
+        document.querySelector(`#regPwRules [data-rule="${id}"]`).classList.toggle("tamam", pass);
+        return pass;
+      }).length;
+      const level = !p ? 0 : ok < 4 ? 1 : ok < 5 ? 2 : p.length < 12 ? 3 : 4;
+      const text = ["Şifre gücü", "Zayıf", "Orta: eksikleri tamamla", "Güçlü", "Çok güçlü"][level];
+      meter.dataset.level = String(level);
+      if (label.textContent !== text) label.textContent = text;
+      match.hidden = !confirm.value;
+      const same = confirm.value === p;
+      match.classList.toggle("tamam", same);
+      match.textContent = same ? "✓ Şifreler aynı" : "Şifreler henüz aynı değil";
+    };
+    pw.addEventListener("input", update);
+    confirm.addEventListener("input", update);
+    show.addEventListener("click", () => setVisible(pw.type === "password"));
+    document.getElementById("regPwSuggest").addEventListener("click", () => {
+      pw.value = confirm.value = suggestPassword();
+      setVisible(true);
+      update();
+      showToast("🎲 Güçlü şifren hazır. Üye olmadan önce bir yere kaydet!");
+    });
+    document.getElementById("registerForm").addEventListener("reset", () => setTimeout(() => { setVisible(false); update(); }));
+  }
+
   async function registerMember(fullName, email, password) {
     if (isPyWebView()) {
       const res = await window.pywebview.api.register_member(fullName, email, password);
@@ -2776,7 +2932,8 @@
     const cleanEmail = email.trim().toLowerCase();
     if (cleanName.length < 2) return { ok: false, message: "Ad ve soyad en az 2 karakter olmalıdır." };
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(cleanEmail)) return { ok: false, message: "Geçerli bir e-posta adresi girin." };
-    if (password.length < 6) return { ok: false, message: "Şifreniz en az 6 karakter olmalıdır." };
+    const eksik = passwordMissing(password);
+    if (eksik.length) return { ok: false, message: `Şifrende şunlar eksik: ${eksik.join(", ")}.` };
 
     const users = loadBrowserUsers();
     if (users[cleanEmail]) return { ok: false, message: "Bu e-posta ile zaten bir Play ProBiz Club hesabı kayıtlı." };
@@ -4307,11 +4464,9 @@
       if (state.currentUser) navigateTo("club");
       else openModal("authModal");
     });
-    document.getElementById("clubOpenInboxBtn")?.addEventListener("click", () => openInboxModal(0));
+    document.getElementById("clubOpenInboxBtn")?.addEventListener("click", () => openInboxModal());
     document.getElementById("clubLogoutBtn")?.addEventListener("click", logoutMember);
-    document.getElementById("inboxSelectDropdown")?.addEventListener("change", (e) => {
-      renderInboxEmailAt(Number(e.target.value));
-    });
+    initInboxDrawer();
 
     // Global Şans Çarkı (Sağ alt sabit ikon + Ana Sayfa & Oyunlar butonları)
     // Sol alttaki çark düğmesi artık kurucu kartlarını açar; çark o pencereden açılır (initKurucular).
@@ -4600,6 +4755,7 @@
       });
     });
 
+    initPasswordMeter();
     // Bilgilendirme: bağlantıların tıklama olayı aşağıdaki [data-legal] döngüsünde bağlanır
     [["registerForm", "Üye olunca adın, e-postan, Club kartın ve eklersen profil fotoğrafın kafe yöneticisinin panelinde görünür. Şifren gönderilmez."],
       ["profileCustomizeForm", "Kaydettiğinde Club kartın ve profil fotoğrafın kafe yöneticisinin panelinde görünür."]].forEach(([id, metin]) => {
@@ -4611,6 +4767,12 @@
       e.preventDefault();
       const pw = document.getElementById("regPassword").value;
       const pwConfirm = document.getElementById("regPasswordConfirm").value;
+      const eksik = passwordMissing(pw);
+      if (eksik.length) {
+        showToast(`⚠️ Şifrende şunlar eksik: ${eksik.join(", ")}.`);
+        document.getElementById("regPassword").focus();
+        return;
+      }
       if (pw !== pwConfirm) {
         showToast("⚠️ Girdiğiniz şifreler eşleşmiyor. Lütfen tekrar kontrol edin.");
         return;

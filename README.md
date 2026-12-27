@@ -75,7 +75,7 @@ playprobiz-ybs3159-final/
 │   ├── src/renderer/       arayüz (site paneli, PWA ve masaüstü ortak)
 │   └── main.js, preload.js Electron masaüstü uygulaması
 ├── docs/               Belgeler
-│   ├── istem-kitapcigi.md  bütün CO-STAR istemleri, sırasıyla (İstem 01–41) + PDF hâli
+│   ├── istem-kitapcigi.md  bütün CO-STAR istemleri, sırasıyla (İstem 01–42) + PDF hâli
 │   ├── kpi-tanimlari.md    her metriğin tanımı ve formülü
 │   ├── mimari.md           parçalar birbirine nasıl bağlı?
 │   ├── er-diyagrami.md     varlık-ilişki diyagramı
@@ -112,7 +112,7 @@ Ayrıntılar: [`docs/mimari.md`](docs/mimari.md) · [`crm/README.md`](crm/README
 | PWA + Electron | Asistanı masaüstüne kurmak | PWA, Windows'un imzasız uygulama engeline takılmadan kendi ikonuyla kuruluyor; Electron sürümü klasik bir Windows kurulum dosyası sunuyor. |
 | three.js (MIT) | 3 boyutlu sanal tur | Kafeyi tarayıcıda, ek kurulum olmadan gezdirebiliyor; yalnızca Sanal Tur sayfasında iniyor. |
 | GitHub Actions | Windows kurulum dosyasını üretmek | Ekipte derleme aracı kurmaya gerek kalmadan kurulum dosyası her değişiklikte GitHub'ın Windows sunucusunda aynı biçimde üretiliyor. |
-| Claude (Anthropic) | Kodun ve belgelerin yazılması | Final aşamasındaki kodu CO-STAR istemleriyle Claude'a yazdırdık (İstem 08–19 ve 30–41); vize aşamasında (İstem 01–07) ve görsel revizyonda (İstem 20–29) Google Antigravity de kullandık. |
+| Claude (Anthropic) | Kodun ve belgelerin yazılması | Final aşamasındaki kodu CO-STAR istemleriyle Claude'a yazdırdık (İstem 08–19 ve 30–42); vize aşamasında (İstem 01–07) ve görsel revizyonda (İstem 20–29) Google Antigravity de kullandık. |
 
 ## 5. Test için CRM giriş bilgisi
 
@@ -153,7 +153,7 @@ Canlı yayın kurulumu adım adım: [`docs/kurulum-vercel-resend.md`](docs/kurul
 | **Tugay Olgun** | Kurucu ortak · Operasyon & Teknoloji | Teknik altyapı: veritabanı (Supabase), CRM paneli, sunucu fonksiyonları, yapay zekâ asistanının yayını, GitHub ve Vercel kurulumu |
 | **Buse Naz Yürek** | Kurucu ortak · Marka & Deneyim Tasarımı | Web sitesinin arayüzü ve genel tasarımı |
 
-Bütün istemler (İstem 01–41, CO-STAR), sonuç notları ve canlı test sonuçları: [`docs/istem-kitapcigi.md`](docs/istem-kitapcigi.md) · PDF hâli: [`docs/istem-kitapcigi.pdf`](docs/istem-kitapcigi.pdf)
+Bütün istemler (İstem 01–42, CO-STAR), sonuç notları ve canlı test sonuçları: [`docs/istem-kitapcigi.md`](docs/istem-kitapcigi.md) · PDF hâli: [`docs/istem-kitapcigi.pdf`](docs/istem-kitapcigi.pdf)
 
 ---
 

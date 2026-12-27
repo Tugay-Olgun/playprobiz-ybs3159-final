@@ -75,6 +75,7 @@ Kitapçığın dürüst ve izlenebilir olması için her istem şu etiketlerden 
 | 40 | CRM kararlarının müşteriye e-postayla iletilmesi | CRM / Back-end / Veritabanı | Claude | [ORİJİNAL · CO-STAR DIŞI] |
 | 40-R1 | Son güvenlik denetimi ve kapanış | Bütünlük / Back-end | Claude | [ORİJİNAL · CO-STAR DIŞI] |
 | 41 | Club üyeleri: üye kartı ve profil fotoğrafı CRM'de | Web sitesi / Back-end / Veritabanı / CRM | Claude | [ORİJİNAL · CO-STAR DIŞI] |
+| 42 | Güçlü şifre çubuğu ve bildirim çekmecesi | Web sitesi | Claude | [ORİJİNAL · CO-STAR DIŞI] |
 
 > Aşama 1 istemleri (01–07) aşağıda, Aşama 2'den önce yer alıyor. Kaynak dosyalar ayrıca `istem-arsivi-antigravity/` klasöründe saklanıyor.
 
@@ -3198,6 +3199,43 @@ Kafe yöneticisi.
 - Bağlantı koparsa üyelik sonra gönderiliyor.
 
 **Sonuç notu:** Uçtan uca test 22/22 (test ortamında). Daha önce üye olanlar bu bilgilendirmeyi görmediği için kendiliğinden gönderilmedi; profillerini kaydedince listeye düşüyorlar. Puan, üyenin tarayıcısından bildirildiği için bilgi amaçlıdır.
+
+---
+
+## İSTEM 42 · Güçlü şifre çubuğu ve bildirim çekmecesi
+Parça: Web sitesi   Araç: Claude   Tarih: 28.12.2026 02:10   Etiket: [ORİJİNAL · CO-STAR DIŞI]
+
+### Kullanılan istem (kelimesi kelimesine)
+
+> Üyelik aşamasında birkaç oluşturmanı istiyorum. Kişi siteye üye olurken şifre yazacağı kısımda altta güçlü şifre oluşturabileceği bir bar, orada güçlü şifre kısmını görebilsin. Bir büyük harf, bir küçük harf, sayı gibi özel karakter bulundurma zorunluluğu bulunsun. Bu birincisi. İkinci eklemeni istediğim yenilik de şu. Kişi profilini oluşturduktan sonra bildirimleri görmek istediğinde okundu bildirimi veya bildirimlerin tümünü temizle gibi bildirim çekmecesini zenginleştirecek özellikleri de eklemeni istiyorum. Bunları yaptıktan sonra yine bana commit'i ver. Summary kısmında yazacağım şey oluştur.  
+
+### CO-STAR karşılığı
+
+**C — Context (Bağlam):**
+Üyelikte 6 karakterli her şifre kabul ediliyor. Bildirimler tek tek açılır listeden seçiliyor; okundu yapma, silme ve temizleme yok.
+
+**O — Objective (Amaç):**
+Kayıt formuna şifre gücünü gösteren bir çubuk ekle ve büyük harf, küçük harf, sayı ve özel karakteri zorunlu yap. Bildirim penceresini okundu bilgisi, okunmamış filtresi, tek tek silme ve tümünü temizleme olan bir çekmeceye çevir.
+
+**S — Style (Biçim):**
+Mevcut mor tasarım korunur. Eski üyelerin girişi bozulmaz. Silinen bildirim geri alınabilsin.
+
+**T — Tone (Üslup):**
+Yol gösteren, azarlamayan.
+
+**A — Audience (Kitle):**
+Siteye üye olan ziyaretçi.
+
+**R — Response (Çıktı):**
+`website/js/app.js`, `website/css/style.css` ve 12 sayfanın üyelik ve bildirim pencereleri.
+
+**Kabul kriterleri:**
+- Beş kural (en az 8 karakter, büyük harf, küçük harf, sayı, özel karakter) tamamlanmadan üye olunamıyor.
+- Önerilen şifre her denemede bütün kuralları sağlıyor.
+- Tümünü okundu yap, tümünü temizle ve geri al çalışıyor; sayfa yenilenince korunuyor.
+- 1280 ve 390 px'te taşma yok.
+
+**Sonuç notu:** Tarayıcı testi 62/62. En az 8 karakter kuralını, "Güçlü şifre öner" düğmesini, şifreyi gösterme düğmesini ve geri alma özelliğini Claude ekledi. Şifre kuralı yalnızca yeni üyelikte uygulanır.
 
 ---
 
