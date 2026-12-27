@@ -6358,10 +6358,12 @@ html.kurucu-lock { overflow: hidden; }
   border-radius: 20px;
   border: 1.5px solid rgba(157, 78, 221, 0.3);
   box-shadow: 0 16px 38px rgba(8, 3, 20, 0.62);
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  /* backface-visibility kullanılmaz: iOS Safari hareketli içerikte uygulamıyor ve ön yüz
+     aynadaki gibi ters görünüyordu. Yüzler, dönüş tam 90° iken görünürlükle değişir. */
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, visibility 0s linear 0.107s;
 }
+.kc-back, .kc-scene.is-flipped .kc-front { visibility: hidden; }
+.kc-scene.is-flipped .kc-back { visibility: visible; }
 .kc-scene:hover .kc-face,
 .kc-scene:focus-visible .kc-face,
 .kc-scene.is-spotlight .kc-face {
@@ -6524,7 +6526,7 @@ html.kurucu-lock { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .kurucu-fab-ring, .kurucu-fab-img, .kc-art img, .kc-orb, .kk-fab .kk-char, .kk-fab .kk-eyes,
   .kurucu-modal-backdrop.open .kurucu-modal-dialog, .kurucu-modal-backdrop.open .kc-scene { animation: none; }
-  .kc-inner, .kc-tilt, .kc-stat-fill, .kurucu-bubble, .kurucu-fab-img { transition: none; }
+  .kc-inner, .kc-face, .kc-tilt, .kc-stat-fill, .kurucu-bubble, .kurucu-fab-img { transition: none; }
 }
 
 /* Sol alt: kurucu düğmesinin üstünde ayrı Şans Çarkı düğmesi */
