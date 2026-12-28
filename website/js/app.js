@@ -3121,7 +3121,7 @@
            <div style="font-size:22px;font-weight:900;color:#6ee7b7;letter-spacing:2px;margin:6px 0;">${code}</div>
            <div style="font-size:12px;color:#e9d5ff;">Son Kullanma Tarihi: ${exp}</div>
          </div>
-         <p>Bu kuponu <strong>Menü → Masa Sipariş Sepeti</strong>nde anında uygulayabilirsin!</p>`,
+         <p>Kuponunu kullanmak için kafede kasada bu kodu göstermen yeterli.</p>`,
         "CLUB ÖDÜL KUPONU"
       );
       res = {
@@ -3166,7 +3166,6 @@
       if (target) target.status = "used";
       saveBrowserUsers(users);
       state.currentUser = u;
-      if (state.selectedCouponCode === couponCode) state.selectedCouponCode = "";
       showToast(`✅ ${couponCode} kasada kullanıldı olarak işaretlendi.`);
     }
     
@@ -3293,7 +3292,6 @@
               ${
                 c.status === "active"
                   ? `<div style="display:flex; gap:8px; flex-wrap:wrap;">
-                      <button type="button" class="btn btn-primary btn-sm apply-coupon-menu-btn" data-code="${escapeHtml(c.code)}">🛒 Sepette Uygula</button>
                       <button type="button" class="btn btn-ghost btn-sm mark-coupon-used-btn" data-code="${escapeHtml(c.code)}">✅ Kasada Kullandım</button>
                     </div>`
                   : ""
@@ -3304,14 +3302,6 @@
             .join("")
         : `<p style="color:var(--text-muted); font-size:0.88rem;">Henüz alınmış kuponun yok. 100 puana ulaştığında ilk ücretsiz içecek veya %15 tatlı indirimi kuponunu hemen alabilirsin!</p>`;
 
-      myCouponsEl.querySelectorAll(".apply-coupon-menu-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.selectedCouponCode = btn.dataset.code;
-          
-          navigateTo("menu");
-          showToast(`🎟️ ${btn.dataset.code} kuponu Masa Sipariş Sepeti için seçildi!`);
-        });
-      });
       myCouponsEl.querySelectorAll(".mark-coupon-used-btn").forEach((btn) => {
         btn.addEventListener("click", () => markCouponUsed(btn.dataset.code));
       });

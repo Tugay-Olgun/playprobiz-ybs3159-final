@@ -89,7 +89,7 @@
     let zirve = { d: ACILIS, k: 0 };
     for (let d = ACILIS; d < KAPANIS; d += 15) { const k = rez.filter((r) => r.bas <= d && d < r.son).reduce((s, r) => s + r.party_size, 0); if (k > zirve.k) zirve = { d, k }; }
     const kart = [
-      ["Şu saatte dolu masa", `${dolu} / ${MASALAR.length}`, `${kisi} kişi · doluluk ${fmt.pct((kisi * 100) / TOPLAM)}`],
+      [`Saat ${saatYaz(an)} · dolu masa`, `${dolu} / ${MASALAR.length}`, `${kisi} kişi · doluluk ${fmt.pct((kisi * 100) / TOPLAM)}`],
       ["Günün en yoğun anı", zirve.k ? saatYaz(zirve.d) : "—", zirve.k ? `${zirve.k} kişi aynı anda` : "Rezervasyon yok"],
       ["Bugünkü rezervasyon", fmt.num(rez.length), `${fmt.num(rez.reduce((s, r) => s + r.party_size, 0))} kişi · ${rez.filter((r) => r.status === "beklemede").length} onay bekliyor`],
       ["Yer sorunu", fmt.num(rez.filter((r) => r.sorun).length), rez.some((r) => r.sorun) ? "Listede kırmızı işaretli" : "Herkese yer var"]
@@ -137,6 +137,8 @@
   async function yukle() {
     const n = ++istek;
     $("#gun").value = gun;
+    $("#gun").max = fmt.isoDay();
+    $("#sonra").disabled = gun >= fmt.isoDay();
     $("#gunAdi").textContent = new Intl.DateTimeFormat("tr-TR", { weekday: "long", day: "numeric", month: "long" }).format(new Date(gun + "T12:00:00"));
     if (!rez.length) state($("#liste"), "loading", "Rezervasyonlar yükleniyor…");
     const { data, error } = await sb.from("v_reservation_list").select("id,code,customer_name,customer_code,reservation_at,party_size,reservation_type,event_type,preferred_game,status,is_synthetic,masa")
@@ -145,10 +147,10 @@
     if (error) { rez = []; planCiz(); $("#ozet").innerHTML = ""; return state($("#liste"), "error", /masa/.test(error.message) ? "Veritabanında 10_crm_zeka.sql henüz çalıştırılmamış." : errText(error), yukle); }
     rez = data.map((r) => { const bas = dk(r.reservation_at); return { ...r, bas, son: bas + (r.reservation_type === "etkinlik" ? 180 : 120) }; });
     yerlestir(rez);
-    if (!elle) { // açılışta: bugünse şimdiki saat, değilse en yoğun an
-      const s = dk(new Date());
-      an = gun === fmt.isoDay() && s >= ACILIS && s < KAPANIS ? Math.floor(s / 15) * 15 : 20 * 60;
-      if (!oAn().length && rez.length) an = rez.reduce((en, r) => (oAnda(r.bas) > oAnda(en) ? r.bas : en), rez[0].bas);
+    if (!elle) { // açılışta: bugünse şimdiki saat (kafe kapalıysa açılış saati), geçmiş günse en yoğun an
+      const bugun = gun === fmt.isoDay(), [sa, da] = fmt.time(new Date()).split(":").map(Number);
+      an = bugun ? Math.floor((sa * 60 + da) / 15) * 15 : 20 * 60;
+      if (!bugun && !oAn().length && rez.length) an = rez.reduce((en, r) => (oAnda(r.bas) > oAnda(en) ? r.bas : en), rez[0].bas);
       an = Math.min(KAPANIS - 15, Math.max(ACILIS, an));
     }
     listeCiz();
@@ -177,7 +179,8 @@
   function durdur() { clearInterval(oynat); oynat = null; $("#oynat").textContent = "▶ Günü oynat"; $("#oynat").setAttribute("aria-pressed", "false"); }
 
   initPage("salon").then(() => {
-    const git = (g) => { durdur(); gun = g; elle = false; secili = null; rez = []; yukle(); };
+    // Canlı salon bugünü ve geçmişi gösterir; ileri tarihli kayıtlar Rezervasyonlar sayfasındadır
+    const git = (g) => { if (g > fmt.isoDay()) { g = fmt.isoDay(); toast("Canlı salon ileri tarihleri göstermez. Gelecek rezervasyonlar için Rezervasyonlar sayfasına bakın."); } durdur(); gun = g; elle = false; secili = null; rez = []; yukle(); };
     $("#gun").addEventListener("change", () => { if ($("#gun").value) git($("#gun").value); });
     $("#once").addEventListener("click", () => git(addDays(gun, -1)));
     $("#sonra").addEventListener("click", () => git(addDays(gun, 1)));

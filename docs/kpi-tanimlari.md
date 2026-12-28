@@ -93,6 +93,7 @@ Segment kuralları **yukarıdan aşağıya** uygulanır; ilk uyan kural kazanır
 
 ## Canlı salon
 
+- Bugünü ve geçmiş günleri gösterir; bugün açıldığında şimdiki saatten başlar. İleri tarihli rezervasyonlar burada gösterilmez.
 - Masa yerleşimi sitedeki sanal turla aynıdır; kapasiteler (20 masa, 84 kişi) varsayımdır. Masa süresi 2 saat, etkinlik 3 saat sayılır.
 - Kayıtlı masa yoksa sistem yeterli en küçük boş masayı, olmazsa yakın masaların birleşimini önerir.
 

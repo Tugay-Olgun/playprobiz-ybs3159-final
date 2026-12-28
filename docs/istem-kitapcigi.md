@@ -76,6 +76,7 @@ Kitapçığın dürüst ve izlenebilir olması için her istem şu etiketlerden 
 | 40-R1 | Son güvenlik denetimi ve kapanış | Bütünlük / Back-end | Claude | [ORİJİNAL · CO-STAR DIŞI] |
 | 41 | Club üyeleri: üye kartı ve profil fotoğrafı CRM'de | Web sitesi / Back-end / Veritabanı / CRM | Claude | [ORİJİNAL · CO-STAR DIŞI] |
 | 42 | Güçlü şifre çubuğu ve bildirim çekmecesi | Web sitesi | Claude | [ORİJİNAL · CO-STAR DIŞI] |
+| 42-R1 | Kuponlarda sepet düğmesi kaldırıldı, Canlı salon bugünle sınırlandı | Web sitesi / CRM | Claude | [ORİJİNAL · CO-STAR DIŞI] |
 
 > Aşama 1 istemleri (01–07) aşağıda, Aşama 2'den önce yer alıyor. Kaynak dosyalar ayrıca `istem-arsivi-antigravity/` klasöründe saklanıyor.
 
@@ -3236,6 +3237,42 @@ Siteye üye olan ziyaretçi.
 - 1280 ve 390 px'te taşma yok.
 
 **Sonuç notu:** Tarayıcı testi 62/62. En az 8 karakter kuralını, "Güçlü şifre öner" düğmesini, şifreyi gösterme düğmesini ve geri alma özelliğini Claude ekledi. Şifre kuralı yalnızca yeni üyelikte uygulanır.
+
+---
+
+## İSTEM 42-R1 · Kuponlarda sepet düğmesi kaldırıldı, Canlı salon bugünle sınırlandı
+Parça: Web sitesi / CRM   Araç: Claude   Tarih: 29.12.2026 00:41   Etiket: [ORİJİNAL · CO-STAR DIŞI]
+
+### Kullanılan istem (kelimesi kelimesine)
+
+> Projeyle ilgili düzeltmemiz gereken 2 kısım var. Birincisi web sitesinde profilin kuponlar kısmında kazanılmış kuponlarda sepette uygula seçeneği diye bir seçenek var. Bu seçeneği kaldırman gerekiyor çünkü biz henüz bir sepet vesaire oluşturmadık. Bir sipariş sistemimiz yok. Ayrıca canlı salon kısmında bu CRM'de ileri tarihli veriler de gözüküyor. Bunları düzeltmeni istiyorum. Son düzenlemeleri yap, GitHub'a yükle. Bu işi bitirelim.  
+
+### CO-STAR karşılığı
+
+**C — Context (Bağlam):**
+Club kuponlarında "Sepette Uygula" düğmesi var ama sitede sepet yok. CRM'deki Canlı salon ileri tarihli rezervasyonları da gösteriyor.
+
+**O — Objective (Amaç):**
+Sepet düğmesini kaldır. Canlı salonda ileri tarihli kayıtlar görünmesin.
+
+**S — Style (Biçim):**
+Kuponun "Kasada Kullandım" düğmesi kalır. İleri tarihli rezervasyonlar silinmez; Rezervasyonlar sayfasında görünmeye devam eder.
+
+**T — Tone (Üslup):**
+Kısa ve açık.
+
+**A — Audience (Kitle):**
+Club üyesi ve kafe yöneticisi.
+
+**R — Response (Çıktı):**
+`website/js/app.js`, `crm/src/salon.js`.
+
+**Kabul kriterleri:**
+- Kuponlarda ve kupon bildiriminde sepet ifadesi yok.
+- Canlı salonda bugünden sonrası seçilemiyor.
+- Bugün açıldığında plan şimdiki saatten başlıyor.
+
+**Sonuç notu:** Kupon bildirimindeki sepet cümlesi de değiştirildi: kod kasada gösteriliyor.
 
 ---
 
