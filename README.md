@@ -75,7 +75,7 @@ playprobiz-ybs3159-final/
 │   ├── src/renderer/       arayüz (site paneli, PWA ve masaüstü ortak)
 │   └── main.js, preload.js Electron masaüstü uygulaması
 ├── docs/               Belgeler
-│   ├── istem-kitapcigi.md  bütün CO-STAR istemleri, sırasıyla (İstem 01–42) + PDF hâli
+│   ├── istem-kitapcigi.md  bütün CO-STAR istemleri, sırasıyla (İstem 01–43) + PDF hâli
 │   ├── kpi-tanimlari.md    her metriğin tanımı ve formülü
 │   ├── mimari.md           parçalar birbirine nasıl bağlı?
 │   ├── er-diyagrami.md     varlık-ilişki diyagramı
@@ -112,7 +112,7 @@ Ayrıntılar: [`docs/mimari.md`](docs/mimari.md) · [`crm/README.md`](crm/README
 | PWA + Electron | Asistanı masaüstüne kurmak | PWA, Windows'un imzasız uygulama engeline takılmadan kendi ikonuyla kuruluyor; Electron sürümü klasik bir Windows kurulum dosyası sunuyor. |
 | three.js (MIT) | 3 boyutlu sanal tur | Kafeyi tarayıcıda, ek kurulum olmadan gezdirebiliyor; yalnızca Sanal Tur sayfasında iniyor. |
 | GitHub Actions | Windows kurulum dosyasını üretmek | Ekipte derleme aracı kurmaya gerek kalmadan kurulum dosyası her değişiklikte GitHub'ın Windows sunucusunda aynı biçimde üretiliyor. |
-| Claude (Anthropic) | Kodun ve belgelerin yazılması | Final aşamasındaki kodu CO-STAR istemleriyle Claude'a yazdırdık (İstem 08–19 ve 30–42); vize aşamasında (İstem 01–07) ve görsel revizyonda (İstem 20–29) Google Antigravity de kullandık. |
+| Claude (Anthropic) | Kodun ve belgelerin yazılması | Final aşamasındaki kodu CO-STAR istemleriyle Claude'a yazdırdık (İstem 08–19 ve 30–43); vize aşamasında (İstem 01–07) ve görsel revizyonda (İstem 20–29) Google Antigravity de kullandık. |
 
 ## 5. Test için CRM giriş bilgisi
 
@@ -128,14 +128,16 @@ Bu hesap **yalnızca bu proje için oluşturulmuş bir demo hesabıdır**; ekip 
 
 Demo hesabının şifresi herkese açık olduğu için bu hesapla mesajlara serbest metinli yanıt gönderilemez ve ret/iptal açıklaması e-postaya eklenmez. Bu özellikler ekip hesabında çalışır.
 
-> CRM'deki müşterilerin çoğu sentetiktir ("Müşteri 0001" gibi, "Sentetik" rozetiyle). Gerçek kişilere ait veri kullanılmamıştır; "Gerçek" rozetli kayıtlar ekibin kendi test kayıtlarıdır.
+> CRM'deki müşterilerin çoğu sentetiktir ("Müşteri 0001" gibi, "Sentetik" rozetiyle). Gerçek kişilere ait veri kullanılmamıştır; "Gerçek" rozetli kayıtlar ekibin deneme kayıtlarıdır; adları, telefonları, e-postaları ve mesajları gizlenmiştir (`database/demo-gizlilik.sql`).
+>
+> ⚠️ Demo hesabının şifresi herkese açıktır. Siteyi denerken gerçek ad ya da telefon yazmayın; yazdığınız e-posta adresi de bu hesapla girenlere görünür.
 
 ## 6. Projeyi bilgisayarda çalıştırma
 
 Gerekenler: [Node.js 24](https://nodejs.org) ve ücretsiz [Supabase](https://supabase.com), [Vercel](https://vercel.com), [Resend](https://resend.com), [Google AI Studio](https://aistudio.google.com/apikey) hesapları.
 
 1. **Repoyu indirin:** GitHub'da **Code → Open with GitHub Desktop** (ya da `git clone https://github.com/Tugay-Olgun/playprobiz-ybs3159-final.git`).
-2. **Veritabanını kurun:** Supabase'de yeni bir proje açın. **SQL Editor**'da `database/` klasöründeki dosyaları sırayla çalıştırın: `01_schema.sql`, `02_katalog.sql`, `seed/03_sentetik_veri.sql`, `04_crm_analitik.sql`, `05_crm_ekranlar.sql`, `06_crm_musteri.sql`, `07_performans.sql`, `08_menu_oyun_guncelleme.sql`, `09_bardak_siparisleri.sql`, `10_crm_zeka.sql`, `11_eposta.sql`. Yönetici hesabı açma adımları: [`database/README.md`](database/README.md).
+2. **Veritabanını kurun:** Supabase'de yeni bir proje açın. **SQL Editor**'da `database/` klasöründeki dosyaları sırayla çalıştırın: `01_schema.sql`, `02_katalog.sql`, `seed/03_sentetik_veri.sql`, `04_crm_analitik.sql`, `05_crm_ekranlar.sql`, `06_crm_musteri.sql`, `07_performans.sql`, `08_menu_oyun_guncelleme.sql`, `09_bardak_siparisleri.sql`, `10_crm_zeka.sql`, `11_eposta.sql`, `12_uyeler.sql`. Yönetici hesabı açma adımları: [`database/README.md`](database/README.md).
 3. **Gizli bilgileri ekleyin:** `.env.example` dosyasının bir kopyasını `.env` adıyla oluşturun ve değerleri doldurun (Supabase URL ve secret key, Resend anahtarı, ekip e-postası, Gemini anahtarı). `.env` GitHub'a **yüklenmez**.
 4. **Paketleri kurun:** Proje klasöründe terminal açıp `npm install` yazın.
 5. **Asistan arayüzünü siteye kopyalayın:** `node ai-app/scripts/site-kopyala.mjs` (Vercel bunu yayında kendisi yapar).
@@ -153,7 +155,7 @@ Canlı yayın kurulumu adım adım: [`docs/kurulum-vercel-resend.md`](docs/kurul
 | **Tugay Olgun** | Kurucu ortak · Operasyon & Teknoloji | Teknik altyapı: veritabanı (Supabase), CRM paneli, sunucu fonksiyonları, yapay zekâ asistanının yayını, GitHub ve Vercel kurulumu |
 | **Buse Naz Yürek** | Kurucu ortak · Marka & Deneyim Tasarımı | Web sitesinin arayüzü ve genel tasarımı |
 
-Bütün istemler (İstem 01–42, CO-STAR), sonuç notları ve canlı test sonuçları: [`docs/istem-kitapcigi.md`](docs/istem-kitapcigi.md) · PDF hâli: [`docs/istem-kitapcigi.pdf`](docs/istem-kitapcigi.pdf)
+Bütün istemler (İstem 01–43, CO-STAR), sonuç notları ve canlı test sonuçları: [`docs/istem-kitapcigi.md`](docs/istem-kitapcigi.md) · PDF hâli: [`docs/istem-kitapcigi.pdf`](docs/istem-kitapcigi.pdf)
 
 ---
 

@@ -4575,6 +4575,7 @@ a.footer-nav-link { color: inherit; }
 }
 .nav-cta-item { margin-left: var(--space-2); }
 .nav-cta.btn { padding: 10px 18px; font-size: 0.9rem; white-space: nowrap; }
+a.footer-nav-link[aria-current="page"] { color: var(--accent-gold); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 .nav-cta[aria-current="page"] { box-shadow: 0 0 0 2px var(--accent-gold); }
 
 /* Görünür klavye odağı */

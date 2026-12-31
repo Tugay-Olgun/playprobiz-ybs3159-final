@@ -18,6 +18,7 @@ Web sitesi, CRM paneli ve yapay zekâ uygulaması **aynı veritabanını** kulla
 | `10_crm_zeka.sql` | CRM Zekâ: rezervasyonda `masa` sütunu, sentetik veriyi bugüne taşıma, günlük seri, arama listesi, ürün ikilileri, kanal değeri, günün özeti |
 | `11_eposta.sql` | Forma yazılan e-posta (`contact_email`) ve müşteriye giden e-postaların kaydı (`outbound_emails`) |
 | `12_uyeler.sql` | Club üyeleri: `members` tablosu, üye kaydetme fonksiyonu, yalnızca ekip yöneticisine açık okuma kuralı (`is_crm_owner`) |
+| `demo-gizlilik.sql` | Kurulum adımı değildir. Demo ortamındaki gerçek ad, iletişim bilgisi, mesaj ve fotoğrafları gizler |
 
 Betikler tekrar çalıştırılabilir: var olan veriyi silmez, kopya kayıt oluşturmaz. Sentetik veri betiği, sentetik veri zaten yüklüyse hiçbir şey yapmaz.
 

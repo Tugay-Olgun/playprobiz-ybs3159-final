@@ -77,6 +77,7 @@ Kitapçığın dürüst ve izlenebilir olması için her istem şu etiketlerden 
 | 41 | Club üyeleri: üye kartı ve profil fotoğrafı CRM'de | Web sitesi / Back-end / Veritabanı / CRM | Claude | [ORİJİNAL · CO-STAR DIŞI] |
 | 42 | Güçlü şifre çubuğu ve bildirim çekmecesi | Web sitesi | Claude | [ORİJİNAL · CO-STAR DIŞI] |
 | 42-R1 | Kuponlarda sepet düğmesi kaldırıldı, Canlı salon bugünle sınırlandı | Web sitesi / CRM | Claude | [ORİJİNAL · CO-STAR DIŞI] |
+| 43 | Teslim öncesi son kontrol ve demo gizliliği | Web sitesi / Veritabanı / Belgeler | Claude | [ORİJİNAL · CO-STAR DIŞI] |
 
 > Aşama 1 istemleri (01–07) aşağıda, Aşama 2'den önce yer alıyor. Kaynak dosyalar ayrıca `istem-arsivi-antigravity/` klasöründe saklanıyor.
 
@@ -3273,6 +3274,48 @@ Club üyesi ve kafe yöneticisi.
 - Bugün açıldığında plan şimdiki saatten başlıyor.
 
 **Sonuç notu:** Kupon bildirimindeki sepet cümlesi de değiştirildi: kod kasada gösteriliyor.
+
+---
+
+## İSTEM 43 · Teslim öncesi son kontrol ve demo gizliliği
+Parça: Web sitesi / Veritabanı / Belgeler   Araç: Claude   Tarih: 31.12.2026 18:10   Etiket: [ORİJİNAL · CO-STAR DIŞI]
+
+### Kullanılan istem (kelimesi kelimesine)
+
+> bugün projemizin teslim günü  
+> projenin teslimiyle ilgili dersin hocası tarafından paylaşılmış bir classroom mesajı var  
+> sana o mesajı olduğu gibi ileteceğim  
+> senin yapman gereken şey şu:  
+> bizim projemizin hali hazır mevcut durumunu tekrardan incele hocanın paylaştığı mesajla karşılaştır  
+> eksik yaptığımız bir iş var mı senin şuan yapabileceğin şeyler neler benim ne yapmam gerekiyor hepsini bana adım adım planla roadmap olarak sun ve yapmamız gereken her şeyi yapıp bugün bu projeyi bitirelim artık  
+
+### CO-STAR karşılığı
+
+**C — Context (Bağlam):**
+Dersin hocasının teslim duyurusu geldi. Duyuru, README'de ve ZIP'te bulunması gerekenleri ve demo ortamında yalnızca sentetik veri olmasını istiyor.
+
+**O — Objective (Amaç):**
+Projeyi duyuruyla karşılaştır, eksikleri düzelt ve kalan adımları planla.
+
+**S — Style (Biçim):**
+Mevcut tasarım korunur. Gerçek kişisel veri demo hesabından görünmesin. ZIP, repodaki son sürümle aynı olsun.
+
+**T — Tone (Üslup):**
+Kısa ve açık.
+
+**A — Audience (Kitle):**
+Proje ekibi ve dersin hocası.
+
+**R — Response (Çıktı):**
+`website/index.html`, `website/css/style.css`, dört sayfanın menü işareti, `database/demo-gizlilik.sql`, `README.md`.
+
+**Kabul kriterleri:**
+- Ana sayfa girişinde tek cümlelik değer önerisi var.
+- Bulunulan sayfa bütün sayfalarda işaretli.
+- README'nin kurulum adımlarında bütün SQL dosyaları var.
+- Gizleme betiği kayıt sayılarını değiştirmiyor.
+
+**Sonuç notu:** README'deki kurulum listesinde `12_uyeler.sql` eksikti, eklendi. Gizleme betiği yerel test veritabanında denendi.
 
 ---
 
