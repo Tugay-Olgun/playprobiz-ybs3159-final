@@ -78,6 +78,7 @@ Kitapçığın dürüst ve izlenebilir olması için her istem şu etiketlerden 
 | 42 | Güçlü şifre çubuğu ve bildirim çekmecesi | Web sitesi | Claude | [ORİJİNAL · CO-STAR DIŞI] |
 | 42-R1 | Kuponlarda sepet düğmesi kaldırıldı, Canlı salon bugünle sınırlandı | Web sitesi / CRM | Claude | [ORİJİNAL · CO-STAR DIŞI] |
 | 43 | Teslim öncesi son kontrol ve demo gizliliği | Web sitesi / Veritabanı / Belgeler | Claude | [ORİJİNAL · CO-STAR DIŞI] |
+| 44 | Tanıtım videosu | Belgeler / Bütün parçalar | Claude | [ORİJİNAL · CO-STAR DIŞI] |
 
 > Aşama 1 istemleri (01–07) aşağıda, Aşama 2'den önce yer alıyor. Kaynak dosyalar ayrıca `istem-arsivi-antigravity/` klasöründe saklanıyor.
 
@@ -3316,6 +3317,43 @@ Proje ekibi ve dersin hocası.
 - Gizleme betiği kayıt sayılarını değiştirmiyor.
 
 **Sonuç notu:** README'deki kurulum listesinde `12_uyeler.sql` eksikti, eklendi. Gizleme betiği yerel test veritabanında denendi.
+
+---
+
+## İSTEM 44 · Tanıtım videosu
+Parça: Belgeler / Bütün parçalar   Araç: Claude   Tarih: 31.12.2026 18:36   Etiket: [ORİJİNAL · CO-STAR DIŞI]
+
+### Kullanılan istem (kelimesi kelimesine)
+
+> videoyu yapmak istememiştim aslında ama şuan mecburen yapacağız gibi görünüyor  
+> o yüzden sen video ile ilgili yapılması gereken neyse yapalım  
+
+### CO-STAR karşılığı
+
+**C — Context (Bağlam):**
+Hocanın teslim duyurusunda 2–3 dakikalık tanıtım videosu README'de bulunması gerekenler arasında sayılıyor. Ekip önce video yapmamayı seçmişti.
+
+**O — Objective (Amaç):**
+Site → form → CRM → e-posta → asistan akışını gösteren 2–3 dakikalık bir tanıtım videosu hazırla ve README'ye ekle.
+
+**S — Style (Biçim):**
+Gerçek ekranlar, Türkçe yazılı anlatım, marka renkleri. Gerçek kişisel veri görünmesin.
+
+**T — Tone (Üslup):**
+Açık ve sade.
+
+**A — Audience (Kitle):**
+Dersin hocası.
+
+**R — Response (Çıktı):**
+`website/assets/tanitim-videosu.mp4` ve README'deki bağlantısı.
+
+**Kabul kriterleri:**
+- Süre 2–3 dakika arasında (2 dk 11 sn).
+- Rezervasyonun CRM'e düştüğü ve e-postaların içeriği görünüyor.
+- Asistanın bilmediği soruda uydurmadığı gösteriliyor.
+
+**Sonuç notu:** Görüntüler projenin test kopyasında, kurgusal bilgilerle çekildi; asistanın yanıtları canlı siteden alındı. E-postalar gerçek bir posta kutusunda değil, sistemin ürettiği içerikle gösteriliyor. Video sessizdir.
 
 ---
 
